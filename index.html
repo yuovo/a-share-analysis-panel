@@ -2,17 +2,17 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-dock-glass" />
+<meta name="apanel-build" content="2026-12-27-ui-v3" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="A股智研" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-dock-glass" />
+<meta name="app-version" content="20261227-ui-v3" />
 <meta name="theme-color" content="#f4f4f1" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -23,7 +23,9 @@
 (function(){
   try{
     var saved=localStorage.getItem('apanel_theme_v1');
-    var theme=saved==='dark'?'dark':'light';
+    var mode=(saved==='light'||saved==='dark'||saved==='system')?saved:'system';
+    var theme=mode;
+    if(mode==='system'){ theme=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }
     document.documentElement.dataset.theme=theme;
     document.documentElement.style.colorScheme=theme;
   }catch(e){
@@ -2826,6 +2828,106 @@ body.mob #navToggle{display:none!important;}
   body.mob .btn{border-radius:12px;}
   body.mob .tbl-wrap{border-radius:14px;}
 }
+
+/* =====================================================================
+   2026-12-27 · 移动端交互升级
+   隐藏序号 / 禁止双击缩放 / 内置联网自动刷新 / 设置面板 / 精简动效
+   ===================================================================== */
+
+/* ---- 1) 手势：禁止双击与双指缩放（iOS / WKWebView） ---- */
+html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+body { -webkit-user-select: none; user-select: none; }
+input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+
+/* ---- 2) 序号数字全部隐藏 ---- */
+.panel-head h2 .num, .analysis-head h3 .num, details.panel > summary .num, body.mob .review-step-no { display: none !important; }
+
+/* ---- 3) 刷新控件隐藏：改为联网自动刷新 ---- */
+#refreshSel, #btnRefresh, #btnFlow, #btnZt, #btnWatchPanel, #btnEtf { display: none !important; }
+.topbar-right #themeToggle { display: none !important; }
+
+/* ---- 4) 底部导航：位置下移、尺寸收紧 ---- */
+.m-tabbar { bottom: max(2px, calc(env(safe-area-inset-bottom) - 6px)); width: min(calc(100vw - 28px), 420px); height: 58px; border-radius: 29px; }
+.m-dock-base { border-radius: 29px; }
+.m-lens { top: 4px; bottom: 4px; border-radius: 24px; }
+.m-tab { border-radius: 29px; font-size: 10px; gap: 1px; }
+.m-tab svg { width: 20px; height: 20px; }
+body.mob { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+body.mob #toTop { bottom: calc(82px + env(safe-area-inset-bottom)); }
+
+/* ---- 5) 自动刷新进度条 ---- */
+.refresh-progress { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 2px; z-index: 95; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+.refresh-progress::after { content: ""; display: block; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, var(--accent, #151718) 45%, var(--accent, #151718) 55%, transparent); transform: translateX(-100%); animation: refreshSweep 1.1s cubic-bezier(.3,.2,.3,1) infinite; }
+body.is-refreshing .refresh-progress { opacity: .9; }
+@keyframes refreshSweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+/* ---- 6) 数据交互：切页轻过渡 / 按压反馈 / 数据源脉冲 ---- */
+@keyframes mobPanelIn { from { opacity: .001; transform: translateY(10px) scale(.994); } to { opacity: 1; transform: none; } }
+html:not(.reduce-motion) body.mob .panel.page-on { animation: mobPanelIn .36s cubic-bezier(.22,.9,.3,1) both; }
+@media (hover: none) {
+  .btn:active { transform: scale(.97); }
+  .card.clickable:active, .idx-card.clickable:active { transform: scale(.985); }
+  .m-subchip:active { transform: scale(.95); }
+  .m-tab:active svg { transform: scale(.92); }
+  table.tbl tbody tr.clickable:active td { background: var(--gold-bg, rgba(240,183,63,.13)); }
+}
+.m-subchip { transition: transform .16s ease, background .2s ease, color .2s ease; }
+.m-tab svg { transition: transform .18s ease; }
+#srcDot.refreshing { animation: dotPing .8s ease-out; }
+@keyframes dotPing { 0% { box-shadow: 0 0 0 0 rgba(18,196,106,.55); } 100% { box-shadow: 0 0 0 10px rgba(18,196,106,0); } }
+body.offline #srcDot { background: #9aa4a8 !important; box-shadow: none !important; animation: none !important; }
+
+/* ---- 7) 设置面板 ---- */
+html.settings-open, html.settings-open body { overflow: hidden !important; touch-action: none; }
+.settings-mask { position: fixed; inset: 0; z-index: 300; background: rgba(8,10,12,.42); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); opacity: 0; transition: opacity .26s ease; }
+.settings-mask.show { opacity: 1; }
+.settings-mask[hidden], .settings-sheet[hidden] { display: none !important; }
+.settings-sheet { position: fixed; z-index: 301; left: 0; right: 0; bottom: 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--panel, #f7fbfd); color: var(--text, #172a36); border: 1px solid var(--line, #d4e2e9); border-bottom: 0; border-radius: 26px 26px 0 0; box-shadow: 0 -20px 60px rgba(8,12,16,.3); transform: translate3d(0, 104%, 0); transition: transform .44s cubic-bezier(.2,1.04,.32,1); overflow: hidden; }
+#btnSettings .theme-icon-sun { display: inline-flex !important; }
+.settings-sheet.show { transform: translate3d(0, 0, 0); }
+.settings-grab { flex: none; width: 38px; height: 5px; border-radius: 3px; margin: 9px auto 0; background: var(--line2, #c5d3da); opacity: .8; }
+.settings-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 18px 10px; }
+.settings-head h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.settings-done { border: 0; border-radius: 999px; padding: 8px 16px; background: var(--accent, #151718); color: var(--bg, #f4f4f1); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .18s ease, opacity .18s ease; }
+.settings-done:active { transform: scale(.94); opacity: .85; }
+.settings-body { overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain; padding: 4px 16px calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
+.settings-group { display: flex; flex-direction: column; gap: 8px; }
+.settings-label { padding-left: 4px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--muted, #6b7a84); }
+.settings-card { border: 1px solid var(--line, #d4e2e9); border-radius: 18px; padding: 2px 14px; background: var(--surface, rgba(255,255,255,.55)); }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line, #e3e9ec); }
+.settings-row:last-child { border-bottom: 0; }
+.settings-row-main { min-width: 0; }
+.settings-row-main strong { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.settings-desc { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.45; color: var(--muted, #6a7880); }
+.settings-seg { display: flex; gap: 4px; padding: 4px; margin: 2px 0 10px; border-radius: 14px; background: var(--bg2, #e9eff2); }
+.settings-seg button { flex: 1; border: 0; border-radius: 11px; padding: 9px 4px; background: transparent; color: var(--muted, #6a7880); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease, box-shadow .2s ease; -webkit-tap-highlight-color: transparent; }
+.settings-seg button.on { background: var(--panel, #fff); color: var(--text, #172a36); box-shadow: 0 2px 8px rgba(15,20,24,.12); }
+.settings-select { flex: none; min-width: 112px; min-height: 36px; padding: 6px 10px; border-radius: 10px; font-size: 13px; }
+.settings-select:disabled { opacity: .45; }
+.switch { position: relative; flex: none; width: 46px; height: 28px; padding: 0; border: 1px solid var(--line2, #c4d2d8); border-radius: 999px; background: var(--bg2, #e3eaee); cursor: pointer; transition: background .2s ease, border-color .2s ease; -webkit-tap-highlight-color: transparent; }
+.switch i { position: absolute; top: 2px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.22); transition: transform .28s cubic-bezier(.2,1.25,.3,1), background .2s ease; }
+.switch[aria-checked="true"] { background: var(--accent, #151718); border-color: transparent; }
+.switch[aria-checked="true"] i { transform: translateX(18px); background: var(--bg, #f4f4f1); }
+html[data-theme="dark"] .switch i { background: #d8dddd; }
+.settings-action { display: flex; width: 100%; align-items: center; justify-content: center; gap: 6px; border: 0; border-top: 1px solid var(--line, #e3e9ec); padding: 13px 8px; background: transparent; color: var(--text, #172a36); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.settings-card .settings-action:first-child { border-top: 0; }
+.settings-note { margin: 0; padding: 0 6px; font-size: 11px; line-height: 1.6; color: var(--muted, #6a7880); }
+
+/* ---- 8) 轻提示 ---- */
+.apanel-toast { position: fixed; z-index: 320; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translate(-50%, 10px); max-width: min(86vw, 380px); padding: 9px 16px; border-radius: 999px; background: rgba(22,24,26,.92); color: #fff; font-size: 12.5px; line-height: 1.3; opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .28s cubic-bezier(.2,1.2,.3,1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.apanel-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- 9) 精简动效 ---- */
+html.reduce-motion .panel.page-on,
+html.reduce-motion .panel.page-on > *,
+html.reduce-motion .price.number-tick,
+html.reduce-motion .glass-pressed,
+html.reduce-motion .refresh-progress::after,
+html.reduce-motion .settings-sheet,
+html.reduce-motion .settings-mask,
+html.reduce-motion .m-tab svg,
+html.reduce-motion .btn,
+html.reduce-motion .card.clickable { animation: none !important; transition: none !important; }
 </style>
 </head>
 
@@ -2897,10 +2999,13 @@ body.mob #navToggle{display:none!important;}
       </button>
       <div>
         <span class="page-eyebrow" id="pageEyebrow">-- · 实时行情版</span>
-        <strong id="currentSectionTitle">① A股大盘</strong>
+        <strong id="currentSectionTitle">A股大盘</strong>
       </div>
     </div>
     <div class="topbar-right">
+      <button class="theme-toggle settings-trigger" id="btnSettings" type="button" aria-label="打开设置" aria-haspopup="dialog" title="设置">
+        <span class="theme-icon theme-icon-sun" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="8.5" cy="17" r="2.2"/></svg></span>
+      </button>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换夜间模式" aria-pressed="false" title="切换日间/夜间模式">
         <span class="theme-icon theme-icon-sun" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.2v2.1M12 19.7v2.1M2.2 12h2.1M19.7 12h2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg></span>
         <span class="theme-icon theme-icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2z"/></svg></span>
@@ -4037,6 +4142,91 @@ body.mob #navToggle{display:none!important;}
   </section>
 
 </main>
+
+<div class="refresh-progress" id="refreshProgress" aria-hidden="true"></div>
+<div class="settings-mask" id="settingsMask" hidden></div>
+<section class="settings-sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+  <div class="settings-grab" aria-hidden="true"></div>
+  <div class="settings-head">
+    <h2 id="settingsTitle">设置</h2>
+    <button class="settings-done" id="settingsDone" type="button">完成</button>
+  </div>
+  <div class="settings-body">
+    <div class="settings-group">
+      <span class="settings-label">外观</span>
+      <div class="settings-card">
+        <div class="settings-row-main" style="padding:12px 0 0;">
+          <strong>日夜模式</strong>
+          <span class="settings-desc">跟随系统会随手机浅色 / 深色模式自动切换。</span>
+        </div>
+        <div class="settings-seg" id="setThemeSeg" role="group" aria-label="日夜模式">
+          <button type="button" data-theme-choice="light">日间</button>
+          <button type="button" data-theme-choice="dark">夜间</button>
+          <button type="button" data-theme-choice="system">跟随系统</button>
+        </div>
+      </div>
+    </div>
+    <div class="settings-group">
+      <span class="settings-label">数据</span>
+      <div class="settings-card">
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>联网自动刷新</strong>
+            <span class="settings-desc">连上网络后自动刷新行情，并定时更新数据。</span>
+          </div>
+          <button class="switch" id="setAutoRefresh" type="button" role="switch" aria-checked="true" aria-label="联网自动刷新"><i></i></button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>刷新间隔</strong>
+            <span class="settings-desc">行情与指数的更新频率。</span>
+          </div>
+          <select class="input settings-select" id="setRefreshSec" aria-label="刷新间隔">
+            <option value="10">10 秒</option>
+            <option value="15">15 秒</option>
+            <option value="30">30 秒</option>
+            <option value="60">1 分钟</option>
+            <option value="120">2 分钟</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="settings-group">
+      <span class="settings-label">使用</span>
+      <div class="settings-card">
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>精简动效</strong>
+            <span class="settings-desc">关闭切页、按压与数字跳动等过渡动画。</span>
+          </div>
+          <button class="switch" id="setReduceMotion" type="button" role="switch" aria-checked="false" aria-label="精简动效"><i></i></button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>启动时打开</strong>
+            <span class="settings-desc">下次打开页面时默认进入的模块。</span>
+          </div>
+          <select class="input settings-select" id="setDefaultSection" aria-label="启动时打开"></select>
+        </div>
+      </div>
+    </div>
+    <div class="settings-group">
+      <span class="settings-label">其他</span>
+      <div class="settings-card">
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>版本</strong>
+            <span class="settings-desc" id="setVersion">--</span>
+          </div>
+        </div>
+        <button class="settings-action" id="setClearCache" type="button">清理本地缓存并更新</button>
+        <button class="settings-action" id="setReset" type="button">恢复默认设置</button>
+      </div>
+    </div>
+    <p class="settings-note">所有设置仅保存在本机浏览器中，不会上传。行情数据来自公开接口，存在延迟与误差。</p>
+  </div>
+</section>
+<div class="apanel-toast" id="apanelToast" role="status" aria-live="polite"></div>
 
 <nav class="m-tabbar" id="mTabbar" aria-label="主导航"></nav>
 
@@ -6500,6 +6690,81 @@ searchHistory: [],
 const SEARCH_HISTORY_KEY = 'apanel_search_history_v1';
 const MARKET_SNAPSHOT_CACHE_KEY = 'apanel_market_snapshot_v1';
 
+/* ---------------- 本机设置：自动刷新 / 精简动效 / 启动页 ---------------- */
+const PANEL_SETTINGS_KEY = 'apanel_settings_v1';
+const PANEL_SETTINGS_DEFAULT = { autoRefresh: true, refreshSec: 30, reduceMotion: false, defaultSection: '' };
+let PANEL_SETTINGS = PANEL_SETTINGS_DEFAULT;
+
+function readPanelSettings() {
+  let raw = {};
+  try { raw = JSON.parse(localStorage.getItem(PANEL_SETTINGS_KEY) || '{}') || {}; } catch (e) { raw = {}; }
+  const sec = Number(raw.refreshSec);
+  return {
+    autoRefresh: raw.autoRefresh !== false,
+    refreshSec: [10, 15, 30, 60, 120].indexOf(sec) >= 0 ? sec : 30,
+    reduceMotion: raw.reduceMotion === true,
+    defaultSection: typeof raw.defaultSection === 'string' ? raw.defaultSection : ''
+  };
+}
+
+function applyPanelSettings(opts) {
+  PANEL_SETTINGS = readPanelSettings();
+  UI.refreshSec = PANEL_SETTINGS.autoRefresh ? PANEL_SETTINGS.refreshSec : 0;
+  document.documentElement.classList.toggle('reduce-motion', PANEL_SETTINGS.reduceMotion);
+  if (document.body) document.body.classList.toggle('offline', navigator.onLine === false);
+  if (opts && opts.timers && typeof scheduleFast === 'function') scheduleFast();
+}
+
+function savePanelSettings(patch) {
+  const next = Object.assign({}, PANEL_SETTINGS, patch || {});
+  try { localStorage.setItem(PANEL_SETTINGS_KEY, JSON.stringify(next)); } catch (e) { /* 忽略 */ }
+  applyPanelSettings({ timers: true });
+  return PANEL_SETTINGS;
+}
+
+let PANEL_TOAST_T = null;
+function showPanelToast(text) {
+  const el = $('apanelToast');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(PANEL_TOAST_T);
+  PANEL_TOAST_T = setTimeout(() => { el.classList.remove('show'); }, 2000);
+}
+
+let PANEL_LAST_RESUME_SLOW = 0;
+function syncOnlineState() {
+  const online = navigator.onLine !== false;
+  if (document.body) document.body.classList.toggle('offline', !online);
+  renderSourceStatus();
+}
+
+function panelHandleOnline() {
+  syncOnlineState();
+  if (!PANEL_SETTINGS.autoRefresh) { showPanelToast('已联网'); return; }
+  if (typeof scheduleFast === 'function') scheduleFast();
+  refreshAll(false).then(() => { showPanelToast('已联网 · 数据已自动刷新'); }).catch(() => {});
+}
+
+function panelHandleOffline() {
+  syncOnlineState();
+  showPanelToast('已断网 · 恢复联网后自动刷新');
+}
+
+function panelHandleVisibility() {
+  if (document.hidden) return;
+  syncOnlineState();
+  if (navigator.onLine === false || !PANEL_SETTINGS.autoRefresh) return;
+  const age = DATA.quoteAt ? Date.now() - DATA.quoteAt : Infinity;
+  if (age > Math.max(5000, PANEL_SETTINGS.refreshSec * 1000)) fastTick().catch(() => {});
+  if (Date.now() - PANEL_LAST_RESUME_SLOW > 180000) { PANEL_LAST_RESUME_SLOW = Date.now(); slowTick().catch(() => {}); }
+}
+
+window.addEventListener('online', panelHandleOnline);
+window.addEventListener('offline', panelHandleOffline);
+document.addEventListener('visibilitychange', panelHandleVisibility);
+applyPanelSettings();
+
 const CLOUD = {
 data: null, at: 0, loading: false, scope: 'all', metric: 'mktCap',
 selected: null, hover: null, groups: [], tiles: [], base: null,
@@ -6552,6 +6817,13 @@ function unavailableText(code) {
 /* ---------------- 顶部状态 ---------------- */
 
 function renderSourceStatus() {
+  const el = $('srcStatus');
+  const dot = $('srcDot');
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    if (el) { el.innerHTML = '<span>离线 · 联网后自动刷新</span>'; el.title = '当前离线，恢复联网后会自动刷新行情数据'; }
+    if (dot) dot.className = 'dot-live err';
+    return;
+  }
   const keys = Object.keys(SRC_LABEL);
   let ok = 0, err = 0, warn = 0, idle = 0;
   const abnormal = [];
@@ -6570,7 +6842,6 @@ function renderSourceStatus() {
         SRC_LABEL[k] + ' ' + txt + '</span>');
     }
   });
-  const el = $('srcStatus');
   if (el) {
     /* 顶部只留一行摘要，完整的逐项状态放到悬停提示里，避免顶栏占掉半屏 */
     el.innerHTML = '<span>数据源 ' + ok + '/' + keys.length + ' 正常</span>' +
@@ -6578,7 +6849,6 @@ function renderSourceStatus() {
       (idle ? ' <span class="dim">· ' + idle + ' 项待连接</span>' : '');
     el.title = detail.join('\n');
   }
-  const dot = $('srcDot');
   if (dot) dot.className = 'dot-live' + (ok === 0 && err > 0 ? ' err' : ok >= 2 ? '' : ' load');
 }
 
@@ -7052,7 +7322,7 @@ function renderAsiaCard() {
     avgTag.className = 'tag ' + (Number.isFinite(v) ? (v > 0.2 ? 'red' : v < -0.2 ? 'green' : 'gray') : 'gray');
   }
   if (!rows.length) {
-    box.innerHTML = '<tr><td colspan="6" class="hint">亚太行情暂未返回，稍后自动刷新即可；也可以点右上角「立即刷新」。</td></tr>';
+    box.innerHTML = '<tr><td colspan="6" class="hint">亚太行情暂未返回，联网后会自动刷新，请稍候。</td></tr>';
   } else {
     box.innerHTML = rows.map((r) => {
       const cls = Number.isFinite(r.chgPct) ? pctCls(r.chgPct) : 'flat';
@@ -7313,7 +7583,7 @@ function renderGlobalSummary() {
   if (Number.isFinite(m.avgChg)) lines.push('<b>综合：</b>外围加权涨跌幅 ' + sign(m.avgChg) + '%，外围情绪分 ' + m.score + '（' + verdict + '）。');
   const usIdx = DATA.quotes['usVIX'];
   if (usIdx && Number.isFinite(usIdx.price)) lines.push('<b>波动率：</b>VIX 报 ' + fmt(usIdx.price, 2) + '，' + (usIdx.price > 25 ? '处于偏高区间，说明市场避险情绪较重' : usIdx.price > 18 ? '处于中性偏上区间' : '处于低位，市场情绪相对平稳'));
-  if (!lines.length) lines.push('<span class="muted">外围行情尚未返回，请点击右上角“立即刷新”。</span>');
+  if (!lines.length) lines.push('<span class="muted">外围行情尚未返回，联网后会自动刷新，请稍候。</span>');
   $('globalText').innerHTML = lines.map((t) => '<div class="li"><span class="dot gold"></span><span>' + t + '</span></div>').join('');
 }
 
@@ -12218,7 +12488,8 @@ function syncCurrentSection(id) {
   const title = $('currentSectionTitle');
   if (link && title) {
     const label = link.querySelector('span');
-    title.textContent = label ? label.textContent : link.textContent;
+    const rawTitle = label ? label.textContent : link.textContent;
+    title.textContent = String(rawTitle || '').replace(/^[\u2460-\u24FF\u2776-\u2793]+\s*/, '');
   }
   Array.prototype.forEach.call(document.querySelectorAll('#mainNav a'), (a) => {
     a.classList.toggle('on', a.getAttribute('href') === '#' + id);
@@ -12262,7 +12533,7 @@ function mobDockMeasure() {
   const d = MOB_DOCK;
   if (!d.el) return;
   let width = d.el.clientWidth;
-  if (!width) width = Math.max(120, Math.min(window.innerWidth - 16, 480));
+  if (!width) width = Math.max(120, Math.min(window.innerWidth - 28, 420));
   d.w = width / MOB_TABS.length;
   d.step = d.w;
 }
@@ -12411,7 +12682,12 @@ function initMobileTabs() {
   const goTab = (tab) => {
     if (!tab) return;
     const current = MOB_TAB_BY_SECTION[ACTIVE_SECTION];
-    const target = (current && current.id === tab.id) ? tab.sections[0] : (mobLastSection[tab.id] || tab.sections[0]);
+    const sameTab = !!(current && current.id === tab.id);
+    const target = sameTab ? tab.sections[0] : (mobLastSection[tab.id] || tab.sections[0]);
+    if (sameTab && target === ACTIVE_SECTION) {
+      try { window.scrollTo({ top: 0, behavior: document.documentElement.classList.contains('reduce-motion') ? 'auto' : 'smooth' }); } catch (e) { /* 忽略 */ }
+      return;
+    }
     activateSection(target);
   };
   el.addEventListener('click', (event) => {
@@ -13247,7 +13523,7 @@ function setupSidebar() {
     const id = (location.hash || '').slice(1);
     if (id && $(id) && id !== ACTIVE_SECTION) activateSection(id, true);
   }, { passive: true });
-  let initial = location.hash ? location.hash.slice(1) : ACTIVE_SECTION;
+  let initial = location.hash ? location.hash.slice(1) : (PANEL_SETTINGS.defaultSection || ACTIVE_SECTION);
   if (initial === 'sec-strategy') initial = 'sec-market';
   if (initial === 'sec-holdings') initial = 'sec-watch';
   if (initial === 'sec-cloud') initial = 'sec-auction';
@@ -18138,22 +18414,34 @@ function hasGlobalKlineCache() {
 
 async function refreshAll(showProgress) {
   const active = ACTIVE_SECTION;
-  const tasks = [refreshQuotes()];
-  if (sectionNeedsMarketSnapshot(active)) tasks.push(refreshMarketData(showProgress));
-  if (active === 'sec-market' || active === 'sec-flow' || active === 'sec-dragon' || active === 'sec-review') tasks.push(refreshBoards());
-  if (sectionNeedsGlobalKlines(active)) tasks.push(refreshGlobalKlines());
-  if (active === 'sec-market') tasks.push(renderIndexMinute(true));
-  await Promise.allSettled(tasks);
-  /* 亚太市场放在行情快照之后：腾讯兜底行要用到刚抓到的港股 / 期货快照 */
-  if (active === 'sec-market' || active === 'sec-global') await loadAsiaPacific(true).catch(() => {});
-  renderQuoteDependents();
-  if (ACTIVE_SECTION === 'sec-kline') {
-    await renderKlinePanel();
-    await renderAnalyze();
+  document.body.classList.add('is-refreshing');
+  try {
+    const tasks = [refreshQuotes()];
+    if (sectionNeedsMarketSnapshot(active)) tasks.push(refreshMarketData(showProgress));
+    if (active === 'sec-market' || active === 'sec-flow' || active === 'sec-dragon' || active === 'sec-review') tasks.push(refreshBoards());
+    if (sectionNeedsGlobalKlines(active)) tasks.push(refreshGlobalKlines());
+    if (active === 'sec-market') tasks.push(renderIndexMinute(true));
+    await Promise.allSettled(tasks);
+    /* 亚太市场放在行情快照之后：腾讯兜底行要用到刚抓到的港股 / 期货快照 */
+    if (active === 'sec-market' || active === 'sec-global') await loadAsiaPacific(true).catch(() => {});
+    renderQuoteDependents();
+    if (ACTIVE_SECTION === 'sec-kline') {
+      await renderKlinePanel();
+      await renderAnalyze();
+    }
+    /* 资金流向 / 龙虎榜：放到后台异步，不阻塞首屏 */
+    if (ACTIVE_SECTION === 'sec-dragon') refreshLHBModule();
+    if (ACTIVE_SECTION === 'sec-flow') refreshFlowModule();
+  } finally {
+    document.body.classList.remove('is-refreshing');
+    const dot = $('srcDot');
+    if (dot) {
+      dot.classList.remove('refreshing');
+      void dot.offsetWidth;
+      dot.classList.add('refreshing');
+      setTimeout(() => { dot.classList.remove('refreshing'); }, 850);
+    }
   }
-  /* 资金流向 / 龙虎榜：放到后台异步，不阻塞首屏 */
-  if (ACTIVE_SECTION === 'sec-dragon') refreshLHBModule();
-  if (ACTIVE_SECTION === 'sec-flow') refreshFlowModule();
 }
 
 let FAST_TIMER = null, MID_TIMER = null, SLOW_TIMER = null, CLOCK_TIMER = null, TICK_COUNT = 0;
@@ -18161,6 +18449,7 @@ let FAST_TIMER = null, MID_TIMER = null, SLOW_TIMER = null, CLOCK_TIMER = null, 
 /** 快速循环：实时行情，并按当前周期刷新分时 / K线面板 */
 async function fastTick() {
   if (document.hidden) return;
+  if (navigator.onLine === false) return;
   TICK_COUNT++;
   await refreshQuotes();
   renderQuoteDependents();
@@ -18172,6 +18461,7 @@ async function fastTick() {
 /** 中速循环：外围指数日线与迷你图（外盘交易时段保持实时） */
 async function midTick() {
   if (document.hidden) return;
+  if (navigator.onLine === false) return;
   if (ACTIVE_SECTION !== 'sec-global') return;
   await refreshGlobalKlines();
   renderGlobalGrid();
@@ -18183,6 +18473,7 @@ async function midTick() {
 /** 慢速循环：全市场快照 / 板块 / 外盘日线（接口较重，降低频率） */
 async function slowTick() {
   if (document.hidden) return;
+  if (navigator.onLine === false) return;
   if (!['sec-market', 'sec-rank', 'sec-review', 'sec-dragon'].includes(ACTIVE_SECTION)) return;
   const boardActive = ['sec-market', 'sec-review', 'sec-dragon'].includes(ACTIVE_SECTION);
   await Promise.allSettled([refreshMarketData(false), boardActive ? refreshBoards().catch(() => {}) : null]);
@@ -18245,6 +18536,7 @@ renderCalendar();
   syncSegs();
   tickClock();
   renderSourceStatus();
+  syncOnlineState();
   renderWatch();
   renderKlineHead();
   renderSentiment();
@@ -18316,8 +18608,25 @@ if (document.readyState === 'loading') {
     }
   };
 
+  function themeModePref() {
+    try {
+      const v = localStorage.getItem('apanel_theme_v1');
+      if (v === 'light' || v === 'dark' || v === 'system') return v;
+    } catch (e) { /* ignore */ }
+    return 'system';
+  }
+
+  function resolveTheme(mode) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    } catch (e) { /* ignore */ }
+    return 'light';
+  }
+
   function applyTheme(theme, persist) {
-    const next = theme === 'dark' ? 'dark' : 'light';
+    const mode = (theme === 'light' || theme === 'dark') ? theme : 'system';
+    const next = resolveTheme(mode);
     root.dataset.theme = next;
     root.style.colorScheme = next;
     if (typeof CLR !== 'undefined' && CLR) Object.assign(CLR, chartPalettes[next]);
@@ -18332,7 +18641,7 @@ if (document.readyState === 'loading') {
     }
     if (themeToggleText) themeToggleText.textContent = next === 'dark' ? '日间' : '夜间';
     if (persist !== false) {
-      try { localStorage.setItem('apanel_theme_v1', next); } catch (e) { /* ignore */ }
+      try { localStorage.setItem('apanel_theme_v1', mode); } catch (e) { /* ignore */ }
     }
     requestAnimationFrame(() => {
       try {
@@ -18348,7 +18657,18 @@ if (document.readyState === 'loading') {
       applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
     });
   }
-  applyTheme(root.dataset.theme || 'light', false);
+  try {
+    const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const onMqDark = () => { if (themeModePref() === 'system') applyTheme('system', false); };
+    if (mqDark.addEventListener) mqDark.addEventListener('change', onMqDark);
+    else if (mqDark.addListener) mqDark.addListener(onMqDark);
+  } catch (e) { /* ignore */ }
+  window.PanelTheme = {
+    mode: themeModePref,
+    resolved: () => (root.dataset.theme === 'dark' ? 'dark' : 'light'),
+    apply: (mode, persist) => applyTheme(mode, persist)
+  };
+  applyTheme(themeModePref(), false);
 
   function resetSurface(el) {
     if (!el) return;
@@ -18427,10 +18747,10 @@ if (document.readyState === 'loading') {
   }, { passive: true });
 
   const main = document.querySelector('main');
-  if (main && 'MutationObserver' in window && window.innerWidth > 1024 && !reduceMotion.matches) {
+  if (main && 'MutationObserver' in window) {
     const lastTick = new WeakMap();
     const observer = new MutationObserver((records) => {
-      if (reduceMotion.matches) return;
+      if (reduceMotion.matches || root.classList.contains('reduce-motion')) return;
       const targets = new Set();
       records.forEach((record) => {
         const node = record.target.nodeType === 3 ? record.target.parentElement : record.target;
@@ -18459,6 +18779,151 @@ if (document.readyState === 'loading') {
     }
   }
   normalizeButtonTypes(document);
+})();
+</script>
+<script>
+/* =====================================================================
+   设置面板 + 手势：日夜模式 / 自动刷新 / 精简动效 / 启动页
+   ===================================================================== */
+(function () {
+  /* 禁止 iOS 双击缩放与双指手势缩放 */
+  document.addEventListener('gesturestart', function (ev) { ev.preventDefault(); }, { passive: false });
+  document.addEventListener('dblclick', function (ev) {
+    const t = ev.target;
+    if (t && t.closest && t.closest('input,textarea,select,[contenteditable="true"]')) return;
+    ev.preventDefault();
+  }, { passive: false });
+
+  const sheet = document.getElementById('settingsSheet');
+  const mask = document.getElementById('settingsMask');
+  const btn = document.getElementById('btnSettings');
+  if (!sheet || !mask || !btn) return;
+  const done = document.getElementById('settingsDone');
+  const themeSeg = document.getElementById('setThemeSeg');
+  const autoBtn = document.getElementById('setAutoRefresh');
+  const secSel = document.getElementById('setRefreshSec');
+  const rmBtn = document.getElementById('setReduceMotion');
+  const defSel = document.getElementById('setDefaultSection');
+  const verEl = document.getElementById('setVersion');
+  const clearBtn = document.getElementById('setClearCache');
+  const resetBtn = document.getElementById('setReset');
+
+  /* 启动页选项：直接取手机端模块清单，去掉序号 */
+  if (defSel && typeof MOB_SECTIONS !== 'undefined') {
+    const opts = ['<option value="">默认（行情 · 大盘）</option>'];
+    MOB_SECTIONS.forEach(function (m) {
+      if (m[0] === 'sec-help') return;
+      opts.push('<option value="' + m[0] + '">' + String(m[1]).replace(/^\S+\s+/, '') + '</option>');
+    });
+    defSel.innerHTML = opts.join('');
+  }
+
+  function currentThemeMode() {
+    if (window.PanelTheme && typeof window.PanelTheme.mode === 'function') return window.PanelTheme.mode();
+    try { const v = localStorage.getItem('apanel_theme_v1'); if (v === 'light' || v === 'dark') return v; } catch (e) { /* ignore */ }
+    return 'system';
+  }
+
+  function syncSettingsUI() {
+    const st = readPanelSettings();
+    if (themeSeg) Array.prototype.forEach.call(themeSeg.querySelectorAll('button'), function (b) {
+      const on = b.getAttribute('data-theme-choice') === currentThemeMode();
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (autoBtn) autoBtn.setAttribute('aria-checked', st.autoRefresh ? 'true' : 'false');
+    if (secSel) { secSel.value = String(st.refreshSec); secSel.disabled = !st.autoRefresh; }
+    if (rmBtn) rmBtn.setAttribute('aria-checked', st.reduceMotion ? 'true' : 'false');
+    if (defSel) defSel.value = st.defaultSection || '';
+    if (verEl) {
+      const meta = document.querySelector('meta[name="apanel-build"]');
+      verEl.textContent = meta ? ('当前版本 ' + meta.getAttribute('content')) : '--';
+    }
+  }
+
+  let lastFocus = null;
+  let hideTimer = 0;
+  function openSettings() {
+    lastFocus = document.activeElement;
+    syncSettingsUI();
+    clearTimeout(hideTimer);
+    mask.hidden = false;
+    sheet.hidden = false;
+    requestAnimationFrame(function () {
+      if (sheet.hidden || mask.hidden) return;
+      mask.classList.add('show');
+      sheet.classList.add('show');
+    });
+    document.documentElement.classList.add('settings-open');
+    setTimeout(function () { try { done.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 80);
+  }
+  function closeSettings() {
+    mask.classList.remove('show');
+    sheet.classList.remove('show');
+    document.documentElement.classList.remove('settings-open');
+    hideTimer = setTimeout(function () { mask.hidden = true; sheet.hidden = true; }, 320);
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  btn.addEventListener('click', openSettings);
+  done.addEventListener('click', closeSettings);
+  mask.addEventListener('click', closeSettings);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && sheet.classList.contains('show')) closeSettings();
+  });
+
+  if (themeSeg) themeSeg.addEventListener('click', function (ev) {
+    const b = ev.target.closest ? ev.target.closest('button[data-theme-choice]') : null;
+    if (!b) return;
+    const choice = b.getAttribute('data-theme-choice');
+    if (window.PanelTheme && typeof window.PanelTheme.apply === 'function') window.PanelTheme.apply(choice, true);
+    syncSettingsUI();
+  });
+  if (autoBtn) autoBtn.addEventListener('click', function () {
+    const st = readPanelSettings();
+    savePanelSettings({ autoRefresh: !st.autoRefresh });
+    syncSettingsUI();
+    showPanelToast(st.autoRefresh ? '已关闭自动刷新' : '已开启联网自动刷新');
+  });
+  if (secSel) secSel.addEventListener('change', function () {
+    const sec = Number(secSel.value) || 30;
+    savePanelSettings({ refreshSec: sec });
+    syncSettingsUI();
+    showPanelToast('刷新间隔已设为 ' + (sec >= 60 ? (sec / 60) + ' 分钟' : sec + ' 秒'));
+  });
+  if (rmBtn) rmBtn.addEventListener('click', function () {
+    const st = readPanelSettings();
+    savePanelSettings({ reduceMotion: !st.reduceMotion });
+    syncSettingsUI();
+  });
+  if (defSel) defSel.addEventListener('change', function () {
+    savePanelSettings({ defaultSection: defSel.value || '' });
+    showPanelToast('下次启动：' + (defSel.value ? defSel.options[defSel.selectedIndex].textContent : '默认（行情 · 大盘）'));
+  });
+  if (clearBtn) clearBtn.addEventListener('click', function () {
+    showPanelToast('正在清理本地缓存并更新…');
+    (async function () {
+      try { if (window.caches) { const keys = await caches.keys(); await Promise.all(keys.map(function (k) { return caches.delete(k); })); } } catch (e) { /* ignore */ }
+      try { localStorage.removeItem(MARKET_SNAPSHOT_CACHE_KEY); } catch (e) { /* ignore */ }
+      try { if (typeof AUCTION_ARCHIVE_CACHE_KEY !== 'undefined') localStorage.removeItem(AUCTION_ARCHIVE_CACHE_KEY); } catch (e) { /* ignore */ }
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(function (r) { return r.update().catch(function () {}); }));
+        }
+      } catch (e) { /* ignore */ }
+      try { location.reload(); } catch (e) { /* ignore */ }
+    })();
+  });
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    try { localStorage.removeItem('apanel_settings_v1'); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem('apanel_theme_v1'); } catch (e) { /* ignore */ }
+    applyPanelSettings({ timers: true });
+    if (window.PanelTheme && typeof window.PanelTheme.apply === 'function') window.PanelTheme.apply('system', false);
+    syncSettingsUI();
+    showPanelToast('已恢复默认设置');
+  });
+
+  syncSettingsUI();
 })();
 </script>
 <script>
