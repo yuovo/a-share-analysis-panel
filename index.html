@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-mobile-tabs" />
+<meta name="apanel-build" content="2026-12-27-dock-glass" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="A股智研" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-mobile-tabs" />
+<meta name="app-version" content="20261227-dock-glass" />
 <meta name="theme-color" content="#f4f4f1" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -2736,57 +2736,95 @@ body::after,
   }
 }
 
-/* ---------- 手机端整合导航：底部液态玻璃 Tab + 组内子页 ---------- */
+/* ---------- 手机端整合导航：底部液态玻璃 Dock（4 组） + 组内子页 ---------- */
 .m-tabbar,.m-subnav{display:none;}
+.m-dock-base,.m-lens,.m-lens-refract,.m-lens-sheen{display:block;position:absolute;}
 .m-tabbar{
-  --m-tab-i:0;
-  position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);
-  z-index:80;width:min(calc(100vw - 20px),520px);height:62px;
-  padding:6px;border-radius:30px;overflow:hidden;isolation:isolate;
-  border:1px solid var(--glass-edge);
-  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.30));
-  -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
-  box-shadow:0 18px 44px rgba(15,20,24,.22),0 2px 6px rgba(15,20,24,.08),inset 0 1px rgba(255,255,255,.85),inset 0 -1px rgba(255,255,255,.28);
+  position:fixed;left:0;right:0;margin:0 auto;bottom:calc(4px + env(safe-area-inset-bottom));
+  z-index:80;width:min(calc(100vw - 16px),480px);height:66px;
+  align-items:stretch;border-radius:33px;isolation:isolate;overflow:hidden;
   touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
 }
-html[data-theme="dark"] .m-tabbar{
-  border-color:rgba(255,255,255,.14);
-  background:linear-gradient(180deg,rgba(46,49,50,.66),rgba(18,20,20,.52));
-  box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.14),inset 0 -1px rgba(255,255,255,.05);
-}
-.m-tabbar .m-tab-thumb{
-  position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px) / 5);z-index:0;pointer-events:none;
-  border-radius:24px;
-  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.62));
-  box-shadow:0 6px 16px rgba(15,20,24,.16),inset 0 1px rgba(255,255,255,.95),inset 0 -1px rgba(255,255,255,.4);
-  transform:translateX(calc(var(--m-tab-i) * 100%));
-  transition:transform .42s cubic-bezier(.2,1.15,.3,1);
-  will-change:transform;
-}
-html[data-theme="dark"] .m-tabbar .m-tab-thumb{
-  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.09));
-  box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.32);
-}
-.m-tabbar.dragging .m-tab-thumb{transition:none;}
-.m-tab{
-  position:relative;z-index:1;flex:1 1 0;min-width:0;height:100%;padding:0;border:0;border-radius:24px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  background:transparent;color:var(--muted);font:inherit;font-size:10.5px;font-weight:600;letter-spacing:.02em;
-  cursor:pointer;transition:color .22s ease,transform .2s ease;-webkit-tap-highlight-color:transparent;
-}
-.m-tab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-.m-tab.on{color:var(--text);}
-.m-tab:active{transform:scale(.93);}
 body.mob .m-tabbar{display:flex;}
-body.mob{padding-bottom:calc(102px + env(safe-area-inset-bottom));}
-body.mob #toTop{bottom:calc(88px + env(safe-area-inset-bottom));}
+.m-dock-base{
+  inset:0;border-radius:33px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.18));
+  -webkit-backdrop-filter:blur(22px) saturate(155%);
+  backdrop-filter:blur(22px) saturate(155%);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 16px 38px rgba(15,20,24,.2),0 2px 6px rgba(15,20,24,.08),inset 0 1px rgba(255,255,255,.75),inset 0 -1px rgba(255,255,255,.25);
+}
+html[data-theme="dark"] .m-dock-base{
+  background:linear-gradient(180deg,rgba(50,54,56,.5),rgba(14,16,16,.44));
+  border-color:rgba(255,255,255,.12);
+  box-shadow:0 18px 42px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.14),inset 0 -1px rgba(255,255,255,.04);
+}
+.m-lens{
+  top:5px;bottom:5px;left:0;width:25%;z-index:1;border-radius:28px;pointer-events:none;
+  transform-origin:50% 50%;will-change:transform;
+}
+.m-lens-refract{
+  inset:0;border-radius:inherit;
+  -webkit-backdrop-filter:blur(16px) saturate(200%) contrast(1.08);
+  backdrop-filter:blur(16px) saturate(200%) contrast(1.08);
+  -webkit-mask-image:radial-gradient(ellipse 74% 64% at 50% 50%,transparent 50%,rgba(0,0,0,.55) 76%,#000 100%);
+  mask-image:radial-gradient(ellipse 74% 64% at 50% 50%,transparent 50%,rgba(0,0,0,.55) 76%,#000 100%);
+}
+.m-lens-sheen{
+  inset:0;border-radius:inherit;pointer-events:none;
+  background:
+    radial-gradient(130% 170% at calc(50% + var(--sheen,0%)) 0%,rgba(255,255,255,.68),rgba(255,255,255,.14) 30%,transparent 54%),
+    linear-gradient(180deg,rgba(255,255,255,.18),transparent 42%,rgba(255,255,255,.05));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1.5px rgba(255,255,255,.9),inset 0 -1.5px rgba(255,255,255,.26);
+}
+html[data-theme="dark"] .m-lens-sheen{
+  background:
+    radial-gradient(130% 170% at calc(50% + var(--sheen,0%)) 0%,rgba(255,255,255,.34),rgba(255,255,255,.07) 32%,transparent 56%),
+    linear-gradient(180deg,rgba(255,255,255,.08),transparent 46%,rgba(255,255,255,.03));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1.5px rgba(255,255,255,.42),inset 0 -1.5px rgba(255,255,255,.08);
+}
+.m-tab{
+  position:relative;z-index:2;flex:1 1 0;min-width:0;height:100%;padding:0;border:0;border-radius:33px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:transparent;color:var(--muted);font:inherit;font-size:10.5px;font-weight:600;letter-spacing:.02em;
+  cursor:pointer;transition:color .24s ease;-webkit-tap-highlight-color:transparent;
+}
+.m-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 55%;transition:transform .34s cubic-bezier(.2,1.6,.3,1),stroke-width .2s ease,filter .25s ease;}
+.m-tab span{opacity:.82;transition:opacity .24s ease;}
+.m-tab.on{color:var(--text);}
+.m-tab.on span{opacity:1;}
+.m-tab.on svg{stroke-width:1.95;}
+.m-tab.cover{color:var(--text);}
+.m-tab.cover span{opacity:1;font-weight:800;}
+.m-tab.cover svg{transform:scale(1.22);stroke-width:2.1;filter:drop-shadow(0 0 7px rgba(255,255,255,.4));}
+html[data-theme="dark"] .m-tab.cover svg{filter:drop-shadow(0 0 7px rgba(255,255,255,.25));}
+body.mob{padding-bottom:calc(100px + env(safe-area-inset-bottom));}
+body.mob #toTop{bottom:calc(94px + env(safe-area-inset-bottom));}
+body.mob #navToggle{display:none!important;}
 @media (max-width:760px){
   body.mob .m-subnav{display:block;padding:0 2px 8px;}
   .m-subnav-inner{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 4px;}
   .m-subnav-inner::-webkit-scrollbar{display:none;}
-  .m-subchip{flex:none;height:30px;padding:0 13px;border-radius:15px;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease;-webkit-tap-highlight-color:transparent;}
-  .m-subchip.on{color:var(--text);background:var(--surface-strong);border-color:var(--glass-edge);box-shadow:0 4px 12px rgba(15,20,24,.1),inset 0 1px rgba(255,255,255,.6);}
+  .m-subchip{flex:none;height:30px;padding:0 13px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease;-webkit-tap-highlight-color:transparent;}
+  .m-subchip.on{color:var(--text);background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.56));border-color:var(--glass-edge);box-shadow:0 4px 12px rgba(15,20,24,.1),inset 0 1px rgba(255,255,255,.75);}
+  html[data-theme="dark"] .m-subchip.on{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));}
   .m-subchip:active{transform:scale(.95);}
+
+  /* 手机端视觉：轻一点、圆润一点，不那么死板 */
+  body.mob .topbar{padding:10px 14px 2px;gap:10px;}
+  body.mob .page-eyebrow{font-size:9.5px;letter-spacing:.09em;color:var(--muted);}
+  body.mob #currentSectionTitle{font-size:17.5px;font-weight:800;letter-spacing:-.01em;}
+  body.mob .topbar-right{gap:8px;}
+  body.mob .theme-toggle{width:38px;min-width:38px;height:38px;min-height:38px;border-radius:50%;}
+  body.mob #btnRefresh{border-radius:999px;padding:9px 14px;font-size:12.5px;}
+  body.mob main{padding:12px 12px 0;gap:14px;}
+  body.mob .panel{border-radius:20px;padding:14px 13px 16px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(15,20,24,.07),inset 0 1px rgba(255,255,255,.4);}
+  html[data-theme="light"] body.mob .panel{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(250,250,247,.82));}
+  html[data-theme="dark"] body.mob .panel{background:linear-gradient(180deg,rgba(25,27,27,.94),rgba(18,20,20,.9));}
+  body.mob .card{border-radius:16px;}
+  body.mob .panel-head h2{font-size:16px;}
+  body.mob .btn{border-radius:12px;}
+  body.mob .tbl-wrap{border-radius:14px;}
 }
 </style>
 </head>
@@ -12193,17 +12231,26 @@ function syncCurrentSection(id) {
   syncMobileNav(id);
 }
 
-/* ---------------- 手机端整合导航：底部 5 个主 Tab + 组内模块 ---------------- */
+/* ---------------- 手机端整合导航：底部液态玻璃 Dock（4 组） ---------------- */
 const MOB_TABS = [
-  { id: 'market', label: '行情', icon: '<path d="M4 19h16M5 15l4-4 3 2 5-6 2 3"/>', sections: ['sec-market', 'sec-global', 'sec-flow'] },
+  { id: 'market', label: '行情', icon: '<path d="M4 19h16M5 15l4-4 3 2 5-6 2 3"/>', sections: ['sec-market', 'sec-global', 'sec-flow', 'sec-dragon', 'sec-rank'] },
   { id: 'pick', label: '选股', icon: '<circle cx="12" cy="12" r="8"/><path d="M8.6 12.4l2.3 2.3 4.5-4.9"/>', sections: ['sec-auction', 'sec-zt', 'sec-pick', 'sec-etf'] },
-  { id: 'hot', label: '热点', icon: '<path d="M12 3c1.5 3.2 4.8 4.6 4.8 9a4.8 4.8 0 0 1-9.6 0c0-1.8.8-3.2 1.8-4.4.4 1.4 1.3 2 2 2.2C11 7.6 11.4 5 12 3z"/>', sections: ['sec-dragon', 'sec-rank'] },
   { id: 'watch', label: '自选', icon: '<path d="M12 4l2.3 4.9 5.2.7-3.8 3.6.9 5.2L12 16l-4.6 2.4.9-5.2L4.5 9.6l5.2-.7z"/>', sections: ['sec-watch', 'sec-kline'] },
   { id: 'review', label: '复盘', icon: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4.5h6M8.5 10h7M8.5 13.5h7M8.5 17h4"/>', sections: ['sec-review', 'sec-method', 'sec-calendar', 'sec-risk'] }
 ];
 const MOB_TAB_BY_SECTION = {};
-MOB_TABS.forEach((tab) => tab.sections.forEach((sid) => { MOB_TAB_BY_SECTION[sid] = tab; }));
+MOB_TABS.forEach((tab, i) => {
+  tab.index = i;
+  tab.sections.forEach((sid) => { MOB_TAB_BY_SECTION[sid] = tab; });
+});
 const mobLastSection = {};
+const MOB_DOCK = {
+  el: null, lens: null, buttons: [],
+  w: 0, step: 0, x: 0, v: 0, sx: 1, sy: 1, sheen: 0,
+  target: 0, active: 0, ready: false,
+  dragging: false, drag: null, springing: false,
+  raf: 0, lastT: 0, covers: 0
+};
 
 function mobSectionLabel(id) {
   const meta = MOB_SECTIONS.find((item) => item[0] === id);
@@ -12211,22 +12258,116 @@ function mobSectionLabel(id) {
   return meta[1].replace(/^\S+\s+/, '');
 }
 
+function mobDockMeasure() {
+  const d = MOB_DOCK;
+  if (!d.el) return;
+  let width = d.el.clientWidth;
+  if (!width) width = Math.max(120, Math.min(window.innerWidth - 16, 480));
+  d.w = width / MOB_TABS.length;
+  d.step = d.w;
+}
+
+function mobDockApply(coversMask) {
+  const d = MOB_DOCK;
+  if (!d.lens) return;
+  d.lens.style.transform = 'translate3d(' + d.x.toFixed(2) + 'px,0,0) scale(' + d.sx.toFixed(3) + ',' + d.sy.toFixed(3) + ')';
+  d.lens.style.setProperty('--sheen', d.sheen.toFixed(1) + '%');
+  if (coversMask !== d.covers) {
+    d.covers = coversMask;
+    d.buttons.forEach((btn, i) => btn.classList.toggle('cover', !!(coversMask & (1 << i))));
+  }
+}
+
+function mobDockCoverMask() {
+  const d = MOB_DOCK;
+  if (!d.dragging && !d.springing) return 0;
+  const center = d.x + d.w / 2;
+  const half = (d.w * d.sx) / 2;
+  let mask = 0;
+  for (let i = 0; i < MOB_TABS.length; i++) {
+    if (Math.abs((i + 0.5) * d.step - center) <= half * 0.97) mask |= (1 << i);
+  }
+  return mask;
+}
+
+function mobDockTick(now) {
+  const d = MOB_DOCK;
+  const dt = Math.min(0.032, Math.max(0.008, (now - d.lastT) / 1000 || 0.016));
+  d.lastT = now;
+  if (d.dragging) {
+    d.v *= Math.exp(-dt / 0.11);
+  } else if (d.springing) {
+    const targetX = d.target * d.step;
+    const a = -340 * (d.x - targetX) - 25.5 * d.v;
+    d.v += a * dt;
+    d.x += d.v * dt;
+    if (Math.abs(d.x - targetX) < 0.1 && Math.abs(d.v) < 2.5) {
+      d.x = targetX;
+      d.v = 0;
+      d.springing = false;
+    }
+  }
+  const speed = Math.abs(d.v);
+  const sxT = 1 + Math.min(0.42, speed * 0.00034);
+  const syT = 1 - Math.min(0.16, (sxT - 1) * 0.46);
+  const follow = Math.min(1, dt * 22);
+  d.sx += (sxT - d.sx) * follow;
+  d.sy += (syT - d.sy) * follow;
+  const sheenT = (d.v > 0 ? 1 : (d.v < 0 ? -1 : 0)) * Math.min(1, speed / 900) * 22;
+  d.sheen += (sheenT - d.sheen) * Math.min(1, dt * 18);
+  if (d.dragging || d.springing) {
+    mobDockApply(mobDockCoverMask());
+    d.raf = requestAnimationFrame(mobDockTick);
+    return;
+  }
+  d.sx = 1; d.sy = 1; d.sheen = 0;
+  mobDockApply(0);
+  d.raf = 0;
+}
+
+function mobDockStart() {
+  const d = MOB_DOCK;
+  if (d.raf) return;
+  d.lastT = performance.now();
+  d.raf = requestAnimationFrame(mobDockTick);
+}
+
+function mobDockSpringTo(index, keepVelocity) {
+  const d = MOB_DOCK;
+  if (!d.el) return;
+  d.target = Math.max(0, Math.min(MOB_TABS.length - 1, index));
+  d.v = keepVelocity ? Math.max(-900, Math.min(900, d.v)) : d.v * 0.5;
+  d.springing = true;
+  d.dragging = false;
+  mobDockStart();
+}
+
+function mobDockPlace(index) {
+  const d = MOB_DOCK;
+  d.active = index;
+  d.target = index;
+  d.x = index * d.step;
+  d.v = 0; d.sx = 1; d.sy = 1; d.sheen = 0;
+  d.springing = false; d.dragging = false; d.drag = null;
+  d.covers = 0;
+  if (d.buttons) d.buttons.forEach((btn) => btn.classList.remove('cover'));
+  mobDockApply(0);
+}
+
 function syncMobileNav(id) {
-  const tabbar = $('mTabbar');
+  const d = MOB_DOCK;
   const subnav = $('mSubnavInner');
   const tab = MOB_TAB_BY_SECTION[id];
   if (!tab) return;
   mobLastSection[tab.id] = id;
-  const activeIndex = MOB_TABS.indexOf(tab);
-  if (tabbar) {
-    tabbar.style.setProperty('--m-tab-i', String(activeIndex));
-    Array.prototype.forEach.call(tabbar.querySelectorAll('.m-tab'), (btn) => {
-      const on = btn.getAttribute('data-tab') === tab.id;
-      btn.classList.toggle('on', on);
-      if (on) btn.setAttribute('aria-current', 'page');
-      else btn.removeAttribute('aria-current');
-    });
-  }
+  const prev = d.active;
+  d.active = tab.index;
+  d.buttons.forEach((btn, i) => {
+    const on = i === tab.index;
+    btn.classList.toggle('on', on);
+    if (on) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
   if (subnav) {
     subnav.innerHTML = tab.sections.map((sid) => (
       '<button class="m-subchip' + (sid === id ? ' on' : '') + '" type="button" data-section="' + sid + '"' +
@@ -12237,31 +12378,44 @@ function syncMobileNav(id) {
       try { chip.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { /* 忽略 */ }
     }
   }
+  if (!d.el || d.dragging) return;
+  if (!d.ready) {
+    d.ready = true;
+    mobDockMeasure();
+    mobDockPlace(tab.index);
+  } else if (d.springing) {
+    d.target = tab.index;
+  } else if (prev !== tab.index) {
+    mobDockSpringTo(tab.index, false);
+  }
 }
 
 function initMobileTabs() {
-  const tabbar = $('mTabbar');
+  const el = $('mTabbar');
   const subnav = $('mSubnavInner');
-  if (!tabbar) return;
-  tabbar.innerHTML = '<span class="m-tab-thumb" aria-hidden="true"></span>' + MOB_TABS.map((tab) => (
-    '<button class="m-tab" type="button" role="tab" data-tab="' + tab.id + '">' +
-    '<svg viewBox="0 0 24 24" aria-hidden="true">' + tab.icon + '</svg>' +
-    '<span>' + tab.label + '</span></button>'
-  )).join('');
-  let drag = null;
-  let suppressTabClickUntil = 0;
-  const thumbIndex = () => {
-    const value = parseFloat(tabbar.style.getPropertyValue('--m-tab-i'));
-    return Number.isFinite(value) ? value : 0;
-  };
+  if (!el) return;
+  el.innerHTML =
+    '<span class="m-dock-base" aria-hidden="true"></span>' +
+    '<span class="m-lens" id="mLens" aria-hidden="true"><span class="m-lens-refract"></span><span class="m-lens-sheen"></span></span>' +
+    MOB_TABS.map((tab) => (
+      '<button class="m-tab" type="button" role="tab" data-tab="' + tab.id + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' + tab.icon + '</svg>' +
+      '<span>' + tab.label + '</span></button>'
+    )).join('');
+  const d = MOB_DOCK;
+  d.el = el;
+  d.lens = el.querySelector('.m-lens');
+  d.buttons = Array.prototype.slice.call(el.querySelectorAll('.m-tab'));
+  d.ready = false;
+  let suppressClickUntil = 0;
   const goTab = (tab) => {
     if (!tab) return;
     const current = MOB_TAB_BY_SECTION[ACTIVE_SECTION];
     const target = (current && current.id === tab.id) ? tab.sections[0] : (mobLastSection[tab.id] || tab.sections[0]);
     activateSection(target);
   };
-  tabbar.addEventListener('click', (event) => {
-    if (Date.now() < suppressTabClickUntil) return;
+  el.addEventListener('click', (event) => {
+    if (performance.now() < suppressClickUntil) return;
     const btn = event.target.closest ? event.target.closest('.m-tab') : null;
     if (!btn) return;
     goTab(MOB_TABS.find((tab) => tab.id === btn.getAttribute('data-tab')));
@@ -12274,50 +12428,67 @@ function initMobileTabs() {
       if (sid) activateSection(sid);
     });
   }
-  const setThumb = (value) => {
-    const max = MOB_TABS.length - 1;
-    const next = Math.max(0, Math.min(max, value));
-    tabbar.style.setProperty('--m-tab-i', next.toFixed(3));
-    return next;
-  };
-  tabbar.addEventListener('pointerdown', (event) => {
+  el.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
-    drag = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startIndex: Math.round(thumbIndex()),
-      step: Math.max(1, tabbar.clientWidth / MOB_TABS.length),
-      moved: false
-    };
-    tabbar.classList.add('dragging');
-    try { tabbar.setPointerCapture(event.pointerId); } catch (e) { /* 忽略 */ }
+    mobDockMeasure();
+    d.drag = { pointerId: event.pointerId, startX: event.clientX, moved: false, lastT: performance.now() };
+    try { el.setPointerCapture(event.pointerId); } catch (e) { /* 忽略 */ }
   });
-  tabbar.addEventListener('pointermove', (event) => {
+  el.addEventListener('pointermove', (event) => {
+    const drag = d.drag;
     if (!drag || event.pointerId !== drag.pointerId) return;
     const dx = event.clientX - drag.startX;
-    if (Math.abs(dx) > 8) drag.moved = true;
-    setThumb(drag.startIndex + dx / drag.step);
-  });
-  const finishDrag = (event) => {
-    if (!drag || event.pointerId !== drag.pointerId) return;
-    const state = drag;
-    drag = null;
-    tabbar.classList.remove('dragging');
-    const index = Math.round(thumbIndex());
-    tabbar.style.setProperty('--m-tab-i', String(index));
-    if (state.moved) {
-      suppressTabClickUntil = Date.now() + 400;
-      goTab(MOB_TABS[index]);
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return;
+      drag.moved = true;
+      d.dragging = true;
+      d.springing = false;
+      d.v = 0;
+      mobDockStart();
     }
-    try { tabbar.releasePointerCapture(event.pointerId); } catch (e) { /* 忽略 */ }
-  };
-  tabbar.addEventListener('pointerup', finishDrag);
-  tabbar.addEventListener('pointercancel', (event) => {
-    if (!drag || event.pointerId !== drag.pointerId) return;
-    drag = null;
-    tabbar.classList.remove('dragging');
-    tabbar.style.setProperty('--m-tab-i', String(Math.round(thumbIndex())));
+    const rect = el.getBoundingClientRect();
+    const left = Math.max(0, Math.min(rect.width - d.w, event.clientX - rect.left - d.w / 2));
+    const now = performance.now();
+    const dt = Math.max(8, now - drag.lastT) / 1000;
+    const inst = (left - d.x) / dt;
+    d.v = d.v * 0.5 + inst * 0.5;
+    d.x = left;
+    drag.lastT = now;
   });
+  const endDrag = (event) => {
+    const drag = d.drag;
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    d.drag = null;
+    try { el.releasePointerCapture(event.pointerId); } catch (e) { /* 忽略 */ }
+    if (!drag.moved) return;
+    suppressClickUntil = performance.now() + 420;
+    d.dragging = false;
+    const center = d.x + d.w / 2;
+    const idx = Math.max(0, Math.min(MOB_TABS.length - 1, Math.round(center / d.step - 0.5)));
+    mobDockSpringTo(idx, true);
+    const tab = MOB_TABS[idx];
+    const current = MOB_TAB_BY_SECTION[ACTIVE_SECTION];
+    const target = (current && current.id === tab.id) ? ACTIVE_SECTION : (mobLastSection[tab.id] || tab.sections[0]);
+    if (target !== ACTIVE_SECTION) activateSection(target);
+  };
+  el.addEventListener('pointerup', endDrag);
+  el.addEventListener('pointercancel', (event) => {
+    const drag = d.drag;
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    d.drag = null;
+    try { el.releasePointerCapture(event.pointerId); } catch (e) { /* 忽略 */ }
+    if (drag.moved) {
+      suppressClickUntil = performance.now() + 420;
+      d.dragging = false;
+      mobDockSpringTo(d.active, false);
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (!d.el) return;
+    mobDockMeasure();
+    if (!d.dragging && !d.springing) mobDockPlace(d.active);
+    else { d.target = d.active; d.x = d.active * d.step; d.v = 0; }
+  }, { passive: true });
 }
 
 function setSidebarCollapsed(collapsed) {
@@ -13146,6 +13317,7 @@ else if (id === 'sec-calendar') { renderCalendar(); }
 function syncMobMode() {
   if (isMobile()) {
     document.body.classList.add('mob');
+    if (MOB_DOCK.el) { mobDockMeasure(); mobDockPlace(MOB_DOCK.active); }
     if (!document.querySelector('main > .page-on')) activateSection(ACTIVE_SECTION, true);
   } else {
     document.body.classList.remove('mob');
