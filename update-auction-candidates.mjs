@@ -7,6 +7,18 @@ const JS_FILE = path.join(ROOT, 'auction-candidates.js');
 const ZT_UT = '7eea3edcaed734bea9cbfc24409ed989';
 const SOURCE_VERSION = 'auction-candidates-v1-20261120';
 const GENERATED_AT = new Date().toISOString();
+const HOLIDAY_FILE = path.join(ROOT, 'trading-holidays.json');
+let HOLIDAYS = {};
+
+async function loadHolidays() {
+  try {
+    const data = JSON.parse(await fs.readFile(HOLIDAY_FILE, 'utf8'));
+    HOLIDAYS = data && typeof data.holidays === 'object' && data.holidays ? data.holidays : {};
+  } catch (error) {
+    HOLIDAYS = {};
+    console.warn(`Holiday calendar unavailable (${HOLIDAY_FILE}): ${error.message}`);
+  }
+}
 
 function beijingParts() {
   const parts = new Intl.DateTimeFormat('en-GB', {
@@ -275,11 +287,16 @@ async function existingCurrent(day) {
 }
 
 async function main() {
+  await loadHolidays();
   const today = beijingToday();
   const day = process.env.AUCTION_CANDIDATE_DATE || today;
   const historical = day < today;
   if (!isWeekday(day)) {
     console.log(`Skip ${day}: weekend`);
+    return;
+  }
+  if ((HOLIDAYS[day.slice(0, 4)] || []).includes(day.slice(4, 8))) {
+    console.log(`Skip ${day}: trading holiday`);
     return;
   }
   if (!historical && beijingSeconds() < 54060) {

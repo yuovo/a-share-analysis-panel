@@ -6,16 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-11-21-restday-performance" />
+<meta name="apanel-build" content="2026-12-27-review-fixes" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="A股智研" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261121-restday-performance" />
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta http-equiv="Pragma" content="no-cache" />
-<meta http-equiv="Expires" content="0" />
+<meta name="app-version" content="20261227-review-fixes" />
 <meta name="theme-color" content="#f4f4f1" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -3829,7 +3826,7 @@ body::after,
         </div>
       </div>
       <div class="card method-card blue">
-        <div class="m-title">③ KDJ：低位埋伏，高位兑现</div>
+        <div class="m-title">② KDJ：低位埋伏，高位兑现</div>
         <div class="list">
           <div class="li"><span class="dot gold"></span><span><b>J 值 &lt; 0 / K 值 &lt; 20</b>：超卖区，配合支撑位与缩量止跌可分批埋伏。</span></div>
           <div class="li"><span class="dot orange"></span><span><b>K、D &gt; 80</b>：超买区，注意冲高兑现，尤其出现 D 值高位走平时。</span></div>
@@ -3837,7 +3834,7 @@ body::after,
         </div>
       </div>
       <div class="card method-card">
-        <div class="m-title">④ RSI：超买超卖与背离</div>
+        <div class="m-title">③ RSI：超买超卖与背离</div>
         <div class="list">
           <div class="li"><span class="dot gold"></span><span>RSI &gt; 70 超买，&lt; 30 超卖，50 为多空分界。</span></div>
           <div class="li"><span class="dot green"></span><span><b>底背离</b>：价格新低而 RSI 抬高，常见于下跌末段，是分批建仓信号之一。</span></div>
@@ -3845,7 +3842,7 @@ body::after,
         </div>
       </div>
       <div class="card method-card blue">
-        <div class="m-title">⑤ 金叉入场，死叉减仓</div>
+        <div class="m-title">④ 金叉入场，死叉减仓</div>
         <div class="list">
           <div class="li"><span class="dot red"></span><span>MACD/KDJ 金叉在<b>低位、放量、均线多头</b>时参与度最高。</span></div>
           <div class="li"><span class="dot green"></span><span>死叉先减半仓，跌破 20 日均线进一步降低仓位，不与趋势对抗。</span></div>
@@ -3853,7 +3850,7 @@ body::after,
         </div>
       </div>
       <div class="card method-card orange">
-        <div class="m-title">④ 趋势顺势交易</div>
+        <div class="m-title">⑤ 趋势顺势交易</div>
         <div class="list">
           <div class="li"><span class="dot gold"></span><span>MA5&gt;MA10&gt;MA20&gt;MA60 多头排列时，回踩 10/20 日线是常见低吸区。</span></div>
           <div class="li"><span class="dot green"></span><span>均线空头排列只做反弹不做趋势，反弹到均线附近易遇压制。</span></div>
@@ -3861,7 +3858,7 @@ body::after,
         </div>
       </div>
       <div class="card method-card orange">
-        <div class="m-title">⑤ 低吸与突破两套战法</div>
+        <div class="m-title">⑥ 低吸与突破两套战法</div>
         <div class="list">
           <div class="li"><span class="dot gold"></span><span><b>低吸战法</b>：回踩支撑/均线 + 缩量 + KDJ 低位金叉，止损放在支撑下方 2%-3%。</span></div>
           <div class="li"><span class="dot red"></span><span><b>突破战法</b>：放量突破前高/平台，量比 &gt; 1.5 且收盘站上压力位，回抽不破再介入。</span></div>
@@ -9670,8 +9667,10 @@ function renderHot() {
   $('hotIndustry').innerHTML = hotTable(ind, 'industry');
   $('hotConcept').innerHTML = hotTable(con, 'concept');
   const h = $('hotHint');
-  if (h) h.innerHTML = ind.length ? '行业 ' + (DATA.boards.industry || []).length + ' 个 · 概念 ' +
-    (DATA.boards.concept || []).length + ' 个 · 按涨跌幅排序 · 更新 ' + nowHms() : '板块数据加载中…';
+  if (h) h.innerHTML = boardsReady()
+    ? '行业 ' + (DATA.boards.industry || []).length + ' 个 · 概念 ' +
+      (DATA.boards.concept || []).length + ' 个 · 按涨跌幅排序 · 更新 ' + nowHms()
+    : (BOARDS_STATE.error ? boardsErrorHtml() : '板块数据加载中…');
   renderHotCoverage();
   if (ACTIVE_SECTION === 'sec-dragon') ensureHotBoardLimit().catch(() => {});
 }
@@ -11395,6 +11394,36 @@ stocks: [{ code: '600036', name: '招商银行' }, { code: '600048', name: '保�
 }
 ];
 
+/* 由 A_SHARE_HOLIDAYS 生成的休市事件，避免财经日历在未来30天窗口里看不到休市日 */
+function calHolidayEvents() {
+  const out = [];
+  Object.keys(A_SHARE_HOLIDAYS).sort().forEach((year) => {
+    const dates = (A_SHARE_HOLIDAYS[year] || []).slice().sort().map((md) =>
+      year + '-' + md.slice(0, 2) + '-' + md.slice(2));
+    let i = 0;
+    while (i < dates.length) {
+      const start = dates[i];
+      let j = i;
+      while (j + 1 < dates.length) {
+        const cur = new Date(dates[j] + 'T00:00:00Z');
+        cur.setUTCDate(cur.getUTCDate() + 1);
+        if (cur.toISOString().slice(0, 10) !== dates[j + 1]) break;
+        j++;
+      }
+      const end = dates[j];
+      const label = start === end ? (start.slice(5) + ' ' + calWeekday(start)) : (start.slice(5) + ' → ' + end.slice(5));
+      out.push({
+        date: start, ...(start === end ? {} : { end: end }),
+        title: 'A股休市（' + label + '）', cat: '休市', status: '官方日历', importance: 1,
+        sectors: [], stocks: [],
+        desc: '国务院节假日安排对应的A股休市日；周末调休上班日照常休市，临时休市以交易所公告为准。'
+      });
+      i = j + 1;
+    }
+  });
+  return out;
+}
+
 const CAL_STATE = { filter: 'all', highOnly: false };
 const CAL_FILTERS = {
 all: () => true,
@@ -11439,12 +11468,14 @@ const summaryEl = $('calSummary');
 if (!listEl || !watchEl || !summaryEl) return;
 const today = calTodayNum();
 const rangeEnd = today + 30 * 86400000;
-const all = CAL_EVENTS.map((e) => Object.assign({}, e, {
+const all = CAL_EVENTS.concat(calHolidayEvents()).map((e) => Object.assign({}, e, {
 startNum: calDayNum(e.date),
 endNum: calDayNum(e.end || e.date),
 days: Math.max(0, Math.round((calDayNum(e.date) - today) / 86400000))
 })).filter((e) => e.startNum <= rangeEnd && e.endNum >= today)
 .sort((a, b) => a.startNum - b.startNum || b.importance - a.importance);
+const staticLatest = CAL_EVENTS.reduce((m, e) => ((e.end || e.date) > m ? (e.end || e.date) : m), '');
+const calStale = !!staticLatest && rangeEnd > calDayNum(staticLatest);
 const filtered = all.filter((e) => (CAL_FILTERS[CAL_STATE.filter] || CAL_FILTERS.all)(e))
 .filter((e) => !CAL_STATE.highOnly || e.importance >= 3);
 const startMD = new Date(today).toISOString().slice(5, 10);
@@ -11453,7 +11484,8 @@ const range = $('calRangeTag'), headline = $('calHeadline'), sub = $('calSub'), 
 if (range) range.textContent = startMD + ' → ' + endMD;
 const nearest = all[0];
 if (headline) headline.textContent = '未来30天 · ' + all.length + ' 个重要财经事件';
-if (sub) sub.textContent = '范围 ' + startMD + ' → ' + endMD + (nearest ? ' · 最近：' + calMD(nearest.date) + ' ' + calWeekday(nearest.date) + ' ' + nearest.title : '') + ' · 更新 ' + nowHms();
+if (sub) sub.textContent = '范围 ' + startMD + ' → ' + endMD + (nearest ? ' · 最近：' + calMD(nearest.date) + ' ' + calWeekday(nearest.date) + ' ' + nearest.title : '') +
+  (staticLatest ? ' · 内置事件覆盖至 ' + staticLatest + (calStale ? '（此后未收录，可能过期）' : '') : '') + ' · 更新 ' + nowHms();
 if (listSub) listSub.textContent = '显示 ' + filtered.length + ' 个事件 · 按日期升序 · 点击个股标签载入日线';
 
 const weekCount = all.filter((e) => e.days <= 7).length;
@@ -11469,7 +11501,9 @@ summaryEl.innerHTML = [
 }
 
 if (!filtered.length) {
-listEl.innerHTML = '<div class="cal-empty">当前筛选下没有事件。切换筛选或取消「只看高重要度」。</div>';
+listEl.innerHTML = '<div class="cal-empty">' +
+  (calStale ? '内置财经事件只更新到 ' + staticLatest + '，此后的事件尚未收录。' : '') +
+  '当前筛选下没有事件。切换筛选或取消「只看高重要度」。</div>';
 } else {
 listEl.innerHTML = filtered.map((e) => {
 const dateTxt = e.end ? calMD(e.date) + ' → ' + calMD(e.end) : calMD(e.date);
@@ -12440,7 +12474,7 @@ async function intradayScan(manual) {
     }
     const snapshot = DATA.snapshot;
     if (!snapshot || !snapshot.list.length) throw new Error('全市场快照为空');
-    if (!(DATA.boards && DATA.boards.industry && DATA.boards.industry.length)) await refreshBoards().catch(() => {});
+    if (!boardsReady()) await refreshBoards().catch(() => {});
     const [emotion, lhbMap] = await Promise.all([
       intradayMarketEmotion(snapshot),
       intradayLoadLhb5().catch(() => ({})),
@@ -12905,15 +12939,15 @@ function refreshMobSection(id) {
     if (id === 'sec-global' && (!DATA.asia || !DATA.asia.t)) {
       loadAsiaPacific(true).catch(() => {});
     }
-    if (id === 'sec-market') { renderMarket(); renderIndexMinute(true); }
+    if (id === 'sec-market') { renderMarket(); renderIndexMinute(true); ensureBoardsLoaded(); }
     else if (id === 'sec-auction') { renderAuction(); }
     else if (id === 'sec-kline') { renderKlineHead(); renderKlinePanel(true); renderAnalyze(); }
     else if (id === 'sec-global') { renderGlobalGrid(); renderGlobalSummary(); renderAsiaCard(); }
-    else if (id === 'sec-flow') { renderFlow(); if (!FLOW.sample.length) refreshFlowModule(); }
-    else if (id === 'sec-dragon') { renderHot(); renderLHB(); renderAnomalyBoards(); }
+    else if (id === 'sec-flow') { renderFlow(); if (!FLOW.sample.length) refreshFlowModule(); ensureBoardsLoaded(); }
+    else if (id === 'sec-dragon') { renderHot(); renderLHB(); renderAnomalyBoards(); ensureBoardsLoaded(); }
     else if (id === 'sec-rank') { renderRank(); }
     else if (id === 'sec-zt') { renderZt(); if (!ZT_NEXT.items.length) loadZtTop5(false).catch(() => {}); }
-    else if (id === 'sec-review') { renderReview(); }
+    else if (id === 'sec-review') { renderReview(); ensureBoardsLoaded(); }
     else if (id === 'sec-watch') { renderWatch(); redrawWatchPanel(); }
     else if (id === 'sec-etf') { renderEtf(); }
 else if (id === 'sec-calendar') { renderCalendar(); }
@@ -14869,12 +14903,38 @@ function auctionArchivePrevious(day) {
     .sort((a, b) => String(b.day).localeCompare(String(a.day)))[0] || null;
 }
 
-/** 只展示当天且真正由 09:25 竞价生成的定稿；历史回填和旧日期不冒充今日结果。 */
+/** 历史回填/重建记录（只用于复盘）：旧数据用 snapshotMode 标记，新数据用 recordType/provenance 标记。 */
+function auctionRecordIsRebuilt(record) {
+  return !!(record && (record.recordType === 'rebuilt' ||
+    record.provenance === 'rebuilt' || record.snapshotMode === 'rebuild'));
+}
+
+/** 当天实盘定稿或回填重建（回填仅用于复盘，不冒充当日实盘推荐）。 */
 function auctionPreferredArchive() {
   const today = ymdCompact(0);
   const exact = AUCTION_ARCHIVE.byDate[today];
-  return exact && exact.recordType === 'live' && exact.actionable === true &&
+  if (!exact) return null;
+  if (auctionRecordIsRebuilt(exact)) return auctionPreferredSnapshot(exact) ? exact : null;
+  return exact.recordType === 'live' && exact.actionable === true &&
     (exact.scoringVersion === AUCTION_SCORING_VERSION || auctionPreferredSnapshot(exact)) ? exact : null;
+}
+
+/* A股休市日（只列工作日休市；周末固定休市）。依据国务院办公厅 2026、2027 年部分节假日安排；
+   次年安排公布后需同步更新本表与仓库根目录 trading-holidays.json。 */
+const A_SHARE_HOLIDAYS = {
+  2026: ['0101', '0102', '0216', '0217', '0218', '0219', '0220', '0223', '0406', '0501', '0504', '0505', '0619', '0925', '1001', '1002', '1005', '1006', '1007'],
+  2027: ['0101', '0205', '0208', '0209', '0210', '0211', '0212', '0405', '0503', '0504', '0505', '0609', '0915', '1001', '1004', '1005', '1006', '1007']
+};
+
+/** day 支持 YYYYMMDD / YYYY-MM-DD；纯周末和法定节假日均视为非交易日（周末调休上班日也不交易）。 */
+function isTradingDay(day) {
+  const ymd = String(day || ymdCompact(0)).replace(/-/g, '');
+  if (ymd.length !== 8) return false;
+  const d = new Date(`${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}T00:00:00Z`);
+  const wd = d.getUTCDay();
+  if (wd === 0 || wd === 6) return false;
+  const list = A_SHARE_HOLIDAYS[ymd.slice(0, 4)] || [];
+  return list.indexOf(ymd.slice(4)) < 0;
 }
 
 function auctionPreferredSnapshot(record) {
@@ -14893,10 +14953,10 @@ function auctionArchiveTime(value) {
 /** 周末或行情日期仍停留在上一交易日时，按休市处理，避免把旧优选当成今日结果。 */
 function auctionIsNonTradingDay(now) {
   const d = now || bjNow();
-  if (d.getDay() === 0 || d.getDay() === 6) return true;
+  const dayKey = '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  if (!isTradingDay(dayKey)) return true;
   const mins = d.getHours() * 60 + d.getMinutes();
   if (mins < 555) return false;
-  const dayKey = '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
   const indexQuote = DATA.quotes && DATA.quotes['sh000001'];
   const clock = auctionQuoteClock(indexQuote);
   return !!(clock && clock.date && clock.date !== dayKey);
@@ -14910,9 +14970,9 @@ function auctionClockState() {
   if (mins < 555) return { cls: 'blue', label: '盘前准备', live: false, note: '09:15 后刷新可读取竞价快照' };
   if (mins < 565) return { cls: 'gold', label: '竞价观察', live: true, note: '09:15–09:25 竞价仍可撤单，不提前定稿' };
   if (secs < 33902) return { cls: 'orange', label: '等待撮合完成', live: true, note: '09:25:02 后读取第一次字段完整快照' };
-  if (mins < 600) return { cls: 'orange', label: '自动定稿中', live: true, note: '09:25后自动重试；首次完整即锁定，超过09:26仍继续补取' };
+  if (mins < 570) return { cls: 'orange', label: '自动定稿中', live: true, note: '09:25:02后自动重试；首次完整即锁定，09:30前仍继续补取' };
+  if (mins < 600) return { cls: 'gold', label: '承接验证', live: true, note: '09:30–10:00 开盘承接窗口；定稿分数与排名不变' };
   if (mins < 900) return { cls: 'blue', label: '自动补取可用', live: true, note: '尚未锁定时仍可用09:25竞价数据补取当日榜单' };
-  if (mins < 600) return { cls: 'gold', label: '承接验证', live: true, note: '09:30–10:00 开盘承接窗口' };
   return { cls: 'gray', label: '盘后复盘', live: false, note: '非竞价窗口，当前结果用于复盘预演' };
 }
 
@@ -15001,10 +15061,8 @@ function auctionShiftCalendarDay(day, delta) {
 
 function auctionNextTradingDay(day) {
   let cursor = auctionShiftCalendarDay(day, 1);
-  for (let i = 0; i < 10; i++) {
-    const d = new Date(`${cursor.slice(0, 4)}-${cursor.slice(4, 6)}-${cursor.slice(6, 8)}T00:00:00Z`);
-    const weekday = d.getUTCDay();
-    if (weekday >= 1 && weekday <= 5) return cursor;
+  for (let i = 0; i < 30; i++) {
+    if (isTradingDay(cursor)) return cursor;
     cursor = auctionShiftCalendarDay(cursor, 1);
   }
   return cursor;
@@ -15012,9 +15070,7 @@ function auctionNextTradingDay(day) {
 
 function auctionVerificationDay(previousDay) {
   const today = ymdCompact(0);
-  const d = bjNow();
-  const weekday = d.getDay();
-  if (weekday >= 1 && weekday <= 5) return today > previousDay ? today : auctionNextTradingDay(previousDay);
+  if (isTradingDay(today)) return today > previousDay ? today : auctionNextTradingDay(previousDay);
   return auctionNextTradingDay(today);
 }
 
@@ -15318,7 +15374,7 @@ function auctionBaselineFromSnapshot(snapshot, code) {
   if (!row) return null;
   const history = Array.isArray(row.history) ? row.history.filter((x) => x && Number(x.volume) > 0) : [];
   const q = snapshot.quotes && snapshot.quotes[code] || null;
-  const exactQuote = auctionQuoteInWindow(q);
+  const exactQuote = auctionQuoteAtOpen(q);
   const currentVolume = Number(row.currentVolume) > 0 ? Number(row.currentVolume) : exactQuote ? Number(q.volume) || NaN : NaN;
   const currentAmount = Number(row.currentAmount) > 0 ? Number(row.currentAmount) : exactQuote ? Number(q.amount) || NaN : NaN;
   const histVolume = mean(history.map((x) => Number(x.volume)).filter((v) => v > 0));
@@ -15398,12 +15454,14 @@ function auctionRenderMetrics(model) {
 function renderAuction() {
   const d = AUCTION.data;
   const livePhase = auctionClockState();
-  const phase = d && d.selectionSource === 'independent-snapshot'
+  const rebuilt = !!(d && (d.provenance === 'rebuilt' || d.recordType === 'rebuilt' || d.snapshotMode === 'rebuild' ||
+    (d.archiveSource === 'shared' && d.actionable === false)));
+  const phase = rebuilt
+    ? { cls: 'orange', label: '回填重建', live: false, note: '收盘后基于历史开盘价与09:25分钟量能重建，仅用于复盘，不是当日09:25发布的定稿' }
+    : d && d.selectionSource === 'independent-snapshot'
     ? { cls: 'blue', label: '独立评分定稿', live: false, note: '共享原始快照，本页独立执行过滤、评分和排名' }
     : d && d.archiveSource === 'shared'
-    ? d.actionable === false
-      ? { cls: 'orange', label: '历史回填', live: false, note: '该记录是收盘后补算，仅用于复盘，不能当作当时已经给出的盘前推荐' }
-      : { cls: 'blue', label: '每日定稿', live: false, note: '每天 09:25 实时生成一次，手机与电脑读取同一份，之后不再改榜' }
+    ? { cls: 'blue', label: '每日定稿', live: false, note: '每天 09:25 实时生成一次，手机与电脑读取同一份，之后不再改榜' }
     : d && d.lockedAt
       ? { cls: 'orange', label: '竞价已锁定', live: false, note: '09:25后第一次完整竞价结果已固定，刷新只更新展示行情' }
     : livePhase;
@@ -15424,25 +15482,27 @@ function renderAuction() {
   const actionability = $('auctionActionability');
   if (box) box.className = 'advice ' + (model.tone || 'neutral') + ' auction-hero';
   if (verdict) verdict.textContent = model.verdict || '等待分析';
-  if (sub) sub.textContent = d.selectionSource === 'independent-snapshot'
+  if (sub) sub.textContent = rebuilt
+    ? '回填重建数据：依据历史开盘价与09:25分钟量能回算，仅用于复盘和验证规则，不代表当天09:25已发布的可执行推荐。'
+    : d.selectionSource === 'independent-snapshot'
     ? '本页使用同一份原始快照独立完成过滤和评分，没有直接复用共享榜单的最终股票与分数。'
     : d.archiveSource === 'shared'
-    ? (d.actionable === false ? '这是历史回填，不是当日盘前发布过的建议；只可用于复盘和验证规则。' : '同一交易日只使用这一份 09:25 定稿：手机、电脑、刷新前后都一致。')
+    ? '同一交易日只使用这一份 09:25 定稿：手机、电脑、刷新前后都一致。'
     : (model.summary || phase.note);
   if (score) score.textContent = Number.isFinite(model.score) ? model.score : '--';
   if (dateLabel) dateLabel.textContent = auctionDateText(d.day);
-  if (planTitle) planTitle.textContent = d.actionable === false ? '历史回填榜' : d.day === ymdCompact(0) ? '今日竞价优选' : '最近竞价优选';
+  if (planTitle) planTitle.textContent = rebuilt ? '回填重建榜（仅复盘）' : d.day === ymdCompact(0) ? '今日竞价优选' : '最近竞价优选';
   if (actionability) {
-    actionability.innerHTML = d.actionable === false
-      ? '<span class="orange"><b>仅复盘：</b></span>这份数据是收盘后根据开盘价回算的，不是当天 09:25 已经可执行的推荐，不能据此倒推购买。'
+    actionability.innerHTML = rebuilt
+      ? '<span class="orange"><b>仅复盘：</b></span>这份数据是收盘后根据历史竞价数据回算的，不是当天 09:25 已经可执行的推荐，不能据此倒推购买。'
       : '<span class="gold"><b>09:25 仅生成候选：</b></span>不是无条件买入信号。必须等 09:30–10:00 站上开盘价和分时均价、板块未退潮且回踩有承接后再执行；高开过大、跌破均价或板块转弱就放弃。';
   }
   if (reasons) reasons.innerHTML = (model.reasons || []).map((x, i) =>
     '<div class="li"><span class="dot ' + (i === 0 ? 'gold' : 'blue') + '"></span><span>' + x + '</span></div>').join('');
-  if (status) status.textContent = String(d.sourceLabel || '每日定稿榜').replace('每日共享归档', '每日定稿榜') + ' · 候选池 ' + auctionDateText(d.day) + ' · 截取 ' + d.candidates.length + ' 只 · ' +
+  if (status) status.textContent = (rebuilt ? '回填重建榜' : String(d.sourceLabel || '每日定稿榜').replace('每日共享归档', '每日定稿榜')) + ' · 候选池 ' + auctionDateText(d.day) + ' · 截取 ' + d.candidates.length + ' 只 · ' +
     '创/科板入选降级 ' + (Number.isFinite(d.boardDowngradeCount) ? d.boardDowngradeCount : 0) + ' 只 · ' +
     (d.selectionSource === 'independent-snapshot'
-      ? '共享原始快照 · 本页独立评分 · ' + (d.lockedAt ? '锁定 ' + d.lockedAt : '已生成')
+      ? '共享原始快照 · ' + (rebuilt ? '本页回填重建' : '本页独立评分') + ' · ' + (d.lockedAt ? '锁定 ' + d.lockedAt : '已生成')
       : d.archiveSource === 'shared'
       ? '生成 ' + auctionArchiveTime(d.generatedAt) + (d.quoteClock ? ' · 竞价 ' + d.quoteClock : '')
       : d.lockedAt ? '锁定 ' + d.lockedAt + ' · 快照 ' + (d.quoteClock || '--') : '更新 ' + nowHms());
@@ -15574,24 +15634,31 @@ function auctionQuoteInWindow(q) {
   return !!(c && c.date === ymdCompact(0) && c.sec >= 33902 && c.sec <= 33960);
 }
 
+/** 09:25:00 的分钟快照（历史/回填数据的真实口径）也属于有效竞价数据，仅用于快照复算。 */
+function auctionQuoteAtOpen(q) {
+  const c = auctionQuoteClock(q);
+  return !!(c && c.date === ymdCompact(0) && c.sec >= 33900 && c.sec <= 33960);
+}
+
 /** 09:25撮合后先判断价格字段覆盖率；成交量/额缺失时由B项0分兜底，不阻塞出榜。 */
-function auctionQuoteStats(quotes, codes) {
+function auctionQuoteStats(quotes, codes, allowOpen) {
   const today = ymdCompact(0);
+  const minSec = allowOpen ? 33900 : 33902;
   const rows = Object.values(quotes || {}).filter((q) => q && Number(q.price) > 0);
   const timed = rows.map((q) => auctionQuoteClock(q)).filter(Boolean);
   const todayRows = timed.filter((x) => x.date === today);
-  const finalRows = todayRows.filter((x) => x.sec >= 33902);
+  const finalRows = todayRows.filter((x) => x.sec >= minSec);
   const required = Array.from(new Set((codes || []).filter(Boolean)));
   const completeCount = required.filter((code) => {
     const q = quotes[code];
     const c = auctionQuoteClock(q);
-    return q && c && c.date === today && c.sec >= 33902 &&
+    return q && c && c.date === today && c.sec >= minSec &&
       Number(q.prevClose) > 0 && Number(q.open) > 0;
   }).length;
   const volumeCount = required.filter((code) => {
     const q = quotes[code];
     const c = auctionQuoteClock(q);
-    return q && c && c.date === today && c.sec >= 33902 &&
+    return q && c && c.date === today && c.sec >= minSec &&
       Number(q.prevClose) > 0 && Number(q.open) > 0 &&
       Number(q.volume) > 0 && Number(q.amount) > 0;
   }).length;
@@ -15771,8 +15838,9 @@ async function auctionEnsure(force) {
     await auctionLoadSharedArchive(!!force);
     const archived = auctionPreferredArchive();
     const snapshot = auctionPreferredSnapshot(archived);
+    const rebuilt = auctionRecordIsRebuilt(archived);
     const locked = auctionLoadLock();
-    if (locked && (!snapshot || locked.data && locked.data.snapshotId === snapshot.snapshotId)) {
+    if (locked) {
       AUCTION.data = locked.data;
       AUCTION.at = locked.at || Date.now();
       AUCTION.fromArchive = false;
@@ -15813,9 +15881,13 @@ async function auctionEnsure(force) {
     if (repCode && !seen[repCode]) codes.push(repCode);
     const quotes = snapshot ? snapshot.quotes : await fetchQuotes(codes);
     Object.assign(DATA.quotes, quotes);
-    const quoteStats = snapshot
-      ? { ready: true, coverage: 1, latest: 33960 }
-      : auctionQuoteStats(quotes, codes);
+    let quoteStats;
+    if (snapshot) {
+      quoteStats = auctionQuoteStats(quotes, codes, true);
+      if (!quoteStats.ready) quoteStats = { ready: true, coverage: 1, volumeCoverage: 1, latest: 33960 };
+    } else {
+      quoteStats = auctionQuoteStats(quotes, codes);
+    }
     if (!quoteStats.ready) {
       const state = auctionLockWindow().state;
       const retryable = state === 'open' || state === 'late';
@@ -15836,7 +15908,7 @@ async function auctionEnsure(force) {
     const candidates = base.raw.map((x) => {
       const code = ztCode(x);
       const q = quotes[code] || null;
-      const auctionQ = auctionQuoteInWindow(q);
+      const auctionQ = snapshot ? auctionQuoteAtOpen(q) : auctionQuoteInWindow(q);
       const price = q && Number(q.open) > 0 ? Number(q.open) : (q && Number(q.price) > 0 ? Number(q.price) : NaN);
       const prevClose = q && Number(q.prevClose) > 0 ? Number(q.prevClose) : NaN;
       const gap = q ? auctionGap(q) : NaN;
@@ -15937,10 +16009,10 @@ async function auctionEnsure(force) {
     const scorePool = candidates.filter((c) => !c.filtered);
     await intradayMapLimit(scorePool, 5, async (c) => {
       const b = snapshot
-        ? (auctionBaselineFromSnapshot(snapshot, c.code) || {
-            ratio: NaN, days: 0,
-            currentVolume: auctionQuoteInWindow(c.quote) ? Number(c.quote && c.quote.volume) || NaN : NaN,
-            currentAmount: auctionQuoteInWindow(c.quote) ? Number(c.quote && c.quote.amount) || NaN : NaN
+          ? (auctionBaselineFromSnapshot(snapshot, c.code) || {
+              ratio: NaN, days: 0,
+            currentVolume: auctionQuoteAtOpen(c.quote) ? Number(c.quote && c.quote.volume) || NaN : NaN,
+            currentAmount: auctionQuoteAtOpen(c.quote) ? Number(c.quote && c.quote.amount) || NaN : NaN
           })
         : await auctionFiveDayBaseline(c.code, c.quote);
       c.baselineDays = b.days;
@@ -16025,19 +16097,24 @@ async function auctionEnsure(force) {
       day: base.day, sourceLabel: base.sourceLabel, candidatePoolDate: base.day,
       snapshotId: snapshot ? snapshot.snapshotId : '',
       selectionSource: snapshot ? 'independent-snapshot' : 'independent-live',
-      scoringVersion: AUCTION_SCORING_VERSION, recordType: 'live', actionable: true,
+      scoringVersion: AUCTION_SCORING_VERSION,
+      provenance: rebuilt ? 'rebuilt' : 'live',
+      snapshotMode: snapshot ? (snapshot.snapshotMode || (rebuilt ? 'rebuild' : 'live')) : (rebuilt ? 'rebuild' : 'live'),
+      recordType: rebuilt ? 'rebuilt' : 'live', actionable: !rebuilt,
       mainBoardCount: base.mainBoardCount, boardDowngradeCount: base.boardDowngradeCount,
       ladderCycle: ladderCycle,
       baseScore: 48, candidates, sectors, picks, watchPool, filtered: filteredList,
       tracking: auctionBuildTracking(previousPlan, quotes),
-      lockedAt: snapshotLockedAt, finalizedAt: bjClockText(),
-      quoteClock: (bjNow().getHours() * 3600 + bjNow().getMinutes() * 60 + bjNow().getSeconds()) > 33960 ? '09:25:00' : auctionClockSecText(quoteStats.latest),
+      lockedAt: rebuilt ? null : snapshotLockedAt, finalizedAt: bjClockText(),
+      quoteClock: rebuilt ? '09:25:00' : (nowSec > 33960 ? '09:25:00' : auctionClockSecText(quoteStats.latest)),
       auctionDataMode: '09:25竞价开盘价 + 09:25历史分钟量能校正',
       decision: {
         baseScore: 48, threshold: env.threshold, multiplier: env.multiplier, maxPicks: env.maxPicks,
         level: env.level, tone: picks.length ? env.tone : 'risk',
         verdict: picks.length ? '竞价定稿完成，今日优选 ' + picks.length + ' 只' : '无股票达到动态门槛，今日空仓',
-        summary: '首次完整快照已锁定；之后只更新展示行情，不改分数与排名。',
+        summary: rebuilt
+          ? '回填重建数据：收盘后基于历史开盘价与09:25分钟量能重建，仅用于复盘，不是当日09:25发布的实盘定稿。'
+          : '首次完整快照已锁定；之后只更新展示行情，不改分数与排名。',
         topGap: topGap, topCode: repCode, topName: base.representative ? (base.representative.n || repCode) : '--',
         maxHeight: marketMaxHeight, allCount: base.allCount, poolCount: base.raw.length,
         mainBoardCount: base.mainBoardCount, boardDowngradeCount: base.boardDowngradeCount,
@@ -16069,7 +16146,7 @@ async function auctionEnsure(force) {
       const locked = !!(AUCTION.data && (AUCTION.fromArchive || auctionLoadLock()));
       const closed = auctionLockWindow().state === 'closed';
       btn.disabled = locked || closed;
-      btn.textContent = closed ? '周末休市' : locked ? '已选定' : '一键选股';
+      btn.textContent = closed ? '休市' : locked ? '已选定' : '一键选股';
     }
   }
 }
@@ -17382,6 +17459,12 @@ swRenderNews(SW.newsMatches);
     if (sg) { pickSuggestEl(sg); return; }
     if (!ev.target.closest('.search-wrap')) hideSuggest();
     if (!ev.target.closest('.watch-search-wrap')) hideWatchSuggest();
+    if (ev.target.closest('[data-board-retry]')) {
+      BOARDS_STATE.error = '';
+      renderBoardDependentViews();
+      ensureBoardsLoaded();
+      return;
+    }
     /* 侧栏分类 = 直接切换页面 */
     const mobLink = ev.target.closest('#mainNav a[href^="#sec-"]');
     if (mobLink) {
@@ -17585,11 +17668,52 @@ async function refreshMarketData(showProgress) {
   }
 }
 
+const BOARDS_STATE = { at: 0, error: '', promise: null };
+
+function boardsReady() {
+  return !!(DATA.boards && (DATA.boards.industry || []).length && (DATA.boards.concept || []).length);
+}
+
 async function refreshBoards() {
-  const kinds = ['industry', 'concept'];
-  const rows = await Promise.allSettled(kinds.map((kind) => fetchBoards(kind)));
-  rows.forEach((r, i) => {
-    if (r.status === 'fulfilled') DATA.boards[kinds[i]] = r.value;
+  if (BOARDS_STATE.promise) return BOARDS_STATE.promise;
+  BOARDS_STATE.promise = (async () => {
+    const kinds = ['industry', 'concept'];
+    const rows = await Promise.allSettled(kinds.map((kind) => fetchBoards(kind)));
+    const errs = [];
+    rows.forEach((r, i) => {
+      if (r.status === 'fulfilled' && Array.isArray(r.value) && r.value.length) {
+        DATA.boards[kinds[i]] = r.value;
+      } else {
+        const reason = r.status === 'rejected' ? r.reason : null;
+        errs.push(((BOARD_CFG[kinds[i]] && BOARD_CFG[kinds[i]].label) || kinds[i]) + '加载失败' +
+          (reason && reason.message ? '：' + reason.message : ''));
+      }
+    });
+    BOARDS_STATE.error = errs.join('；');
+    BOARDS_STATE.at = Date.now();
+    if (!boardsReady()) throw new Error(BOARDS_STATE.error || '板块数据为空');
+    return DATA.boards;
+  })();
+  try { return await BOARDS_STATE.promise; }
+  finally { BOARDS_STATE.promise = null; }
+}
+
+function boardsErrorHtml() {
+  return '<span class="orange">' + esc(BOARDS_STATE.error || '板块数据加载失败') + '</span> ' +
+    '<button class="btn sm" type="button" data-board-retry="1">重试</button>';
+}
+
+function renderBoardDependentViews() {
+  if (ACTIVE_SECTION === 'sec-dragon') { renderHot(); renderAnomalyBoards(); }
+  else if (ACTIVE_SECTION === 'sec-flow') renderFlow();
+  else if (ACTIVE_SECTION === 'sec-review') renderReview();
+  else if (ACTIVE_SECTION === 'sec-rank') renderRank();
+}
+
+function ensureBoardsLoaded() {
+  if (boardsReady()) return;
+  refreshBoards().then(() => renderBoardDependentViews()).catch(() => {
+    renderBoardDependentViews();
   });
 }
 
@@ -17656,7 +17780,7 @@ async function refreshAll(showProgress) {
   const active = ACTIVE_SECTION;
   const tasks = [refreshQuotes()];
   if (sectionNeedsMarketSnapshot(active)) tasks.push(refreshMarketData(showProgress));
-  if (active === 'sec-flow' || active === 'sec-dragon' || active === 'sec-review') tasks.push(refreshBoards());
+  if (active === 'sec-market' || active === 'sec-flow' || active === 'sec-dragon' || active === 'sec-review') tasks.push(refreshBoards());
   if (sectionNeedsGlobalKlines(active)) tasks.push(refreshGlobalKlines());
   if (active === 'sec-market') tasks.push(renderIndexMinute(true));
   await Promise.allSettled(tasks);
@@ -17700,7 +17824,8 @@ async function midTick() {
 async function slowTick() {
   if (document.hidden) return;
   if (!['sec-market', 'sec-rank', 'sec-review', 'sec-dragon'].includes(ACTIVE_SECTION)) return;
-  await refreshMarketData(false);
+  const boardActive = ['sec-market', 'sec-review', 'sec-dragon'].includes(ACTIVE_SECTION);
+  await Promise.allSettled([refreshMarketData(false), boardActive ? refreshBoards().catch(() => {}) : null]);
   if (ACTIVE_SECTION === 'sec-market') {
     renderMarket();
     renderForecast();

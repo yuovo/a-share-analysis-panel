@@ -9,6 +9,18 @@ const GENERATED_AT = new Date().toISOString();
 const FORCE_REFRESH = process.env.AUCTION_FORCE === '1';
 const SCORING_VERSION = 'auction-v11-20261117-unified-rules';
 const SNAPSHOT_VERSION = 'auction-snapshot-v1';
+const HOLIDAY_FILE = path.join(ROOT, 'trading-holidays.json');
+let HOLIDAYS = {};
+
+async function loadHolidays() {
+  try {
+    const data = JSON.parse(await fs.readFile(HOLIDAY_FILE, 'utf8'));
+    HOLIDAYS = data && typeof data.holidays === 'object' && data.holidays ? data.holidays : {};
+  } catch (error) {
+    HOLIDAYS = {};
+    console.warn(`Holiday calendar unavailable (${HOLIDAY_FILE}): ${error.message}`);
+  }
+}
 
 function beijingToday() {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -64,11 +76,18 @@ function isWeekday(value) {
   return day >= 1 && day <= 5;
 }
 
+function isTradingDay(value) {
+  if (!isWeekday(value)) return false;
+  const year = value.slice(0, 4);
+  const md = value.slice(4, 8);
+  return !(HOLIDAYS[year] || []).includes(md);
+}
+
 function recentWeekdays(end, count) {
   const out = [];
   let cursor = end;
   while (out.length < count) {
-    if (isWeekday(cursor)) out.unshift(cursor);
+    if (isTradingDay(cursor)) out.unshift(cursor);
     cursor = shiftDay(cursor, -1);
   }
   return out;
@@ -375,9 +394,9 @@ function trackAction(gap) {
   return '低开超过 -2%，开盘减仓或清仓，禁止摊低成本';
 }
 
-function nextWeekday(day) {
+function nextTradingDay(day) {
   let cursor = shiftDay(day, 1);
-  while (!isWeekday(cursor)) cursor = shiftDay(cursor, 1);
+  while (!isTradingDay(cursor)) cursor = shiftDay(cursor, 1);
   return cursor;
 }
 
@@ -585,10 +604,11 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
   if (topGap < -3) risks.push('最高标代表竞价低于 -3%：全局乘数 0.85、阈值 63 分、最多 1 只。');
   if (topGap >= -3 && topGap < -1) risks.push('最高标代表竞价处于 -3% 至 -1%：全局乘数 0.95、阈值 60 分。');
   if (filtered.length) risks.push(`硬过滤与动态阈值共剔除 ${filtered.length} 只。`);
-  const quoteClock = snapshotMode === 'live' && beijingSecond() <= 33960
+  const rebuilt = snapshotMode !== 'live';
+  const quoteClock = !rebuilt && beijingSecond() <= 33960
     ? quoteTimeText(representativeQuote?.time)
     : '09:25:00';
-  const snapshotId = `${SNAPSHOT_VERSION}:${day}:${poolDay}:${SCORING_VERSION}:${GENERATED_AT}`;
+  const snapshotId = `${SNAPSHOT_VERSION}:${day}:${poolDay}:${SCORING_VERSION}`;
   const rawSnapshot = {
     snapshotVersion: SNAPSHOT_VERSION,
     snapshotId,
@@ -597,6 +617,8 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
     poolDay,
     poolType,
     quoteClock,
+    snapshotMode,
+    provenance: rebuilt ? 'rebuilt' : 'live',
     pool,
     quotes: Object.fromEntries([...openMap.entries()].map(([code, quote]) => [code, {
       open: quote.open,
@@ -611,30 +633,35 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
   };
 
   return {
-    day, candidatePoolDate: poolDay, verificationDate: nextWeekday(day),
-    sourceLabel: snapshotMode === 'live'
-      ? '每日定稿榜 · 09:25首次完整快照'
-      : '每日定稿榜 · 09:25历史分钟重建',
+    day, candidatePoolDate: poolDay, verificationDate: nextTradingDay(day),
+    sourceLabel: rebuilt
+      ? '回填重建榜 · 09:25历史数据回算（仅复盘）'
+      : '每日定稿榜 · 09:25首次完整快照',
     archiveSource: 'shared',
-    archiveMode: snapshotMode === 'live' ? '09:25-first-complete-snapshot' : '09:25-history-rebuild',
+    archiveMode: rebuilt ? '09:25-history-rebuild' : '09:25-first-complete-snapshot',
     snapshotMode,
+    provenance: rebuilt ? 'rebuilt' : 'live',
     snapshotId,
     rawSnapshot,
-    scoringVersion: SCORING_VERSION, recordType: 'live', actionable: true,
+    scoringVersion: SCORING_VERSION, recordType: rebuilt ? 'rebuilt' : 'live', actionable: !rebuilt,
     boardDowngradeCount: candidates.filter((candidate) => candidate.boardDowngraded).length,
     ladderCycle: ladder,
-    baseScore: 48, generatedAt: GENERATED_AT, lockedAt: beijingClockText(), finalizedAt: beijingClockText(),
-    snapshotLockedAt: snapshotMode === 'live' ? beijingClockText() : '09:25:00',
+    baseScore: 48, generatedAt: GENERATED_AT, lockedAt: rebuilt ? null : beijingClockText(), finalizedAt: beijingClockText(),
+    snapshotLockedAt: rebuilt ? null : beijingClockText(),
     quoteClock,
-    auctionDataMode: snapshotMode === 'live'
-      ? '09:25竞价开盘价 + 09:25历史分钟量能校正'
-      : '日K开盘价 + 09:25历史分钟量能重建',
+    auctionDataMode: rebuilt
+      ? '日K开盘价 + 09:25历史分钟量能重建'
+      : '09:25竞价开盘价 + 09:25历史分钟量能校正',
     candidates, sectors, picks, watchPool, filtered, tracking: null,
     decision: {
       baseScore: 48, threshold: env.threshold, multiplier: env.multiplier, maxPicks: env.maxPicks,
       level: env.level, tone: picks.length ? env.tone : 'risk',
-      verdict: picks.length ? `竞价定稿完成，今日优选 ${picks.length} 只` : '无股票达到动态门槛，今日空仓',
-      summary: '首次完整快照已锁定；之后只更新展示行情，不改分数与排名。',
+      verdict: rebuilt
+        ? `回填重建完成（仅复盘），模型优选 ${picks.length} 只；不是当日 09:25 发布的可执行推荐`
+        : (picks.length ? `竞价定稿完成，今日优选 ${picks.length} 只` : '无股票达到动态门槛，今日空仓'),
+      summary: rebuilt
+        ? '收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。'
+        : '首次完整快照已锁定；之后只更新展示行情，不改分数与排名。',
       topGap: round(topGap, 3), topCode: representativeCode, topName: representativeRow?.item?.n || '--',
       maxHeight: marketMaxHeight, allCount: rows.length, poolCount: candidates.length,
       highOpenRatio: round(highOpenRatio, 4), reasons, risks,
@@ -647,14 +674,14 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
 
 async function writeArchive(records) {
   const normalized = records
-    .filter((record) => record?.day && record.recordType === 'live' && record.actionable === true)
+    .filter((record) => record?.day && (record.recordType === 'live' || record.recordType === 'rebuilt' || record.snapshotMode === 'rebuild'))
     .sort((a, b) => a.day.localeCompare(b.day))
     .slice(-20);
   let previous = null;
   try { previous = JSON.parse(await fs.readFile(JSON_FILE, 'utf8')); } catch { /* first write */ }
   const recordsUnchanged = !!previous && JSON.stringify(previous.records || []) === JSON.stringify(normalized);
   const payload = {
-    version: 1,
+    version: 2,
     generatedAt: recordsUnchanged && previous.generatedAt ? previous.generatedAt : GENERATED_AT,
     scoringVersion: SCORING_VERSION,
     snapshotVersion: SNAPSHOT_VERSION,
@@ -675,6 +702,7 @@ function sleep(ms) {
 
 async function main() {
   await fs.mkdir(ROOT, { recursive: true });
+  await loadHolidays();
   let previous = { records: [] };
   try {
     previous = JSON.parse(await fs.readFile(JSON_FILE, 'utf8'));
@@ -683,7 +711,7 @@ async function main() {
   }
 
   const existing = new Map((previous.records || [])
-    .filter((record) => record && record.recordType === 'live' && record.actionable === true)
+    .filter((record) => record && (record.recordType === 'live' || record.recordType === 'rebuilt' || record.snapshotMode === 'rebuild'))
     .map((record) => [record.day, record]));
   const days = [process.env.AUCTION_DATE || beijingToday()];
   const runDay = process.env.AUCTION_DATE || beijingToday();
@@ -696,7 +724,11 @@ async function main() {
     console.log(`Skip ${runDay}: 09:25:02 has not completed`);
     return;
   }
-  const snapshotMode = runDay === beijingToday() && isWeekday(runDay) &&
+  if (!isTradingDay(runDay)) {
+    console.log(`Skip ${runDay}: non-trading day`);
+    return;
+  }
+  const snapshotMode = runDay === beijingToday() && isTradingDay(runDay) &&
     runSecond >= 33902 && runSecond <= 33960 ? 'live' : 'rebuild';
   const sourceDays = [];
   for (const day of days) {
@@ -727,7 +759,9 @@ async function main() {
       continue;
     }
     const currentExisting = existing.get(day);
-    if (!FORCE_REFRESH && currentExisting?.scoringVersion === SCORING_VERSION) {
+    const alreadyCurrent = currentExisting?.scoringVersion === SCORING_VERSION &&
+      currentExisting?.recordType === (currentExisting?.snapshotMode === 'rebuild' ? 'rebuilt' : 'live');
+    if (!FORCE_REFRESH && alreadyCurrent) {
       priorRecord = currentExisting;
       continue;
     }

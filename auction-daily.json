@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "generatedAt": "2026-12-25T07:49:14.812Z",
   "scoringVersion": "auction-v11-20261117-unified-rules",
   "snapshotVersion": "auction-snapshot-v1",
@@ -8,7 +8,7 @@
       "day": "20261127",
       "candidatePoolDate": "20261127",
       "verificationDate": "20261130",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -2024,11 +2024,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 3,
       "ladderCycle": {
         "key": "climax",
@@ -2037,9 +2039,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-11-27T09:50:22.861Z",
-      "lockedAt": "17:50:29",
+      "lockedAt": null,
       "finalizedAt": "17:50:29",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -7531,8 +7533,8 @@
         "maxPicks": 1,
         "level": "过热收缩",
         "tone": "risk",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 3.177,
         "topCode": "sh603960",
         "topName": "克来机电",
@@ -7556,13 +7558,14 @@
           "note": "只持筹、少新开，不接一致加速"
         },
         "boardDowngradeCount": 3
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261130",
       "candidatePoolDate": "20261130",
       "verificationDate": "20261201",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -19610,11 +19613,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 27,
       "ladderCycle": {
         "key": "ferment",
@@ -19623,9 +19628,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-11-30T10:05:36.922Z",
-      "lockedAt": "18:05:50",
+      "lockedAt": null,
       "finalizedAt": "18:05:50",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -29701,8 +29706,8 @@
         "maxPicks": 1,
         "level": "过热收缩",
         "tone": "risk",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 0,
         "topCode": "sh603960",
         "topName": "克来机电",
@@ -29726,13 +29731,14 @@
           "note": "主线完整时以3进4为核心"
         },
         "boardDowngradeCount": 27
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261202",
       "candidatePoolDate": "20261202",
       "verificationDate": "20261203",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -31755,11 +31761,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 4,
       "ladderCycle": {
         "key": "diverge",
@@ -31768,9 +31776,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-02T03:39:11.648Z",
-      "lockedAt": "11:39:16",
+      "lockedAt": null,
       "finalizedAt": "11:39:16",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -37216,8 +37224,8 @@
         "maxPicks": 1,
         "level": "过热收缩",
         "tone": "risk",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": -0.426,
         "topCode": "sz002197",
         "topName": "证通电子",
@@ -37241,13 +37249,14 @@
           "note": "只做弱转强或分歧回封"
         },
         "boardDowngradeCount": 4
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261203",
       "candidatePoolDate": "20261203",
       "verificationDate": "20261204",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -39854,11 +39863,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 10,
       "ladderCycle": {
         "key": "retreat",
@@ -39867,9 +39878,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-03T08:19:52.310Z",
-      "lockedAt": "16:20:00",
+      "lockedAt": null,
       "finalizedAt": "16:20:00",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -47051,8 +47062,8 @@
         "maxPicks": 1,
         "level": "过热收缩",
         "tone": "risk",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": -4.066,
         "topCode": "sz002197",
         "topName": "证通电子",
@@ -47077,13 +47088,14 @@
           "note": "空仓或极轻仓；不打高位板"
         },
         "boardDowngradeCount": 10
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261204",
       "candidatePoolDate": "20261204",
       "verificationDate": "20261207",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -49865,11 +49877,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 13,
       "ladderCycle": {
         "key": "climax",
@@ -49878,9 +49892,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-04T02:12:42.594Z",
-      "lockedAt": "10:12:54",
+      "lockedAt": null,
       "finalizedAt": "10:12:54",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -56864,8 +56878,8 @@
         "maxPicks": 1,
         "level": "过热收缩",
         "tone": "risk",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 4.293,
         "topCode": "sz000158",
         "topName": "常山北明",
@@ -56889,13 +56903,14 @@
           "note": "只持筹、少新开，不接一致加速"
         },
         "boardDowngradeCount": 13
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261207",
       "candidatePoolDate": "20261207",
       "verificationDate": "20261208",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -58022,11 +58037,13 @@
             "source": "日K开盘 + 09:25历史分钟量能"
           }
         },
-        "baselines": {}
+        "baselines": {},
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 5,
       "ladderCycle": {
         "key": "launch",
@@ -58035,9 +58052,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-07T10:07:29.103Z",
-      "lockedAt": "18:07:32",
+      "lockedAt": null,
       "finalizedAt": "18:07:32",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -61316,8 +61333,8 @@
         "maxPicks": 2,
         "level": "偏冷放宽",
         "tone": "risk",
-        "verdict": "无股票达到动态门槛，今日空仓",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 0 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 10.015,
         "topCode": "sh603232",
         "topName": "格尔软件",
@@ -61341,13 +61358,14 @@
           "note": "优先板块前三辨识度"
         },
         "boardDowngradeCount": 5
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261208",
       "candidatePoolDate": "20261208",
       "verificationDate": "20261209",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -62940,11 +62958,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 4,
       "ladderCycle": {
         "key": "diverge",
@@ -62953,9 +62973,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-08T11:59:37.542Z",
-      "lockedAt": "19:59:44",
+      "lockedAt": null,
       "finalizedAt": "19:59:44",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -67107,8 +67127,8 @@
         "maxPicks": 1,
         "level": "正常",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": -0.094,
         "topCode": "sh603232",
         "topName": "格尔软件",
@@ -67132,13 +67152,14 @@
           "note": "只做弱转强或分歧回封"
         },
         "boardDowngradeCount": 4
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261209",
       "candidatePoolDate": "20261209",
       "verificationDate": "20261210",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -70475,11 +70496,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 10,
       "ladderCycle": {
         "key": "ferment",
@@ -70488,9 +70511,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-09T13:04:10.772Z",
-      "lockedAt": "21:04:18",
+      "lockedAt": null,
       "finalizedAt": "21:04:18",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -79506,8 +79529,8 @@
         "maxPicks": 1,
         "level": "过热收缩",
         "tone": "risk",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 4.79,
         "topCode": "sz002268",
         "topName": "电科网安",
@@ -79531,13 +79554,14 @@
           "note": "主线完整时以3进4为核心"
         },
         "boardDowngradeCount": 10
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261210",
       "candidatePoolDate": "20261210",
       "verificationDate": "20261211",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -81179,11 +81203,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 4,
       "ladderCycle": {
         "key": "diverge",
@@ -81192,9 +81218,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-10T15:35:00.889Z",
-      "lockedAt": "23:35:10",
+      "lockedAt": null,
       "finalizedAt": "23:35:10",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -85678,8 +85704,8 @@
         "maxPicks": 1,
         "level": "正常",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": -0.133,
         "topCode": "sz002268",
         "topName": "电科网安",
@@ -85703,13 +85729,14 @@
           "note": "只做弱转强或分歧回封"
         },
         "boardDowngradeCount": 4
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261211",
       "candidatePoolDate": "20261211",
       "verificationDate": "20261214",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -87551,11 +87578,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 4,
       "ladderCycle": {
         "key": "ferment",
@@ -87564,9 +87593,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-11T01:29:17.469Z",
-      "lockedAt": "09:29:24",
+      "lockedAt": null,
       "finalizedAt": "09:29:24",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -92462,8 +92491,8 @@
         "maxPicks": 2,
         "level": "正常",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 2 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 2 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 9.988,
         "topCode": "sz000721",
         "topName": "西安饮食",
@@ -92487,13 +92516,14 @@
           "note": "主线完整时以3进4为核心"
         },
         "boardDowngradeCount": 4
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261214",
       "candidatePoolDate": "20261214",
       "verificationDate": "20261215",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -94276,11 +94306,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 4,
       "ladderCycle": {
         "key": "climax",
@@ -94289,9 +94321,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-14T15:57:22.292Z",
-      "lockedAt": "23:57:27",
+      "lockedAt": null,
       "finalizedAt": "23:57:27",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -98887,8 +98919,8 @@
         "maxPicks": 1,
         "level": "正常",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 9.956,
         "topCode": "sz000721",
         "topName": "西安饮食",
@@ -98912,13 +98944,14 @@
           "note": "只持筹、少新开，不接一致加速"
         },
         "boardDowngradeCount": 4
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261215",
       "candidatePoolDate": "20261215",
       "verificationDate": "20261216",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -100470,11 +100503,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 4,
       "ladderCycle": {
         "key": "climax",
@@ -100483,9 +100518,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-15T02:49:54.397Z",
-      "lockedAt": "10:49:59",
+      "lockedAt": null,
       "finalizedAt": "10:49:59",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -104679,8 +104714,8 @@
         "maxPicks": 1,
         "level": "正常",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 5.473,
         "topCode": "sz000721",
         "topName": "西安饮食",
@@ -104704,13 +104739,14 @@
           "note": "只持筹、少新开，不接一致加速"
         },
         "boardDowngradeCount": 4
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261216",
       "candidatePoolDate": "20261216",
       "verificationDate": "20261217",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -105962,11 +105998,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 3,
       "ladderCycle": {
         "key": "launch",
@@ -105975,9 +106013,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-16T02:40:21.223Z",
-      "lockedAt": "10:40:27",
+      "lockedAt": null,
       "finalizedAt": "10:40:27",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -109325,8 +109363,8 @@
         "maxPicks": 2,
         "level": "正常",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 2 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 2 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 8.579,
         "topCode": "sh600719",
         "topName": "大连热电",
@@ -109350,13 +109388,14 @@
           "note": "优先板块前三辨识度"
         },
         "boardDowngradeCount": 3
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261217",
       "candidatePoolDate": "20261217",
       "verificationDate": "20261218",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -110377,11 +110416,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 3,
       "ladderCycle": {
         "key": "launch",
@@ -110390,9 +110431,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-17T07:29:02.695Z",
-      "lockedAt": "15:29:07",
+      "lockedAt": null,
       "finalizedAt": "15:29:07",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -113100,8 +113141,8 @@
         "maxPicks": 2,
         "level": "偏冷放宽",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 2 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 2 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 10.095,
         "topCode": "sh600376",
         "topName": "首开股份",
@@ -113125,13 +113166,14 @@
           "note": "优先板块前三辨识度"
         },
         "boardDowngradeCount": 3
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261218",
       "candidatePoolDate": "20261218",
       "verificationDate": "20261221",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -114617,11 +114659,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 4,
       "ladderCycle": {
         "key": "ferment",
@@ -114630,9 +114674,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-18T06:52:30.858Z",
-      "lockedAt": "14:52:46",
+      "lockedAt": null,
       "finalizedAt": "14:52:46",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -118750,8 +118794,8 @@
         "maxPicks": 2,
         "level": "正常",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 8.883,
         "topCode": "sh600376",
         "topName": "首开股份",
@@ -118775,13 +118819,14 @@
           "note": "主线完整时以3进4为核心"
         },
         "boardDowngradeCount": 4
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261221",
       "candidatePoolDate": "20261221",
       "verificationDate": "20261222",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -120324,11 +120369,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 4,
       "ladderCycle": {
         "key": "launch",
@@ -120337,9 +120384,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-21T07:32:23.960Z",
-      "lockedAt": "15:32:51",
+      "lockedAt": null,
       "finalizedAt": "15:32:51",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -124567,8 +124614,8 @@
         "maxPicks": 2,
         "level": "正常",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 2 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 2 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 6.984,
         "topCode": "sz002045",
         "topName": "国光电器",
@@ -124592,13 +124639,14 @@
           "note": "优先板块前三辨识度"
         },
         "boardDowngradeCount": 4
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261222",
       "candidatePoolDate": "20261222",
       "verificationDate": "20261223",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -127260,11 +127308,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 13,
       "ladderCycle": {
         "key": "diverge",
@@ -127273,9 +127323,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-22T07:41:32.827Z",
-      "lockedAt": "15:41:40",
+      "lockedAt": null,
       "finalizedAt": "15:41:40",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -134576,8 +134626,8 @@
         "maxPicks": 1,
         "level": "过热收缩",
         "tone": "risk",
-        "verdict": "无股票达到动态门槛，今日空仓",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 0 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": -0.878,
         "topCode": "sz002045",
         "topName": "国光电器",
@@ -134601,13 +134651,14 @@
           "note": "只做弱转强或分歧回封"
         },
         "boardDowngradeCount": 13
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261223",
       "candidatePoolDate": "20261223",
       "verificationDate": "20261224",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -135560,11 +135611,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 1,
       "ladderCycle": {
         "key": "diverge",
@@ -135573,9 +135626,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-23T07:30:07.500Z",
-      "lockedAt": "15:30:11",
+      "lockedAt": null,
       "finalizedAt": "15:30:11",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -138311,8 +138364,8 @@
         "maxPicks": 1,
         "level": "偏冷放宽",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 9.772,
         "topCode": "sz000573",
         "topName": "粤宏远Ａ",
@@ -138336,13 +138389,14 @@
           "note": "只做弱转强或分歧回封"
         },
         "boardDowngradeCount": 1
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261224",
       "candidatePoolDate": "20261224",
       "verificationDate": "20261225",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -139334,11 +139388,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 2,
       "ladderCycle": {
         "key": "climax",
@@ -139347,9 +139403,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-24T07:36:45.969Z",
-      "lockedAt": "15:36:51",
+      "lockedAt": null,
       "finalizedAt": "15:36:51",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -142175,8 +142231,8 @@
         "maxPicks": 1,
         "level": "偏冷放宽",
         "tone": "opp",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 7.111,
         "topCode": "sz000573",
         "topName": "粤宏远Ａ",
@@ -142200,13 +142256,14 @@
           "note": "只持筹、少新开，不接一致加速"
         },
         "boardDowngradeCount": 2
-      }
+      },
+      "provenance": "rebuilt"
     },
     {
       "day": "20261225",
       "candidatePoolDate": "20261225",
       "verificationDate": "20261228",
-      "sourceLabel": "每日定稿榜 · 09:25历史分钟重建",
+      "sourceLabel": "回填重建榜 · 09:25历史数据回算（仅复盘）",
       "archiveSource": "shared",
       "archiveMode": "09:25-history-rebuild",
       "snapshotMode": "rebuild",
@@ -144114,11 +144171,13 @@
             "currentAmount": null,
             "history": []
           }
-        }
+        },
+        "snapshotMode": "rebuild",
+        "provenance": "rebuilt"
       },
       "scoringVersion": "auction-v11-20261117-unified-rules",
-      "recordType": "live",
-      "actionable": true,
+      "recordType": "rebuilt",
+      "actionable": false,
       "boardDowngradeCount": 5,
       "ladderCycle": {
         "key": "launch",
@@ -144127,9 +144186,9 @@
       },
       "baseScore": 48,
       "generatedAt": "2026-12-25T07:49:14.812Z",
-      "lockedAt": "15:49:24",
+      "lockedAt": null,
       "finalizedAt": "15:49:24",
-      "snapshotLockedAt": "09:25:00",
+      "snapshotLockedAt": null,
       "quoteClock": "09:25:00",
       "auctionDataMode": "日K开盘价 + 09:25历史分钟量能重建",
       "candidates": [
@@ -149445,8 +149504,8 @@
         "maxPicks": 1,
         "level": "过热收缩",
         "tone": "risk",
-        "verdict": "竞价定稿完成，今日优选 1 只",
-        "summary": "首次完整快照已锁定；之后只更新展示行情，不改分数与排名。",
+        "verdict": "回填重建完成（仅复盘），模型优选 1 只；不是当日 09:25 发布的可执行推荐",
+        "summary": "收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。",
         "topGap": 10.01,
         "topCode": "sz002101",
         "topName": "广东鸿图",
@@ -149470,7 +149529,8 @@
           "note": "优先板块前三辨识度"
         },
         "boardDowngradeCount": 5
-      }
+      },
+      "provenance": "rebuilt"
     }
   ]
 }
