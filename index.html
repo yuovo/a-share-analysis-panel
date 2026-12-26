@@ -6,19 +6,19 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-ui-v4" />
+<meta name="apanel-build" content="2026-12-27-ui-v5" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="A股智研" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-ui-v4" />
-<meta name="theme-color" content="#f4f4f1" />
+<meta name="app-version" content="20261227-ui-v5" />
+<meta name="theme-color" content="#f2f2f7" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="icon" href="favicon-64.png" />
 <link rel="manifest" href="manifest.json" />
-<title>A股策略终端 · 黑白研究工作台</title>
+<title>A股策略终端 · 研究工作台</title>
 <script>
 (function(){
   try{
@@ -3160,6 +3160,239 @@ html.reduce-motion body.mob .v4-hero > *,
 html.reduce-motion body.mob .v4-quick,
 html.reduce-motion body.mob .panel.page-on > .card,
 html.reduce-motion body.mob .panel.page-on > .grid > *{animation:none!important;}
+
+/* =====================================================================
+   2026-12-27 · ui-v5 iOS 质感 + 恢复行情语义色
+   · iOS 分组背景 / 半透明导航 / 分段控件 / 系统色（红涨绿跌、蓝=交互）
+   · 行情、K线、指标、图表全部恢复彩色；仅界面框架保持中性
+   ===================================================================== */
+body.mob{
+  --v4-bg:#f2f2f7; --v4-card:#ffffff; --v4-soft:#e9e9ee; --v4-line:rgba(60,60,67,.14); --v4-line2:rgba(60,60,67,.24);
+  --v4-ink:#000000; --v4-ink2:#3c3c43; --v4-muted:rgba(60,60,67,.62); --v4-dim:rgba(60,60,67,.38);
+  --tint:#007aff; --tint-bg:rgba(0,122,255,.11);
+  --red:#e0342c; --green:#1d8f55; --gold:#b25e00; --orange:#c2410c; --blue:#007aff;
+  --red-bg:rgba(255,59,48,.11); --green-bg:rgba(52,199,89,.13); --gold-bg:rgba(255,149,0,.11);
+  --orange-bg:rgba(255,149,0,.11); --blue-bg:rgba(0,122,255,.11);
+  -webkit-tap-highlight-color:transparent;
+}
+html[data-theme="dark"] body.mob{
+  --v4-bg:#000000; --v4-card:#1c1c1e; --v4-soft:#2c2c2e; --v4-line:rgba(235,235,245,.14); --v4-line2:rgba(235,235,245,.24);
+  --v4-ink:#ffffff; --v4-ink2:#ebebf5; --v4-muted:rgba(235,235,245,.6); --v4-dim:rgba(235,235,245,.32);
+  --tint:#0a84ff; --tint-bg:rgba(10,132,255,.18);
+  --red:#ff453a; --green:#30d158; --gold:#ff9f0a; --orange:#ff9f0a; --blue:#0a84ff;
+  --red-bg:rgba(255,69,58,.16); --green-bg:rgba(48,209,88,.16); --gold-bg:rgba(255,159,10,.15);
+  --orange-bg:rgba(255,159,10,.15); --blue-bg:rgba(10,132,255,.17);
+}
+html[data-theme="light"]:has(body.mob){background:#f2f2f7;}
+html[data-theme="dark"]:has(body.mob){background:#000000;}
+
+/* ---- 顶部导航：iOS 大标题 + 毛玻璃 ---- */
+html[data-theme] body.mob .stick{
+  background:rgba(242,242,247,.82)!important;
+  -webkit-backdrop-filter:saturate(180%) blur(20px)!important; backdrop-filter:saturate(180%) blur(20px)!important;
+  border-bottom:1px solid rgba(60,60,67,.16)!important; box-shadow:none!important;
+}
+html[data-theme="dark"] body.mob .stick{
+  background:rgba(18,18,20,.78)!important; border-bottom-color:rgba(235,235,245,.14)!important;
+}
+html[data-theme] body.mob .topbar{padding:8px 20px 6px!important;}
+html[data-theme] body.mob #currentSectionTitle{font-size:22px!important;font-weight:700!important;letter-spacing:-.02em!important;}
+html[data-theme] body.mob .page-eyebrow{font-size:10px!important;font-weight:600!important;letter-spacing:.1em!important;text-transform:none!important;}
+html[data-theme] body.mob #btnSettings{
+  width:36px;min-width:36px;height:36px;min-height:36px;
+  background:rgba(118,118,128,.12)!important;border:0!important;color:var(--v4-ink)!important;
+}
+html[data-theme="dark"] body.mob #btnSettings{background:rgba(118,118,128,.24)!important;}
+
+/* ---- 子页切换：iOS 分段控件 ---- */
+html[data-theme] body.mob .m-subnav{padding:4px 20px 8px!important;}
+html[data-theme] body.mob .m-subnav-inner{
+  gap:2px!important;padding:2px!important;background:rgba(118,118,128,.12);border-radius:10px;
+}
+html[data-theme="dark"] body.mob .m-subnav-inner{background:rgba(118,118,128,.24);}
+html[data-theme] body.mob .m-subchip{
+  height:30px!important;padding:0 14px!important;border-radius:8px!important;
+  background:transparent!important;color:var(--v4-ink2)!important;box-shadow:none!important;
+  font-size:12.5px!important;font-weight:600!important;letter-spacing:0!important;
+}
+html[data-theme] body.mob .m-subchip.on{
+  background:var(--v4-card)!important;color:var(--v4-ink)!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.05)!important;
+}
+html[data-theme="dark"] body.mob .m-subchip.on{background:#636366!important;color:#ffffff!important;}
+
+/* ---- 卡片：分组背景上的白色圆角卡 ---- */
+html[data-theme] body.mob main{padding:0 20px 0!important;}
+html[data-theme] body.mob main > .panel,
+html[data-theme] body.mob main > details.panel{padding:18px 0 10px!important;}
+html[data-theme] body.mob .card,
+html[data-theme] body.mob .advice,
+html[data-theme] body.mob .tbl-wrap,
+html[data-theme] body.mob .review-step,
+html[data-theme] body.mob .analysis-block{
+  background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;border-radius:18px!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 22px -16px rgba(0,0,0,.28)!important;
+}
+html[data-theme="dark"] body.mob .card,
+html[data-theme="dark"] body.mob .advice,
+html[data-theme="dark"] body.mob .tbl-wrap,
+html[data-theme="dark"] body.mob .review-step,
+html[data-theme="dark"] body.mob .analysis-block{box-shadow:none!important;}
+html[data-theme] body.mob .card-head{margin-bottom:10px!important;align-items:flex-start!important;}
+html[data-theme] body.mob .card-title{font-size:15px!important;font-weight:600!important;letter-spacing:-.01em!important;}
+html[data-theme] body.mob .card-sub{font-size:12px!important;line-height:1.45!important;color:var(--v4-muted)!important;}
+html[data-theme] body.mob .panel-head{
+  padding-bottom:12px!important;margin-bottom:14px!important;border-bottom:1px solid var(--v4-line)!important;
+}
+html[data-theme] body.mob .panel-head h2{font-size:22px!important;font-weight:700!important;letter-spacing:-.02em!important;}
+
+/* ---- 行情数字：等宽数字 + 更紧凑的字号 ---- */
+html[data-theme] body.mob .price,
+html[data-theme] body.mob .chg,
+html[data-theme] body.mob .kv b,
+html[data-theme] body.mob .tbl td,
+html[data-theme] body.mob .clock{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;}
+html[data-theme] body.mob .price{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif!important;letter-spacing:-.02em!important;}
+html[data-theme] body.mob .chg{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif!important;}
+html[data-theme] body.mob .kv{font-size:12px!important;color:var(--v4-muted)!important;}
+
+/* ---- 标签：恢复语义色（红涨绿跌 / 金 / 橙 / 蓝） ---- */
+html[data-theme] body.mob .tag{
+  border:0!important;border-radius:999px!important;padding:3px 10px!important;
+  background:var(--v4-soft)!important;color:var(--v4-muted)!important;
+  font-size:11px!important;font-weight:600!important;line-height:1.5!important;
+}
+html[data-theme] body.mob .tag.red{background:var(--red-bg)!important;color:var(--red)!important;}
+html[data-theme] body.mob .tag.green{background:var(--green-bg)!important;color:var(--green)!important;}
+html[data-theme] body.mob .tag.gold{background:var(--gold-bg)!important;color:var(--gold)!important;}
+html[data-theme] body.mob .tag.orange{background:var(--orange-bg)!important;color:var(--orange)!important;}
+html[data-theme] body.mob .tag.blue{background:var(--blue-bg)!important;color:var(--blue)!important;}
+html[data-theme] body.mob .tag.gray{background:var(--v4-soft)!important;color:var(--v4-muted)!important;}
+
+/* ---- 按钮 / 输入框 / 分段控件 ---- */
+html[data-theme] body.mob .btn{
+  background:rgba(118,118,128,.12)!important;border:0!important;color:var(--tint)!important;
+  border-radius:999px!important;font-weight:600!important;
+}
+html[data-theme="dark"] body.mob .btn{background:rgba(118,118,128,.24)!important;}
+html[data-theme] body.mob .btn.primary{background:var(--tint)!important;color:#ffffff!important;}
+html[data-theme] body.mob .btn.sm.danger{color:var(--red)!important;background:var(--red-bg)!important;}
+html[data-theme] body.mob .input,
+html[data-theme] body.mob select.input{
+  background:rgba(118,118,128,.12)!important;border:0!important;border-radius:10px!important;
+  color:var(--v4-ink)!important;padding:10px 12px!important;
+}
+html[data-theme="dark"] body.mob .input,
+html[data-theme="dark"] body.mob select.input{background:rgba(118,118,128,.24)!important;}
+html[data-theme] body.mob .segs{
+  border:0!important;border-radius:9px!important;background:rgba(118,118,128,.12)!important;padding:2px!important;
+}
+html[data-theme="dark"] body.mob .segs{background:rgba(118,118,128,.24)!important;}
+html[data-theme] body.mob .segs button{
+  border-radius:7px!important;padding:5px 13px!important;font-size:12.5px!important;
+  color:var(--v4-ink2)!important;font-weight:500!important;
+}
+html[data-theme] body.mob .segs button.on{
+  background:var(--v4-card)!important;color:var(--v4-ink)!important;font-weight:600!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.05)!important;
+}
+html[data-theme="dark"] body.mob .segs button.on{background:#636366!important;color:#ffffff!important;}
+html[data-theme] body.mob .chip,
+html[data-theme] body.mob .seg-btn{
+  background:rgba(118,118,128,.12)!important;border:0!important;color:var(--v4-ink2)!important;border-radius:999px!important;
+}
+html[data-theme="dark"] body.mob .chip,
+html[data-theme="dark"] body.mob .seg-btn{background:rgba(118,118,128,.24)!important;}
+
+/* ---- 表格：iOS 内嵌分组列表 ---- */
+html[data-theme] body.mob table.tbl th{
+  padding:10px 8px!important;font-size:11px!important;font-weight:600!important;letter-spacing:.02em!important;
+  color:var(--v4-muted)!important;border-bottom:1px solid var(--v4-line)!important;
+}
+html[data-theme] body.mob table.tbl td{
+  padding:11px 8px!important;font-size:13px!important;border-bottom:1px solid var(--v4-line)!important;
+}
+html[data-theme] body.mob .list .li{font-size:13px!important;line-height:1.5;}
+
+/* ---- K线 / 图表：恢复彩色卡片 ---- */
+html[data-theme] body.mob #sec-kline .kl-name{font-size:19px!important;font-weight:700!important;letter-spacing:-.01em!important;}
+html[data-theme] body.mob #sec-kline .price{font-size:32px!important;font-weight:700!important;}
+html[data-theme] body.mob #sec-kline .chg{font-size:14px!important;font-weight:600!important;}
+html[data-theme] body.mob #sec-kline > .chart-wrap{
+  background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;border-radius:18px!important;
+  padding:12px 10px 14px!important;margin:6px 0 6px!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 22px -16px rgba(0,0,0,.28)!important;
+}
+html[data-theme="dark"] body.mob #sec-kline > .chart-wrap{box-shadow:none!important;}
+html[data-theme] body.mob #sec-kline .chart-wrap .ind-title{padding:0 4px;}
+html[data-theme] body.mob #sec-kline .chart-legend{padding:0 2px;font-size:11.5px!important;color:var(--v4-muted)!important;}
+html[data-theme] body.mob #sec-kline .kl-coverage-hint,
+html[data-theme] body.mob #sec-kline .kl-help-hint{display:none!important;}
+html[data-theme] body.mob #sec-kline .kl-search-row{gap:8px!important;margin-bottom:8px!important;}
+html[data-theme] body.mob #sec-kline .kl-search-row > .kl-search-label,
+html[data-theme] body.mob #sec-kline .kl-search-row > .kl-quick-label,
+html[data-theme] body.mob #sec-kline .kl-etf-label{display:none!important;}
+html[data-theme] body.mob #sec-kline .search-wrap{flex:1 1 170px!important;min-width:0!important;}
+html[data-theme] body.mob #sec-kline #quickChips,
+html[data-theme] body.mob #sec-kline #etfChips{
+  flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;max-width:100%;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px;
+}
+html[data-theme] body.mob #sec-kline #quickChips{flex:1 1 100%!important;}
+html[data-theme] body.mob #sec-kline #quickChips::-webkit-scrollbar,
+html[data-theme] body.mob #sec-kline #etfChips::-webkit-scrollbar{display:none;}
+html[data-theme] body.mob #sec-kline .kl-etf-row{flex-wrap:nowrap!important;overflow-x:auto;align-items:center;}
+html[data-theme] body.mob #sec-kline #quickChips .chip,
+html[data-theme] body.mob #sec-kline #etfChips .chip{flex:0 0 auto;white-space:nowrap;}
+
+/* ---- 快捷入口：白色小方块 + 轻微投影 ---- */
+body.mob .v4-quick i{
+  background:var(--v4-card);border:1px solid var(--v4-line);
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 14px -8px rgba(0,0,0,.24);
+}
+body.mob .v4-quick:active i{background:var(--v4-soft);}
+body.mob .v4-hero-eyebrow{color:var(--v4-muted);}
+
+/* ---- 底部 Dock：iOS 液态玻璃 ---- */
+html[data-theme] body.mob .m-dock-base{
+  background:rgba(255,255,255,.72)!important;
+  -webkit-backdrop-filter:saturate(180%) blur(24px)!important; backdrop-filter:saturate(180%) blur(24px)!important;
+  border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.75)!important;
+}
+html[data-theme="dark"] body.mob .m-dock-base{
+  background:rgba(28,28,30,.72)!important;border-color:rgba(255,255,255,.1)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+html[data-theme] body.mob .m-lens-refract{background:var(--v4-ink)!important;box-shadow:0 2px 8px rgba(0,0,0,.2)!important;}
+
+/* ---- 设置面板：iOS 分组设置 ---- */
+html[data-theme] body.mob .settings-sheet{background:var(--v4-bg)!important;border:0!important;}
+html[data-theme] body.mob .settings-card{background:var(--v4-card)!important;border:0!important;border-radius:16px!important;}
+html[data-theme] body.mob .settings-row{border-bottom:1px solid var(--v4-line)!important;}
+html[data-theme] body.mob .settings-head h2{font-size:20px!important;letter-spacing:-.02em!important;}
+html[data-theme] body.mob .settings-done{background:transparent!important;color:var(--tint)!important;font-weight:600!important;padding:8px 8px!important;}
+html[data-theme] body.mob .settings-action{color:var(--tint)!important;border-top-color:var(--v4-line)!important;}
+html[data-theme] body.mob .settings-seg{background:rgba(118,118,128,.12)!important;border-radius:9px!important;padding:2px!important;gap:0!important;}
+html[data-theme="dark"] body.mob .settings-seg{background:rgba(118,118,128,.24)!important;}
+html[data-theme] body.mob .settings-seg button{border-radius:7px!important;}
+html[data-theme] body.mob .settings-seg button.on{background:var(--v4-card)!important;color:var(--v4-ink)!important;box-shadow:0 1px 2px rgba(0,0,0,.14)!important;}
+html[data-theme="dark"] body.mob .settings-seg button.on{background:#636366!important;color:#fff!important;}
+html[data-theme] body.mob .switch[aria-checked="true"]{background:var(--green)!important;border-color:transparent!important;}
+html[data-theme] body.mob .switch i{background:#ffffff!important;}
+html[data-theme] body.mob .settings-grab{background:rgba(60,60,67,.28)!important;}
+html[data-theme="dark"] body.mob .settings-grab{background:rgba(235,235,245,.3)!important;}
+
+/* ---- 选中指数卡片：蓝色选中环（iOS 选中态） ---- */
+html[data-theme] body.mob #indexCards .idx-card.on{
+  border-color:var(--tint)!important;
+  box-shadow:inset 0 0 0 1px var(--tint),0 0 0 3px var(--tint-bg)!important;
+}
+html[data-theme] body.mob #indexCards .idx-card.on .card-title{color:var(--v4-ink)!important;}
+
+/* ---- 网格子项允许收缩，表格在卡片内横向滚动，避免窄屏撑破 ---- */
+html[data-theme] body.mob .grid > *{min-width:0!important;min-height:0;}
+html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
 </style>
 </head>
 
@@ -3617,14 +3850,14 @@ html.reduce-motion body.mob .panel.page-on > .grid > *{animation:none!important;
     </div>
 
     <div class="kl-search-row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-      <span class="hint">搜索标的</span>
+      <span class="hint kl-search-label">搜索标的</span>
       <div class="search-wrap">
         <input class="input" id="codeInput" autocomplete="off" spellcheck="false"
                placeholder="中文名 / 拼音首字母 / 代码都行：贵州茅台、gzmt、510300、创业板ETF、腾讯" />
         <div class="suggest" id="suggestBox"></div>
       </div>
       <button class="btn primary" id="btnLoad">加载分析</button>
-      <span class="hint">快捷：</span>
+      <span class="hint kl-quick-label">快捷：</span>
       <span id="quickChips" style="display:flex;gap:8px;flex-wrap:wrap;"></span>
     </div>
 <div class="search-history" id="searchHistoryBar" style="display:none;">
@@ -3632,11 +3865,11 @@ html.reduce-motion body.mob .panel.page-on > .grid > *{animation:none!important;
 <div class="search-history-list" id="searchHistoryChips"></div>
 <button class="btn sm" id="btnClearHistory" title="清空搜索历史">清空</button>
 </div>
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-      <span class="hint">ETF 快捷：</span>
+    <div class="kl-etf-row" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <span class="hint kl-etf-label">ETF 快捷：</span>
       <span id="etfChips" style="display:flex;gap:8px;flex-wrap:wrap;"></span>
     </div>
-    <div class="hint" style="margin:0 0 8px;">
+    <div class="hint kl-coverage-hint" style="margin:0 0 8px;">
       覆盖 A股 · ETF/LOF · 北交所 · 港股 · 美股 · 指数：中文名 / 拼音首字母 / 代码都能搜，下拉显示「代码 + 中文名 + 品种标签（含 T+0、T+1）」。
     </div>
 
@@ -3687,8 +3920,8 @@ html.reduce-motion body.mob .panel.page-on > .grid > *{animation:none!important;
       </div>
     </div>
     <div class="hint" style="margin-top:8px;" id="klHint">--</div>
-    <div class="hint" style="margin-top:4px;">在主图上移动鼠标（手机按住拖动）可看逐根的日期、开高低收、涨跌幅、量额、MA、BOLL、MACD、KDJ、RSI、量比与当日综合评分。</div>
-    <div class="hint" style="margin-top:4px;">「分时」模式下：主图会标注 <b>顶 / 底</b> 极值点和 <b>买 / 卖</b> 信号（结合 MACDFS、KDJ、RSI、分钟均线与均价线），下方两块面板分别是 <b>MACDFS</b>（分时 MACD）与 <b>大单金额</b>（每分钟大单+超大单净额，蓝线为主力累计）。</div>
+    <div class="hint kl-help-hint" style="margin-top:4px;">在主图上移动鼠标（手机按住拖动）可看逐根的日期、开高低收、涨跌幅、量额、MA、BOLL、MACD、KDJ、RSI、量比与当日综合评分。</div>
+    <div class="hint kl-help-hint" style="margin-top:4px;">「分时」模式下：主图会标注 <b>顶 / 底</b> 极值点和 <b>买 / 卖</b> 信号（结合 MACDFS、KDJ、RSI、分钟均线与均价线），下方两块面板分别是 <b>MACDFS</b>（分时 MACD）与 <b>大单金额</b>（每分钟大单+超大单净额，蓝线为主力累计）。</div>
     <div class="analysis-divider"><span>技术面买卖分析</span><i></i></div>
   <div id="sec-analyze" class="analysis-block">
     <div class="panel-head analysis-head">
@@ -13840,14 +14073,10 @@ else if (id === 'sec-calendar') { renderCalendar(); }
 function syncMobMode() {
   if (isMobile()) {
     document.body.classList.add('mob');
-    if (typeof window.v4MonochromeCLR === 'function') window.v4MonochromeCLR(document.documentElement.dataset.theme);
     if (MOB_DOCK.el) { mobDockMeasure(); mobDockPlace(MOB_DOCK.active); }
     if (!document.querySelector('main > .page-on')) activateSection(ACTIVE_SECTION, true);
   } else {
     document.body.classList.remove('mob');
-    if (typeof CLR !== 'undefined' && CLR && typeof chartPalettes !== 'undefined' && chartPalettes[document.documentElement.dataset.theme]) {
-      Object.assign(CLR, chartPalettes[document.documentElement.dataset.theme]);
-    }
   }
 }
 
@@ -18830,32 +19059,32 @@ if (document.readyState === 'loading') {
 
   const chartPalettes = {
     light: {
-      grid: 'rgba(28,34,36,.12)',
-      axis: '#6c787d',
-      text: '#58666c',
-      red: '#c9334d',
-      green: '#08775d',
-      gold: '#6f685b',
-      blue: '#526a74',
-      purple: '#77746e',
-      white: '#20282b',
-      cross: 'rgba(24,28,29,.33)',
+      grid: 'rgba(60,60,67,.12)',
+      axis: '#8e8e93',
+      text: '#6c6c70',
+      red: '#e0342c',
+      green: '#1d8f55',
+      gold: '#b25e00',
+      blue: '#007aff',
+      purple: '#af52de',
+      white: '#1c1c1e',
+      cross: 'rgba(60,60,67,.34)',
       labelBg: 'rgba(255,255,255,.94)',
-      labelText: '#21343d'
+      labelText: '#1c1c1e'
     },
     dark: {
-      grid: 'rgba(255,255,255,.12)',
-      axis: '#8a9390',
-      text: '#a6aca9',
-      red: '#ff657a',
-      green: '#38d1a5',
-      gold: '#bdb6a6',
-      blue: '#a4b8be',
-      purple: '#b3b1aa',
-      white: '#eef0ed',
-      cross: 'rgba(255,255,255,.34)',
-      labelBg: 'rgba(18,20,20,.9)',
-      labelText: '#eef0ed'
+      grid: 'rgba(235,235,245,.12)',
+      axis: '#8e8e93',
+      text: '#98989d',
+      red: '#ff453a',
+      green: '#30d158',
+      gold: '#ff9f0a',
+      blue: '#0a84ff',
+      purple: '#bf5af2',
+      white: '#f5f5f7',
+      cross: 'rgba(235,235,245,.34)',
+      labelBg: 'rgba(28,28,30,.94)',
+      labelText: '#f5f5f7'
     }
   };
 
@@ -18881,9 +19110,8 @@ if (document.readyState === 'loading') {
     root.dataset.theme = next;
     root.style.colorScheme = next;
   if (typeof CLR !== 'undefined' && CLR) Object.assign(CLR, chartPalettes[next]);
-  if (typeof window.v4MonochromeCLR === 'function') window.v4MonochromeCLR(next);
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#080808' : '#ffffff');
+  if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#000000' : '#f2f2f7');
     const appleStatusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (appleStatusMeta) appleStatusMeta.setAttribute('content', next === 'dark' ? 'black-translucent' : 'default');
     if (themeToggle) {
@@ -19179,28 +19407,8 @@ if (document.readyState === 'loading') {
 })();
 </script>
 <script>
-/* ============ 2026-12-27 ui-v4 · 极简黑白移动端交互 ============ */
+/* ============ 2026-12-27 ui-v4/v5 · 移动端首页快捷入口与标题联动 ============ */
 (function(){
-  function isMobBody(){ return !!(document.body && document.body.classList.contains('mob')); }
-
-  function monochromeCLR(theme){
-    if (!isMobBody() || typeof CLR === 'undefined' || !CLR) return;
-    var dark = theme === 'dark';
-    var palette = dark ? {
-      grid: 'rgba(255,255,255,.08)', axis: '#6e6e6e', text: '#8a8a8a',
-      red: '#f5f5f5', green: '#8f8f8f', gold: '#cfcfcf', blue: '#a8a8a8', purple: '#7c7c7c',
-      white: '#f5f5f5', cross: 'rgba(255,255,255,.32)',
-      labelBg: 'rgba(19,19,19,.95)', labelText: '#f5f5f5'
-    } : {
-      grid: 'rgba(0,0,0,.07)', axis: '#b0b0b0', text: '#8a8a8a',
-      red: '#111111', green: '#8f8f8f', gold: '#5f5f5f', blue: '#707070', purple: '#9a9a9a',
-      white: '#111111', cross: 'rgba(0,0,0,.3)',
-      labelBg: 'rgba(255,255,255,.96)', labelText: '#0e0e0e'
-    };
-    try { Object.assign(CLR, palette); } catch (e) { /* ignore */ }
-  }
-  window.v4MonochromeCLR = monochromeCLR;
-
   var hero = document.getElementById('v4Hero');
   if (hero) {
     hero.addEventListener('click', function (ev) {
@@ -19223,7 +19431,6 @@ if (document.readyState === 'loading') {
     try { new MutationObserver(syncHeroSub).observe(hint, { childList: true, characterData: true, subtree: true }); } catch (e) { /* ignore */ }
   }
   syncHeroSub();
-  monochromeCLR(document.documentElement.dataset.theme);
 })();
 </script>
 <script>

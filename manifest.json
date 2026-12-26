@@ -1,5 +1,5 @@
 {
-  "name": "A股策略终端 · 黑白研究工作台",
+  "name": "A股策略终端 · 研究工作台",
   "short_name": "A股智研",
   "description": "A股实时技术分析面板手机版：大盘、竞价定稿、板块、资金流向、财经日历与复盘。",
   "lang": "zh-CN",
@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f4f1",
-  "theme_color": "#f4f4f1",
+  "background_color": "#f2f2f7",
+  "theme_color": "#f2f2f7",
   "icons": [
     {
       "src": "icon-192.png",
