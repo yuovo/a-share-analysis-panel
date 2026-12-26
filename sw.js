@@ -1,7 +1,7 @@
 /* 云图策略 PWA Service Worker
    策略：同源 GET 请求网络优先；失败时回退缓存，保证离线也能打开外壳并看最近一次数据。
    跨域行情接口不拦截、不缓存。 */
-const CACHE = 'apanel-shell-2026-12-27-ui-v6';
+const CACHE = 'apanel-shell-2026-12-27-ths-data1';
 const PRECACHE = [
   './',
   './index.html',
@@ -11,7 +11,8 @@ const PRECACHE = [
   './icon-192.png',
   './icon-512.png',
   './icon-1024.png',
-  './trading-holidays.json'
+  './trading-holidays.json',
+  './ths-data.json'
 ];
 
 self.addEventListener('install', (event) => {
