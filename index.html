@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-pwa" />
+<meta name="apanel-build" content="2026-12-27-mobile-tabs" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="A股智研" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-pwa" />
+<meta name="app-version" content="20261227-mobile-tabs" />
 <meta name="theme-color" content="#f4f4f1" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -2735,6 +2735,59 @@ body::after,
     contain-intrinsic-size:auto 260px;
   }
 }
+
+/* ---------- 手机端整合导航：底部液态玻璃 Tab + 组内子页 ---------- */
+.m-tabbar,.m-subnav{display:none;}
+.m-tabbar{
+  --m-tab-i:0;
+  position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:80;width:min(calc(100vw - 20px),520px);height:62px;
+  padding:6px;border-radius:30px;overflow:hidden;isolation:isolate;
+  border:1px solid var(--glass-edge);
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.30));
+  -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  box-shadow:0 18px 44px rgba(15,20,24,.22),0 2px 6px rgba(15,20,24,.08),inset 0 1px rgba(255,255,255,.85),inset 0 -1px rgba(255,255,255,.28);
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+html[data-theme="dark"] .m-tabbar{
+  border-color:rgba(255,255,255,.14);
+  background:linear-gradient(180deg,rgba(46,49,50,.66),rgba(18,20,20,.52));
+  box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.14),inset 0 -1px rgba(255,255,255,.05);
+}
+.m-tabbar .m-tab-thumb{
+  position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px) / 5);z-index:0;pointer-events:none;
+  border-radius:24px;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.62));
+  box-shadow:0 6px 16px rgba(15,20,24,.16),inset 0 1px rgba(255,255,255,.95),inset 0 -1px rgba(255,255,255,.4);
+  transform:translateX(calc(var(--m-tab-i) * 100%));
+  transition:transform .42s cubic-bezier(.2,1.15,.3,1);
+  will-change:transform;
+}
+html[data-theme="dark"] .m-tabbar .m-tab-thumb{
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.09));
+  box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.32);
+}
+.m-tabbar.dragging .m-tab-thumb{transition:none;}
+.m-tab{
+  position:relative;z-index:1;flex:1 1 0;min-width:0;height:100%;padding:0;border:0;border-radius:24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  background:transparent;color:var(--muted);font:inherit;font-size:10.5px;font-weight:600;letter-spacing:.02em;
+  cursor:pointer;transition:color .22s ease,transform .2s ease;-webkit-tap-highlight-color:transparent;
+}
+.m-tab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.m-tab.on{color:var(--text);}
+.m-tab:active{transform:scale(.93);}
+body.mob .m-tabbar{display:flex;}
+body.mob{padding-bottom:calc(102px + env(safe-area-inset-bottom));}
+body.mob #toTop{bottom:calc(88px + env(safe-area-inset-bottom));}
+@media (max-width:760px){
+  body.mob .m-subnav{display:block;padding:0 2px 8px;}
+  .m-subnav-inner{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 4px;}
+  .m-subnav-inner::-webkit-scrollbar{display:none;}
+  .m-subchip{flex:none;height:30px;padding:0 13px;border-radius:15px;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease;-webkit-tap-highlight-color:transparent;}
+  .m-subchip.on{color:var(--text);background:var(--surface-strong);border-color:var(--glass-edge);box-shadow:0 4px 12px rgba(15,20,24,.1),inset 0 1px rgba(255,255,255,.6);}
+  .m-subchip:active{transform:scale(.95);}
+}
 </style>
 </head>
 
@@ -2829,6 +2882,10 @@ body::after,
       <button class="btn primary" id="btnRefresh">立即刷新</button>
     </div>
   </header>
+
+  <nav class="m-subnav" id="mSubnav" aria-label="当前分组页面">
+    <div class="m-subnav-inner" id="mSubnavInner"></div>
+  </nav>
 
 </div>
 
@@ -3942,6 +3999,8 @@ body::after,
   </section>
 
 </main>
+
+<nav class="m-tabbar" id="mTabbar" aria-label="主导航"></nav>
 
 <button class="btn primary" id="toTop">↑ 回到顶部</button>
 
@@ -12131,6 +12190,134 @@ function syncCurrentSection(id) {
   if (link) {
     try { link.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 忽略 */ }
   }
+  syncMobileNav(id);
+}
+
+/* ---------------- 手机端整合导航：底部 5 个主 Tab + 组内模块 ---------------- */
+const MOB_TABS = [
+  { id: 'market', label: '行情', icon: '<path d="M4 19h16M5 15l4-4 3 2 5-6 2 3"/>', sections: ['sec-market', 'sec-global', 'sec-flow'] },
+  { id: 'pick', label: '选股', icon: '<circle cx="12" cy="12" r="8"/><path d="M8.6 12.4l2.3 2.3 4.5-4.9"/>', sections: ['sec-auction', 'sec-zt', 'sec-pick', 'sec-etf'] },
+  { id: 'hot', label: '热点', icon: '<path d="M12 3c1.5 3.2 4.8 4.6 4.8 9a4.8 4.8 0 0 1-9.6 0c0-1.8.8-3.2 1.8-4.4.4 1.4 1.3 2 2 2.2C11 7.6 11.4 5 12 3z"/>', sections: ['sec-dragon', 'sec-rank'] },
+  { id: 'watch', label: '自选', icon: '<path d="M12 4l2.3 4.9 5.2.7-3.8 3.6.9 5.2L12 16l-4.6 2.4.9-5.2L4.5 9.6l5.2-.7z"/>', sections: ['sec-watch', 'sec-kline'] },
+  { id: 'review', label: '复盘', icon: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4.5h6M8.5 10h7M8.5 13.5h7M8.5 17h4"/>', sections: ['sec-review', 'sec-method', 'sec-calendar', 'sec-risk'] }
+];
+const MOB_TAB_BY_SECTION = {};
+MOB_TABS.forEach((tab) => tab.sections.forEach((sid) => { MOB_TAB_BY_SECTION[sid] = tab; }));
+const mobLastSection = {};
+
+function mobSectionLabel(id) {
+  const meta = MOB_SECTIONS.find((item) => item[0] === id);
+  if (!meta) return id;
+  return meta[1].replace(/^\S+\s+/, '');
+}
+
+function syncMobileNav(id) {
+  const tabbar = $('mTabbar');
+  const subnav = $('mSubnavInner');
+  const tab = MOB_TAB_BY_SECTION[id];
+  if (!tab) return;
+  mobLastSection[tab.id] = id;
+  const activeIndex = MOB_TABS.indexOf(tab);
+  if (tabbar) {
+    tabbar.style.setProperty('--m-tab-i', String(activeIndex));
+    Array.prototype.forEach.call(tabbar.querySelectorAll('.m-tab'), (btn) => {
+      const on = btn.getAttribute('data-tab') === tab.id;
+      btn.classList.toggle('on', on);
+      if (on) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+  }
+  if (subnav) {
+    subnav.innerHTML = tab.sections.map((sid) => (
+      '<button class="m-subchip' + (sid === id ? ' on' : '') + '" type="button" data-section="' + sid + '"' +
+      (sid === id ? ' aria-current="page"' : '') + '>' + mobSectionLabel(sid) + '</button>'
+    )).join('');
+    const chip = subnav.querySelector('.m-subchip.on');
+    if (chip && chip.scrollIntoView) {
+      try { chip.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { /* 忽略 */ }
+    }
+  }
+}
+
+function initMobileTabs() {
+  const tabbar = $('mTabbar');
+  const subnav = $('mSubnavInner');
+  if (!tabbar) return;
+  tabbar.innerHTML = '<span class="m-tab-thumb" aria-hidden="true"></span>' + MOB_TABS.map((tab) => (
+    '<button class="m-tab" type="button" role="tab" data-tab="' + tab.id + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true">' + tab.icon + '</svg>' +
+    '<span>' + tab.label + '</span></button>'
+  )).join('');
+  let drag = null;
+  let suppressTabClickUntil = 0;
+  const thumbIndex = () => {
+    const value = parseFloat(tabbar.style.getPropertyValue('--m-tab-i'));
+    return Number.isFinite(value) ? value : 0;
+  };
+  const goTab = (tab) => {
+    if (!tab) return;
+    const current = MOB_TAB_BY_SECTION[ACTIVE_SECTION];
+    const target = (current && current.id === tab.id) ? tab.sections[0] : (mobLastSection[tab.id] || tab.sections[0]);
+    activateSection(target);
+  };
+  tabbar.addEventListener('click', (event) => {
+    if (Date.now() < suppressTabClickUntil) return;
+    const btn = event.target.closest ? event.target.closest('.m-tab') : null;
+    if (!btn) return;
+    goTab(MOB_TABS.find((tab) => tab.id === btn.getAttribute('data-tab')));
+  });
+  if (subnav) {
+    subnav.addEventListener('click', (event) => {
+      const btn = event.target.closest ? event.target.closest('.m-subchip') : null;
+      if (!btn) return;
+      const sid = btn.getAttribute('data-section');
+      if (sid) activateSection(sid);
+    });
+  }
+  const setThumb = (value) => {
+    const max = MOB_TABS.length - 1;
+    const next = Math.max(0, Math.min(max, value));
+    tabbar.style.setProperty('--m-tab-i', next.toFixed(3));
+    return next;
+  };
+  tabbar.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    drag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startIndex: Math.round(thumbIndex()),
+      step: Math.max(1, tabbar.clientWidth / MOB_TABS.length),
+      moved: false
+    };
+    tabbar.classList.add('dragging');
+    try { tabbar.setPointerCapture(event.pointerId); } catch (e) { /* 忽略 */ }
+  });
+  tabbar.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const dx = event.clientX - drag.startX;
+    if (Math.abs(dx) > 8) drag.moved = true;
+    setThumb(drag.startIndex + dx / drag.step);
+  });
+  const finishDrag = (event) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const state = drag;
+    drag = null;
+    tabbar.classList.remove('dragging');
+    const index = Math.round(thumbIndex());
+    tabbar.style.setProperty('--m-tab-i', String(index));
+    if (state.moved) {
+      suppressTabClickUntil = Date.now() + 400;
+      goTab(MOB_TABS[index]);
+    }
+    try { tabbar.releasePointerCapture(event.pointerId); } catch (e) { /* 忽略 */ }
+  };
+  tabbar.addEventListener('pointerup', finishDrag);
+  tabbar.addEventListener('pointercancel', (event) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    drag = null;
+    tabbar.classList.remove('dragging');
+    tabbar.style.setProperty('--m-tab-i', String(Math.round(thumbIndex())));
+  });
 }
 
 function setSidebarCollapsed(collapsed) {
@@ -17874,6 +18061,7 @@ loadSearchHistory();
 renderCalendar();
   importWatchFromUrl();
   loadMarketIndex();
+  initMobileTabs();
   setupSidebar();
   bindIntradayPage();
   try { SW.cat = JSON.parse(localStorage.getItem('apanel_sw_cat') || '{}') || {}; } catch (e) { SW.cat = {}; }
