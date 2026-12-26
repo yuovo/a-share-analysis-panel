@@ -1,0 +1,51 @@
+name: Update 同花顺 data snapshot
+
+on:
+  push:
+    paths:
+      - 'update-ths-data.mjs'
+      - '.github/workflows/update-ths-data.yml'
+  schedule:
+    - cron: '5,35 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ths-data-snapshot
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Build 同花顺 data snapshot
+        env:
+          HITHINK_FINANCE_API_KEY: ${{ secrets.HITHINK_FINANCE_API_KEY }}
+        run: |
+          if [ -z "$HITHINK_FINANCE_API_KEY" ]; then
+            echo "::error::Missing repository secret HITHINK_FINANCE_API_KEY"
+            exit 1
+          fi
+          node update-ths-data.mjs .
+      - name: Commit snapshot
+        run: |
+          if [ ! -f ths-data.json ]; then
+            echo "::error::ths-data.json was not generated"
+            exit 1
+          fi
+          if git diff --quiet -- ths-data.json; then
+            echo "同花顺 snapshot unchanged"
+            exit 0
+          fi
+          git config user.name "apanel-ths-bot"
+          git config user.email "apanel-ths-bot@users.noreply.github.com"
+          git add ths-data.json
+          git commit -m "chore: update 同花顺 data snapshot $(TZ=Asia/Shanghai date +%F' '%H:%M)"
+          git push
