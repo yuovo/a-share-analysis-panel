@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-ui-v6" />
+<meta name="apanel-build" content="2026-12-27-ths-data" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="云图策略" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-ui-v6" />
+<meta name="app-version" content="20261227-ths-data" />
 <meta name="theme-color" content="#f2f2f7" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -3400,6 +3400,28 @@ body.mob #sec-auction .auction-recommend-top .card-title{font-size:17px;}
 body.mob #sec-auction .auction-recommend-top .card-sub{max-width:22em;}
 body.mob #sec-auction .auction-recommend-top .auction-pick{padding:12px 14px;}
 html[data-theme=dark] body.mob #sec-auction .auction-recommend-top{border-color:rgba(10,132,255,.42);background:linear-gradient(180deg,rgba(10,132,255,.1) 0%,var(--v5-card) 70%);box-shadow:0 14px 34px -22px rgba(10,132,255,.5),inset 0 1px 0 rgba(255,255,255,.06);}
+
+/* =====================================================================
+   ⑮ 同花顺数据（官方金融数据接口 · ths-data.json 快照）
+   ===================================================================== */
+#sec-ths .ths-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+#sec-ths .ths-tabs .cal-filter{padding:6px 11px;font-size:12px;border-radius:999px;}
+#sec-ths .ths-ladder-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-bottom:1px dashed var(--line);}
+#sec-ths .ths-ladder-row:last-child{border-bottom:none;}
+#sec-ths .ths-ladder-row > .tag{min-width:52px;text-align:center;flex:none;}
+#sec-ths .ths-ladder-row .zchip{margin:2px 0;}
+#sec-ths .ths-news{padding:11px 0;border-bottom:1px solid var(--line);}
+#sec-ths .ths-news:last-child{border-bottom:none;padding-bottom:2px;}
+#sec-ths .ths-news-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11.5px;color:var(--muted);flex-wrap:wrap;}
+#sec-ths .ths-news-title{font-size:14px;font-weight:700;line-height:1.55;margin-bottom:4px;}
+#sec-ths .ths-news-title a{color:var(--text);text-decoration:none;}
+#sec-ths .ths-news-title a:hover{text-decoration:underline;}
+#sec-ths .ths-news-sum{font-size:12px;line-height:1.65;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+#sec-ths .ths-stat{font-size:22px;font-weight:800;line-height:1.25;margin-top:4px;}
+#sec-ths .ths-err{color:var(--orange);}
+#sec-ths .tbl-wrap{overflow:auto;}
+#sec-ths .ths-empty{padding:18px 0;text-align:center;color:var(--muted);font-size:12.5px;}
+html[data-theme] body.mob #sec-ths .cal-filter{border-radius:999px;padding:7px 12px;}
 </style>
 </head>
 
@@ -3439,6 +3461,7 @@ html[data-theme=dark] body.mob #sec-auction .auction-recommend-top{border-color:
     <symbol id="ni-method" viewBox="0 0 24 24"><path d="M4 5a3 3 0 013-3h13v18H7a3 3 0 000 6h13"/><path d="M8 7h8M8 11h6"/></symbol>
     <symbol id="ni-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></symbol>
     <symbol id="ni-risk" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M12 8v5m0 3h.01"/></symbol>
+    <symbol id="ni-ths" viewBox="0 0 24 24"><ellipse cx="12" cy="5.8" rx="7" ry="2.6"/><path d="M5 5.8v6.2c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V5.8"/><path d="M5 12v6.2c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V12"/></symbol>
   </svg>
 
   <nav class="navbar" id="mainNav">
@@ -3456,7 +3479,8 @@ html[data-theme=dark] body.mob #sec-auction .auction-recommend-top{border-color:
     <a href="#sec-etf"><svg class="nav-ico" aria-hidden="true"><use href="#ni-etf"></use></svg><span>⑫ ETF 专区</span></a>
     <a href="#sec-method"><svg class="nav-ico" aria-hidden="true"><use href="#ni-method"></use></svg><span>⑬ 交易方法</span></a>
     <a href="#sec-calendar"><svg class="nav-ico" aria-hidden="true"><use href="#ni-calendar"></use></svg><span>⑭ 财经日历</span></a>
-    <a href="#sec-risk"><svg class="nav-ico" aria-hidden="true"><use href="#ni-risk"></use></svg><span>⑮ 风险提示</span></a>
+    <a href="#sec-ths"><svg class="nav-ico" aria-hidden="true"><use href="#ni-ths"></use></svg><span>⑮ 同花顺数据</span></a>
+    <a href="#sec-risk"><svg class="nav-ico" aria-hidden="true"><use href="#ni-risk"></use></svg><span>⑯ 风险提示</span></a>
   </nav>
   <div class="side-foot"><i></i><span>实时行情 · 盘面决策</span></div>
 </aside>
@@ -4607,7 +4631,33 @@ html[data-theme=dark] body.mob #sec-auction .auction-recommend-top{border-color:
 <div class="hint">事件日期来自公开日历/官方公告与固定发布规则；标「预计 / 待官宣」的日期可能调整。个股为事件映射观察示例，不构成投资建议，须结合板块强度、量价和公告再筛选。</div>
 </section>
 
-<!-- ===================== ⑮ 风险提示 ===================== -->
+<!-- ===================== ⑮ 同花顺数据（官方接口快照） ===================== -->
+<section class="panel" id="sec-ths">
+  <div class="panel-head">
+    <h2><span class="num">⑮</span>同花顺数据</h2>
+    <span class="tag gold">同花顺官方接口</span>
+    <span class="tag blue" id="thsTradeTag">--</span>
+    <div class="spacer"></div>
+    <span class="hint" id="thsHint">加载中…</span>
+  </div>
+  <div class="card" style="margin-bottom:12px;">
+    <div class="card-head">
+      <div class="card-title">数据中心</div>
+      <div class="card-sub" id="thsSub">竞价机会 · 涨停池 · 龙虎榜 · 热榜 · 7×24 快讯 · 新股日历</div>
+    </div>
+    <div class="ths-tabs" id="thsTabs" role="tablist" aria-label="同花顺数据分类">
+      <button type="button" class="cal-filter on" data-ths-tab="opps">竞价机会</button>
+      <button type="button" class="cal-filter" data-ths-tab="pool">涨停池</button>
+      <button type="button" class="cal-filter" data-ths-tab="lhb">龙虎榜</button>
+      <button type="button" class="cal-filter" data-ths-tab="hot">热榜</button>
+      <button type="button" class="cal-filter" data-ths-tab="news">7×24快讯</button>
+      <button type="button" class="cal-filter" data-ths-tab="ipo">新股</button>
+    </div>
+  </div>
+  <div id="thsBody"><div class="card"><div class="card-sub">同花顺数据加载中…</div></div></div>
+</section>
+
+<!-- ===================== ⑯ 风险提示 ===================== -->
   <section class="risk-box" id="sec-risk">
     <h2>⚠ 风险提示（永久展示）</h2>
     <ol>
@@ -12964,7 +13014,7 @@ const MOB_SECTIONS = [
 ['sec-watch', '⑤ 自选'], ['sec-kline', '⑥ K线'],
 ['sec-flow', '⑦ 资金'], ['sec-dragon', '⑧ 热点'], ['sec-review', '⑨ 复盘'], ['sec-rank', '⑩ 排行'], ['sec-pick', '⑪ 选股'],
 ['sec-etf', '⑫ ETF'], ['sec-method', '⑬ 方法'], ['sec-calendar', '⑭ 日历'],
-['sec-risk', '⑮ 风险']
+['sec-ths', '⑮ 同花顺'], ['sec-risk', '⑯ 风险']
 ];
 let ACTIVE_SECTION = 'sec-market';
 const SIDE_COLLAPSE_KEY = 'apanel_side_collapsed_v1';
@@ -12990,7 +13040,7 @@ function syncCurrentSection(id) {
 
 /* ---------------- 手机端整合导航：底部液态玻璃 Dock（4 组） ---------------- */
 const MOB_TABS = [
-  { id: 'market', label: '行情', icon: '<path d="M4 19h16M5 15l4-4 3 2 5-6 2 3"/>', sections: ['sec-market', 'sec-global', 'sec-flow', 'sec-dragon', 'sec-rank'] },
+  { id: 'market', label: '行情', icon: '<path d="M4 19h16M5 15l4-4 3 2 5-6 2 3"/>', sections: ['sec-market', 'sec-global', 'sec-flow', 'sec-dragon', 'sec-rank', 'sec-ths'] },
   { id: 'pick', label: '选股', icon: '<circle cx="12" cy="12" r="8"/><path d="M8.6 12.4l2.3 2.3 4.5-4.9"/>', sections: ['sec-auction', 'sec-zt', 'sec-pick', 'sec-etf'] },
   { id: 'watch', label: '自选', icon: '<path d="M12 4l2.3 4.9 5.2.7-3.8 3.6.9 5.2L12 16l-4.6 2.4.9-5.2L4.5 9.6l5.2-.7z"/>', sections: ['sec-watch', 'sec-kline'] },
   { id: 'review', label: '复盘', icon: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4.5h6M8.5 10h7M8.5 13.5h7M8.5 17h4"/>', sections: ['sec-review', 'sec-method', 'sec-calendar', 'sec-risk'] }
@@ -14072,6 +14122,7 @@ function refreshMobSection(id) {
     else if (id === 'sec-watch') { renderWatch(); redrawWatchPanel(); }
     else if (id === 'sec-etf') { renderEtf(); }
 else if (id === 'sec-calendar') { renderCalendar(); }
+else if (id === 'sec-ths') { loadThs(false); }
   } catch (e) { /* 单块失败不影响其它模块 */ }
 }
 
@@ -19020,6 +19071,311 @@ function startLoops() {
   scheduleFast();
 }
 
+/* ==================================================================
+   ★ 同花顺数据（Hithink Financial API 数据快照）
+   ------------------------------------------------------------------
+   数据来源：同花顺金融数据官方接口，由 update-ths-data.mjs 定时
+   写入 ./ths-data.json（GitHub Actions 每 15 分钟刷新一次）。
+   本模块只负责展示：集合竞价机会 / 涨停池 / 龙虎榜 / 热榜 /
+   7×24 快讯 / 新股日历。
+   ================================================================== */
+const THS = {
+  at: 0, data: null, loading: null, error: '',
+  tab: 'opps', oppType: 'all', poolTab: 'up', lhbTab: 'org'
+};
+const THS_TTL = 60000;
+const THS_OPP_LIMIT = 40;
+const THS_POOL_LIMIT = 60;
+
+/** 毫秒/秒时间戳 → 北京时间（HH:MM 或 YYYY-MM-DD HH:MM） */
+function thsClock(ms, withDate) {
+  const n = Number(ms);
+  if (!Number.isFinite(n) || n <= 0) {
+    return (typeof ms === 'string' && ms) ? esc(ms) : '--';
+  }
+  const t = n > 1e11 ? n : n * 1000;
+  const d = new Date(t + 8 * 3600000);
+  const p2 = (x) => String(x).padStart(2, '0');
+  const hm = p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes());
+  return withDate ? (d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' + hm) : hm;
+}
+function thsDateTime(ms) { return thsClock(ms, true); }
+function thsDay(ms) {
+  const t = thsClock(ms, true);
+  return t === '--' ? '--' : t.slice(0, 10);
+}
+/** 小数比例 → 百分比文本（-0.0112 → -1.12%） */
+function thsRatioText(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '--';
+  return (n > 0 ? '+' : '') + (n * 100).toFixed(2) + '%';
+}
+function thsHeatText(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return esc(v == null ? '--' : v);
+  if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿';
+  if (n >= 1e4) return (n / 1e4).toFixed(1) + '万';
+  return String(Math.round(n));
+}
+
+function loadThs(force) {
+  if (THS.loading) return THS.loading;
+  if (!force && THS.data && Date.now() - THS.at < THS_TTL) return Promise.resolve(THS.data);
+  THS.loading = fetch('./ths-data.json?v=' + Date.now(), { cache: 'no-store' })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((d) => { THS.data = d; THS.error = ''; })
+    .catch((e) => { THS.error = (e && e.message) ? e.message : '加载失败'; })
+    .then(() => { THS.at = Date.now(); THS.loading = null; renderThs(); return THS.data; });
+  renderThs();
+  return THS.loading;
+}
+
+function thsErrHtml(d) {
+  const errs = Array.isArray(d.errors) ? d.errors.filter(Boolean) : [];
+  if (!errs.length) return '';
+  return '<div class="hint ths-err" style="margin:-4px 0 10px;">部分同花顺接口本次未返回：' + esc(errs.join('；')) + '</div>';
+}
+
+function renderThs() {
+  const body = $('thsBody');
+  if (!body) return;
+  const hint = $('thsHint'), sub = $('thsSub'), tag = $('thsTradeTag');
+  const d = THS.data;
+  if (!d) {
+    if (hint) hint.textContent = THS.error ? ('同花顺数据加载失败：' + THS.error) : '同花顺数据加载中…';
+    if (sub) sub.textContent = '读取 ths-data.json …';
+    body.innerHTML = '<div class="card"><div class="card-title">同花顺数据中心</div><div class="hint" style="margin-top:6px;">' +
+      (THS.error ? ('加载失败（' + esc(THS.error) + '），切回本页或联网后会自动重试。') : '正在加载同花顺数据…') + '</div></div>';
+    return;
+  }
+  const cal = d.calendar || {};
+  if (hint) hint.textContent = '更新 ' + (d.generatedAt || '--');
+  if (tag) tag.textContent = (d.tradeDate || '--') + ' · ' + (cal.todayIsTrading ? '今日交易' : '今日休市');
+  if (sub) sub.textContent = '同花顺官方接口快照 · 交易日 ' + (d.tradeDate || '--') +
+    (cal.todayIsTrading ? ' · 今日交易中' : ' · 今日休市，展示最近交易日') + ' · 生成 ' + (d.generatedAt || '--');
+  document.querySelectorAll('#thsTabs [data-ths-tab]').forEach((b) => {
+    b.classList.toggle('on', b.getAttribute('data-ths-tab') === THS.tab);
+  });
+  let html = thsErrHtml(d);
+  if (THS.tab === 'pool') html += thsPoolHtml(d);
+  else if (THS.tab === 'lhb') html += thsLhbHtml(d);
+  else if (THS.tab === 'hot') html += thsHotHtml(d);
+  else if (THS.tab === 'news') html += thsNewsHtml(d);
+  else if (THS.tab === 'ipo') html += thsIpoHtml(d);
+  else html += thsOppsHtml(d);
+  body.innerHTML = html;
+}
+
+/* ---- 竞价机会 ---- */
+function thsOppsHtml(d) {
+  const o = d.opportunities || {};
+  const items = Array.isArray(o.items) ? o.items : [];
+  const types = {};
+  items.forEach((x) => { const k = x.typeName || '其他'; types[k] = (types[k] || 0) + 1; });
+  const keys = Object.keys(types).sort((a, b) => types[b] - types[a]);
+  const filter = '<div class="ths-tabs" style="margin-bottom:8px;">' +
+    '<button type="button" class="cal-filter' + (THS.oppType === 'all' ? ' on' : '') + '" data-ths-opptype="all">全部 ' + (o.total || items.length) + '</button>' +
+    keys.map((k) => '<button type="button" class="cal-filter' + (THS.oppType === k ? ' on' : '') + '" data-ths-opptype="' + esc(k) + '">' + esc(k) + ' ' + types[k] + '</button>').join('') +
+    '</div>';
+  const list = items.filter((x) => THS.oppType === 'all' || (x.typeName || '其他') === THS.oppType).slice(0, THS_OPP_LIMIT);
+  const rows = list.map((x) => {
+    const ratio = (Number.isFinite(x.amount) && Number.isFinite(x.prevAmount) && x.prevAmount > 0) ? x.amount / x.prevAmount : NaN;
+    return '<tr class="clickable" data-code="' + esc(x.code) + '">' +
+      '<td class="mono muted">' + thsClock(x.time) + '</td>' +
+      '<td><span class="name">' + esc(x.name) + '</span> <span class="code">' + esc(x.code) + '</span></td>' +
+      '<td><span class="tag blue">' + esc(x.typeName || '其他') + '</span></td>' +
+      '<td class="mono ' + colorCls(x.change) + '">' + thsRatioText(x.change) + '</td>' +
+      '<td class="mono">' + fmtP(x.price) + '</td>' +
+      '<td class="mono muted">' + fmtAmt(x.amount) + '</td>' +
+      '<td class="mono muted">' + (Number.isFinite(ratio) ? (ratio * 100).toFixed(1) + '%' : '--') + '</td>' +
+      '</tr>';
+  }).join('');
+  return '<div class="card" style="margin-bottom:12px;">' +
+    '<div class="card-head"><div class="card-title">集合竞价机会</div><div class="card-sub">' +
+    esc(o.date || d.tradeDate || '--') + ' · ' + (o.mode === 'real-time' ? '盘中实时' : '历史回放') +
+    ' · 已加载 ' + items.length + ' / 共 ' + (o.total || items.length) + ' 条 · 展示前 ' + list.length + ' 条</div></div>' +
+    filter +
+    '<div class="tbl-wrap" style="max-height:520px;"><table class="tbl"><thead><tr>' +
+    '<th>时间</th><th>名称</th><th>类型</th><th>竞价涨跌</th><th>竞价价</th><th>竞价额</th><th>额/昨额</th></tr></thead><tbody>' +
+    (rows || '<tr><td colspan="7" class="ths-empty">暂无竞价机会数据</td></tr>') + '</tbody></table></div>' +
+    '<div class="hint" style="margin-top:8px;">信号由同花顺按集合竞价规则识别，仅代表竞价阶段强弱，不代表全天走势；点击行可载入K线。</div>' +
+    '</div>';
+}
+
+/* ---- 涨停池 ---- */
+function thsPoolHtml(d) {
+  const up = d.limitUp || {}, down = d.limitDown || {}, brk = d.limitBreak || {}, st = d.statistics || {};
+  const tab = THS.poolTab;
+  const upItems = Array.isArray(up.items) ? up.items.slice().sort((a, b) => ((b.board || 0) - (a.board || 0)) || String(a.time || '').localeCompare(String(b.time || ''))) : [];
+  const downItems = Array.isArray(down.items) ? down.items : [];
+  const brkItems = Array.isArray(brk.items) ? brk.items : [];
+  const ladder = (d.ladder && Array.isArray(d.ladder.boards)) ? d.ladder.boards : [];
+  const maxBoard = ladder.reduce((m, b) => Math.max(m, Number(b.level) || 0), 0);
+  const sealRate = Number.isFinite(st.sealRate) ? (st.sealRate * 100).toFixed(1) + '%' : '--';
+  const openRate = Number.isFinite(st.sealRate) ? ((1 - st.sealRate) * 100).toFixed(1) + '%' : '--';
+  const tabs = '<div class="ths-tabs" style="margin-bottom:8px;">' +
+    [['up', '涨停 ' + (up.count != null ? up.count : upItems.length)],
+     ['down', '跌停 ' + (down.count != null ? down.count : downItems.length)],
+     ['break', '炸板 ' + (brk.count != null ? brk.count : brkItems.length)]].map(([k, label]) =>
+      '<button type="button" class="cal-filter' + (tab === k ? ' on' : '') + '" data-ths-pooltab="' + k + '">' + label + '</button>').join('') + '</div>';
+  const stats = '<div class="grid g4" style="margin-bottom:12px;">' +
+    '<div class="card"><div class="card-sub">涨停家数（不含ST）</div><div class="ths-stat mono up">' + (Number.isFinite(st.limitUpCount) ? st.limitUpCount : '--') + '</div><div class="hint">涨停池含ST ' + (up.count != null ? up.count : upItems.length) + ' 家</div></div>' +
+    '<div class="card"><div class="card-sub">封板率</div><div class="ths-stat mono">' + sealRate + '</div><div class="hint">摸板 ' + (Number.isFinite(st.touchedCount) ? st.touchedCount : '--') + ' 家 · 炸板 ' + (Number.isFinite(st.openCount) ? st.openCount : '--') + ' 家</div></div>' +
+    '<div class="card"><div class="card-sub">炸板率</div><div class="ths-stat mono orange">' + openRate + '</div><div class="hint">炸板率高代表接力难度大，谨慎追高</div></div>' +
+    '<div class="card"><div class="card-sub">最高连板</div><div class="ths-stat mono gold">' + (maxBoard ? maxBoard + ' 板' : '--') + '</div><div class="hint">' + esc(st.date || up.date || d.tradeDate || '') + '</div></div>' +
+    '</div>';
+  let ladderHtml = '';
+  if (ladder.length) {
+    ladderHtml = '<div class="card" style="margin-bottom:12px;"><div class="card-head"><div class="card-title">连板梯队</div><div class="card-sub">按连板数分组（由涨停池推导），点击名称查看K线</div></div>' +
+      ladder.map((b) => '<div class="ths-ladder-row"><span class="tag gold">' + esc(b.label || (b.level + '板')) + ' · ' + (b.count || 0) + '</span>' +
+        ((b.items || []).map((x) => '<span class="zchip" data-code="' + esc(x.code) + '" data-name="' + esc(x.name) + '">' + esc(x.name) + '<span class="zf"> ' + esc(x.time || '') + '</span></span>').join('') || '<span class="muted">--</span>') +
+        '</div>').join('') + '</div>';
+  }
+  let tableHtml = '';
+  if (tab === 'up') {
+    const list = upItems.slice(0, THS_POOL_LIMIT);
+    const rows = list.map((x) => '<tr class="clickable" data-code="' + esc(x.code) + '">' +
+      '<td><span class="name">' + esc(x.name) + '</span> <span class="code">' + esc(x.code) + '</span>' + (x.st ? ' <span class="tag red">ST</span>' : '') + '</td>' +
+      '<td><span class="tag">' + esc(x.boardText || (x.board ? x.board + '连板' : '--')) + '</span></td>' +
+      '<td class="mono muted">' + esc(x.time || '--') + '</td>' +
+      '<td class="mono">' + fmtAmt(x.seal) + '</td>' +
+      '<td class="muted" style="white-space:normal;min-width:150px;">' + esc(x.reason || '--') + '</td></tr>').join('');
+    tableHtml = '<div class="card"><div class="card-head"><div class="card-title">涨停池</div><div class="card-sub">' + esc(up.date || '--') + ' · 共 ' + upItems.length + ' 只 · 按连板数降序，展示 ' + list.length + ' 只</div></div>' +
+      '<div class="tbl-wrap" style="max-height:520px;"><table class="tbl"><thead><tr><th>名称</th><th>连板</th><th>封板</th><th>封单</th><th>涨停原因</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="5" class="ths-empty">暂无涨停数据</td></tr>') + '</tbody></table></div></div>';
+  } else if (tab === 'down') {
+    const list = downItems.slice(0, THS_POOL_LIMIT);
+    const rows = list.map((x) => '<tr class="clickable" data-code="' + esc(x.code) + '">' +
+      '<td><span class="name">' + esc(x.name) + '</span> <span class="code">' + esc(x.code) + '</span></td>' +
+      '<td class="mono down">' + fmtP(x.price) + '</td>' +
+      '<td class="mono down">' + fmt(x.pct, 2) + '%</td>' +
+      '<td class="mono muted">' + esc(x.firstTime || '--') + '</td>' +
+      '<td class="mono muted">' + esc(x.lastTime || '--') + '</td>' +
+      '<td class="mono muted">' + fmt(x.turnover, 2) + '%</td></tr>').join('');
+    tableHtml = '<div class="card"><div class="card-head"><div class="card-title">跌停池</div><div class="card-sub">' + esc(down.date || '--') + ' · 共 ' + downItems.length + ' 只 · 展示 ' + list.length + ' 只</div></div>' +
+      '<div class="tbl-wrap" style="max-height:520px;"><table class="tbl"><thead><tr><th>名称</th><th>跌停价</th><th>跌幅</th><th>首封</th><th>末封</th><th>换手</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="6" class="ths-empty">暂无跌停数据</td></tr>') + '</tbody></table></div></div>';
+  } else {
+    const list = brkItems.slice(0, THS_POOL_LIMIT);
+    const rows = list.map((x) => '<tr class="clickable" data-code="' + esc(x.code) + '">' +
+      '<td><span class="name">' + esc(x.name) + '</span> <span class="code">' + esc(x.code) + '</span></td>' +
+      '<td class="mono">' + fmtP(x.price) + '</td>' +
+      '<td class="mono up">' + fmt(x.pct, 2) + '%</td>' +
+      '<td class="mono muted">' + esc((x.firstSeal || '--') + '~' + (x.lastSeal || '--')) + '</td>' +
+      '<td class="mono muted">' + (Number.isFinite(x.openTimes) ? x.openTimes : '--') + '</td>' +
+      '<td class="mono muted">' + fmtAmt(x.amount) + '</td>' +
+      '<td class="mono muted">' + fmt(x.turnover, 2) + '%</td></tr>').join('');
+    tableHtml = '<div class="card"><div class="card-head"><div class="card-title">炸板池</div><div class="card-sub">' + esc(brk.date || '--') + ' · 共 ' + brkItems.length + ' 只 · 展示 ' + list.length + ' 只</div></div>' +
+      '<div class="tbl-wrap" style="max-height:520px;"><table class="tbl"><thead><tr><th>名称</th><th>现价</th><th>涨幅</th><th>炸板区间</th><th>开板</th><th>成交额</th><th>换手</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="7" class="ths-empty">暂无炸板数据</td></tr>') + '</tbody></table></div></div>';
+  }
+  return stats + ladderHtml + tableHtml;
+}
+
+/* ---- 龙虎榜 ---- */
+function thsLhbHtml(d) {
+  const dt = d.dragonTiger || {};
+  const tab = THS.lhbTab;
+  const orgItems = Array.isArray(dt.orgItems) ? dt.orgItems : [];
+  const allItems = Array.isArray(dt.items) ? dt.items : [];
+  const list = (tab === 'org' ? orgItems : allItems).slice(0, 80);
+  const tabs = '<div class="ths-tabs" style="margin-bottom:8px;">' +
+    [['org', '机构榜 ' + (dt.orgStockCount || orgItems.length)], ['all', '全部上榜 ' + (dt.stockCount || allItems.length)]].map(([k, label]) =>
+      '<button type="button" class="cal-filter' + (tab === k ? ' on' : '') + '" data-ths-lhbtab="' + k + '">' + label + '</button>').join('') + '</div>';
+  const rows = list.map((x, i) => '<tr class="clickable" data-code="' + esc(x.code) + '">' +
+    '<td class="rank-no ' + rankCls(i) + '">' + (i + 1) + '</td>' +
+    '<td><span class="name">' + esc(x.name) + '</span> <span class="code">' + esc(x.code) + '</span></td>' +
+    '<td class="mono ' + colorCls(x.change) + '">' + thsRatioText(x.change) + '</td>' +
+    '<td class="mono ' + colorCls(x.net) + '">' + fmtAmt(x.net) + '</td>' +
+    '<td class="mono ' + colorCls(x.orgNet) + '">' + fmtAmt(x.orgNet) + '</td>' +
+    '<td class="mono muted">' + (Number.isFinite(x.range) ? x.range + '日' : '--') + '</td>' +
+    '<td class="muted" style="white-space:normal;min-width:150px;">' + esc((x.concepts || []).slice(0, 3).join(' · ') || '--') + '</td></tr>').join('');
+  return '<div class="card"><div class="card-head"><div class="card-title">龙虎榜</div><div class="card-sub">' + esc(dt.date || d.tradeDate || '--') + ' · ' +
+    (tab === 'org' ? ('机构上榜 ' + (dt.orgStockCount || orgItems.length) + ' 只') : ('上榜 ' + (dt.stockCount || allItems.length) + ' 只')) + '</div></div>' + tabs +
+    '<div class="tbl-wrap" style="max-height:520px;"><table class="tbl"><thead><tr><th>#</th><th>名称</th><th>涨跌</th><th>净买入</th><th>机构净买</th><th>上榜</th><th>概念</th></tr></thead><tbody>' +
+    (rows || '<tr><td colspan="7" class="ths-empty">暂无龙虎榜数据</td></tr>') + '</tbody></table></div>' +
+    '<div class="hint" style="margin-top:8px;">净买入为龙虎榜席位合计；机构净买为机构专用席位合计（正数为净买入）。</div></div>';
+}
+
+/* ---- 人气热榜 / 飙升榜 / 严重异动 ---- */
+function thsHotHtml(d) {
+  const hot = Array.isArray(d.hot) ? d.hot.slice(0, 20) : [];
+  const sky = Array.isArray(d.skyrocket) ? d.skyrocket.slice(0, 20) : [];
+  const mon = d.monitor || { items: [] };
+  const monItems = Array.isArray(mon.items) ? mon.items.slice(0, 30) : [];
+  const hotRows = hot.map((x) => '<tr class="clickable" data-code="' + esc(x.code) + '">' +
+    '<td class="rank-no ' + rankCls((x.rank || 0) - 1) + '">' + (x.rank || '--') + '</td>' +
+    '<td><span class="name">' + esc(x.name) + '</span> <span class="code">' + esc(x.code) + '</span></td>' +
+    '<td class="mono">' + thsHeatText(x.heat) + '</td></tr>').join('');
+  const skyRows = sky.map((x) => '<tr class="clickable" data-code="' + esc(x.code) + '">' +
+    '<td class="rank-no ' + rankCls((x.rank || 0) - 1) + '">' + (x.rank || '--') + '</td>' +
+    '<td><span class="name">' + esc(x.name) + '</span> <span class="code">' + esc(x.code) + '</span></td>' +
+    '<td class="mono">' + thsHeatText(x.heat) + '</td>' +
+    '<td class="mono muted">' + (Number.isFinite(x.change) && x.change !== 0 ? (x.change > 0 ? '↑ ' + x.change : '↓ ' + Math.abs(x.change)) : '—') + '</td></tr>').join('');
+  const monRows = monItems.map((x) => '<tr class="clickable" data-code="' + esc(x.code) + '">' +
+    '<td><span class="name">' + esc(x.name) + '</span> <span class="code">' + esc(x.code) + '</span></td>' +
+    '<td><span class="tag red">' + esc(x.label || '异动') + '</span></td>' +
+    '<td class="mono muted" style="white-space:normal;">' + thsDay(x.start) + ' → ' + thsDay(x.end) + '</td></tr>').join('');
+  return '<div class="grid g2" style="margin-bottom:12px;">' +
+    '<div class="card"><div class="card-head"><div class="card-title">人气热榜 TOP20</div><div class="card-sub">按同花顺人气值排序</div></div>' +
+    '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>名称</th><th>人气值</th></tr></thead><tbody>' +
+    (hotRows || '<tr><td colspan="3" class="ths-empty">暂无热榜数据</td></tr>') + '</tbody></table></div></div>' +
+    '<div class="card"><div class="card-head"><div class="card-title">飙升榜 TOP20</div><div class="card-sub">排名上升最快的股票</div></div>' +
+    '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>名称</th><th>热度</th><th>排名变化</th></tr></thead><tbody>' +
+    (skyRows || '<tr><td colspan="4" class="ths-empty">暂无飙升榜数据</td></tr>') + '</tbody></table></div></div>' +
+    '<div class="card" style="grid-column:1/-1;"><div class="card-head"><div class="card-title">严重异动监控</div><div class="card-sub">共 ' + (mon.total || monItems.length) + ' 只 · 交易所重点监控区间</div></div>' +
+    '<div class="tbl-wrap" style="max-height:360px;"><table class="tbl"><thead><tr><th>名称</th><th>类型</th><th>监控区间</th></tr></thead><tbody>' +
+    (monRows || '<tr><td colspan="3" class="ths-empty">暂无监控数据</td></tr>') + '</tbody></table></div></div>' +
+    '</div>';
+}
+
+/* ---- 7×24 快讯 ---- */
+function thsNewsHtml(d) {
+  const n = d.news || {};
+  const items = Array.isArray(n.items) ? n.items : [];
+  const html = items.map((x) => {
+    const tags = (x.tags || []).map((t) => '<span class="tag blue">' + esc(t) + '</span>').join(' ');
+    const title = x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title) + '</a>' : esc(x.title);
+    return '<div class="ths-news"><div class="ths-news-top"><span class="mono">' + thsDateTime(x.time) + '</span>' + tags + '</div>' +
+      '<div class="ths-news-title">' + title + '</div>' +
+      (x.summary ? '<div class="ths-news-sum">' + esc(x.summary) + '</div>' : '') + '</div>';
+  }).join('');
+  return '<div class="card"><div class="card-head"><div class="card-title">7×24 实时快讯</div><div class="card-sub">A股频道 · 最近 ' + items.length + ' 条 · 点击标题查看原文</div></div>' +
+    (html || '<div class="ths-empty">暂无快讯</div>') + '</div>';
+}
+
+/* ---- 新股日历 ---- */
+function thsIpoHtml(d) {
+  const groups = Array.isArray(d.ipo) ? d.ipo : [];
+  const statusLabel = (st) => ({ upcoming: '即将申购', subscribable: '可申购', awaiting_listing: '待上市' }[st] || st || '--');
+  const marketLabel = (m) => ({ sh_sz: '沪深', bj: '北交所' }[m] || m || '--');
+  const cards = groups.map((g) => {
+    const items = Array.isArray(g.items) ? g.items : [];
+    const rows = items.map((x) => '<tr class="clickable" data-code="' + esc(x.code) + '">' +
+      '<td><span class="name">' + esc(x.name) + '</span> <span class="code">' + esc(x.code) + '</span></td>' +
+      '<td class="mono muted">' + esc(x.subscribeCode || '--') + '</td>' +
+      '<td class="mono">' + esc(x.subscribeDate || '--') + '</td>' +
+      '<td class="mono">' + esc(x.listDate || '--') + '</td>' +
+      '<td class="mono">' + (x.price != null && Number.isFinite(Number(x.price)) ? Number(x.price).toFixed(2) + ' 元' : '--') + '</td></tr>').join('');
+    return '<div class="card"><div class="card-head"><div class="card-title">' + esc(marketLabel(g.market)) + ' · ' + esc(statusLabel(g.status)) + '</div><div class="card-sub">' + items.length + ' 只</div></div>' +
+      '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>名称</th><th>申购代码</th><th>申购日</th><th>上市日</th><th>发行价</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="5" class="ths-empty">暂无数据</td></tr>') + '</tbody></table></div></div>';
+  }).join('');
+  return '<div class="grid g2">' + (cards || '<div class="card"><div class="ths-empty">暂无新股数据</div></div>') + '</div>';
+}
+
+/* 同花顺模块内部：子标签 / 竞价类型 / 涨停池 / 龙虎榜切换 */
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-ths-tab]');
+  if (t) { THS.tab = t.getAttribute('data-ths-tab') || 'opps'; renderThs(); return; }
+  const o = ev.target.closest('[data-ths-opptype]');
+  if (o) { THS.oppType = o.getAttribute('data-ths-opptype') || 'all'; renderThs(); return; }
+  const p = ev.target.closest('[data-ths-pooltab]');
+  if (p) { THS.poolTab = p.getAttribute('data-ths-pooltab') || 'up'; renderThs(); return; }
+  const l = ev.target.closest('[data-ths-lhbtab]');
+  if (l) { THS.lhbTab = l.getAttribute('data-ths-lhbtab') || 'org'; renderThs(); return; }
+});
+
 /* ---------------- 初始化 ---------------- */
 
 async function init() {
@@ -19057,6 +19413,7 @@ renderCalendar();
   lazySection('sec-zt', () => loadZtData(false).then(() => loadZtTop5(false)));
   lazySection('sec-etf', () => loadEtfData(false));
   lazySection('sec-watch', () => loadWatchPanel(false));
+  lazySection('sec-ths', () => loadThs(false));
   syncMobMode();
   AUCTION.armed = true;
   /* 自动定稿/扫描不能等首屏全部行情加载完再启动。 */
