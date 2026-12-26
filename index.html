@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-ui-v3" />
+<meta name="apanel-build" content="2026-12-27-ui-v4" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="A股智研" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-ui-v3" />
+<meta name="app-version" content="20261227-ui-v4" />
 <meta name="theme-color" content="#f4f4f1" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -2928,6 +2928,238 @@ html.reduce-motion .settings-mask,
 html.reduce-motion .m-tab svg,
 html.reduce-motion .btn,
 html.reduce-motion .card.clickable { animation: none !important; transition: none !important; }
+
+/* =====================================================================
+   2026-12-27 · ui-v4 极简黑白移动端
+   白 / 灰 / 黑三阶 · 大留白 · 细线图标 · 轻微上浮动效
+   ===================================================================== */
+body.mob{
+  --v4-bg:#ffffff; --v4-card:#ffffff; --v4-soft:#f4f4f2; --v4-line:#ebebea; --v4-line2:#dcdcda;
+  --v4-ink:#0e0e0e; --v4-ink2:#3b3b3b; --v4-muted:#8c8c8c; --v4-dim:#b5b5b5;
+  --bg:var(--v4-bg); --bg2:var(--v4-soft); --panel:var(--v4-card); --panel2:var(--v4-soft);
+  --surface:var(--v4-card); --surface-strong:var(--v4-card); --surface-muted:var(--v4-soft);
+  --text:var(--v4-ink); --muted:var(--v4-muted); --dim:var(--v4-dim);
+  --line:var(--v4-line); --line2:var(--v4-line2);
+  --accent:var(--v4-ink); --accent-contrast:var(--v4-bg);
+  --red:var(--v4-ink); --green:#8f8f8f; --gold:#5f5f5f; --orange:#5f5f5f; --blue:#707070;
+  --red-bg:#f3f3f1; --green-bg:#f5f5f3; --gold-bg:#f3f3f1; --orange-bg:#f3f3f1; --blue-bg:#f3f3f1;
+  background:var(--v4-bg)!important; color:var(--v4-ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Noto Sans SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  letter-spacing:.01em; font-size:14px; line-height:1.6;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom))!important;
+}
+html[data-theme="dark"] body.mob{
+  --v4-bg:#080808; --v4-card:#131313; --v4-soft:#1a1a1a; --v4-line:#212121; --v4-line2:#2d2d2d;
+  --v4-ink:#f5f5f5; --v4-ink2:#c8c8c8; --v4-muted:#8c8c8c; --v4-dim:#5c5c5c;
+  --green:#8f8f8f; --gold:#cfcfcf; --orange:#cfcfcf; --blue:#a8a8a8;
+  --red-bg:#1b1b1b; --green-bg:#1b1b1b; --gold-bg:#1b1b1b; --orange-bg:#1b1b1b; --blue-bg:#1b1b1b;
+}
+html[data-theme="light"]:has(body.mob){background:#fff;}
+html[data-theme="dark"]:has(body.mob){background:#080808;}
+html[data-theme] body.mob::before,
+html[data-theme] body.mob::after{display:none!important;content:none!important;}
+
+/* ---- 顶栏：极简导航 + 状态行 ---- */
+html[data-theme] body.mob .stick{
+  background:var(--v4-bg)!important;border-bottom:1px solid var(--v4-line)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;
+}
+html[data-theme] body.mob .topbar{
+  padding:10px 20px 6px!important;gap:8px!important;flex-wrap:nowrap!important;align-items:center!important;
+}
+html[data-theme] body.mob .page-context{min-width:0;flex:1 1 auto;gap:0!important;}
+html[data-theme] body.mob .page-eyebrow{
+  display:block!important;margin:0 0 3px!important;font-size:9.5px!important;font-weight:600!important;
+  letter-spacing:.14em!important;color:var(--v4-muted)!important;text-transform:uppercase;line-height:1.2;
+}
+html[data-theme] body.mob #currentSectionTitle{
+  display:block;font-size:21px!important;font-weight:700!important;letter-spacing:-.02em!important;line-height:1.2;
+}
+html[data-theme] body.mob .topbar-right{gap:8px!important;width:auto!important;flex:none 0 auto!important;justify-content:flex-end!important;}
+html[data-theme] body.mob #themeToggle{display:none!important;}
+html[data-theme] body.mob #btnSettings{
+  width:40px;min-width:40px;height:40px;min-height:40px;border-radius:50%;
+  border:1px solid var(--v4-line)!important;background:var(--v4-card)!important;color:var(--v4-ink)!important;
+  box-shadow:none!important;
+}
+
+/* ---- 标签筛选栏 ---- */
+html[data-theme] body.mob .m-subnav{padding:6px 20px 10px!important;}
+html[data-theme] body.mob .m-subnav-inner{gap:8px!important;padding:0!important;}
+html[data-theme] body.mob .m-subchip{
+  height:32px!important;padding:0 15px!important;border:0!important;border-radius:999px!important;
+  background:transparent!important;color:var(--v4-muted)!important;box-shadow:none!important;
+  font-size:12.5px!important;font-weight:500!important;letter-spacing:.02em;
+}
+html[data-theme] body.mob .m-subchip.on{background:var(--v4-ink)!important;color:var(--v4-bg)!important;font-weight:600!important;}
+
+/* ---- 主区域：透明面板 + 白色卡片 ---- */
+html[data-theme] body.mob main{padding:0 20px 0!important;gap:0!important;}
+html[data-theme] body.mob main > .panel,
+html[data-theme] body.mob main > details.panel{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:22px 0 12px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html[data-theme] body.mob main > .note,
+html[data-theme] body.mob main > .risk-box{
+  background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;border-radius:22px!important;
+  box-shadow:none!important;
+}
+html[data-theme] body.mob #sec-market > .panel-head{display:none!important;}
+html[data-theme] body.mob .panel-head{
+  padding-bottom:14px!important;margin-bottom:16px!important;border-bottom:1px solid var(--v4-line);
+  gap:8px!important;align-items:center;
+}
+html[data-theme] body.mob .panel-head h2{font-size:24px!important;font-weight:700!important;letter-spacing:-.02em!important;line-height:1.25;}
+html[data-theme] body.mob .panel-head .hint{font-size:12px!important;color:var(--v4-muted)!important;line-height:1.6;}
+html[data-theme] body.mob .hint{color:var(--v4-muted);font-size:12px;line-height:1.6;}
+html[data-theme] body.mob .grid{gap:12px!important;}
+
+html[data-theme] body.mob .card,
+html[data-theme] body.mob .advice{
+  background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;border-radius:22px!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.03)!important;padding:16px!important;color:var(--v4-ink);
+}
+html[data-theme="dark"] body.mob .card,
+html[data-theme="dark"] body.mob .advice{box-shadow:none!important;}
+html[data-theme] body.mob .card:hover{transform:none!important;border-color:var(--v4-line)!important;}
+html[data-theme] body.mob .card-title{font-size:13.5px!important;font-weight:600!important;letter-spacing:.01em;}
+html[data-theme] body.mob .card-sub{font-size:11.5px!important;color:var(--v4-muted)!important;}
+html[data-theme] body.mob .card.clickable .card-title::after{content:none!important;}
+html[data-theme] body.mob .price{font-size:26px!important;font-weight:700!important;letter-spacing:-.02em!important;line-height:1.15;}
+html[data-theme] body.mob .chg{font-size:12px!important;font-weight:600!important;}
+html[data-theme] body.mob .kv{font-size:11.5px!important;color:var(--v4-muted)!important;}
+
+/* ---- 横向数据卡片（指数） ---- */
+html[data-theme] body.mob #indexCards{
+  display:flex!important;grid-template-columns:none!important;gap:12px!important;
+  overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  scroll-padding-left:20px;scroll-padding-right:20px;
+  margin:4px -20px 18px!important;padding:4px 20px 8px!important;
+}
+html[data-theme] body.mob #indexCards::-webkit-scrollbar{display:none;}
+html[data-theme] body.mob #indexCards .idx-card{
+  flex:0 0 156px;min-width:156px;scroll-snap-align:start;border-radius:24px!important;padding:15px 15px 14px!important;
+}
+html[data-theme] body.mob #indexCards .idx-card.on{border-color:var(--v4-ink)!important;box-shadow:inset 0 0 0 1px var(--v4-ink)!important;}
+html[data-theme] body.mob #indexCards .idx-card.on .card-title{color:var(--v4-ink)!important;}
+html[data-theme] body.mob #indexCards .quote-row{flex-wrap:wrap;gap:2px 8px;}
+
+/* ---- 页面大标题 + 功能入口网格 ---- */
+.v4-hero{display:none;}
+body.mob .v4-hero{display:block;padding:8px 0 10px;}
+body.mob .v4-hero-eyebrow{margin:0 0 10px;font-size:10.5px;font-weight:600;letter-spacing:.18em;color:var(--v4-muted);}
+body.mob .v4-hero-title{margin:0;font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.03em;color:var(--v4-ink);}
+body.mob .v4-hero-sub{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--v4-muted);max-width:36ch;}
+body.mob .v4-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px;margin:26px 0 4px;}
+body.mob .v4-quick{
+  display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:transparent;
+  color:var(--v4-ink2);font:inherit;font-size:12px;font-weight:500;letter-spacing:.02em;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+body.mob .v4-quick i{
+  width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:17px;
+  background:var(--v4-soft);color:var(--v4-ink);
+  transition:transform .22s cubic-bezier(.2,.8,.3,1),background .22s ease;
+}
+body.mob .v4-quick svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+body.mob .v4-quick:active i{transform:scale(.9);background:var(--v4-line);}
+
+/* ---- 控件：胶囊按钮 / 标签 / 表格 / 输入 ---- */
+html[data-theme] body.mob .btn{
+  background:var(--v4-soft)!important;border:1px solid var(--v4-line)!important;color:var(--v4-ink)!important;
+  border-radius:999px!important;box-shadow:none!important;font-weight:500;letter-spacing:.01em;
+}
+html[data-theme] body.mob .btn.primary{background:var(--v4-ink)!important;color:var(--v4-bg)!important;border-color:transparent!important;}
+html[data-theme] body.mob .tag{
+  background:transparent!important;border:1px solid var(--v4-line)!important;color:var(--v4-muted)!important;
+  font-weight:500!important;border-radius:999px!important;
+}
+html[data-theme] body.mob .input,
+html[data-theme] body.mob select.input{
+  background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;color:var(--v4-ink)!important;border-radius:12px!important;
+}
+html[data-theme] body.mob .tbl-wrap{
+  background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;border-radius:22px!important;box-shadow:none!important;
+}
+html[data-theme] body.mob table.tbl th{
+  color:var(--v4-muted)!important;font-weight:500!important;font-size:11px!important;letter-spacing:.03em;
+  border-bottom:1px solid var(--v4-line)!important;background:transparent!important;
+}
+html[data-theme] body.mob table.tbl td{border-bottom:1px solid var(--v4-line)!important;font-size:12.5px!important;padding:10px 8px!important;}
+html[data-theme] body.mob table.tbl tbody tr:last-child td{border-bottom:0!important;}
+html[data-theme] body.mob table.tbl tbody tr.on{background:var(--v4-soft)!important;}
+html[data-theme] body.mob .chip,
+html[data-theme] body.mob .seg-btn{background:var(--v4-soft)!important;border-color:transparent!important;color:var(--v4-ink2)!important;border-radius:999px!important;}
+html[data-theme] body.mob .seg-btn.on,
+html[data-theme] body.mob .chip.on{background:var(--v4-ink)!important;color:var(--v4-bg)!important;}
+html[data-theme] body.mob .review-step,
+html[data-theme] body.mob .analysis-block{
+  background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;border-radius:22px!important;box-shadow:none!important;
+}
+html[data-theme] body.mob .cal-row{border-bottom-color:var(--v4-line)!important;}
+html[data-theme] body.mob .hr-dash{border-top-color:var(--v4-line)!important;}
+html[data-theme] body.mob .settings-sheet{background:var(--v4-card)!important;}
+html[data-theme] body.mob .settings-card{border:1px solid var(--v4-line)!important;border-radius:20px!important;background:transparent!important;}
+
+/* ---- 底部导航：极简黑白，取消玻璃拟态 ---- */
+html[data-theme] body.mob .m-tabbar{
+  bottom:max(8px,calc(env(safe-area-inset-bottom) + 2px))!important;
+  width:min(calc(100vw - 32px),420px)!important;height:62px!important;border-radius:31px!important;
+}
+html[data-theme] body.mob .m-dock-base{
+  background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;border-radius:31px!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 28px rgba(0,0,0,.07)!important;
+}
+html[data-theme="dark"] body.mob .m-dock-base{box-shadow:0 10px 28px rgba(0,0,0,.5)!important;}
+html[data-theme] body.mob .m-lens{top:4px!important;bottom:4px!important;border-radius:27px!important;}
+html[data-theme] body.mob .m-lens-refract{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+  background:var(--v4-ink);border-radius:inherit;
+}
+html[data-theme] body.mob .m-lens-sheen{display:none!important;}
+html[data-theme] body.mob .m-tab{color:var(--v4-muted)!important;font-size:10.5px!important;font-weight:600!important;letter-spacing:.03em;}
+html[data-theme] body.mob .m-tab.on,
+html[data-theme] body.mob .m-tab.cover{color:var(--v4-bg)!important;}
+html[data-theme] body.mob .m-tab svg{width:21px;height:21px;stroke-width:1.5!important;filter:none!important;}
+html[data-theme] body.mob .m-tab.on svg,
+html[data-theme] body.mob .m-tab.cover svg{stroke-width:1.7!important;transform:scale(1.05)!important;filter:none!important;}
+html[data-theme] body.mob #toTop{bottom:calc(84px + env(safe-area-inset-bottom))!important;}
+
+/* ---- 节奏动效：缓慢进入 / 卡片依次上浮 ---- */
+@keyframes v4Rise{0%{opacity:0;transform:translate3d(0,16px,0);}100%{opacity:1;transform:none;}}
+@keyframes v4PageIn{0%{opacity:0;transform:translate3d(0,10px,0);}100%{opacity:1;transform:none;}}
+html:not(.reduce-motion) body.mob .panel.page-on{animation:v4PageIn .5s cubic-bezier(.22,1,.36,1) both!important;}
+html:not(.reduce-motion) body.mob .panel.page-on .v4-hero > *{animation:v4Rise .7s cubic-bezier(.22,1,.36,1) both;}
+html:not(.reduce-motion) body.mob .panel.page-on .v4-hero > *:nth-child(2){animation-delay:.07s;}
+html:not(.reduce-motion) body.mob .panel.page-on .v4-hero > *:nth-child(3){animation-delay:.14s;}
+html:not(.reduce-motion) body.mob .panel.page-on .v4-hero > *:nth-child(4){animation-delay:.21s;}
+html:not(.reduce-motion) body.mob .v4-quick{animation:v4Rise .6s cubic-bezier(.22,1,.36,1) both;}
+html:not(.reduce-motion) body.mob .v4-quick:nth-child(2){animation-delay:.04s;}
+html:not(.reduce-motion) body.mob .v4-quick:nth-child(3){animation-delay:.08s;}
+html:not(.reduce-motion) body.mob .v4-quick:nth-child(4){animation-delay:.12s;}
+html:not(.reduce-motion) body.mob .v4-quick:nth-child(5){animation-delay:.16s;}
+html:not(.reduce-motion) body.mob .v4-quick:nth-child(6){animation-delay:.20s;}
+html:not(.reduce-motion) body.mob .v4-quick:nth-child(7){animation-delay:.24s;}
+html:not(.reduce-motion) body.mob .v4-quick:nth-child(8){animation-delay:.28s;}
+html:not(.reduce-motion) body.mob .panel.page-on > .card,
+html:not(.reduce-motion) body.mob .panel.page-on > .grid:not(#indexCards) > *{animation:v4Rise .6s cubic-bezier(.22,1,.36,1) both;}
+html:not(.reduce-motion) body.mob .panel.page-on > .card:nth-child(1),
+html:not(.reduce-motion) body.mob .panel.page-on > .grid:not(#indexCards) > :nth-child(1){animation-delay:.04s;}
+html:not(.reduce-motion) body.mob .panel.page-on > .card:nth-child(2),
+html:not(.reduce-motion) body.mob .panel.page-on > .grid:not(#indexCards) > :nth-child(2){animation-delay:.10s;}
+html:not(.reduce-motion) body.mob .panel.page-on > .card:nth-child(3),
+html:not(.reduce-motion) body.mob .panel.page-on > .grid:not(#indexCards) > :nth-child(3){animation-delay:.16s;}
+html:not(.reduce-motion) body.mob .panel.page-on > .card:nth-child(4),
+html:not(.reduce-motion) body.mob .panel.page-on > .grid:not(#indexCards) > :nth-child(4){animation-delay:.22s;}
+html[data-theme] body.mob .panel.page-on #indexCards .card{animation:none!important;}
+html.reduce-motion body.mob .v4-hero > *,
+html.reduce-motion body.mob .v4-quick,
+html.reduce-motion body.mob .panel.page-on > .card,
+html.reduce-motion body.mob .panel.page-on > .grid > *{animation:none!important;}
 </style>
 </head>
 
@@ -3079,6 +3311,21 @@ html.reduce-motion .card.clickable { animation: none !important; transition: non
       <span class="hint" id="marketHint">全市场数据加载中…</span>
     </div>
 
+    <div class="v4-hero" id="v4Hero" aria-label="今日市场概览">
+      <p class="v4-hero-eyebrow">MARKET BRIEF</p>
+      <h1 class="v4-hero-title">今日行情</h1>
+      <p class="v4-hero-sub" id="v4HeroSub">A 股指数快照 · 正在连接数据…</p>
+      <div class="v4-quick-grid" role="navigation" aria-label="功能入口">
+        <button type="button" class="v4-quick" data-v4-go="sec-watch"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-watch"/></svg></i><span>自选</span></button>
+        <button type="button" class="v4-quick" data-v4-go="sec-pick"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-pick"/></svg></i><span>选股</span></button>
+        <button type="button" class="v4-quick" data-v4-go="sec-review"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-review"/></svg></i><span>复盘</span></button>
+        <button type="button" class="v4-quick" data-v4-go="sec-calendar"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-calendar"/></svg></i><span>日历</span></button>
+        <button type="button" class="v4-quick" data-v4-go="sec-dragon"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-hot"/></svg></i><span>热点</span></button>
+        <button type="button" class="v4-quick" data-v4-go="sec-zt"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-ladder"/></svg></i><span>连板</span></button>
+        <button type="button" class="v4-quick" data-v4-go="sec-flow"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-flow"/></svg></i><span>资金</span></button>
+        <button type="button" class="v4-quick" data-v4-go="sec-rank"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-rank"/></svg></i><span>排行</span></button>
+      </div>
+    </div>
     <div class="grid g4" id="indexCards" style="margin-bottom:14px;"></div>
 
     <div class="card" style="margin-bottom:14px;">
@@ -13593,10 +13840,14 @@ else if (id === 'sec-calendar') { renderCalendar(); }
 function syncMobMode() {
   if (isMobile()) {
     document.body.classList.add('mob');
+    if (typeof window.v4MonochromeCLR === 'function') window.v4MonochromeCLR(document.documentElement.dataset.theme);
     if (MOB_DOCK.el) { mobDockMeasure(); mobDockPlace(MOB_DOCK.active); }
     if (!document.querySelector('main > .page-on')) activateSection(ACTIVE_SECTION, true);
   } else {
     document.body.classList.remove('mob');
+    if (typeof CLR !== 'undefined' && CLR && typeof chartPalettes !== 'undefined' && chartPalettes[document.documentElement.dataset.theme]) {
+      Object.assign(CLR, chartPalettes[document.documentElement.dataset.theme]);
+    }
   }
 }
 
@@ -18629,9 +18880,10 @@ if (document.readyState === 'loading') {
     const next = resolveTheme(mode);
     root.dataset.theme = next;
     root.style.colorScheme = next;
-    if (typeof CLR !== 'undefined' && CLR) Object.assign(CLR, chartPalettes[next]);
+  if (typeof CLR !== 'undefined' && CLR) Object.assign(CLR, chartPalettes[next]);
+  if (typeof window.v4MonochromeCLR === 'function') window.v4MonochromeCLR(next);
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#070808' : '#f4f4f1');
+  if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#080808' : '#ffffff');
     const appleStatusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (appleStatusMeta) appleStatusMeta.setAttribute('content', next === 'dark' ? 'black-translucent' : 'default');
     if (themeToggle) {
@@ -18924,6 +19176,54 @@ if (document.readyState === 'loading') {
   });
 
   syncSettingsUI();
+})();
+</script>
+<script>
+/* ============ 2026-12-27 ui-v4 · 极简黑白移动端交互 ============ */
+(function(){
+  function isMobBody(){ return !!(document.body && document.body.classList.contains('mob')); }
+
+  function monochromeCLR(theme){
+    if (!isMobBody() || typeof CLR === 'undefined' || !CLR) return;
+    var dark = theme === 'dark';
+    var palette = dark ? {
+      grid: 'rgba(255,255,255,.08)', axis: '#6e6e6e', text: '#8a8a8a',
+      red: '#f5f5f5', green: '#8f8f8f', gold: '#cfcfcf', blue: '#a8a8a8', purple: '#7c7c7c',
+      white: '#f5f5f5', cross: 'rgba(255,255,255,.32)',
+      labelBg: 'rgba(19,19,19,.95)', labelText: '#f5f5f5'
+    } : {
+      grid: 'rgba(0,0,0,.07)', axis: '#b0b0b0', text: '#8a8a8a',
+      red: '#111111', green: '#8f8f8f', gold: '#5f5f5f', blue: '#707070', purple: '#9a9a9a',
+      white: '#111111', cross: 'rgba(0,0,0,.3)',
+      labelBg: 'rgba(255,255,255,.96)', labelText: '#0e0e0e'
+    };
+    try { Object.assign(CLR, palette); } catch (e) { /* ignore */ }
+  }
+  window.v4MonochromeCLR = monochromeCLR;
+
+  var hero = document.getElementById('v4Hero');
+  if (hero) {
+    hero.addEventListener('click', function (ev) {
+      var target = ev.target;
+      var btn = target && target.closest ? target.closest('[data-v4-go]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-v4-go');
+      if (id && typeof activateSection === 'function') activateSection(id);
+    });
+  }
+
+  var sub = document.getElementById('v4HeroSub');
+  var hint = document.getElementById('marketHint');
+  function syncHeroSub(){
+    if (!sub || !hint) return;
+    var t = (hint.textContent || '').trim();
+    if (t && t !== sub.textContent) sub.textContent = t;
+  }
+  if (hint && sub) {
+    try { new MutationObserver(syncHeroSub).observe(hint, { childList: true, characterData: true, subtree: true }); } catch (e) { /* ignore */ }
+  }
+  syncHeroSub();
+  monochromeCLR(document.documentElement.dataset.theme);
 })();
 </script>
 <script>
