@@ -6,19 +6,19 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-ui-v5" />
+<meta name="apanel-build" content="2026-12-27-ui-v6" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="A股智研" />
+<meta name="apple-mobile-web-app-title" content="云图策略" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-ui-v5" />
+<meta name="app-version" content="20261227-ui-v6" />
 <meta name="theme-color" content="#f2f2f7" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="icon" href="favicon-64.png" />
 <link rel="manifest" href="manifest.json" />
-<title>A股策略终端 · 研究工作台</title>
+<title>云图策略 · A股早盘竞价终端</title>
 <script>
 (function(){
   try{
@@ -3393,6 +3393,13 @@ html[data-theme] body.mob #indexCards .idx-card.on .card-title{color:var(--v4-in
 /* ---- 网格子项允许收缩，表格在卡片内横向滚动，避免窄屏撑破 ---- */
 html[data-theme] body.mob .grid > *{min-width:0!important;min-height:0;}
 html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+
+/* v6：早盘竞价 1进2 —— 优选结果置顶强调 */
+body.mob #sec-auction .auction-recommend-top{position:relative;margin:0 0 12px;border:1px solid rgba(0,122,255,.28);background:linear-gradient(180deg,rgba(0,122,255,.06) 0%,var(--v5-card) 70%);/* 置顶卡 */box-shadow:0 14px 34px -24px rgba(0,122,255,.55),inset 0 1px 0 rgba(255,255,255,.7);}
+body.mob #sec-auction .auction-recommend-top .card-title{font-size:17px;}
+body.mob #sec-auction .auction-recommend-top .card-sub{max-width:22em;}
+body.mob #sec-auction .auction-recommend-top .auction-pick{padding:12px 14px;}
+html[data-theme=dark] body.mob #sec-auction .auction-recommend-top{border-color:rgba(10,132,255,.42);background:linear-gradient(180deg,rgba(10,132,255,.1) 0%,var(--v5-card) 70%);box-shadow:0 14px 34px -22px rgba(10,132,255,.5),inset 0 1px 0 rgba(255,255,255,.06);}
 </style>
 </head>
 
@@ -3405,8 +3412,8 @@ html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overf
         <svg viewBox="0 0 24 24"><path d="M4 18V9m5 9V5m5 13v-7m5 7V3"/><path d="M3 20h18"/></svg>
       </div>
       <div class="side-brand-copy">
-        <h1>A股策略终端</h1>
-        <p>MARKET INTELLIGENCE</p>
+        <h1>云图策略</h1>
+        <p>YUNTU STRATEGY</p>
       </div>
     </div>
     <button class="side-collapse" id="navCollapse" type="button" aria-label="收起侧边栏" title="收起侧边栏">
@@ -3437,7 +3444,7 @@ html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overf
   <nav class="navbar" id="mainNav">
     <a href="#sec-market"><svg class="nav-ico" aria-hidden="true"><use href="#ni-market"></use></svg><span>① A股大盘</span></a>
     <a href="#sec-global"><svg class="nav-ico" aria-hidden="true"><use href="#ni-global"></use></svg><span>② 全球市场</span></a>
-    <a href="#sec-auction"><svg class="nav-ico" aria-hidden="true"><use href="#ni-auction"></use></svg><span>③ 早盘竞价选股</span></a>
+    <a href="#sec-auction"><svg class="nav-ico" aria-hidden="true"><use href="#ni-auction"></use></svg><span>③ 早盘竞价 · 一进二</span></a>
     <a href="#sec-zt"><svg class="nav-ico" aria-hidden="true"><use href="#ni-ladder"></use></svg><span>④ 连板股</span></a>
     <a href="#sec-watch"><svg class="nav-ico" aria-hidden="true"><use href="#ni-watch"></use></svg><span>⑤ 自选股</span></a>
     <a href="#sec-kline"><svg class="nav-ico" aria-hidden="true"><use href="#ni-kline"></use></svg><span>⑥ K线 · 买卖分析</span></a>
@@ -3511,7 +3518,7 @@ html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overf
 <div class="li"><span class="dot blue"></span><span><b>最近搜索</b>：⑥ 搜索框下方保留最近 10 个标的；点标签重新载入，点 × 删除单个，右侧「清空」全部清除。历史保存在本机浏览器。</span></div>
 <div class="li"><span class="dot blue"></span><span><b>点表格行＝载入</b>：⑩排行榜、⑧热点龙虎榜、④连板梯队、⑫ETF 榜、⑤自选股，点任意一行都会把它载入⑥，K线与买卖分析会在同一页同步生成。</span></div>
 <div class="li"><span class="dot gold"></span><span><b>①指数分时随点随换</b>：①A股大盘 的 8 张指数卡片，点任意一张就把下面那张分时图切成它；右上角「<b>载入 K 线图分析</b>」会把当前这个指数送进 ⑥ 做日线技术分析。</span></div>
-<div class="li"><span class="dot gold"></span><span><b>早盘竞价选股（③）</b>：每个交易日 09:25 生成一份固定定稿榜，手机和电脑读取同一份排名与分数。表格中的股票可直接载入⑥看K线与买卖结论。</span></div>
+<div class="li"><span class="dot gold"></span><span><b>早盘竞价 · 一进二（③）</b>：主打昨日首板、10:00 前封板、板块联动的 1进2；每个交易日 09:25 生成一份固定定稿榜，优选结果置顶显示，手机和电脑读取同一份排名与分数。表格中的股票可直接载入⑥看K线与买卖结论。</span></div>
 <div class="li"><span class="dot blue"></span><span><b>未来30天财经日历（⑭）</b>：按日期、星期列出国内外重要事件，标注确认/预计/待官宣、催化板块和个股观察；点个股标签可直接载入⑥的日线K线。</span></div>
 <div class="li"><span class="dot gold"></span><span><b>自选持有条件（⑤）</b>：自选搜索支持代码、中文名和拼音首字母；每只自选会结合当日分时与近期趋势显示“若已持有”的动作，并把次日高开、平开、低开时的处理条件放在同一页。</span></div>
             <div class="li"><span class="dot orange"></span><span><b>看图</b>：在 ⑥ K 线主图上移动鼠标（手机按住拖动）会出现十字光标与浮层：日期、开高低收、涨跌幅、量额、MA5/10/20/60、BOLL 上中下轨、MACD、KDJ、RSI、量比与当日综合评分。</span></div>
@@ -3662,12 +3669,20 @@ html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overf
 <!-- ===================== ③ 早盘竞价选股分析 ===================== -->
 <section class="panel" id="sec-auction">
   <div class="panel-head">
-    <h2><span class="num">③</span>早盘竞价选股分析</h2>
-    <span class="tag gold">09:25:02 后自动定稿 · 不清屏等待点击</span>
+    <h2><span class="num">③</span>早盘竞价 · 一进二专版</h2>
+    <span class="tag gold">主打 1进2 · 09:25:02 后自动定稿</span>
         <span class="tag blue" id="auctionPhase">等待定稿</span>
     <div class="spacer"></div>
-      <span class="hint" id="auctionStatus">09:25后自动生成并锁定；创/科板入选则降级，由后续主板按分数递补</span>
+      <span class="hint" id="auctionStatus">主打 1进2：昨日首板 + 早盘封板 + 板块联动；09:25 后自动生成并锁定，创/科板入选则降级，由后续主板按分数递补</span>
     <button class="btn primary" id="btnAuctionScan">一键选股</button>
+  </div>
+
+  <div class="card auction-recommend-card auction-recommend-top">
+    <div class="card-head">
+      <div class="card-title"><span id="auctionPlanTitle">今日 1进2 优选</span> <span class="auction-date-stamp" id="auctionDateLabel">--</span></div>
+      <div class="card-sub">每天 09:25 后固定保存；两端只共享选股结果，不共享自选股和持仓</div>
+    </div>
+    <div class="list" id="auctionPlans"></div>
   </div>
 
   <div class="hint" id="auctionActionability" style="margin:-4px 0 12px;"></div>
@@ -3681,7 +3696,7 @@ html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overf
     <div class="auction-verdict-row">
       <div>
         <div class="big" id="auctionVerdict">尚未分析竞价</div>
-        <div class="muted" id="auctionVerdictSub" style="margin-top:4px;">09:25:02后后台自动定稿；创/科板进入前排时降级，主板候选按分数递补。</div>
+        <div class="muted" id="auctionVerdictSub" style="margin-top:4px;">09:25:02 后后台自动定稿；主打 1进2：只保留昨日首板、早盘封板、板块联动的候选。</div>
       </div>
       <div class="auction-score" id="auctionScore">--</div>
     </div>
@@ -3690,27 +3705,18 @@ html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overf
 
   <div class="grid g4 auction-metrics" id="auctionMetrics" style="margin-bottom:12px;">
     <div class="card"><div class="card-title muted">最高标竞价</div><div class="price">--</div><div class="card-sub">昨日最高标代表</div></div>
-    <div class="card"><div class="card-title muted">动态阈值</div><div class="price">--</div><div class="card-sub">默认 58 分</div></div>
+    <div class="card"><div class="card-title muted">动态阈值</div><div class="price">--</div><div class="card-sub">默认 76 分</div></div>
     <div class="card"><div class="card-title muted">全局乘数</div><div class="price">--</div><div class="card-sub">最高标环境 G</div></div>
     <div class="card"><div class="card-title muted">锁定时间</div><div class="price">--</div><div class="card-sub">竞价定稿后不回写</div></div>
   </div>
   <div class="hint" id="auctionEnvironment" style="margin:-4px 0 12px;">市场环境等待竞价快照。</div>
 
-  <div class="grid g2 auction-top" style="margin-bottom:12px;">
-    <div class="card auction-recommend-card">
-      <div class="card-head">
-        <div class="card-title"><span id="auctionPlanTitle">今日竞价优选</span> <span class="auction-date-stamp" id="auctionDateLabel">--</span></div>
-        <div class="card-sub">每天 09:25 后固定保存；两端只共享选股结果，不共享自选股和持仓</div>
-      </div>
-      <div class="list" id="auctionPlans"></div>
+  <div class="card" id="auctionTrackingCard" style="margin-bottom:12px;">
+    <div class="card-head">
+      <div class="card-title">上一交易日优选 <span class="auction-date-stamp" id="auctionTrackDateLabel">--</span></div>
+      <div class="card-sub" id="auctionTrackSub">下一交易日 09:25 验证；手机和电脑使用同一份定稿</div>
     </div>
-    <div class="card" id="auctionTrackingCard">
-      <div class="card-head">
-        <div class="card-title">上一交易日优选 <span class="auction-date-stamp" id="auctionTrackDateLabel">--</span></div>
-        <div class="card-sub" id="auctionTrackSub">下一交易日 09:25 验证；手机和电脑使用同一份定稿</div>
-      </div>
-      <div class="list" id="auctionTracking"></div>
-    </div>
+    <div class="list" id="auctionTracking"></div>
   </div>
 
   <div class="grid g2" style="margin-bottom:12px;">
@@ -3738,7 +3744,7 @@ html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overf
   <div class="card" style="margin-bottom:12px;">
     <div class="card-head">
       <div class="card-title">竞价候选 · A–F 分项与最终排名</div>
-      <div class="card-sub" id="auctionCandSub">最终分 =（48 + A+B+C+D+E+F）× G；锁定后不因盘中行情改分改榜</div>
+      <div class="card-sub" id="auctionCandSub">最终分 =（48 + A+B+C+D+E+F）× G · A竞价涨幅 B竞价量能 C首板封板时间 D开板次数 E板块联动 F板块身位</div>
       <div class="spacer"></div>
       <span class="tag gray">最多展示 12 只</span>
     </div>
@@ -3757,7 +3763,7 @@ html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overf
       <table class="tbl">
         <thead><tr><th>阶段</th><th>定位</th><th>操作要点</th><th>仓位上限</th></tr></thead>
         <tbody>
-          <tr><td class="up">1进2</td><td>胜率最低、淘汰率最高</td><td>只做主线内早盘强势板，极小仓试错，不铺量。</td><td class="mono">≤1成</td></tr>
+          <tr><td class="up">1进2（主打）</td><td>今日优选的唯一阶段</td><td>只做主线内早盘强势首板：竞价温和高开、量能确认、板块联动，分两笔小仓试错。</td><td class="mono">≤1成</td></tr>
           <tr><td class="gold">2进3</td><td>主线真伪分水岭</td><td>重点观察，看同板块助攻与弱转强，不盲目主做。</td><td class="mono">确认后小仓</td></tr>
           <tr><td class="red">3进4</td><td>相对更优的核心观察节点</td><td>要求高辨识度、主线支撑、弱转强或分歧回封。</td><td class="mono">单票2–3成</td></tr>
           <tr><td class="orange">4进5以上</td><td>高位情绪博弈</td><td>只做情绪加速段，轻仓快进快出，不接一致高潮。</td><td class="mono">≤1成或不参与</td></tr>
@@ -3785,7 +3791,7 @@ html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overf
       </div>
     </div>
     <div class="advice risk" style="margin-top:10px;padding:9px 11px;">
-      <b>一句话纪律：</b>退潮空仓，冰点试错；主线为首，3进4为主；1进2小仓，4进5以上轻仓；炸板转弱即走，不补不扛。
+      <b>一句话纪律：</b>主打一进二，早盘强势、板块联动为先；退潮空仓，冰点试错；炸板转弱即走，不补不扛。
     </div>
   </div>
 
@@ -15490,7 +15496,7 @@ const REVIEW = { ztAt: 0, flowAt: 0, boardAt: 0, loading: false };
 const AUCTION = { at: 0, data: null, loading: false, nextAutoAt: 0, fromArchive: false, fromSnapshot: false, armed: false, activeDay: '' };
 const AUCTION_PICK_KEY = 'apanel_auction_picks_v1';
 const AUCTION_LOCK_KEY = 'apanel_auction_lock_v1';
-const AUCTION_SCORING_VERSION = 'auction-v10-20261105-volume-fallback';
+const AUCTION_SCORING_VERSION = 'auction-v12-20261227-1to2-main';
 const AUCTION_SNAPSHOT_VERSION = 'auction-snapshot-v1';
 const AUCTION_BASELINE_URL = 'https://push2his.eastmoney.com/api/qt/stock/trends2/get';
 const AUCTION_ARCHIVE_URL = location.protocol === 'file:'
@@ -16310,15 +16316,16 @@ function auctionInterp(x, x1, y1, x2, y2) {
   return y1 + (y2 - y1) * t;
 }
 
-/** A：竞价高开钟形分段，2%–3% 峰值区。 */
+/** A：竞价高开钟形分段（1进2 专属，2%–3.5% 峰值区，过高/过低都衰减）。 */
 function auctionScoreA(gap) {
   if (!Number.isFinite(gap) || gap < -2.5 || gap > 6.5) return 0;
-  if (gap < 0) return auctionInterp(gap, -2.5, 0, 0, 4);
-  if (gap < 2) return auctionInterp(gap, 0, 4, 2, 10);
+  if (gap < 0) return auctionInterp(gap, -2.5, 2, 0, 10);
+  if (gap < 2) return auctionInterp(gap, 0, 10, 2, 14);
   if (gap < 3) return auctionInterp(gap, 2, 14, 3, 16);
-  if (gap < 4) return auctionInterp(gap, 3, 16, 4, 12);
-  if (gap < 5) return auctionInterp(gap, 4, 12, 5, 8);
-  return auctionInterp(gap, 5, 8, 6.5, 4);
+  if (gap < 3.5) return 16;
+  if (gap < 4.5) return auctionInterp(gap, 3.5, 16, 4.5, 11);
+  if (gap < 5.5) return auctionInterp(gap, 4.5, 11, 5.5, 7);
+  return auctionInterp(gap, 5.5, 7, 6.5, 3);
 }
 
 /** B：竞价量比 + 竞价额占昨日全天成交额比例。 */
@@ -16330,48 +16337,42 @@ function auctionScoreB(volumeRatio, amountRatio) {
   return clamp(ratioScore + amountScore, 0, 14);
 }
 
-/** C：连板高度受全市场高度生态调节。 */
-function auctionScoreC(height, marketHeight) {
-  const h = Math.max(1, Number(height) || 1);
-  let score = h === 1 ? 4 : h === 2 ? 10 : h === 3 ? 8 : h === 4 ? 6 : 2;
-  if (marketHeight <= 4) score *= 0.6;
-  else if (marketHeight >= 6) score *= h <= 2 ? 1.2 : 0.9;
-  return clamp(score, 0, 12);
-}
-
-/** D：昨日封板时间。 */
-function auctionScoreD(firstTime) {
+/** C：首板强度 = 昨日首次封板时间（1进2 只看早盘强势首板）。 */
+function auctionScoreC(firstTime) {
   const t = Number(firstTime);
   if (!Number.isFinite(t) || t <= 0 || t > 143000) return 0;
-  if (t <= 100000) return 6;
-  if (t <= 130000) return 3;
-  return 1;
+  if (t <= 93000) return 6;
+  if (t <= 94500) return 5;
+  if (t <= 100000) return 4;
+  if (t <= 130000) return 1;
+  return 0;
 }
 
-/** E：昨日开板次数。 */
-function auctionScoreE(breaks) {
+/** D：封板质量 = 昨日开板次数。 */
+function auctionScoreD(breaks) {
   const b = Math.max(0, Number(breaks) || 0);
   return b === 0 ? 4 : b === 1 ? 2 : b === 2 ? 0 : -5;
 }
 
-/** F：板块联动 + 同板块高标卡位。 */
+/** E：板块梯队联动（昨日涨停池内同板块候选数量）。 */
+function auctionScoreE(sectorCount) {
+  const n = Math.max(0, Number(sectorCount) || 0);
+  return n >= 4 ? 6 : n === 3 ? 5 : n === 2 ? 3 : 0;
+}
+
+/** F：1进2 板块内身位：板块龙一优先，龙二次之。 */
 function auctionScoreF(candidate) {
-  const count = Math.max(0, Number(candidate.sectorCount) || 0);
-  const link = count >= 3 ? 6 : count === 2 ? 4 : 0;
-  let position = 0;
-  if (candidate.sectorHigher && Number.isFinite(candidate.sectorLeaderGap) && Number.isFinite(candidate.gap)) {
-    if (candidate.sectorLeaderGap > candidate.gap + 2) position = -6;
-    else if (candidate.sectorLeaderGap < candidate.gap - 1) position = 2;
-  }
-  return clamp(link + position, -8, 6);
+  const rank = Number(candidate && candidate.sectorRank) || 0;
+  return rank === 1 ? 4 : rank === 2 ? 2 : 0;
 }
 
 function auctionScoreCandidate(candidate, env) {
   const a = auctionScoreA(candidate.gap);
-  const b = auctionScoreB(candidate.volRatio, candidate.auctionAmountRatio);
-  const c = auctionScoreC(candidate.height, env.marketMaxHeight);
-  const d = auctionScoreD(candidate.firstTime);
-  const e = auctionScoreE(candidate.breaks);
+  const realRatio = String(candidate.volumeRatioMode || '').indexOf('5日竞价量比') === 0;
+  const b = auctionScoreB(realRatio ? candidate.volRatio : NaN, candidate.auctionAmountRatio);
+  const c = auctionScoreC(candidate.firstTime);
+  const d = auctionScoreD(candidate.breaks);
+  const e = auctionScoreE(candidate.sectorCount);
   const f = auctionScoreF(candidate);
   const raw = 48 + a + b + c + d + e + f;
   return {
@@ -16381,16 +16382,18 @@ function auctionScoreCandidate(candidate, env) {
 }
 
 function auctionEnvironment(topGap) {
-  if (!Number.isFinite(topGap)) return { multiplier: 1, threshold: 58, maxPicks: 2, level: '数据缺失', tone: 'neutral' };
-  if (topGap < -3) return { multiplier: 0.85, threshold: 63, maxPicks: 1, level: '高风险降权', tone: 'risk' };
-  if (topGap < -1) return { multiplier: 0.95, threshold: 60, maxPicks: 2, level: '弱化', tone: 'risk' };
-  return { multiplier: 1, threshold: 58, maxPicks: 2, level: '正常', tone: 'opp' };
+  if (!Number.isFinite(topGap)) return { multiplier: 1, threshold: 80, maxPicks: 1, level: '数据缺失', tone: 'neutral' };
+  if (topGap < -3) return { multiplier: 0.85, threshold: 80, maxPicks: 1, level: '高风险降权', tone: 'risk' };
+  if (topGap < -1) return { multiplier: 0.95, threshold: 78, maxPicks: 1, level: '弱化', tone: 'risk' };
+  if (topGap >= 3) return { multiplier: 1, threshold: 80, maxPicks: 2, level: '过热', tone: 'risk' };
+  if (topGap >= 1) return { multiplier: 1, threshold: 78, maxPicks: 2, level: '偏强', tone: 'opp' };
+  return { multiplier: 1, threshold: 76, maxPicks: 2, level: '正常', tone: 'opp' };
 }
 
 /** 连板打板阶段：昨日连板高度对应当天的晋级路径。 */
 function auctionLadderStage(height) {
   const h = Math.max(1, Number(height) || 1);
-  if (h === 1) return { name: '1进2', note: '主线内早盘强势板，极小仓试错' };
+  if (h === 1) return { name: '1进2', note: '本页主打阶段：昨日首板早盘强势 + 板块联动，小仓试错' };
   if (h === 2) return { name: '2进3', note: '主线真伪分水岭，看助攻与弱转强' };
   if (h === 3) return { name: '3进4', note: '核心观察区，要求高辨识度与分歧回封' };
   return { name: '4进5以上', note: '高位情绪博弈，轻仓快进快出' };
@@ -16404,18 +16407,18 @@ function auctionLadderCycle(topGap, marketMaxHeight, highOpenRatio) {
     return { key: 'retreat', label: '退潮期', cls: 'down', note: '空仓或极轻仓；不打高位板，不给弱板找理由。' };
   }
   if (h <= 2) {
-    return { key: 'ice', label: '冰点期', cls: 'blue', note: '只允许主线内 1进2 极小仓试错，不铺量。' };
+    return { key: 'ice', label: '冰点期', cls: 'blue', note: '只允许主线内 1进2 首板极小仓试错，不铺量。' };
   }
   if (h >= 5 && topGap >= 2) {
     return { key: 'climax', label: '高潮期', cls: 'orange', note: '只持筹、少新开；不接一致高潮后的缩量加速板。' };
   }
   if (h >= 4 && topGap >= 0 && open >= .5) {
-    return { key: 'ferment', label: '发酵期', cls: 'up', note: '主线梯队完整时以 3进4 为核心，分批参与。' };
+    return { key: 'ferment', label: '发酵期', cls: 'up', note: '主线梯队完整时，1进2 早盘强势首板优先，分批参与。' };
   }
   if (topGap < 0 || open < .5) {
-    return { key: 'diverge', label: '分歧期', cls: 'gold', note: '只做弱转强或分歧回封，降低频率与仓位。' };
+    return { key: 'diverge', label: '分歧期', cls: 'gold', note: '1进2 只做弱转强或分歧回封，降低频率与仓位。' };
   }
-  return { key: 'launch', label: '启动期', cls: 'gold', note: '主线开始拓展，优先板块前三辨识度。' };
+  return { key: 'launch', label: '启动期', cls: 'gold', note: '主线开始拓展，1进2 优先板块前三辨识度。' };
 }
 
 function auctionLadderPosition(c, cycle) {
@@ -16436,7 +16439,7 @@ function auctionLadderGuide(c, cycle) {
   if (h >= 4) return '只做情绪加速段，禁止追一致高潮与缩量加速；炸板不回封立即放弃。';
   if (h === 3) return '重点看板块助攻、分歧回封与高辨识度；符合主线时作为核心观察。';
   if (h === 2) return '确认同板块 2–3 只联动、弱转强后再考虑小仓，不盲目主做。';
-  return '只在主线内早盘主动上板时极小仓试错，孤立个股不参与。';
+  return '主打 1进2：只在主线内早盘强势首板中选，竞价温和高开 + 量能确认 + 板块联动，分两笔小仓试错。';
 }
 
 /** 5日同一时点 09:25 竞价量能基线；不足 3 日时返回不可用。 */
@@ -16551,7 +16554,7 @@ function auctionRenderMetrics(model) {
   const d = model.decision;
   host.innerHTML = [
     ['最高标竞价', Number.isFinite(d.topGap) ? sign(d.topGap) + '%' : '--', d.topGap >= 0 ? 'up' : 'down', esc(d.topName || '--') + ' · ' + esc(d.topCode || '--')],
-    ['动态阈值', d.threshold + ' 分', d.threshold >= 63 ? 'orange' : 'gold', '最多优选 ' + d.maxPicks + ' 只'],
+    ['动态阈值', d.threshold + ' 分', d.threshold >= 80 ? 'orange' : 'gold', '最多优选 ' + d.maxPicks + ' 只 · 主打 1进2'],
     ['全局乘数', '×' + d.multiplier, d.multiplier < 1 ? 'down' : 'up', d.level + ' · 最高 ' + d.maxHeight + ' 板'],
     ['锁定时间', model.lockedAt || '--', 'blue', '定稿 ' + (model.finalizedAt || '--') + ' · 快照 ' + (model.quoteClock || '--')]
   ].map((r) => '<div class="card"><div class="card-title ' + r[2] + '">' + r[0] + '</div>' +
@@ -16607,7 +16610,7 @@ function renderAuction() {
     : (model.summary || phase.note);
   if (score) score.textContent = Number.isFinite(model.score) ? model.score : '--';
   if (dateLabel) dateLabel.textContent = auctionDateText(d.day);
-  if (planTitle) planTitle.textContent = rebuilt ? '回填重建榜（仅复盘）' : d.day === ymdCompact(0) ? '今日竞价优选' : '最近竞价优选';
+  if (planTitle) planTitle.textContent = rebuilt ? '回填重建榜（仅复盘）' : d.day === ymdCompact(0) ? '今日 1进2 优选' : '最近 1进2 优选';
   if (actionability) {
     actionability.innerHTML = rebuilt
       ? '<span class="orange"><b>仅复盘：</b></span>这份数据是收盘后根据历史竞价数据回算的，不是当天 09:25 已经可执行的推荐，不能据此倒推购买。'
@@ -16646,10 +16649,10 @@ function renderAuction() {
   const cand = $('auctionCandidates');
   const candSub = $('auctionCandSub');
   if (candSub) candSub.textContent = d.selectionSource === 'independent-snapshot'
-    ? '共享原始数据 + 本页独立评分 · 最终分 =（48+A+B+C+D+E+F）× G'
+    ? '共享原始数据 + 本页独立 1进2 评分 · A竞价涨幅 B竞价量能 C首板封板时间 D开板次数 E板块联动 F板块身位'
     : d.archiveSource === 'shared'
-    ? '定稿日 ' + auctionDateText(d.day) + ' · 最终分 =（48+A+B+C+D+E+F）× G'
-    : d.lockedAt ? '09:25 首次完整快照已锁定；创/科板入选降级、主板按分数递补；点击任意一行载入 K 线与买卖分析' : '全榜按最终分排序；创/科板入选降级，主板按分数递补';
+    ? '定稿日 ' + auctionDateText(d.day) + ' · 主打 1进2 · A竞价涨幅 B竞价量能 C首板封板时间 D开板次数 E板块联动 F板块身位'
+    : d.lockedAt ? '09:25 首次完整快照已锁定；主打 1进2（昨日首板 · 早盘封板 · 板块联动）；创/科板入选降级、主板递补；点击任意一行载入 K 线与买卖分析' : '主打 1进2，全榜按最终分排序；创/科板入选降级，主板按分数递补';
   if (cand) {
     const rankedCandidates = d.candidates.filter((c) => !c.filtered && !c.watchOnly && Number.isFinite(c.finalScore))
       .sort((a, b) => b.finalScore - a.finalScore);
@@ -16667,7 +16670,7 @@ function renderAuction() {
         '<td class="mono" title="' + esc(c.volumeRatioMode) + '">' + fmt(c.volRatio, 2) + '<br><span class="code">' + esc(c.volumeRatioMode) + '</span></td>' +
         '<td class="mono ' + (c.finalScore >= 70 ? 'up' : c.finalScore >= d.decision.threshold ? 'gold' : 'muted') + '">' + fmt(c.finalScore, 1) + '</td>' +
         '<td><button class="btn sm" data-act="load" data-code="' + esc(c.code) + '">' + (d.actionable === false ? '查看复盘' : auctionAction(c)) + '</button></td></tr>').join('')
-        : '<tr><td class="muted" colspan="10">没有股票通过硬过滤和动态阈值；空仓也是有效结果。</td></tr>') + '</tbody>';
+        : '<tr><td class="muted" colspan="10">没有 1进2 候选通过硬过滤和动态阈值；空仓也是有效结果。</td></tr>') + '</tbody>';
   }
 
   const plans = $('auctionPlans');
@@ -16686,7 +16689,7 @@ function renderAuction() {
       '<br><b>竞价量能</b> ' + fmt(c.volRatio, 2) + '（' + esc(c.volumeRatioMode) + '） · <b>开板</b> ' + c.breaks + ' 次' +
       ' · <b>首封</b> ' + (Number.isFinite(c.firstTime) ? ztTime(c.firstTime) : '--') +
       tradeMethodHtml('auction', c.price, c.positionPct) + '</div></div>').join('')
-      : '<div class="muted">没有股票通过硬过滤和动态阈值，今天保持空仓，不降低标准补票。</div>';
+      : '<div class="muted">没有 1进2 候选通过硬过滤和动态阈值，今天保持空仓，不降低标准补票。</div>';
   }
   const watchHost = $('auctionWatchPool');
   const watchCount = $('auctionWatchCount');
@@ -16716,17 +16719,18 @@ function renderAuction() {
   const risks = $('auctionRisks');
   if (risks) {
     const items = (model.risks || []).concat([
+      '主打 1进2：只保留昨日首板（连板高度 = 1）；2 板及以上不参与优选，只出现在候选明细里作参考。',
+      '首板封板时间晚于 10:00 直接过滤；竞价涨幅低于 -2.5% 或高开超过 6.5%：直接剔除。',
       '创业板 300/301 与科创板 688/689 正常参与评分；若进入优选前排则标记“降级”，由下一名主板股票按分数递补。',
-      '竞价涨幅低于 -2.5% 或高开超过 6.5%：直接剔除。',
-      '昨日最高标代表竞价低于 -3%：该标的自过滤，同时全局乘数降至 0.85、阈值升至 63 分，最多只取 1 只。',
+      '昨日最高标代表竞价低于 -3%：该标的自过滤，同时全局乘数降至 0.85、阈值升至 80 分，最多只取 1 只。',
       '昨日开板 3 次及以上默认过滤；只有真实 5 日竞价量比 ≥8 且竞价额占昨日全天成交额 ≥10% 才进入观察池，不参与排名。',
-      '昨日 14:30 后封板直接过滤；13:30 后封板且竞价低于 -1% 同样过滤。',
-      '最终分低于动态阈值不入选；没有合格股票时保持空仓，不用残缺数据或旧日期补榜。'
+      '量能数据缺失或只有“成交额占昨额代理”时，B 项按 0 分保守处理，不伪造量比。',
+      '最终分低于动态阈值（76/78/80，退潮 82）不入选；没有合格股票时保持空仓，不用残缺数据或旧日期补榜。'
     ]);
     risks.innerHTML = items.map((x) => '<div class="li"><span class="dot red"></span><span>' + x + '</span></div>').join('');
   }
   const source = $('auctionSourceNote');
-  if (source) source.innerHTML = '“定稿”是每天09:25后第一次字段完整竞价结果锁定的榜单；后台自动完成，不依赖“一键选股”。全市场候选统一参与评分；创业板、科创板股票若进入优选前排会降级，不占优选名额，由后续主板股票按分数递补。之后只更新展示行情，不改股票、分数和最终排名。' +
+  if (source) source.innerHTML = '“定稿”是每天09:25后第一次字段完整竞价结果锁定的榜单；后台自动完成，不依赖“一键选股”。本页主打 1进2：只对昨日首板、10:00 前封板、板块联动的候选评分并优选；2 板及以上不参与优选。创业板、科创板股票若进入优选前排会降级，不占优选名额，由后续主板股票按分数递补。之后只更新展示行情，不改股票、分数和最终排名。' +
     (d.actionable === false ? '<span class="orange">当前记录属于历史回填，仅复盘。</span>' : '当前为实时定稿。') +
     ' 定稿日 ' + auctionDateText(d.day) + '；' +
     (d.candidatePoolDate ? '候选池 ' + auctionDateText(d.candidatePoolDate) + ' · ' : '') +
@@ -16854,7 +16858,7 @@ function renderAuctionPending(message) {
   const dateLabel = $('auctionDateLabel');
   if (dateLabel) dateLabel.textContent = date;
   const planTitle = $('auctionPlanTitle');
-  if (planTitle) planTitle.textContent = nonTrading ? '今日优选 · 休市' : '今日竞价优选';
+  if (planTitle) planTitle.textContent = nonTrading ? '今日 1进2 优选 · 休市' : '今日 1进2 优选';
   const reasons = $('auctionReasons');
   if (reasons) reasons.innerHTML = '<div class="li"><span class="dot ' + (blocked ? 'red' : 'gray') + '"></span><span>' +
     esc(blocked ? message : nonTrading ? '当前为非交易日，今日不生成优选；上一交易日优选仅供复盘，下一交易日 ' + auctionDateText(verificationDay) + ' 09:25 自动生成。' : '等待 09:25:02 后的首次字段完整快照，不使用 09:24 可撤单数据。') + '</span></div>';
@@ -17040,7 +17044,7 @@ async function auctionEnsure(force) {
         prevClose, auctionVolume: auctionQ && Number(q.volume) > 0 ? Number(q.volume) : NaN,
         auctionAmount, ydayAmount, auctionAmountRatio,
         breaks: Math.max(0, Number(x.zbc) || 0), firstTime: auctionFirstBoardTime(x),
-        mode: height >= 3 && gap > 0 ? '强转强' : sector !== '其他' && gap > 0 ? '板块共振' : '观察承接',
+        mode: '',
         quote: q, quoteSource: q ? '腾讯竞价' : '缺失', volRatio: NaN, volumeRatioMode: '未计算',
         sectorCount: 0, sectorMaxHeight: 0, sectorLeaderGap: NaN, sectorHigher: false,
         scoreA: 0, scoreB: 0, scoreC: 0, scoreD: 0, scoreE: 0, scoreF: 0,
@@ -17062,6 +17066,9 @@ async function auctionEnsure(force) {
       c.sectorMaxHeight = s && s.leader ? s.leader.height : 0;
       c.sectorHigher = !!(s && s.leader && s.leader.code !== c.code && s.leader.height > c.height);
       c.sectorLeaderGap = s && s.leader ? s.leader.gap : NaN;
+      c.mode = c.height === 1
+        ? (c.gap >= 2 && c.sectorCount >= 3 ? '1进2 · 板块共振' : c.gap >= 0 ? '1进2 · 竞价承接' : '1进2 · 弱转强')
+        : '高位参考';
     });
     const sectorGroups = {};
     candidates.forEach((c) => {
@@ -17090,12 +17097,13 @@ async function auctionEnsure(force) {
     const highOpenRatio = validGaps.length ? validGaps.filter((c) => c.gap > 0).length / validGaps.length : NaN;
     const ladderCycle = auctionLadderCycle(topGap, marketMaxHeight, highOpenRatio);
     if (ladderCycle.key === 'retreat') {
-      env.threshold = Math.max(env.threshold, 63);
+      env.threshold = Math.max(env.threshold, 82);
       env.maxPicks = 1;
-    } else if (ladderCycle.key === 'ice' || ladderCycle.key === 'climax') {
+    } else if (ladderCycle.key === 'climax') {
+      env.threshold = Math.max(env.threshold, 80);
       env.maxPicks = 1;
-    } else if (ladderCycle.key === 'diverge') {
-      env.maxPicks = Math.min(env.maxPicks, 1);
+    } else if (ladderCycle.key === 'ice' || ladderCycle.key === 'diverge') {
+      env.maxPicks = 1;
     }
 
     candidates.forEach((c) => {
@@ -17116,10 +17124,8 @@ async function auctionEnsure(force) {
       else if (c.firstTime > 133000 && c.gap < -1) c.filtered = '13:30 后封板且竞价低于 -1%';
       else if (c.sectorCount < 2) c.filtered = '无板块联动（孤立涨停）';
       else if (c.sectorRank > 3) c.filtered = '板块辨识度未进前三';
-      else if (c.height <= 1 && c.firstTime > 100000) c.filtered = '1进2非早盘强势板';
-      else if (ladderCycle.key === 'retreat' && c.height >= 2) c.filtered = '退潮期不打高位板';
-      else if (ladderCycle.key === 'ice' && c.height >= 4) c.filtered = '冰点期高位板不参与';
-      else if (ladderCycle.key === 'climax' && c.height >= 3 && c.gap > 5) c.filtered = '高潮期不接缩量一致加速板';
+      else if (c.height > 1) c.filtered = '非首板（2板及以上）· 主打 1进2 不参与';
+      else if (c.firstTime > 100000) c.filtered = '首板非早盘强势板（10:00 后封板）';
     });
 
     const scorePool = candidates.filter((c) => !c.filtered);
@@ -17177,9 +17183,28 @@ async function auctionEnsure(force) {
       .sort((a, b) => b.finalScore - a.finalScore || b.gap - a.gap || a.code.localeCompare(b.code));
     /* 创/科板保留最终分与全榜排序，但不占优选名额；主板高分依次递补。 */
     const preferred = ranked.filter((c) => !c.boardDowngraded);
-    const picks = preferred.slice(0, env.maxPicks).map((c, i) => Object.assign(c, {
+    const diversified = [];
+    const pickedSectors = new Set();
+    for (const c of preferred) {
+      if (pickedSectors.has(c.sector)) continue;
+      pickedSectors.add(c.sector);
+      diversified.push(c);
+      if (diversified.length >= env.maxPicks) break;
+    }
+    let picks = diversified.slice();
+    if (picks.length > 1) {
+      const [first, second] = picks;
+      const bothNormal = first.gap >= -1.5 && first.gap <= 5.5 && second.gap >= -1.5 && second.gap <= 5.5;
+      const bothHigh = first.gap > 2 && second.gap > 2;
+      if (first.height === second.height && (bothHigh || (bothNormal && first.finalScore - second.finalScore <= 6))) {
+        picks = [first];
+      } else {
+        picks.forEach((c) => { if (!c.ladderPositionPct) c.positionPct = '5%–10%'; });
+      }
+    }
+    picks = picks.map((c, i) => Object.assign(c, {
       rank: i + 1,
-      positionPct: c.ladderPositionPct || (env.multiplier < 1 ? '5%–10%' : i === 0 ? '15%–20%' : '10%–15%')
+      positionPct: c.ladderPositionPct || c.positionPct || (env.multiplier < 1 ? '5%–10%' : i === 0 ? '15%–20%' : '10%–15%')
     }));
     const rankMap = {};
     picks.forEach((p) => { rankMap[p.code] = p.rank; });
@@ -17197,17 +17222,19 @@ async function auctionEnsure(force) {
       };
     }).sort((a, b) => b.count - a.count || b.avgGap - a.avgGap);
     const reasons = [
+      '主打 1进2：只保留昨日首板、10:00 前封板、板块联动、竞价 -2.5%～6.5% 的候选；2 板及以上不进入优选。',
       '昨日全市场最高连板 ' + marketMaxHeight + ' 板；代表 ' + (base.representative ? (base.representative.n || repCode) : '--') + '（' + repCode + '）竞价 ' + sign(topGap) + '%。',
       '最高标环境：' + env.level + '；乘数 ' + env.multiplier + '，动态阈值 ' + env.threshold + ' 分，最多 ' + env.maxPicks + ' 只。',
       '连板情绪周期：' + ladderCycle.label + '；' + ladderCycle.note,
       '昨日涨停 ' + base.allCount + ' 只；其中创/科板 ' + base.boardDowngradeCount + ' 只参与评分但入选时降级，主板递补池 ' + base.mainBoardCount +
         ' 只；按封板时间 / 成交额 / 连板高度截取 ' + base.raw.length + ' 只；竞价高开比例 ' + (Number.isFinite(highOpenRatio) ? fmt(highOpenRatio * 100, 1) + '%' : '--') + '。',
-      picks.length ? '今日优选：' + picks.map((p) => p.name + ' ' + fmt(p.finalScore, 1) + ' 分').join(' / ') : '没有股票达到动态阈值，今天不生成优选。'
+      picks.length ? '今日 1进2 优选：' + picks.map((p) => p.name + '（' + (p.sector || '--') + '）' + fmt(p.finalScore, 1) + ' 分').join(' / ') : '没有 1进2 候选达到动态阈值，今天空仓。'
     ];
     const risks = [];
-    if (topGap < -3) risks.push('最高标代表竞价低于 -3%：触发全局 0.85 乘数、63 分阈值，最多只取 1 只。');
-    if (topGap >= -3 && topGap < -1) risks.push('最高标代表竞价处于 -3% 至 -1%：全局乘数 0.95，阈值上浮至 60 分。');
-    risks.push('连板阶段：1进2≤1成；2进3确认主线后小仓；3进4单票2–3成；4进5以上≤1成或不参与。');
+    if (topGap < -3) risks.push('最高标代表竞价低于 -3%：触发全局 0.85 乘数、80 分阈值，最多只取 1 只。');
+    if (topGap >= -3 && topGap < -1) risks.push('最高标代表竞价处于 -3% 至 -1%：全局乘数 0.95，阈值上浮至 78 分。');
+    if (topGap >= 3) risks.push('最高标代表竞价高于 +3%：情绪可能过热，阈值上浮至 80 分，避免追一致高潮。');
+    risks.push('本页只做 1进2：昨日首板 + 10:00 前封板 + 板块联动；单票 ≤1 成，分两笔小仓试错，炸板转弱即走。');
     if (filteredList.length) risks.push('硬过滤与动态阈值共剔除 ' + filteredList.length + ' 只，明细见“被过滤名单”。');
     const result = {
       day: base.day, sourceLabel: base.sourceLabel, candidatePoolDate: base.day,
@@ -17227,7 +17254,7 @@ async function auctionEnsure(force) {
       decision: {
         baseScore: 48, threshold: env.threshold, multiplier: env.multiplier, maxPicks: env.maxPicks,
         level: env.level, tone: picks.length ? env.tone : 'risk',
-        verdict: picks.length ? '竞价定稿完成，今日优选 ' + picks.length + ' 只' : '无股票达到动态门槛，今日空仓',
+        verdict: picks.length ? '竞价定稿完成，1进2 优选 ' + picks.length + ' 只' : '无 1进2 达标，今日空仓',
         summary: rebuilt
           ? '回填重建数据：收盘后基于历史开盘价与09:25分钟量能重建，仅用于复盘，不是当日09:25发布的实盘定稿。'
           : '首次完整快照已锁定；之后只更新展示行情，不改分数与排名。',

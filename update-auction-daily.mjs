@@ -7,7 +7,7 @@ const JS_FILE = path.join(ROOT, 'auction-daily.js');
 const ZT_UT = '7eea3edcaed734bea9cbfc24409ed989';
 const GENERATED_AT = new Date().toISOString();
 const FORCE_REFRESH = process.env.AUCTION_FORCE === '1';
-const SCORING_VERSION = 'auction-v11-20261117-unified-rules';
+const SCORING_VERSION = 'auction-v12-20261227-1to2-main';
 const SNAPSHOT_VERSION = 'auction-snapshot-v1';
 const HOLIDAY_FILE = path.join(ROOT, 'trading-holidays.json');
 let HOLIDAYS = {};
@@ -230,9 +230,9 @@ function openForDay(candles, day) {
 function scoreCandidate(candidate) {
   const a = scoreA(candidate.gap);
   const b = scoreB(String(candidate.volumeRatioMode).startsWith('5日竞价量比') ? candidate.volRatio : NaN, candidate.auctionAmountRatio);
-  const c = scoreC(candidate.height, candidate.marketMaxHeight);
-  const d = scoreD(candidate.firstTime);
-  const e = scoreE(candidate.breaks);
+  const c = scoreC(candidate.firstTime);
+  const d = scoreD(candidate.breaks);
+  const e = scoreE(candidate.sectorCount);
   const f = scoreF(candidate);
   const raw = 48 + a + b + c + d + e + f;
   return {
@@ -252,13 +252,15 @@ function interp(x, x1, y1, x2, y2) {
 }
 
 function scoreA(gap) {
-  // 与手机页同一套：低开反核给满分，高开越多越低
-  if (!Number.isFinite(gap) || gap > 6.5 || gap < -7) return 0;
-  if (gap < -2.5) return 16;
-  if (gap < -0.5) return 10;
-  if (gap < 2) return 8;
-  if (gap < 4) return 4;
-  return 2;
+  // 1进2 专属：竞价温和高开 2%–3.5% 给满分，过高/过低都衰减
+  if (!Number.isFinite(gap) || gap < -2.5 || gap > 6.5) return 0;
+  if (gap < 0) return interp(gap, -2.5, 2, 0, 10);
+  if (gap < 2) return interp(gap, 0, 10, 2, 14);
+  if (gap < 3) return interp(gap, 2, 14, 3, 16);
+  if (gap < 3.5) return 16;
+  if (gap < 4.5) return interp(gap, 3.5, 16, 4.5, 11);
+  if (gap < 5.5) return interp(gap, 4.5, 11, 5.5, 7);
+  return interp(gap, 5.5, 7, 6.5, 3);
 }
 
 function scoreB(volumeRatio, amountRatio) {
@@ -269,36 +271,30 @@ function scoreB(volumeRatio, amountRatio) {
   return clamp(ratioScore + amountScore, 0, 14);
 }
 
-function scoreC(height, marketHeight) {
-  const h = Math.max(1, Number(height) || 1);
-  let score = h === 1 ? 4 : h === 2 ? 10 : h === 3 ? 8 : h === 4 ? 6 : 2;
-  if (marketHeight <= 4) score *= 0.6;
-  else if (marketHeight >= 6) score *= h <= 2 ? 1.2 : 0.9;
-  return clamp(score, 0, 12);
-}
-
-function scoreD(firstTime) {
+function scoreC(firstTime) {
+  // 首板强度 = 昨日首次封板时间（主打 1进2，只看早盘强势首板）
   const t = Number(firstTime);
   if (!Number.isFinite(t) || t <= 0 || t > 143000) return 0;
-  if (t <= 100000) return 6;
-  if (t <= 130000) return 3;
-  return 1;
+  if (t <= 93000) return 6;
+  if (t <= 94500) return 5;
+  if (t <= 100000) return 4;
+  if (t <= 130000) return 1;
+  return 0;
 }
 
-function scoreE(breaks) {
+function scoreD(breaks) {
   const b = Math.max(0, Number(breaks) || 0);
   return b === 0 ? 4 : b === 1 ? 2 : b === 2 ? 0 : -5;
 }
 
+function scoreE(sectorCount) {
+  const n = Math.max(0, Number(sectorCount) || 0);
+  return n >= 4 ? 6 : n === 3 ? 5 : n === 2 ? 3 : 0;
+}
+
 function scoreF(candidate) {
-  const count = Math.max(0, Number(candidate.sectorCount) || 0);
-  const link = count >= 3 ? 6 : count === 2 ? 4 : 0;
-  let position = 0;
-  if (candidate.sectorHigher && Number.isFinite(candidate.sectorLeaderGap) && Number.isFinite(candidate.gap)) {
-    if (candidate.sectorLeaderGap > candidate.gap + 2) position = -6;
-    else if (candidate.sectorLeaderGap < candidate.gap - 1) position = 2;
-  }
-  return clamp(link + position, -8, 6);
+  const rank = Number(candidate && candidate.sectorRank) || 0;
+  return rank === 1 ? 4 : rank === 2 ? 2 : 0;
 }
 
 function boardDowngraded(code) {
@@ -322,27 +318,25 @@ function positionPctOf(height, cycleLabel) {
 
 function ladderCycle(topGap, marketHeight, highOpenRatio) {
   if (!Number.isFinite(topGap) || topGap < -3 || highOpenRatio < 0.35) {
-    return { key: 'retreat', label: '退潮期', note: '空仓或极轻仓；不打高位板' };
+    return { key: 'retreat', label: '退潮期', note: '只观察 1进2，未出现主线联动就空仓' };
   }
   if (marketHeight <= 2) return { key: 'ice', label: '冰点期', note: '只允许主线1进2极小仓试错' };
   if (marketHeight >= 5 && topGap >= 2) return { key: 'climax', label: '高潮期', note: '只持筹、少新开，不接一致加速' };
   if (marketHeight >= 4 && topGap >= 0 && highOpenRatio >= 0.5) {
-    return { key: 'ferment', label: '发酵期', note: '主线完整时以3进4为核心' };
+    return { key: 'ferment', label: '发酵期', note: '主线完整时，1进2 早盘强势首板优先' };
   }
-  if (topGap < 0 || highOpenRatio < 0.5) return { key: 'diverge', label: '分歧期', note: '只做弱转强或分歧回封' };
-  return { key: 'launch', label: '启动期', note: '优先板块前三辨识度' };
+  if (topGap < 0 || highOpenRatio < 0.5) return { key: 'diverge', label: '分歧期', note: '1进2 只做弱转强或分歧回封' };
+  return { key: 'launch', label: '启动期', note: '1进2 优先板块前三辨识度' };
 }
 
-function environment(poolSize) {
-  // 与手机页一致：按昨日涨停家数反向调节，而不是只看最高标竞价
-  const size = Number(poolSize);
-  if (!Number.isFinite(size) || size <= 0) {
-    return { multiplier: 1, threshold: 61, maxPicks: 2, level: '数据缺失', tone: 'neutral' };
-  }
-  if (size >= 60) return { multiplier: 0.9, threshold: 66, maxPicks: 1, level: '过热收缩', tone: 'risk' };
-  if (size >= 20 && size < 40) return { multiplier: 1.05, threshold: 59, maxPicks: 2, level: '偏冷放宽', tone: 'opp' };
-  if (size < 20) return { multiplier: 1, threshold: 73, maxPicks: 0, level: '极冷空仓', tone: 'risk' };
-  return { multiplier: 1, threshold: 61, maxPicks: 2, level: '正常', tone: 'opp' };
+function environment(topGap) {
+  // 与手机页一致：按最高标竞价环境调节阈值与乘数，主打 1进2
+  if (!Number.isFinite(topGap)) return { multiplier: 1, threshold: 80, maxPicks: 1, level: '数据缺失', tone: 'neutral' };
+  if (topGap < -3) return { multiplier: 0.85, threshold: 80, maxPicks: 1, level: '高风险降权', tone: 'risk' };
+  if (topGap < -1) return { multiplier: 0.95, threshold: 78, maxPicks: 1, level: '弱化', tone: 'risk' };
+  if (topGap >= 3) return { multiplier: 1, threshold: 80, maxPicks: 2, level: '过热', tone: 'risk' };
+  if (topGap >= 1) return { multiplier: 1, threshold: 78, maxPicks: 2, level: '偏强', tone: 'opp' };
+  return { multiplier: 1, threshold: 76, maxPicks: 2, level: '正常', tone: 'opp' };
 }
 
 async function fetchAuctionBaseline(code) {
@@ -414,7 +408,7 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
   const representativeQuote = openMap.get(representativeCode) || null;
   const topGap = representativeQuote && representativeQuote.prevClose > 0
     ? (representativeQuote.open / representativeQuote.prevClose - 1) * 100 : null;
-  const env = environment(rows.length);
+  const env = environment(topGap);
   const marketMaxHeight = rows.reduce((max, row) => Math.max(max, row.height), 0);
   const selected = rows.slice().sort((a, b) =>
     a.firstTime - b.firstTime || b.amount - a.amount || b.height - a.height
@@ -443,7 +437,7 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
       sectorCount: 0, sectorMaxHeight: 0, sectorLeaderGap: null, sectorHigher: false,
       scoreA: 0, scoreB: 0, scoreC: 0, scoreD: 0, scoreE: 0, scoreF: 0,
       baseScore: 48, finalScore: null, filtered: '', watchOnly: false, watchReason: '', rank: 0,
-      mode: height >= 3 && gap > 0 ? '强转强' : sector !== '其他' && gap > 0 ? '板块共振' : '观察承接'
+      mode: ''
     };
   });
 
@@ -466,6 +460,9 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
     candidate.sectorMaxHeight = sector?.leader?.height || 0;
     candidate.sectorHigher = !!(sector?.leader && sector.leader.code !== candidate.code && sector.leader.height > candidate.height);
     candidate.sectorLeaderGap = sector?.leader?.gap ?? null;
+    candidate.mode = candidate.height === 1
+      ? (candidate.gap >= 2 && candidate.sectorCount >= 3 ? '1进2 · 板块共振' : candidate.gap >= 0 ? '1进2 · 竞价承接' : '1进2 · 弱转强')
+      : '高位参考';
   }
   const sectorGroups = new Map();
   for (const candidate of candidates) {
@@ -483,9 +480,12 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
   const highOpenRatio = validGaps.length ? validGaps.filter((candidate) => candidate.gap > 0).length / validGaps.length : null;
   const ladder = ladderCycle(topGap, marketMaxHeight, highOpenRatio);
   if (ladder.key === 'retreat') {
-    env.threshold = Math.max(env.threshold, 66);
+    env.threshold = Math.max(env.threshold, 82);
     env.maxPicks = Math.min(env.maxPicks, 1);
-  } else if (['ice', 'climax', 'diverge'].includes(ladder.key)) {
+  } else if (ladder.key === 'climax') {
+    env.threshold = Math.max(env.threshold, 80);
+    env.maxPicks = Math.min(env.maxPicks, 1);
+  } else if (['ice', 'diverge'].includes(ladder.key)) {
     env.maxPicks = Math.min(env.maxPicks, 1);
   }
 
@@ -493,7 +493,7 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
     if (/ST|退/i.test(candidate.name)) candidate.filtered = 'ST / 退市风险';
     else if (!candidate.price || !Number.isFinite(candidate.gap)) candidate.filtered = '竞价行情缺失';
     else if (!Number.isFinite(candidate.ydayAmount)) candidate.filtered = '昨日成交额缺失';
-    else if (candidate.gap < -7) candidate.filtered = '竞价低开超过 -7%';
+    else if (candidate.gap < -2.5) candidate.filtered = '竞价低开超过 -2.5%';
     else if (candidate.gap > 6.5) candidate.filtered = '竞价高开超过 6.5%';
     else if (candidate.code === representativeCode && topGap < -3) candidate.filtered = '昨日最高标代表竞价低于 -3%';
     else if (!Number.isFinite(candidate.firstTime) || candidate.firstTime <= 0) candidate.filtered = '昨日封板时间缺失';
@@ -501,10 +501,8 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
     else if (candidate.firstTime > 133000 && candidate.gap < -1) candidate.filtered = '13:30 后封板且竞价低于 -1%';
     else if (candidate.sectorCount < 2) candidate.filtered = '无板块联动（孤立涨停）';
     else if (candidate.sectorRank > 3) candidate.filtered = '板块辨识度未进前三';
-    else if (candidate.height === 1 && candidate.firstTime > 100000) candidate.filtered = '1进2非早盘强势板';
-    else if (ladder.key === 'retreat' && candidate.height >= 2) candidate.filtered = '退潮期不打高位板';
-    else if (ladder.key === 'ice' && candidate.height >= 4) candidate.filtered = '冰点期高位板不参与';
-    else if (ladder.key === 'climax' && candidate.height >= 3 && candidate.gap > 5) candidate.filtered = '高潮期不接一致加速板';
+    else if (candidate.height > 1) candidate.filtered = '非首板（2板及以上）· 主打 1进2 不参与';
+    else if (candidate.firstTime > 100000) candidate.filtered = '首板非早盘强势板（10:00 后封板）';
   }
 
   const scorePool = candidates.filter((candidate) => !candidate.filtered);
@@ -595,14 +593,17 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
     highRatio: round(sector.gapN ? sector.high / sector.gapN : null, 4)
   })).sort((a, b) => b.count - a.count || (b.avgGap ?? -999) - (a.avgGap ?? -999));
   const reasons = [
+    '主打 1进2：只保留昨日首板、10:00 前封板、板块联动、竞价 -2.5%～6.5% 的候选；2 板及以上不进入优选。',
     `昨日全市场最高连板 ${marketMaxHeight} 板；代表 ${representativeRow?.item?.n || representativeCode}（${representativeCode}）竞价 ${topGap == null ? '--' : `${topGap >= 0 ? '+' : ''}${round(topGap, 2)}%`}。`,
     `最高标环境 ${env.level}；乘数 ${env.multiplier}，动态阈值 ${env.threshold} 分，最多 ${env.maxPicks} 只。`,
     `全市场候选 ${rows.length} 只，按封板时间 / 成交额 / 连板高度截取 ${candidates.length} 只；竞价高开比例 ${highOpenRatio == null ? '--' : `${round(highOpenRatio * 100, 1)}%`}。`,
-    picks.length ? `今日优选：${picks.map((pick) => `${pick.name} ${round(pick.finalScore, 1)} 分`).join(' / ')}` : '没有股票达到动态阈值，今天不生成优选。'
+    picks.length ? `今日 1进2 优选：${picks.map((pick) => `${pick.name}（${pick.sector || '--'}）${round(pick.finalScore, 1)} 分`).join(' / ')}` : '没有 1进2 候选达到动态阈值，今天空仓。'
   ];
   const risks = [];
-  if (topGap < -3) risks.push('最高标代表竞价低于 -3%：全局乘数 0.85、阈值 63 分、最多 1 只。');
-  if (topGap >= -3 && topGap < -1) risks.push('最高标代表竞价处于 -3% 至 -1%：全局乘数 0.95、阈值 60 分。');
+  if (topGap < -3) risks.push('最高标代表竞价低于 -3%：全局乘数 0.85、阈值 80 分、最多 1 只。');
+  if (topGap >= -3 && topGap < -1) risks.push('最高标代表竞价处于 -3% 至 -1%：全局乘数 0.95、阈值 78 分。');
+  if (topGap >= 3) risks.push('最高标代表竞价高于 +3%：情绪可能过热，阈值 80 分，避免追一致高潮。');
+  risks.push('本页只做 1进2：昨日首板 + 10:00 前封板 + 板块联动；单票 ≤1 成，分两笔小仓试错，炸板转弱即走。');
   if (filtered.length) risks.push(`硬过滤与动态阈值共剔除 ${filtered.length} 只。`);
   const rebuilt = snapshotMode !== 'live';
   const quoteClock = !rebuilt && beijingSecond() <= 33960
@@ -657,8 +658,8 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
       baseScore: 48, threshold: env.threshold, multiplier: env.multiplier, maxPicks: env.maxPicks,
       level: env.level, tone: picks.length ? env.tone : 'risk',
       verdict: rebuilt
-        ? `回填重建完成（仅复盘），模型优选 ${picks.length} 只；不是当日 09:25 发布的可执行推荐`
-        : (picks.length ? `竞价定稿完成，今日优选 ${picks.length} 只` : '无股票达到动态门槛，今日空仓'),
+        ? `回填重建完成（仅复盘），1进2 模型优选 ${picks.length} 只；不是当日 09:25 发布的可执行推荐`
+        : (picks.length ? `竞价定稿完成，1进2 优选 ${picks.length} 只` : '无 1进2 达标，今日空仓'),
       summary: rebuilt
         ? '收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。'
         : '首次完整快照已锁定；之后只更新展示行情，不改分数与排名。',
