@@ -51,6 +51,12 @@ jobs:
       - name: Build shared archive
         env:
           AUCTION_DATE: ${{ inputs.auction_date }}
+          WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
         run: node update-auction-daily.mjs .
       - name: Build next-day candidates
         run: node update-auction-candidates.mjs .
