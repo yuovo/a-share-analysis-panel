@@ -4,10 +4,12 @@
  * ------------------------------------------------------------
  * 数据来源：https://fuyao.aicubes.cn （同花顺金融数据开放接口）
  * 鉴权：环境变量 HITHINK_FINANCE_API_KEY（GitHub Actions Secrets 注入）
- * 输出：ths-data.json
+ * 输出：ths-data.json（含 热门板块 top1d/top5d、估值财务、涨停池、龙虎榜、热榜、快讯、新股等）
  *
  * 运行：node update-ths-data.mjs [输出目录]
  * 可选环境变量：THS_DATE=2026-12-25 指定交易日（默认自动取最近交易日）
+ * 可选推送（GitHub Actions Secrets，未配置则跳过）：WECOM_WEBHOOK / PUSHPLUS_TOKEN /
+ *   SERVERCHAN_KEY / BARK_URL / FEISHU_WEBHOOK / DINGTALK_WEBHOOK（见 notify.mjs）
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -109,6 +111,40 @@ function pick(obj, map) {
     if (v !== undefined) out[outKey] = v;
   }
   return out;
+}
+
+const numOrNull = (v) => {
+  if (v === null || v === undefined || v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+};
+
+function chunk(arr, n) {
+  const out = [];
+  for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n));
+  return out;
+}
+
+async function mapPool(items, fn, limit = 8) {
+  const out = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      try { out[i] = await fn(items[i], i); } catch { out[i] = null; }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}
+
+/** 最新已披露财报期（按披露截止时间滞后取季度） */
+function latestReportPeriod(bj) {
+  const y = bj.y, m = bj.mo;
+  if (m >= 11) return `${y}-3`;
+  if (m >= 9) return `${y}-2`;
+  if (m >= 5) return `${y}-1`;
+  return `${y - 1}-3`;
 }
 
 const boardMap = {
@@ -407,11 +443,173 @@ async function main() {
     return rows;
   }));
 
+  // ---- 8) 热门板块：行业 / 概念 1日涨幅 TOP10 + 板块成分股与龙头 + 5日热点轮动 ----
+  tasks.push(tryStep(errors, 'sectors', async () => {
+    const [hot100, limitUpData] = await Promise.all([
+      api('/api/a-share/special-data/hot-stock-list', { period: 'day', limit: 100 })
+        .then((d) => d.item || []).catch(() => []),
+      limitUpPromise,
+    ]);
+    const hotBy = new Map();
+    for (const h of hot100) hotBy.set(String(h.thscode || '').toUpperCase(), { rank: Number(h.rank || 0), heat: h.heat });
+    const poolBy = new Map();
+    for (const p of ((limitUpData && limitUpData.items) || [])) poolBy.set(String(p.thscode || '').toUpperCase(), p);
+    const leadScore = (x) => (x.hotRank ? 130 - x.hotRank : 0) + (x.board ? 20 + Number(x.board) * 12 : 0) + (x.pct || 0);
+    const histEnd = dayMs(tradeDate) + 24 * 3600 * 1000;
+    const histStart = dayMs(tradeDate) - 40 * 24 * 3600 * 1000;
+    const stripCode = (s) => String(s || '').split('.')[0];
+    const dayFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit' });
+    const mmdd = (ms) => {
+      const parts = dayFmt.formatToParts(new Date(ms));
+      const get = (t) => (parts.find((p) => p.type === t) || {}).value || '';
+      return `${get('month')}-${get('day')}`;
+    };
+
+    const out = { date: tradeDate, updatedAt: bj.clock };
+    for (const [key, tag] of [['industry', 'industry'], ['concept', 'cn_concept']]) {
+      const cat = await api('/api/a-share-index/catalog/ths-index-list', { tag });
+      const catalog = (cat.item || []).map((x) => ({ thscode: x.thscode, name: x.name })).filter((x) => x.thscode);
+      const snap = new Map();
+      for (const part of chunk(catalog, 100)) {
+        const d = await api('/api/a-share-index/prices/snapshot', { thscodes: part.map((x) => x.thscode).join(',') });
+        for (const it of (d.item || [])) snap.set(it.thscode, it);
+      }
+      const rows = catalog.map((c) => {
+        const s = snap.get(c.thscode) || {};
+        return {
+          thscode: c.thscode, code: stripCode(c.thscode), name: c.name,
+          pct: numOrNull(s.price_change_ratio_pct), turnover: numOrNull(s.turnover), change: numOrNull(s.price_change),
+        };
+      }).filter((r) => r.pct !== null);
+      rows.sort((a, b) => (b.pct - a.pct) || ((b.turnover || 0) - (a.turnover || 0)));
+
+      const top1d = [];
+      for (const s of rows.slice(0, 10)) {
+        let leaders = [], related = [];
+        try {
+          const c = await api('/api/a-share-index/constituents/ths-stock-list', { thscode: s.thscode });
+          const cons = (c.item || []).slice(0, 80);
+          const snapped = new Map();
+          for (const part of chunk(cons, 100)) {
+            if (!part.length) continue;
+            const d = await api('/api/a-share/prices/snapshot', { thscodes: part.map((x) => x.thscode).join(',') });
+            for (const it of (d.item || [])) snapped.set(it.thscode, it);
+          }
+          const stocks = cons.map((x) => {
+            const q = snapped.get(x.thscode) || {};
+            const p = poolBy.get(String(x.thscode).toUpperCase()) || null;
+            const h = hotBy.get(String(x.thscode).toUpperCase()) || null;
+            return {
+              thscode: x.thscode, code: x.ticker, name: x.name,
+              pct: numOrNull(q.price_change_ratio_pct), price: numOrNull(q.last_price), turnover: numOrNull(q.turnover),
+              hotRank: h ? h.rank : null, heat: h ? h.heat : null,
+              board: p ? p.board : null, boardText: p ? p.boardText : '', time: p ? p.time : '',
+            };
+          }).filter((x) => x.pct !== null);
+          related = stocks.slice().sort((a, b) => b.pct - a.pct).slice(0, 6);
+          leaders = stocks.slice().sort((a, b) => leadScore(b) - leadScore(a)).slice(0, 4);
+        } catch (err) {
+          console.warn(`[ths] 板块 ${s.name} 成分股失败：${String((err && err.message) || err)}`);
+        }
+        top1d.push({ ...s, leaders, related });
+      }
+
+      // 5日热点轮动：日线收盘价计算每日涨跌与5日累计涨幅
+      const hist = await mapPool(rows, async (r) => {
+        const d = await api('/api/a-share-index/prices/historical', {
+          thscode: r.thscode, start: histStart, end: histEnd, interval: '1d',
+        }, 3);
+        return (d.item || []).slice(-6);
+      }, 8);
+      const histOk = hist.filter((x) => Array.isArray(x) && x.length >= 2).length;
+      console.log(`[ths] 板块 ${key} 历史 ${histOk}/${rows.length}`);
+      const fiveRows = [];
+      rows.forEach((r, i) => {
+        const bars = hist[i];
+        if (!bars || bars.length < 2) return;
+        const closes = bars.map((b) => numOrNull(b.close_price));
+        if (closes.some((v) => v === null || v <= 0)) return;
+        const days = [];
+        for (let k = Math.max(1, bars.length - 5); k < bars.length; k++) {
+          const pct = (closes[k] / closes[k - 1] - 1) * 100;
+          days.push({ date: mmdd(bars[k].date_ms), pct: Number(pct.toFixed(2)) });
+        }
+        const base = closes[Math.max(0, closes.length - 6)];
+        const ret5 = (closes[closes.length - 1] / base - 1) * 100;
+        fiveRows.push({ thscode: r.thscode, code: r.code, name: r.name, pct: r.pct, ret5: Number(ret5.toFixed(2)), days });
+      });
+      fiveRows.sort((a, b) => b.ret5 - a.ret5);
+      out[key] = { count: rows.length, top1d, top5d: fiveRows.slice(0, 10) };
+    }
+    return out;
+  }));
+
+  // ---- 9) 估值与财务指标（热榜 TOP30 + 涨停池高连板） ----
+  tasks.push(tryStep(errors, 'financials', async () => {
+    const [hot100, limitUpData] = await Promise.all([
+      api('/api/a-share/special-data/hot-stock-list', { period: 'day', limit: 100 })
+        .then((d) => d.item || []).catch(() => []),
+      limitUpPromise,
+    ]);
+    const universe = [];
+    const seen = new Set();
+    for (const h of hot100.slice(0, 30)) {
+      const code = String(h.thscode || '').toUpperCase();
+      if (!code || seen.has(code)) continue;
+      seen.add(code);
+      universe.push({ thscode: code, code: h.ticker, name: h.name, hotRank: Number(h.rank || 0), heat: h.heat });
+    }
+    const ups = ((limitUpData && limitUpData.items) || []).slice()
+      .sort((a, b) => (Number(b.board || 1) - Number(a.board || 1)) || String(a.time || '').localeCompare(String(b.time || '')));
+    for (const p of ups) {
+      const code = String(p.thscode || '').toUpperCase();
+      if (!code || seen.has(code)) continue;
+      seen.add(code);
+      if (universe.length >= 50) break;
+      universe.push({ thscode: code, code: p.code, name: p.name, board: p.board, boardText: p.boardText, time: p.time });
+    }
+    const valBy = new Map();
+    for (const part of chunk(universe, 100)) {
+      const d = await api('/api/a-share/valuations/snapshot', { thscodes: part.map((x) => x.thscode).join(',') });
+      for (const it of (d.item || [])) valBy.set(String(it.thscode).toUpperCase(), it);
+    }
+    const report = latestReportPeriod(bj);
+    const inds = await mapPool(universe, async (u) => {
+      const d = await api('/api/a-share/financials/indicators', { thscode: u.thscode, report }, 3);
+      const ab = new Map();
+      for (const a of (d.abilities || [])) {
+        ab.set(a.ability, new Map((a.indicators || []).map((x) => [x.index_id, x.value])));
+      }
+      return { report: d.report || report, ab };
+    }, 5);
+    console.log(`[ths] 财务指标 ${inds.filter(Boolean).length}/${universe.length}`);
+    const items = universe.map((u, i) => {
+      const v = valBy.get(u.thscode) || {};
+      const ab = inds[i] ? inds[i].ab : null;
+      const g = ab ? ab.get('growth') : null;
+      const prof = ab ? ab.get('profitability') : null;
+      const solv = ab ? ab.get('solvency') : null;
+      return {
+        thscode: u.thscode, code: u.code, name: u.name,
+        hotRank: u.hotRank || null, heat: u.heat || null, board: u.board || null, boardText: u.boardText || '',
+        pe_ttm: numOrNull(v.pe_ttm), pe_mrq: numOrNull(v.pe_mrq), pb_mrq: numOrNull(v.pb_mrq), ps_ttm: numOrNull(v.ps_ttm),
+        revenueYoy: g ? numOrNull(g.get('calculate_operating_income_yoy_growth_ratio')) : null,
+        netProfitYoy: g ? numOrNull(g.get('calculate_parent_holder_net_profit_yoy_growth_ratio')) : null,
+        roe: prof ? numOrNull(prof.get('index_weighted_avg_roe')) : null,
+        grossMargin: prof ? numOrNull(prof.get('sale_gross_margin')) : null,
+        netMargin: prof ? numOrNull(prof.get('sale_net_interest_ratio')) : null,
+        debtRatio: solv ? numOrNull(solv.get('assets_debt_ratio')) : null,
+        report: inds[i] ? inds[i].report : report,
+      };
+    });
+    return { report, date: tradeDate, items };
+  }));
+
   const settled = await Promise.allSettled(tasks);
   const values = settled.map((r) => (r.status === 'fulfilled' ? r.value : null));
   const [
     limitUp, limitDown, limitBreak, statistics, ladder, dragonTiger,
-    hot, skyrocket, monitor, opportunities, news, ipo,
+    hot, skyrocket, monitor, opportunities, news, ipo, sectors, financials,
   ] = values;
 
   const succeeded = values.filter((v) => v !== null).length;
@@ -423,7 +621,7 @@ async function main() {
   const payload = {
     source: '同花顺',
     sourceUrl: 'https://fuyao.aicubes.cn',
-    version: 1,
+    version: 2,
     generatedAt: bj.clock,
     generatedAtMs: bj.ms,
     today: bj.dash,
@@ -431,15 +629,36 @@ async function main() {
     calendar,
     errors,
     limitUp, limitDown, limitBreak, statistics, ladder, dragonTiger,
-    hot, skyrocket, monitor, opportunities, news, ipo,
+    hot, skyrocket, monitor, opportunities, news, ipo, sectors, financials,
   };
 
   await fs.mkdir(OUT_DIR, { recursive: true });
   const jsonText = JSON.stringify(payload, null, 1);
   const jsonPath = path.join(OUT_DIR, 'ths-data.json');
   await fs.writeFile(jsonPath, jsonText + '\n', 'utf8');
-  console.log(`[ths] 已写入 ${jsonPath} (${(jsonText.length / 1024).toFixed(1)} KB)，成功 ${succeeded}/12，失败 ${errors.length}`);
+  console.log(`[ths] 已写入 ${jsonPath} (${(jsonText.length / 1024).toFixed(1)} KB)，成功 ${succeeded}/${values.length}，失败 ${errors.length}`);
   if (errors.length) console.log('[ths] 失败项：' + errors.map((e) => `${e.key}: ${e.message}`).join(' | '));
+
+  // 可选推送：在 Actions Secrets 配置任一推送通道后自动发送摘要；未配置时静默跳过。
+  try {
+    const { sendNotify, notifyEnabled } = await import('./notify.mjs');
+    if (notifyEnabled()) {
+      const fmt = (v) => (Number.isFinite(Number(v)) && v !== null ? `${Number(v) > 0 ? '+' : ''}${Number(v).toFixed(2)}%` : '--');
+      const list = (arr, field) => (arr || []).slice(0, 3).map((x, i) => `${i + 1}. ${x.name} ${fmt(x[field])}`).join(' · ') || '--';
+      const ind = (sectors && sectors.industry) || {};
+      const con = (sectors && sectors.concept) || {};
+      const md = [
+        `**交易日**：${tradeDate}（${bj.clock} 更新）`,
+        `**行业涨幅 TOP3**：${list(ind.top1d, 'pct')}`,
+        `**概念涨幅 TOP3**：${list(con.top1d, 'pct')}`,
+        `**行业5日轮动 TOP3**：${list(ind.top5d, 'ret5')}`,
+        `**涨停池**：${(limitUp && limitUp.count) != null ? limitUp.count : '--'} 家 · **最高连板**：${ladder && ladder.boards && ladder.boards.length ? ladder.boards[0].label : '--'} · **竞价机会**：${(opportunities && opportunities.total) != null ? opportunities.total : '--'} 条`
+      ].join('\n');
+      await sendNotify({ title: `涨见 · 同花顺快照 ${tradeDate}`, markdown: md });
+    }
+  } catch (err) {
+    console.warn('[notify] 跳过：' + (err && err.message || err));
+  }
 }
 
 main().catch((err) => {

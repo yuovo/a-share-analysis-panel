@@ -850,6 +850,28 @@ async function main() {
 
   const payload = await writeArchive([...existing.values()]);
   console.log(`Wrote ${payload.records.length} auction records to ${JSON_FILE}`);
+
+  // 可选推送：仅在 09:25 实时定稿快照产出优选时发送一次；回填重建榜不推送。
+  if (snapshotMode === 'live') {
+    const liveRecord = records.find((record) => record.day === runDay && record.recordType === 'live' && Array.isArray(record.picks));
+    if (liveRecord && liveRecord.picks.length) {
+      try {
+        const { sendNotify, notifyEnabled } = await import('./notify.mjs');
+        if (notifyEnabled()) {
+          const lines = liveRecord.picks.map((pick, i) =>
+            `${i + 1}. ${pick.name} ${pick.code} · 竞价 ${Number(pick.gap) > 0 ? '+' : ''}${Number(pick.gap || 0).toFixed(2)}% · 评分 ${pick.finalScore ?? '--'}`);
+          const md = [
+            ...lines,
+            '',
+            `动态阈值 ${liveRecord.decision?.threshold ?? '--'} · 定稿 ${liveRecord.snapshotLockedAt || ''} · 仅作复盘参考，不构成投资建议。`
+          ].join('\n');
+          await sendNotify({ title: `涨见 · 1进2优选 ${liveRecord.day}`, markdown: md });
+        }
+      } catch (error) {
+        console.warn('[notify] 跳过：' + (error && error.message || error));
+      }
+    }
+  }
 }
 
 main().catch((error) => {

@@ -1,9 +1,9 @@
 {
  "source": "同花顺",
  "sourceUrl": "https://fuyao.aicubes.cn",
- "version": 1,
- "generatedAt": "2026-12-27 06:18:03",
- "generatedAtMs": 1798323483056,
+ "version": 2,
+ "generatedAt": "2026-12-27 07:31:06",
+ "generatedAtMs": 1798327866036,
  "today": "2026-12-27",
  "tradeDate": "2026-12-25",
  "calendar": {
@@ -4291,7 +4291,7 @@
    "code": "002045",
    "name": "国光电器",
    "rank": 1,
-   "heat": "4886243",
+   "heat": "4861305",
    "change": 0,
    "trend": "flat"
   },
@@ -4300,7 +4300,7 @@
    "code": "002212",
    "name": "天融信",
    "rank": 2,
-   "heat": "4432474",
+   "heat": "4444974",
    "change": 0,
    "trend": "flat"
   },
@@ -4309,7 +4309,7 @@
    "code": "002104",
    "name": "恒宝股份",
    "rank": 3,
-   "heat": "4021878",
+   "heat": "4039530",
    "change": 0,
    "trend": "flat"
   },
@@ -4318,7 +4318,7 @@
    "code": "002086",
    "name": "东方海洋",
    "rank": 4,
-   "heat": "3939628",
+   "heat": "3943285",
    "change": 0,
    "trend": "flat"
   },
@@ -4327,7 +4327,7 @@
    "code": "002268",
    "name": "电科网安",
    "rank": 5,
-   "heat": "3833264",
+   "heat": "3838344",
    "change": 0,
    "trend": "flat"
   },
@@ -4336,7 +4336,7 @@
    "code": "603232",
    "name": "格尔软件",
    "rank": 6,
-   "heat": "3576687",
+   "heat": "3579266",
    "change": 0,
    "trend": "flat"
   },
@@ -4345,7 +4345,7 @@
    "code": "002242",
    "name": "九阳股份",
    "rank": 7,
-   "heat": "3293623",
+   "heat": "3282494",
    "change": 0,
    "trend": "flat"
   },
@@ -4354,7 +4354,7 @@
    "code": "000888",
    "name": "峨眉山A",
    "rank": 8,
-   "heat": "3057292",
+   "heat": "3060306",
    "change": 0,
    "trend": "flat"
   },
@@ -4363,7 +4363,7 @@
    "code": "000158",
    "name": "常山北明",
    "rank": 9,
-   "heat": "2961863",
+   "heat": "2954154",
    "change": 0,
    "trend": "flat"
   },
@@ -4372,7 +4372,7 @@
    "code": "002467",
    "name": "二六三",
    "rank": 10,
-   "heat": "2764232",
+   "heat": "2767448",
    "change": 0,
    "trend": "flat"
   },
@@ -4381,7 +4381,7 @@
    "code": "002439",
    "name": "启明星辰",
    "rank": 11,
-   "heat": "2744339",
+   "heat": "2751075",
    "change": 0,
    "trend": "flat"
   },
@@ -4390,7 +4390,7 @@
    "code": "300308",
    "name": "中际旭创",
    "rank": 12,
-   "heat": "2709616",
+   "heat": "2699780",
    "change": 0,
    "trend": "flat"
   },
@@ -4399,7 +4399,7 @@
    "code": "000795",
    "name": "英洛华",
    "rank": 13,
-   "heat": "2416469",
+   "heat": "2411542",
    "change": 0,
    "trend": "flat"
   },
@@ -4408,7 +4408,7 @@
    "code": "002101",
    "name": "广东鸿图",
    "rank": 14,
-   "heat": "2142998",
+   "heat": "2142268",
    "change": 0,
    "trend": "flat"
   },
@@ -4417,7 +4417,7 @@
    "code": "002017",
    "name": "东信和平",
    "rank": 15,
-   "heat": "2108347",
+   "heat": "2104982",
    "change": 0,
    "trend": "flat"
   },
@@ -4426,7 +4426,7 @@
    "code": "002889",
    "name": "东方嘉盛",
    "rank": 16,
-   "heat": "2069381",
+   "heat": "2064992",
    "change": 0,
    "trend": "flat"
   },
@@ -4435,7 +4435,7 @@
    "code": "603906",
    "name": "龙蟠科技",
    "rank": 17,
-   "heat": "1798849",
+   "heat": "1800996",
    "change": 0,
    "trend": "flat"
   },
@@ -4444,7 +4444,7 @@
    "code": "600392",
    "name": "盛和资源",
    "rank": 18,
-   "heat": "1776603",
+   "heat": "1773488",
    "change": 0,
    "trend": "flat"
   },
@@ -4453,7 +4453,7 @@
    "code": "000721",
    "name": "西安饮食",
    "rank": 19,
-   "heat": "1751791",
+   "heat": "1744630",
    "change": 0,
    "trend": "flat"
   },
@@ -4462,7 +4462,7 @@
    "code": "002969",
    "name": "嘉美包装",
    "rank": 20,
-   "heat": "1682515",
+   "heat": "1684032",
    "change": 0,
    "trend": "flat"
   },
@@ -4471,7 +4471,7 @@
    "code": "002368",
    "name": "太极股份",
    "rank": 21,
-   "heat": "1660816",
+   "heat": "1665450",
    "change": 0,
    "trend": "flat"
   },
@@ -4480,25 +4480,25 @@
    "code": "600120",
    "name": "浙江东方",
    "rank": 22,
-   "heat": "1636438",
-   "change": 1,
-   "trend": "up"
+   "heat": "1636792",
+   "change": 0,
+   "trend": "flat"
   },
   {
    "thscode": "600410.SH",
    "code": "600410",
    "name": "华胜天成",
    "rank": 23,
-   "heat": "1635299",
-   "change": -1,
-   "trend": "down"
+   "heat": "1630287",
+   "change": 0,
+   "trend": "flat"
   },
   {
    "thscode": "000573.SZ",
    "code": "000573",
    "name": "粤宏远A",
    "rank": 24,
-   "heat": "1626518",
+   "heat": "1627034",
    "change": 0,
    "trend": "flat"
   },
@@ -4507,7 +4507,7 @@
    "code": "002235",
    "name": "安妮股份",
    "rank": 25,
-   "heat": "1596428",
+   "heat": "1599449",
    "change": 0,
    "trend": "flat"
   },
@@ -4516,7 +4516,7 @@
    "code": "002583",
    "name": "海能达",
    "rank": 26,
-   "heat": "1491562",
+   "heat": "1490254",
    "change": 0,
    "trend": "flat"
   },
@@ -4525,7 +4525,7 @@
    "code": "600868",
    "name": "梅雁吉祥",
    "rank": 27,
-   "heat": "1474667",
+   "heat": "1472701",
    "change": 0,
    "trend": "flat"
   },
@@ -4534,16 +4534,7 @@
    "code": "000837",
    "name": "秦川机床",
    "rank": 28,
-   "heat": "1413728",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "300502.SZ",
-   "code": "300502",
-   "name": "新易盛",
-   "rank": 29,
-   "heat": "1405561",
+   "heat": "1410980",
    "change": 0,
    "trend": "flat"
   },
@@ -4551,28 +4542,46 @@
    "thscode": "002642.SZ",
    "code": "002642",
    "name": "荣联科技",
+   "rank": 29,
+   "heat": "1404882",
+   "change": 1,
+   "trend": "up"
+  },
+  {
+   "thscode": "300502.SZ",
+   "code": "300502",
+   "name": "新易盛",
    "rank": 30,
-   "heat": "1405352",
-   "change": 0,
-   "trend": "flat"
+   "heat": "1401369",
+   "change": -1,
+   "trend": "down"
   }
  ],
  "skyrocket": [
   {
-   "thscode": "002212.SZ",
-   "code": "002212",
-   "name": "天融信",
+   "thscode": "002104.SZ",
+   "code": "002104",
+   "name": "恒宝股份",
    "rank": 1,
-   "heat": "15228.1",
+   "heat": "17652.2",
    "change": 0,
    "trend": "flat"
   },
   {
-   "thscode": "002104.SZ",
-   "code": "002104",
-   "name": "恒宝股份",
+   "thscode": "002212.SZ",
+   "code": "002212",
+   "name": "天融信",
    "rank": 2,
-   "heat": "12438.3",
+   "heat": "12499.7",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "000826.SZ",
+   "code": "000826",
+   "name": "*ST启环",
+   "rank": 3,
+   "heat": "8461.4",
    "change": 0,
    "trend": "flat"
   },
@@ -4580,17 +4589,8 @@
    "thscode": "002439.SZ",
    "code": "002439",
    "name": "启明星辰",
-   "rank": 3,
-   "heat": "7825.8",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "002268.SZ",
-   "code": "002268",
-   "name": "电科网安",
    "rank": 4,
-   "heat": "7663.8",
+   "heat": "6736.1",
    "change": 0,
    "trend": "flat"
   },
@@ -4599,34 +4599,142 @@
    "code": "002245",
    "name": "蔚蓝锂芯",
    "rank": 5,
-   "heat": "6867.1",
+   "heat": "6687.4",
    "change": 0,
    "trend": "flat"
   },
   {
-   "thscode": "000826.SZ",
-   "code": "000826",
-   "name": "*ST启环",
+   "thscode": "688017.SH",
+   "code": "688017",
+   "name": "绿的谐波",
    "rank": 6,
-   "heat": "6381.7",
+   "heat": "5483.5",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "002268.SZ",
+   "code": "002268",
+   "name": "电科网安",
+   "rank": 7,
+   "heat": "5079.6",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "002368.SZ",
+   "code": "002368",
+   "name": "太极股份",
+   "rank": 8,
+   "heat": "4634.0",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "002594.SZ",
+   "code": "002594",
+   "name": "比亚迪",
+   "rank": 9,
+   "heat": "4406.6",
    "change": 1,
    "trend": "up"
   },
   {
-   "thscode": "601360.SH",
-   "code": "601360",
-   "name": "三六零",
-   "rank": 7,
-   "heat": "5994.4",
+   "thscode": "600980.SH",
+   "code": "600980",
+   "name": "北矿科技",
+   "rank": 10,
+   "heat": "4033.6",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "688561.SH",
+   "code": "688561",
+   "name": "奇安信",
+   "rank": 11,
+   "heat": "3978.7",
+   "change": 2,
+   "trend": "up"
+  },
+  {
+   "thscode": "002580.SZ",
+   "code": "002580",
+   "name": "圣阳股份",
+   "rank": 12,
+   "heat": "3974.0",
    "change": 1,
    "trend": "up"
+  },
+  {
+   "thscode": "300461.SZ",
+   "code": "300461",
+   "name": "田中精机",
+   "rank": 13,
+   "heat": "3853.8",
+   "change": 3,
+   "trend": "up"
+  },
+  {
+   "thscode": "002086.SZ",
+   "code": "002086",
+   "name": "东方海洋",
+   "rank": 14,
+   "heat": "3657.0",
+   "change": 0,
+   "trend": "flat"
   },
   {
    "thscode": "600900.SH",
    "code": "600900",
    "name": "长江电力",
-   "rank": 8,
-   "heat": "5724.3",
+   "rank": 15,
+   "heat": "3565.1",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "002222.SZ",
+   "code": "002222",
+   "name": "福晶科技",
+   "rank": 16,
+   "heat": "3395.5",
+   "change": 6,
+   "trend": "up"
+  },
+  {
+   "thscode": "300369.SZ",
+   "code": "300369",
+   "name": "绿盟科技",
+   "rank": 17,
+   "heat": "3303.5",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "002467.SZ",
+   "code": "002467",
+   "name": "二六三",
+   "rank": 18,
+   "heat": "3216.3",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "002415.SZ",
+   "code": "002415",
+   "name": "海康威视",
+   "rank": 19,
+   "heat": "3185.1",
+   "change": 1,
+   "trend": "up"
+  },
+  {
+   "thscode": "300386.SZ",
+   "code": "300386",
+   "name": "飞天诚信",
+   "rank": 20,
+   "heat": "3178.0",
    "change": 1,
    "trend": "up"
   },
@@ -4634,44 +4742,26 @@
    "thscode": "002338.SZ",
    "code": "002338",
    "name": "奥普光电",
-   "rank": 9,
-   "heat": "5434.4",
-   "change": 2,
-   "trend": "up"
-  },
-  {
-   "thscode": "600843.SH",
-   "code": "600843",
-   "name": "上工申贝",
-   "rank": 10,
-   "heat": "5257.2",
-   "change": 7,
-   "trend": "up"
-  },
-  {
-   "thscode": "000888.SZ",
-   "code": "000888",
-   "name": "峨眉山A",
-   "rank": 11,
-   "heat": "5190.7",
+   "rank": 21,
+   "heat": "3141.1",
    "change": 0,
    "trend": "flat"
   },
   {
-   "thscode": "603232.SH",
-   "code": "603232",
-   "name": "格尔软件",
-   "rank": 12,
-   "heat": "5130.3",
-   "change": 0,
-   "trend": "flat"
+   "thscode": "300454.SZ",
+   "code": "300454",
+   "name": "深信服",
+   "rank": 22,
+   "heat": "3106.6",
+   "change": 1,
+   "trend": "up"
   },
   {
-   "thscode": "002292.SZ",
-   "code": "002292",
-   "name": "奥飞娱乐",
-   "rank": 13,
-   "heat": "5128.4",
+   "thscode": "603200.SH",
+   "code": "603200",
+   "name": "上海洗霸",
+   "rank": 23,
+   "heat": "3026.0",
    "change": 1,
    "trend": "up"
   },
@@ -4679,153 +4769,63 @@
    "thscode": "002235.SZ",
    "code": "002235",
    "name": "安妮股份",
-   "rank": 14,
-   "heat": "4810.5",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "002428.SZ",
-   "code": "002428",
-   "name": "云南锗业",
-   "rank": 15,
-   "heat": "4529.3",
-   "change": 2,
-   "trend": "up"
-  },
-  {
-   "thscode": "688066.SH",
-   "code": "688066",
-   "name": "*ST航图",
-   "rank": 16,
-   "heat": "4434.4",
-   "change": 1,
-   "trend": "up"
-  },
-  {
-   "thscode": "603138.SH",
-   "code": "603138",
-   "name": "海量数据",
-   "rank": 17,
-   "heat": "4363.3",
-   "change": 1,
-   "trend": "up"
-  },
-  {
-   "thscode": "688017.SH",
-   "code": "688017",
-   "name": "绿的谐波",
-   "rank": 18,
-   "heat": "3891.9",
-   "change": 3,
-   "trend": "up"
-  },
-  {
-   "thscode": "600563.SH",
-   "code": "600563",
-   "name": "法拉电子",
-   "rank": 19,
-   "heat": "3757.9",
-   "change": 23,
-   "trend": "up"
-  },
-  {
-   "thscode": "300699.SZ",
-   "code": "300699",
-   "name": "光威复材",
-   "rank": 20,
-   "heat": "3720.9",
-   "change": 25,
-   "trend": "up"
-  },
-  {
-   "thscode": "002467.SZ",
-   "code": "002467",
-   "name": "二六三",
-   "rank": 21,
-   "heat": "3688.5",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "002008.SZ",
-   "code": "002008",
-   "name": "大族激光",
-   "rank": 22,
-   "heat": "3630.3",
-   "change": 2,
-   "trend": "up"
-  },
-  {
-   "thscode": "000058.SZ",
-   "code": "000058",
-   "name": "深赛格",
-   "rank": 23,
-   "heat": "3316.6",
-   "change": 8,
-   "trend": "up"
-  },
-  {
-   "thscode": "002580.SZ",
-   "code": "002580",
-   "name": "圣阳股份",
    "rank": 24,
-   "heat": "3295.7",
+   "heat": "3020.9",
    "change": 0,
    "trend": "flat"
   },
   {
-   "thscode": "000155.SZ",
-   "code": "000155",
-   "name": "川能动力",
+   "thscode": "000888.SZ",
+   "code": "000888",
+   "name": "峨眉山A",
    "rank": 25,
-   "heat": "3278.3",
+   "heat": "3013.7",
    "change": 0,
    "trend": "flat"
   },
   {
-   "thscode": "300378.SZ",
-   "code": "300378",
-   "name": "鼎捷数智",
+   "thscode": "603171.SH",
+   "code": "603171",
+   "name": "税友股份",
    "rank": 26,
-   "heat": "3193.7",
-   "change": 19,
+   "heat": "3002.3",
+   "change": 24,
    "trend": "up"
   },
   {
-   "thscode": "605122.SH",
-   "code": "605122",
-   "name": "四方新材",
+   "thscode": "605378.SH",
+   "code": "605378",
+   "name": "野马电池",
    "rank": 27,
-   "heat": "3045.9",
-   "change": 317,
+   "heat": "2865.8",
+   "change": 2,
    "trend": "up"
   },
   {
-   "thscode": "000651.SZ",
-   "code": "000651",
-   "name": "格力电器",
+   "thscode": "603009.SH",
+   "code": "603009",
+   "name": "北特科技",
    "rank": 28,
-   "heat": "3020.6",
+   "heat": "2791.8",
    "change": 1,
    "trend": "up"
   },
   {
-   "thscode": "001696.SZ",
-   "code": "001696",
-   "name": "宗申动力",
+   "thscode": "688171.SH",
+   "code": "688171",
+   "name": "纬德信息",
    "rank": 29,
-   "heat": "3003.8",
-   "change": 37,
+   "heat": "2751.7",
+   "change": 9,
    "trend": "up"
   },
   {
-   "thscode": "600120.SH",
-   "code": "600120",
-   "name": "浙江东方",
+   "thscode": "301269.SZ",
+   "code": "301269",
+   "name": "华大九天",
    "rank": 30,
-   "heat": "2983.5",
-   "change": 1,
+   "heat": "2655.4",
+   "change": 6,
    "trend": "up"
   }
  ],
@@ -6293,6 +6293,29 @@
   "tagId": 21103,
   "items": [
    {
+    "id": "5972553",
+    "title": "俄称打击乌多地设施 乌称发生74次战斗",
+    "url": "https://news.10jqka.com.cn/20261227/a9f3803490178087bc6.shtml",
+    "time": 1798327141000,
+    "summary": "俄罗斯国防部26日通报说，首轮持续48小时的节日停火结束后，俄军继续使用陆基高精度武器和无人机对乌克兰实施打击，目标包括热电厂、变电站、军工企业，以及一艘正在海上航行、向敖德萨港运送军用物资的干货船。俄军还拦截了172架乌克兰固定翼无人机。同一天，乌克兰武装部队总参谋部通报称，过去一天前线地区发生74次战斗。乌克兰总理科列茨基26日通过社交媒体平台发文称，俄罗斯在首轮节日停火结束后使用弹道导弹和无人机袭击了乌克兰的供暖、供电和供水设施。乌克兰共有10个州报告设施受损或被毁。（央视新闻）",
+    "tags": [
+     "美股",
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5972551",
+    "title": "以军袭击加沙多地造成10人死亡",
+    "url": "https://news.10jqka.com.cn/20261227/e410760540505145fff.shtml",
+    "time": 1798326938000,
+    "summary": "据巴勒斯坦方面26日消息，以军当天袭击了加沙北部萨夫塔维地区和加沙城西部的沙提难民营、加沙地带中部的努赛赖特难民营以及加沙北部的拜特拉希亚难民营和杰巴利耶难民营，造成多人死伤。当晚，以军无人机袭击加沙城市中心附近一个路口，又造成1人死亡。消息称，当天凌晨以来，以军在加沙地带的袭击已累计造成10人死亡，其中包括一名儿童。以色列方面尚未对此作出回应。（央视新闻）",
+    "tags": [
+     "港股",
+     "A股"
+    ]
+   },
+   {
     "id": "5972417",
     "title": "木头姐最新发声：AI革命才刚刚开始，芯片短缺还将持续相当长一段时间",
     "url": "https://news.10jqka.com.cn/20261226/0ba190075035712705c.shtml",
@@ -6679,28 +6702,6 @@
     "tags": [
      "A股"
     ]
-   },
-   {
-    "id": "5972157",
-    "title": "霍尔果斯口岸前11月出入境人员162万人次",
-    "url": "https://news.10jqka.com.cn/20261226/8f112403642945453ca.shtml",
-    "time": 1798262213000,
-    "summary": "据霍尔果斯出入境边防检查站数据，今年1至11月，口岸累计查验出入境人员162万人次，同比增长8.2%。查验出入境交通运输工具59万辆次，同比增长13.7%。（新华社）",
-    "tags": [
-     "A股"
-    ]
-   },
-   {
-    "id": "5972155",
-    "title": "第一阶段节日停火结束 俄称对乌实施集群打击",
-    "url": "https://news.10jqka.com.cn/20261226/534f767917892201f3e.shtml",
-    "time": 1798261661000,
-    "summary": "当地时间12月26日，俄罗斯国防部通报称，随着停火期限结束，俄军当天凌晨使用陆基高精度武器对乌克兰实施了集群打击。俄国防部称，俄军打击了位于乌首都基辅、为乌军工企业提供能源保障的一座热电厂。此外，俄军还打击了一艘正在海上航行、向敖德萨港运送军用物资的干货船。另据总台记者消息，当地时间26日凌晨，乌克兰首都基辅响起爆炸声。俄罗斯和乌克兰此前达成协议，在2027年新年前后，实施三个时段停火，每次持续两天，其中第一阶段停火时间为莫斯科时间2026年12月24日零时1分至26日零时1分。（央视新闻）",
-    "tags": [
-     "美股",
-     "港股",
-     "A股"
-    ]
    }
   ]
  },
@@ -6774,5 +6775,4292 @@
     }
    ]
   }
- ]
+ ],
+ "sectors": {
+  "date": "2026-12-25",
+  "updatedAt": "2026-12-27 07:31:06",
+  "industry": {
+   "count": 320,
+   "top1d": [
+    {
+     "thscode": "884215.TI",
+     "code": "884215",
+     "name": "稀土",
+     "pct": 5.121477,
+     "turnover": 9016241400,
+     "change": 485.801,
+     "leaders": [
+      {
+       "thscode": "600392.SH",
+       "code": "600392",
+       "name": "盛和资源",
+       "pct": 9.978918,
+       "price": 15.65,
+       "turnover": 1494507900,
+       "hotRank": 18,
+       "heat": "1773488",
+       "board": 1,
+       "boardText": "首板",
+       "time": "09:30"
+      },
+      {
+       "thscode": "600111.SH",
+       "code": "600111",
+       "name": "北方稀土",
+       "pct": 3.685574,
+       "price": 36.01,
+       "turnover": 3942478600,
+       "hotRank": 41,
+       "heat": "1228777",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000831.SZ",
+       "code": "000831",
+       "name": "中国稀土",
+       "pct": 4.322344,
+       "price": 42.72,
+       "turnover": 2375106000,
+       "hotRank": 56,
+       "heat": "988201",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600259.SH",
+       "code": "600259",
+       "name": "中稀有色",
+       "pct": 2.499074,
+       "price": 55.37,
+       "turnover": 1204148940,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "600392.SH",
+       "code": "600392",
+       "name": "盛和资源",
+       "pct": 9.978918,
+       "price": 15.65,
+       "turnover": 1494507900,
+       "hotRank": 18,
+       "heat": "1773488",
+       "board": 1,
+       "boardText": "首板",
+       "time": "09:30"
+      },
+      {
+       "thscode": "000831.SZ",
+       "code": "000831",
+       "name": "中国稀土",
+       "pct": 4.322344,
+       "price": 42.72,
+       "turnover": 2375106000,
+       "hotRank": 56,
+       "heat": "988201",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600111.SH",
+       "code": "600111",
+       "name": "北方稀土",
+       "pct": 3.685574,
+       "price": 36.01,
+       "turnover": 3942478600,
+       "hotRank": 41,
+       "heat": "1228777",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600259.SH",
+       "code": "600259",
+       "name": "中稀有色",
+       "pct": 2.499074,
+       "price": 55.37,
+       "turnover": 1204148940,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "881156.TI",
+     "code": "881156",
+     "name": "保险",
+     "pct": 1.93333,
+     "turnover": 5514420500,
+     "change": 37.722,
+     "leaders": [
+      {
+       "thscode": "601319.SH",
+       "code": "601319",
+       "name": "中国人保",
+       "pct": 3.739612,
+       "price": 7.49,
+       "turnover": 855470490,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601601.SH",
+       "code": "601601",
+       "name": "中国太保",
+       "pct": 2.459547,
+       "price": 31.66,
+       "turnover": 1052471740,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601336.SH",
+       "code": "601336",
+       "name": "新华保险",
+       "pct": 1.200155,
+       "price": 52.28,
+       "turnover": 641049870,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601318.SH",
+       "code": "601318",
+       "name": "中国平安",
+       "pct": 1.160221,
+       "price": 54.93,
+       "turnover": 2452937500,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "601319.SH",
+       "code": "601319",
+       "name": "中国人保",
+       "pct": 3.739612,
+       "price": 7.49,
+       "turnover": 855470490,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601601.SH",
+       "code": "601601",
+       "name": "中国太保",
+       "pct": 2.459547,
+       "price": 31.66,
+       "turnover": 1052471740,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601336.SH",
+       "code": "601336",
+       "name": "新华保险",
+       "pct": 1.200155,
+       "price": 52.28,
+       "turnover": 641049870,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601318.SH",
+       "code": "601318",
+       "name": "中国平安",
+       "pct": 1.160221,
+       "price": 54.93,
+       "turnover": 2452937500,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601628.SH",
+       "code": "601628",
+       "name": "中国人寿",
+       "pct": 1.107226,
+       "price": 34.7,
+       "turnover": 512490830,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "884296.TI",
+     "code": "884296",
+     "name": "横向通用软件",
+     "pct": 1.689675,
+     "turnover": 26274033000,
+     "change": 153.569,
+     "leaders": [
+      {
+       "thscode": "002212.SZ",
+       "code": "002212",
+       "name": "天融信",
+       "pct": 10,
+       "price": 8.47,
+       "turnover": 936637880,
+       "hotRank": 2,
+       "heat": "4444974",
+       "board": 2,
+       "boardText": "2连板",
+       "time": "09:30"
+      },
+      {
+       "thscode": "603232.SH",
+       "code": "603232",
+       "name": "格尔软件",
+       "pct": 10.008937,
+       "price": 24.62,
+       "turnover": 1658561300,
+       "hotRank": 6,
+       "heat": "3579266",
+       "board": 1,
+       "boardText": "首板",
+       "time": "14:30"
+      },
+      {
+       "thscode": "002439.SZ",
+       "code": "002439",
+       "name": "启明星辰",
+       "pct": 9.981049,
+       "price": 17.41,
+       "turnover": 2304310300,
+       "hotRank": 11,
+       "heat": "2751075",
+       "board": 1,
+       "boardText": "首板",
+       "time": "09:51"
+      },
+      {
+       "thscode": "603138.SH",
+       "code": "603138",
+       "name": "海量数据",
+       "pct": 9.976976,
+       "price": 14.33,
+       "turnover": 261936080,
+       "hotRank": 45,
+       "heat": "1104281",
+       "board": 1,
+       "boardText": "首板",
+       "time": "09:31"
+      }
+     ],
+     "related": [
+      {
+       "thscode": "603232.SH",
+       "code": "603232",
+       "name": "格尔软件",
+       "pct": 10.008937,
+       "price": 24.62,
+       "turnover": 1658561300,
+       "hotRank": 6,
+       "heat": "3579266",
+       "board": 1,
+       "boardText": "首板",
+       "time": "14:30"
+      },
+      {
+       "thscode": "002212.SZ",
+       "code": "002212",
+       "name": "天融信",
+       "pct": 10,
+       "price": 8.47,
+       "turnover": 936637880,
+       "hotRank": 2,
+       "heat": "4444974",
+       "board": 2,
+       "boardText": "2连板",
+       "time": "09:30"
+      },
+      {
+       "thscode": "002439.SZ",
+       "code": "002439",
+       "name": "启明星辰",
+       "pct": 9.981049,
+       "price": 17.41,
+       "turnover": 2304310300,
+       "hotRank": 11,
+       "heat": "2751075",
+       "board": 1,
+       "boardText": "首板",
+       "time": "09:51"
+      },
+      {
+       "thscode": "603138.SH",
+       "code": "603138",
+       "name": "海量数据",
+       "pct": 9.976976,
+       "price": 14.33,
+       "turnover": 261936080,
+       "hotRank": 45,
+       "heat": "1104281",
+       "board": 1,
+       "boardText": "首板",
+       "time": "09:31"
+      },
+      {
+       "thscode": "688435.SH",
+       "code": "688435",
+       "name": "英方软件",
+       "pct": 9.726267,
+       "price": 37.68,
+       "turnover": 504051980,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "688225.SH",
+       "code": "688225",
+       "name": "亚信集团",
+       "pct": 7.905605,
+       "price": 18.29,
+       "turnover": 592804930,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "884153.TI",
+     "code": "884153",
+     "name": "港口",
+     "pct": 1.578751,
+     "turnover": 3125654200,
+     "change": 22.558,
+     "leaders": [
+      {
+       "thscode": "000088.SZ",
+       "code": "000088",
+       "name": "盐田港",
+       "pct": 5.02008,
+       "price": 5.23,
+       "turnover": 598452360,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000582.SZ",
+       "code": "000582",
+       "name": "北部湾港",
+       "pct": 4.987531,
+       "price": 8.42,
+       "turnover": 410074980,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601298.SH",
+       "code": "601298",
+       "name": "青岛港",
+       "pct": 3.519856,
+       "price": 11.47,
+       "turnover": 192594580,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "001872.SZ",
+       "code": "001872",
+       "name": "招商港口",
+       "pct": 2.763997,
+       "price": 29,
+       "turnover": 167611960,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "000088.SZ",
+       "code": "000088",
+       "name": "盐田港",
+       "pct": 5.02008,
+       "price": 5.23,
+       "turnover": 598452360,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000582.SZ",
+       "code": "000582",
+       "name": "北部湾港",
+       "pct": 4.987531,
+       "price": 8.42,
+       "turnover": 410074980,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601298.SH",
+       "code": "601298",
+       "name": "青岛港",
+       "pct": 3.519856,
+       "price": 11.47,
+       "turnover": 192594580,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "001872.SZ",
+       "code": "001872",
+       "name": "招商港口",
+       "pct": 2.763997,
+       "price": 29,
+       "turnover": 167611960,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601326.SH",
+       "code": "601326",
+       "name": "秦港股份",
+       "pct": 2.285714,
+       "price": 3.58,
+       "turnover": 113960494,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601000.SH",
+       "code": "601000",
+       "name": "唐山港",
+       "pct": 2.264151,
+       "price": 5.42,
+       "turnover": 264408280,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "884002.TI",
+     "code": "884002",
+     "name": "粮食种植",
+     "pct": 1.452728,
+     "turnover": 239518600,
+     "change": 20.593,
+     "leaders": [
+      {
+       "thscode": "600598.SH",
+       "code": "600598",
+       "name": "北大荒",
+       "pct": 2.286585,
+       "price": 13.42,
+       "turnover": 179827110,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601952.SH",
+       "code": "601952",
+       "name": "苏垦农发",
+       "pct": 0.618812,
+       "price": 8.13,
+       "turnover": 59691486,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "600598.SH",
+       "code": "600598",
+       "name": "北大荒",
+       "pct": 2.286585,
+       "price": 13.42,
+       "turnover": 179827110,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601952.SH",
+       "code": "601952",
+       "name": "苏垦农发",
+       "pct": 0.618812,
+       "price": 8.13,
+       "turnover": 59691486,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "884249.TI",
+     "code": "884249",
+     "name": "国有大型银行",
+     "pct": 1.393196,
+     "turnover": 11225593700,
+     "change": 51.346,
+     "leaders": [
+      {
+       "thscode": "601398.SH",
+       "code": "601398",
+       "name": "工商银行",
+       "pct": 1.472254,
+       "price": 8.96,
+       "turnover": 3479085800,
+       "hotRank": 65,
+       "heat": "938224",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601288.SH",
+       "code": "601288",
+       "name": "农业银行",
+       "pct": 2.124834,
+       "price": 7.69,
+       "turnover": 2202277000,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601988.SH",
+       "code": "601988",
+       "name": "中国银行",
+       "pct": 1.453488,
+       "price": 6.98,
+       "turnover": 1963282300,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601658.SH",
+       "code": "601658",
+       "name": "邮储银行",
+       "pct": 1.217391,
+       "price": 5.82,
+       "turnover": 722530610,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "601288.SH",
+       "code": "601288",
+       "name": "农业银行",
+       "pct": 2.124834,
+       "price": 7.69,
+       "turnover": 2202277000,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601398.SH",
+       "code": "601398",
+       "name": "工商银行",
+       "pct": 1.472254,
+       "price": 8.96,
+       "turnover": 3479085800,
+       "hotRank": 65,
+       "heat": "938224",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601988.SH",
+       "code": "601988",
+       "name": "中国银行",
+       "pct": 1.453488,
+       "price": 6.98,
+       "turnover": 1963282300,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601658.SH",
+       "code": "601658",
+       "name": "邮储银行",
+       "pct": 1.217391,
+       "price": 5.82,
+       "turnover": 722530610,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601328.SH",
+       "code": "601328",
+       "name": "交通银行",
+       "pct": 1.142857,
+       "price": 8.85,
+       "turnover": 971745430,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601939.SH",
+       "code": "601939",
+       "name": "建设银行",
+       "pct": 0.948276,
+       "price": 11.71,
+       "turnover": 1886672600,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "884310.TI",
+     "code": "884310",
+     "name": "电池化学品",
+     "pct": 1.250937,
+     "turnover": 12430996000,
+     "change": 201.508,
+     "leaders": [
+      {
+       "thscode": "603906.SH",
+       "code": "603906",
+       "name": "龙蟠科技",
+       "pct": 10.0369,
+       "price": 14.91,
+       "turnover": 781408860,
+       "hotRank": 17,
+       "heat": "1800996",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:13"
+      },
+      {
+       "thscode": "300340.SZ",
+       "code": "300340",
+       "name": "科恒股份",
+       "pct": 20.02924,
+       "price": 8.21,
+       "turnover": 334659890,
+       "hotRank": 39,
+       "heat": "1257090",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:55"
+      },
+      {
+       "thscode": "688778.SH",
+       "code": "688778",
+       "name": "厦钨新能",
+       "pct": 9.031199,
+       "price": 46.48,
+       "turnover": 927331880,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "688005.SH",
+       "code": "688005",
+       "name": "容百科技",
+       "pct": 7.599747,
+       "price": 16.99,
+       "turnover": 551345520,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "300340.SZ",
+       "code": "300340",
+       "name": "科恒股份",
+       "pct": 20.02924,
+       "price": 8.21,
+       "turnover": 334659890,
+       "hotRank": 39,
+       "heat": "1257090",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:55"
+      },
+      {
+       "thscode": "603906.SH",
+       "code": "603906",
+       "name": "龙蟠科技",
+       "pct": 10.0369,
+       "price": 14.91,
+       "turnover": 781408860,
+       "hotRank": 17,
+       "heat": "1800996",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:13"
+      },
+      {
+       "thscode": "688778.SH",
+       "code": "688778",
+       "name": "厦钨新能",
+       "pct": 9.031199,
+       "price": 46.48,
+       "turnover": 927331880,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "688005.SH",
+       "code": "688005",
+       "name": "容百科技",
+       "pct": 7.599747,
+       "price": 16.99,
+       "turnover": 551345520,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "301292.SZ",
+       "code": "301292",
+       "name": "海科新源",
+       "pct": 7.254312,
+       "price": 39.18,
+       "turnover": 526453000,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "300073.SZ",
+       "code": "300073",
+       "name": "当升科技",
+       "pct": 4.964096,
+       "price": 33.62,
+       "turnover": 757688040,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "884057.TI",
+     "code": "884057",
+     "name": "磁性材料",
+     "pct": 0.734832,
+     "turnover": 8849797000,
+     "change": 26.968,
+     "leaders": [
+      {
+       "thscode": "000795.SZ",
+       "code": "000795",
+       "name": "英洛华",
+       "pct": 8.003766,
+       "price": 11.47,
+       "turnover": 2662993600,
+       "hotRank": 13,
+       "heat": "2411542",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "301141.SZ",
+       "code": "301141",
+       "name": "中科磁业",
+       "pct": 6.774669,
+       "price": 43.5,
+       "turnover": 576100520,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "688077.SH",
+       "code": "688077",
+       "name": "大地熊",
+       "pct": 5.831266,
+       "price": 25.59,
+       "turnover": 250505450,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "300127.SZ",
+       "code": "300127",
+       "name": "银河磁体",
+       "pct": 3.874202,
+       "price": 22.79,
+       "turnover": 351051540,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "000795.SZ",
+       "code": "000795",
+       "name": "英洛华",
+       "pct": 8.003766,
+       "price": 11.47,
+       "turnover": 2662993600,
+       "hotRank": 13,
+       "heat": "2411542",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "301141.SZ",
+       "code": "301141",
+       "name": "中科磁业",
+       "pct": 6.774669,
+       "price": 43.5,
+       "turnover": 576100520,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "688077.SH",
+       "code": "688077",
+       "name": "大地熊",
+       "pct": 5.831266,
+       "price": 25.59,
+       "turnover": 250505450,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "300127.SZ",
+       "code": "300127",
+       "name": "银河磁体",
+       "pct": 3.874202,
+       "price": 22.79,
+       "turnover": 351051540,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600366.SH",
+       "code": "600366",
+       "name": "宁波韵升",
+       "pct": 2.926829,
+       "price": 10.55,
+       "turnover": 926894580,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "301323.SZ",
+       "code": "301323",
+       "name": "新莱福",
+       "pct": 1.338156,
+       "price": 56.04,
+       "turnover": 104320500,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "884311.TI",
+     "code": "884311",
+     "name": "锂电专用设备",
+     "pct": 0.653557,
+     "turnover": 4844992000,
+     "change": 1693.03,
+     "leaders": [
+      {
+       "thscode": "301662.SZ",
+       "code": "301662",
+       "name": "宏工科技",
+       "pct": 10.758252,
+       "price": 62.08,
+       "turnover": 430390840,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "301513.SZ",
+       "code": "301513",
+       "name": "尚水智能",
+       "pct": 8.268434,
+       "price": 65.34,
+       "turnover": 590703440,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "920522.BJ",
+       "code": "920522",
+       "name": "纳科诺尔",
+       "pct": 8.1571,
+       "price": 17.9,
+       "turnover": 281293520,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "688499.SH",
+       "code": "688499",
+       "name": "利元亨",
+       "pct": 7.327001,
+       "price": 39.55,
+       "turnover": 636423920,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "301662.SZ",
+       "code": "301662",
+       "name": "宏工科技",
+       "pct": 10.758252,
+       "price": 62.08,
+       "turnover": 430390840,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "301513.SZ",
+       "code": "301513",
+       "name": "尚水智能",
+       "pct": 8.268434,
+       "price": 65.34,
+       "turnover": 590703440,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "920522.BJ",
+       "code": "920522",
+       "name": "纳科诺尔",
+       "pct": 8.1571,
+       "price": 17.9,
+       "turnover": 281293520,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "688499.SH",
+       "code": "688499",
+       "name": "利元亨",
+       "pct": 7.327001,
+       "price": 39.55,
+       "turnover": 636423920,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "301599.SZ",
+       "code": "301599",
+       "name": "理奇智能",
+       "pct": 5.416511,
+       "price": 28.22,
+       "turnover": 329096080,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "920779.BJ",
+       "code": "920779",
+       "name": "武汉蓝电",
+       "pct": 2.678571,
+       "price": 23,
+       "turnover": 48055189,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "884250.TI",
+     "code": "884250",
+     "name": "股份制银行",
+     "pct": 0.608816,
+     "turnover": 8624868100,
+     "change": 15.647,
+     "leaders": [
+      {
+       "thscode": "600036.SH",
+       "code": "600036",
+       "name": "招商银行",
+       "pct": 0.6621,
+       "price": 44.09,
+       "turnover": 3399459000,
+       "hotRank": 97,
+       "heat": "676448",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601998.SH",
+       "code": "601998",
+       "name": "中信银行",
+       "pct": 1.25,
+       "price": 9.72,
+       "turnover": 472360790,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600015.SH",
+       "code": "600015",
+       "name": "华夏银行",
+       "pct": 0.882353,
+       "price": 6.86,
+       "turnover": 394430930,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600000.SH",
+       "code": "600000",
+       "name": "浦发银行",
+       "pct": 0.832562,
+       "price": 10.9,
+       "turnover": 438503620,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "601998.SH",
+       "code": "601998",
+       "name": "中信银行",
+       "pct": 1.25,
+       "price": 9.72,
+       "turnover": 472360790,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600015.SH",
+       "code": "600015",
+       "name": "华夏银行",
+       "pct": 0.882353,
+       "price": 6.86,
+       "turnover": 394430930,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600000.SH",
+       "code": "600000",
+       "name": "浦发银行",
+       "pct": 0.832562,
+       "price": 10.9,
+       "turnover": 438503620,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600036.SH",
+       "code": "600036",
+       "name": "招商银行",
+       "pct": 0.6621,
+       "price": 44.09,
+       "turnover": 3399459000,
+       "hotRank": 97,
+       "heat": "676448",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601818.SH",
+       "code": "601818",
+       "name": "光大银行",
+       "pct": 0.625,
+       "price": 3.22,
+       "turnover": 498775190,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601166.SH",
+       "code": "601166",
+       "name": "兴业银行",
+       "pct": 0.60698,
+       "price": 19.89,
+       "turnover": 1139427560,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    }
+   ],
+   "top5d": [
+    {
+     "thscode": "884296.TI",
+     "code": "884296",
+     "name": "横向通用软件",
+     "pct": 1.689675,
+     "ret5": 7.93,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 10.06
+      },
+      {
+       "date": "12-22",
+       "pct": -2.65
+      },
+      {
+       "date": "12-23",
+       "pct": -4.11
+      },
+      {
+       "date": "12-24",
+       "pct": 3.29
+      },
+      {
+       "date": "12-25",
+       "pct": 1.69
+      }
+     ]
+    },
+    {
+     "thscode": "884057.TI",
+     "code": "884057",
+     "name": "磁性材料",
+     "pct": 0.734832,
+     "ret5": 5.76,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 2.75
+      },
+      {
+       "date": "12-22",
+       "pct": 1.25
+      },
+      {
+       "date": "12-23",
+       "pct": -0.63
+      },
+      {
+       "date": "12-24",
+       "pct": 1.55
+      },
+      {
+       "date": "12-25",
+       "pct": 0.73
+      }
+     ]
+    },
+    {
+     "thscode": "884069.TI",
+     "code": "884069",
+     "name": "机床工具",
+     "pct": -2.164414,
+     "ret5": 5.74,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 4.5
+      },
+      {
+       "date": "12-22",
+       "pct": 0.96
+      },
+      {
+       "date": "12-23",
+       "pct": -2.25
+      },
+      {
+       "date": "12-24",
+       "pct": 4.79
+      },
+      {
+       "date": "12-25",
+       "pct": -2.16
+      }
+     ]
+    },
+    {
+     "thscode": "884215.TI",
+     "code": "884215",
+     "name": "稀土",
+     "pct": 5.121477,
+     "ret5": 4.85,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 1.96
+      },
+      {
+       "date": "12-22",
+       "pct": 2.77
+      },
+      {
+       "date": "12-23",
+       "pct": -2.1
+      },
+      {
+       "date": "12-24",
+       "pct": -2.77
+      },
+      {
+       "date": "12-25",
+       "pct": 5.12
+      }
+     ]
+    },
+    {
+     "thscode": "884244.TI",
+     "code": "884244",
+     "name": "医疗研发外包",
+     "pct": -2.74804,
+     "ret5": 3.27,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 6.11
+      },
+      {
+       "date": "12-22",
+       "pct": -1.47
+      },
+      {
+       "date": "12-23",
+       "pct": -1.87
+      },
+      {
+       "date": "12-24",
+       "pct": 3.51
+      },
+      {
+       "date": "12-25",
+       "pct": -2.75
+      }
+     ]
+    },
+    {
+     "thscode": "884249.TI",
+     "code": "884249",
+     "name": "国有大型银行",
+     "pct": 1.393196,
+     "ret5": 2.89,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": -1.19
+      },
+      {
+       "date": "12-22",
+       "pct": 1.5
+      },
+      {
+       "date": "12-23",
+       "pct": 1.22
+      },
+      {
+       "date": "12-24",
+       "pct": -0.04
+      },
+      {
+       "date": "12-25",
+       "pct": 1.39
+      }
+     ]
+    },
+    {
+     "thscode": "884250.TI",
+     "code": "884250",
+     "name": "股份制银行",
+     "pct": 0.608816,
+     "ret5": 2.72,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": -0.29
+      },
+      {
+       "date": "12-22",
+       "pct": 1.45
+      },
+      {
+       "date": "12-23",
+       "pct": 1.13
+      },
+      {
+       "date": "12-24",
+       "pct": -0.19
+      },
+      {
+       "date": "12-25",
+       "pct": 0.61
+      }
+     ]
+    },
+    {
+     "thscode": "881156.TI",
+     "code": "881156",
+     "name": "保险",
+     "pct": 1.93333,
+     "ret5": 2.63,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 0.06
+      },
+      {
+       "date": "12-22",
+       "pct": 0.5
+      },
+      {
+       "date": "12-23",
+       "pct": 1.12
+      },
+      {
+       "date": "12-24",
+       "pct": -0.99
+      },
+      {
+       "date": "12-25",
+       "pct": 1.93
+      }
+     ]
+    },
+    {
+     "thscode": "884153.TI",
+     "code": "884153",
+     "name": "港口",
+     "pct": 1.578751,
+     "ret5": 2.28,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": -0.22
+      },
+      {
+       "date": "12-22",
+       "pct": 0.03
+      },
+      {
+       "date": "12-23",
+       "pct": 0.93
+      },
+      {
+       "date": "12-24",
+       "pct": -0.05
+      },
+      {
+       "date": "12-25",
+       "pct": 1.58
+      }
+     ]
+    },
+    {
+     "thscode": "884313.TI",
+     "code": "884313",
+     "name": "电信运营商",
+     "pct": 0.23039,
+     "ret5": 1.79,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 0.45
+      },
+      {
+       "date": "12-22",
+       "pct": 0.55
+      },
+      {
+       "date": "12-23",
+       "pct": 0.39
+      },
+      {
+       "date": "12-24",
+       "pct": 0.16
+      },
+      {
+       "date": "12-25",
+       "pct": 0.23
+      }
+     ]
+    }
+   ]
+  },
+  "concept": {
+   "count": 390,
+   "top1d": [
+    {
+     "thscode": "885663.TI",
+     "code": "885663",
+     "name": "证金持股",
+     "pct": 0.60507,
+     "turnover": 27927459000,
+     "change": 7.105,
+     "leaders": [
+      {
+       "thscode": "601398.SH",
+       "code": "601398",
+       "name": "工商银行",
+       "pct": 1.472254,
+       "price": 8.96,
+       "turnover": 3479085800,
+       "hotRank": 65,
+       "heat": "938224",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000333.SZ",
+       "code": "000333",
+       "name": "美的集团",
+       "pct": 1.463104,
+       "price": 95.7,
+       "turnover": 1881222800,
+       "hotRank": 78,
+       "heat": "823661",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601601.SH",
+       "code": "601601",
+       "name": "中国太保",
+       "pct": 2.459547,
+       "price": 31.66,
+       "turnover": 1052471740,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000568.SZ",
+       "code": "000568",
+       "name": "泸州老窖",
+       "pct": 2.373887,
+       "price": 93.15,
+       "turnover": 1093329840,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "601601.SH",
+       "code": "601601",
+       "name": "中国太保",
+       "pct": 2.459547,
+       "price": 31.66,
+       "turnover": 1052471740,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000568.SZ",
+       "code": "000568",
+       "name": "泸州老窖",
+       "pct": 2.373887,
+       "price": 93.15,
+       "turnover": 1093329840,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601288.SH",
+       "code": "601288",
+       "name": "农业银行",
+       "pct": 2.124834,
+       "price": 7.69,
+       "turnover": 2202277000,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600177.SH",
+       "code": "600177",
+       "name": "雅戈尔",
+       "pct": 1.722282,
+       "price": 9.45,
+       "turnover": 236480570,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601398.SH",
+       "code": "601398",
+       "name": "工商银行",
+       "pct": 1.472254,
+       "price": 8.96,
+       "turnover": 3479085800,
+       "hotRank": 65,
+       "heat": "938224",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000333.SZ",
+       "code": "000333",
+       "name": "美的集团",
+       "pct": 1.463104,
+       "price": 95.7,
+       "turnover": 1881222800,
+       "hotRank": 78,
+       "heat": "823661",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "885343.TI",
+     "code": "885343",
+     "name": "稀土永磁",
+     "pct": 0.561878,
+     "turnover": 30935286000,
+     "change": 16.333,
+     "leaders": [
+      {
+       "thscode": "600392.SH",
+       "code": "600392",
+       "name": "盛和资源",
+       "pct": 9.978918,
+       "price": 15.65,
+       "turnover": 1494507900,
+       "hotRank": 18,
+       "heat": "1773488",
+       "board": 1,
+       "boardText": "首板",
+       "time": "09:30"
+      },
+      {
+       "thscode": "300340.SZ",
+       "code": "300340",
+       "name": "科恒股份",
+       "pct": 20.02924,
+       "price": 8.21,
+       "turnover": 334659890,
+       "hotRank": 39,
+       "heat": "1257090",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:55"
+      },
+      {
+       "thscode": "002645.SZ",
+       "code": "002645",
+       "name": "华宏科技",
+       "pct": 9.991877,
+       "price": 13.54,
+       "turnover": 836751330,
+       "hotRank": 38,
+       "heat": "1268834",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:46"
+      },
+      {
+       "thscode": "000795.SZ",
+       "code": "000795",
+       "name": "英洛华",
+       "pct": 8.003766,
+       "price": 11.47,
+       "turnover": 2662993600,
+       "hotRank": 13,
+       "heat": "2411542",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "300340.SZ",
+       "code": "300340",
+       "name": "科恒股份",
+       "pct": 20.02924,
+       "price": 8.21,
+       "turnover": 334659890,
+       "hotRank": 39,
+       "heat": "1257090",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:55"
+      },
+      {
+       "thscode": "920505.BJ",
+       "code": "920505",
+       "name": "九菱科技",
+       "pct": 16.648879,
+       "price": 32.79,
+       "turnover": 175225800,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "300066.SZ",
+       "code": "300066",
+       "name": "三川智慧",
+       "pct": 15.024631,
+       "price": 4.67,
+       "turnover": 507339550,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002645.SZ",
+       "code": "002645",
+       "name": "华宏科技",
+       "pct": 9.991877,
+       "price": 13.54,
+       "turnover": 836751330,
+       "hotRank": 38,
+       "heat": "1268834",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:46"
+      },
+      {
+       "thscode": "600392.SH",
+       "code": "600392",
+       "name": "盛和资源",
+       "pct": 9.978918,
+       "price": 15.65,
+       "turnover": 1494507900,
+       "hotRank": 18,
+       "heat": "1773488",
+       "board": 1,
+       "boardText": "首板",
+       "time": "09:30"
+      },
+      {
+       "thscode": "000795.SZ",
+       "code": "000795",
+       "name": "英洛华",
+       "pct": 8.003766,
+       "price": 11.47,
+       "turnover": 2662993600,
+       "hotRank": 13,
+       "heat": "2411542",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "885865.TI",
+     "code": "885865",
+     "name": "金属钴",
+     "pct": 0.19128,
+     "turnover": 14482736000,
+     "change": 3.802,
+     "leaders": [
+      {
+       "thscode": "002645.SZ",
+       "code": "002645",
+       "name": "华宏科技",
+       "pct": 9.991877,
+       "price": 13.54,
+       "turnover": 836751330,
+       "hotRank": 38,
+       "heat": "1268834",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:46"
+      },
+      {
+       "thscode": "688005.SH",
+       "code": "688005",
+       "name": "容百科技",
+       "pct": 7.599747,
+       "price": 16.99,
+       "turnover": 551345520,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "688077.SH",
+       "code": "688077",
+       "name": "大地熊",
+       "pct": 5.831266,
+       "price": 25.59,
+       "turnover": 250505450,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "603257.SH",
+       "code": "603257",
+       "name": "中国瑞林",
+       "pct": 5.054645,
+       "price": 46.14,
+       "turnover": 186915040,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "002645.SZ",
+       "code": "002645",
+       "name": "华宏科技",
+       "pct": 9.991877,
+       "price": 13.54,
+       "turnover": 836751330,
+       "hotRank": 38,
+       "heat": "1268834",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:46"
+      },
+      {
+       "thscode": "688005.SH",
+       "code": "688005",
+       "name": "容百科技",
+       "pct": 7.599747,
+       "price": 16.99,
+       "turnover": 551345520,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "688077.SH",
+       "code": "688077",
+       "name": "大地熊",
+       "pct": 5.831266,
+       "price": 25.59,
+       "turnover": 250505450,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "603257.SH",
+       "code": "603257",
+       "name": "中国瑞林",
+       "pct": 5.054645,
+       "price": 46.14,
+       "turnover": 186915040,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "300073.SZ",
+       "code": "300073",
+       "name": "当升科技",
+       "pct": 4.964096,
+       "price": 33.62,
+       "turnover": 757688040,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600980.SH",
+       "code": "600980",
+       "name": "北矿科技",
+       "pct": 4.233095,
+       "price": 18.96,
+       "turnover": 302924250,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "886045.TI",
+     "code": "886045",
+     "name": "同花顺中特估100",
+     "pct": 0.097239,
+     "turnover": 60787377000,
+     "change": 1.104,
+     "leaders": [
+      {
+       "thscode": "000831.SZ",
+       "code": "000831",
+       "name": "中国稀土",
+       "pct": 4.322344,
+       "price": 42.72,
+       "turnover": 2375106000,
+       "hotRank": 56,
+       "heat": "988201",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600900.SH",
+       "code": "600900",
+       "name": "长江电力",
+       "pct": -0.032342,
+       "price": 30.91,
+       "turnover": 1935612300,
+       "hotRank": 57,
+       "heat": "982572",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601398.SH",
+       "code": "601398",
+       "name": "工商银行",
+       "pct": 1.472254,
+       "price": 8.96,
+       "turnover": 3479085800,
+       "hotRank": 65,
+       "heat": "938224",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600036.SH",
+       "code": "600036",
+       "name": "招商银行",
+       "pct": 0.6621,
+       "price": 44.09,
+       "turnover": 3399459000,
+       "hotRank": 97,
+       "heat": "676448",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "000831.SZ",
+       "code": "000831",
+       "name": "中国稀土",
+       "pct": 4.322344,
+       "price": 42.72,
+       "turnover": 2375106000,
+       "hotRank": 56,
+       "heat": "988201",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601319.SH",
+       "code": "601319",
+       "name": "中国人保",
+       "pct": 3.739612,
+       "price": 7.49,
+       "turnover": 855470490,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601298.SH",
+       "code": "601298",
+       "name": "青岛港",
+       "pct": 3.519856,
+       "price": 11.47,
+       "turnover": 192594580,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000932.SZ",
+       "code": "000932",
+       "name": "华菱钢铁",
+       "pct": 3.481013,
+       "price": 3.27,
+       "turnover": 384676550,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "001872.SZ",
+       "code": "001872",
+       "name": "招商港口",
+       "pct": 2.763997,
+       "price": 29,
+       "turnover": 167611960,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601601.SH",
+       "code": "601601",
+       "name": "中国太保",
+       "pct": 2.459547,
+       "price": 31.66,
+       "turnover": 1052471740,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "886072.TI",
+     "code": "886072",
+     "name": "高股息精选",
+     "pct": -0.094924,
+     "turnover": 72642115000,
+     "change": -1.444,
+     "leaders": [
+      {
+       "thscode": "000333.SZ",
+       "code": "000333",
+       "name": "美的集团",
+       "pct": 1.463104,
+       "price": 95.7,
+       "turnover": 1881222800,
+       "hotRank": 78,
+       "heat": "823661",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002327.SZ",
+       "code": "002327",
+       "name": "富安娜",
+       "pct": 7.005254,
+       "price": 6.11,
+       "turnover": 193994170,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002003.SZ",
+       "code": "002003",
+       "name": "伟星股份",
+       "pct": 3.195635,
+       "price": 13.24,
+       "turnover": 193255560,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002895.SZ",
+       "code": "002895",
+       "name": "川恒股份",
+       "pct": 2.839879,
+       "price": 34.04,
+       "turnover": 125876401,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "002327.SZ",
+       "code": "002327",
+       "name": "富安娜",
+       "pct": 7.005254,
+       "price": 6.11,
+       "turnover": 193994170,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002003.SZ",
+       "code": "002003",
+       "name": "伟星股份",
+       "pct": 3.195635,
+       "price": 13.24,
+       "turnover": 193255560,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002895.SZ",
+       "code": "002895",
+       "name": "川恒股份",
+       "pct": 2.839879,
+       "price": 34.04,
+       "turnover": 125876401,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "001872.SZ",
+       "code": "001872",
+       "name": "招商港口",
+       "pct": 2.763997,
+       "price": 29,
+       "turnover": 167611960,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002014.SZ",
+       "code": "002014",
+       "name": "永新股份",
+       "pct": 2.416918,
+       "price": 13.56,
+       "turnover": 94028712,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000568.SZ",
+       "code": "000568",
+       "name": "泸州老窖",
+       "pct": 2.373887,
+       "price": 93.15,
+       "turnover": 1093329840,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "885570.TI",
+     "code": "885570",
+     "name": "期货概念",
+     "pct": -0.363287,
+     "turnover": 18334019000,
+     "change": -5.471,
+     "leaders": [
+      {
+       "thscode": "600120.SH",
+       "code": "600120",
+       "name": "浙江东方",
+       "pct": 9.907834,
+       "price": 4.77,
+       "turnover": 1018826890,
+       "hotRank": 22,
+       "heat": "1636792",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:34"
+      },
+      {
+       "thscode": "601696.SH",
+       "code": "601696",
+       "name": "中银证券",
+       "pct": 5.268595,
+       "price": 10.19,
+       "turnover": 1007374870,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002961.SZ",
+       "code": "002961",
+       "name": "瑞达期货",
+       "pct": 2.746212,
+       "price": 10.85,
+       "turnover": 190429940,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000783.SZ",
+       "code": "000783",
+       "name": "长江证券",
+       "pct": 1.378254,
+       "price": 6.62,
+       "turnover": 516122200,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "600120.SH",
+       "code": "600120",
+       "name": "浙江东方",
+       "pct": 9.907834,
+       "price": 4.77,
+       "turnover": 1018826890,
+       "hotRank": 22,
+       "heat": "1636792",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:34"
+      },
+      {
+       "thscode": "601696.SH",
+       "code": "601696",
+       "name": "中银证券",
+       "pct": 5.268595,
+       "price": 10.19,
+       "turnover": 1007374870,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002961.SZ",
+       "code": "002961",
+       "name": "瑞达期货",
+       "pct": 2.746212,
+       "price": 10.85,
+       "turnover": 190429940,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000783.SZ",
+       "code": "000783",
+       "name": "长江证券",
+       "pct": 1.378254,
+       "price": 6.62,
+       "turnover": 516122200,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "601901.SH",
+       "code": "601901",
+       "name": "方正证券",
+       "pct": 1.337296,
+       "price": 6.82,
+       "turnover": 332098170,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600030.SH",
+       "code": "600030",
+       "name": "中信证券",
+       "pct": 1.155839,
+       "price": 25.38,
+       "turnover": 2047239300,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "885805.TI",
+     "code": "885805",
+     "name": "芬太尼",
+     "pct": -0.467682,
+     "turnover": 1137544320,
+     "change": -10.079,
+     "leaders": [
+      {
+       "thscode": "600285.SH",
+       "code": "600285",
+       "name": "羚锐制药",
+       "pct": 2.69742,
+       "price": 26.27,
+       "turnover": 355718370,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600511.SH",
+       "code": "600511",
+       "name": "国药股份",
+       "pct": 0.307272,
+       "price": 29.38,
+       "turnover": 104233116,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002262.SZ",
+       "code": "002262",
+       "name": "恩华药业",
+       "pct": -0.304613,
+       "price": 22.91,
+       "turnover": 79927162,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600079.SH",
+       "code": "600079",
+       "name": "ST人福",
+       "pct": -0.363306,
+       "price": 21.94,
+       "turnover": 489621880,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "600285.SH",
+       "code": "600285",
+       "name": "羚锐制药",
+       "pct": 2.69742,
+       "price": 26.27,
+       "turnover": 355718370,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600511.SH",
+       "code": "600511",
+       "name": "国药股份",
+       "pct": 0.307272,
+       "price": 29.38,
+       "turnover": 104233116,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002262.SZ",
+       "code": "002262",
+       "name": "恩华药业",
+       "pct": -0.304613,
+       "price": 22.91,
+       "turnover": 79927162,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600079.SH",
+       "code": "600079",
+       "name": "ST人福",
+       "pct": -0.363306,
+       "price": 21.94,
+       "turnover": 489621880,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600420.SH",
+       "code": "600420",
+       "name": "国药现代",
+       "pct": -0.827586,
+       "price": 7.19,
+       "turnover": 41340478,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "300482.SZ",
+       "code": "300482",
+       "name": "万孚生物",
+       "pct": -1.283784,
+       "price": 14.61,
+       "turnover": 30527972,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "885781.TI",
+     "code": "885781",
+     "name": "石墨电极",
+     "pct": -0.545199,
+     "turnover": 4219067600,
+     "change": -4.578,
+     "leaders": [
+      {
+       "thscode": "920719.BJ",
+       "code": "920719",
+       "name": "宁新新材",
+       "pct": 2.982732,
+       "price": 6.56,
+       "turnover": 19904758,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "603659.SH",
+       "code": "603659",
+       "name": "璞泰来",
+       "pct": 1.484332,
+       "price": 18.46,
+       "turnover": 436714130,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002753.SZ",
+       "code": "002753",
+       "name": "永东股份",
+       "pct": 1.480263,
+       "price": 6.17,
+       "turnover": 31698001,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "001301.SZ",
+       "code": "001301",
+       "name": "尚太科技",
+       "pct": 1.395573,
+       "price": 42.14,
+       "turnover": 200132280,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "920719.BJ",
+       "code": "920719",
+       "name": "宁新新材",
+       "pct": 2.982732,
+       "price": 6.56,
+       "turnover": 19904758,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "603659.SH",
+       "code": "603659",
+       "name": "璞泰来",
+       "pct": 1.484332,
+       "price": 18.46,
+       "turnover": 436714130,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002753.SZ",
+       "code": "002753",
+       "name": "永东股份",
+       "pct": 1.480263,
+       "price": 6.17,
+       "turnover": 31698001,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "001301.SZ",
+       "code": "001301",
+       "name": "尚太科技",
+       "pct": 1.395573,
+       "price": 42.14,
+       "turnover": 200132280,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "300035.SZ",
+       "code": "300035",
+       "name": "中科电气",
+       "pct": 1.256732,
+       "price": 11.28,
+       "turnover": 118533410,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000695.SZ",
+       "code": "000695",
+       "name": "滨海能源",
+       "pct": 1.173959,
+       "price": 9.48,
+       "turnover": 69664423,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "885916.TI",
+     "code": "885916",
+     "name": "同花顺漂亮100",
+     "pct": -0.561389,
+     "turnover": 101599996000,
+     "change": -4.249,
+     "leaders": [
+      {
+       "thscode": "600111.SH",
+       "code": "600111",
+       "name": "北方稀土",
+       "pct": 3.685574,
+       "price": 36.01,
+       "turnover": 3942478600,
+       "hotRank": 41,
+       "heat": "1228777",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600519.SH",
+       "code": "600519",
+       "name": "贵州茅台",
+       "pct": 0.310463,
+       "price": 1531.49,
+       "turnover": 3166580600,
+       "hotRank": 43,
+       "heat": "1208553",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "300750.SZ",
+       "code": "300750",
+       "name": "宁德时代",
+       "pct": -0.00484473,
+       "price": 206.4,
+       "turnover": 4999792300,
+       "hotRank": 46,
+       "heat": "1099755",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600900.SH",
+       "code": "600900",
+       "name": "长江电力",
+       "pct": -0.032342,
+       "price": 30.91,
+       "turnover": 1935612300,
+       "hotRank": 57,
+       "heat": "982572",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "300122.SZ",
+       "code": "300122",
+       "name": "智飞生物",
+       "pct": 3.785489,
+       "price": 13.16,
+       "turnover": 466671500,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600111.SH",
+       "code": "600111",
+       "name": "北方稀土",
+       "pct": 3.685574,
+       "price": 36.01,
+       "turnover": 3942478600,
+       "hotRank": 41,
+       "heat": "1228777",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600436.SH",
+       "code": "600436",
+       "name": "片仔癀",
+       "pct": 3.524068,
+       "price": 141.3,
+       "turnover": 727941080,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "000568.SZ",
+       "code": "000568",
+       "name": "泸州老窖",
+       "pct": 2.373887,
+       "price": 93.15,
+       "turnover": 1093329840,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "600660.SH",
+       "code": "600660",
+       "name": "福耀玻璃",
+       "pct": 1.838879,
+       "price": 58.15,
+       "turnover": 552484670,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002493.SZ",
+       "code": "002493",
+       "name": "荣盛石化",
+       "pct": 1.795332,
+       "price": 11.34,
+       "turnover": 261192380,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "thscode": "885928.TI",
+     "code": "885928",
+     "name": "钠离子电池",
+     "pct": -0.639602,
+     "turnover": 45132233000,
+     "change": -6.294,
+     "leaders": [
+      {
+       "thscode": "300340.SZ",
+       "code": "300340",
+       "name": "科恒股份",
+       "pct": 20.02924,
+       "price": 8.21,
+       "turnover": 334659890,
+       "hotRank": 39,
+       "heat": "1257090",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:55"
+      },
+      {
+       "thscode": "300750.SZ",
+       "code": "300750",
+       "name": "宁德时代",
+       "pct": -0.00484473,
+       "price": 206.4,
+       "turnover": 4999792300,
+       "hotRank": 46,
+       "heat": "1099755",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002245.SZ",
+       "code": "002245",
+       "name": "蔚蓝锂芯",
+       "pct": 0.739372,
+       "price": 10.9,
+       "turnover": 2061548300,
+       "hotRank": 52,
+       "heat": "1019858",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002580.SZ",
+       "code": "002580",
+       "name": "圣阳股份",
+       "pct": 5.678023,
+       "price": 15.82,
+       "turnover": 1227337070,
+       "hotRank": 60,
+       "heat": "964540",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ],
+     "related": [
+      {
+       "thscode": "300340.SZ",
+       "code": "300340",
+       "name": "科恒股份",
+       "pct": 20.02924,
+       "price": 8.21,
+       "turnover": 334659890,
+       "hotRank": 39,
+       "heat": "1257090",
+       "board": 1,
+       "boardText": "首板",
+       "time": "10:55"
+      },
+      {
+       "thscode": "300338.SZ",
+       "code": "300338",
+       "name": "*ST开元",
+       "pct": 19.847328,
+       "price": 1.57,
+       "turnover": 49182318,
+       "hotRank": null,
+       "heat": null,
+       "board": 1,
+       "boardText": "首板",
+       "time": "14:18"
+      },
+      {
+       "thscode": "301292.SZ",
+       "code": "301292",
+       "name": "海科新源",
+       "pct": 7.254312,
+       "price": 39.18,
+       "turnover": 526453000,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "300490.SZ",
+       "code": "300490",
+       "name": "华自科技",
+       "pct": 6.057007,
+       "price": 8.93,
+       "turnover": 420789750,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "002580.SZ",
+       "code": "002580",
+       "name": "圣阳股份",
+       "pct": 5.678023,
+       "price": 15.82,
+       "turnover": 1227337070,
+       "hotRank": 60,
+       "heat": "964540",
+       "board": null,
+       "boardText": "",
+       "time": ""
+      },
+      {
+       "thscode": "300073.SZ",
+       "code": "300073",
+       "name": "当升科技",
+       "pct": 4.964096,
+       "price": 33.62,
+       "turnover": 757688040,
+       "hotRank": null,
+       "heat": null,
+       "board": null,
+       "boardText": "",
+       "time": ""
+      }
+     ]
+    }
+   ],
+   "top5d": [
+    {
+     "thscode": "885966.TI",
+     "code": "885966",
+     "name": "跨境支付(CIPS)",
+     "pct": -0.832957,
+     "ret5": 3.23,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 5.6
+      },
+      {
+       "date": "12-22",
+       "pct": -2.42
+      },
+      {
+       "date": "12-23",
+       "pct": -1.02
+      },
+      {
+       "date": "12-24",
+       "pct": 2.06
+      },
+      {
+       "date": "12-25",
+       "pct": -0.83
+      }
+     ]
+    },
+    {
+     "thscode": "885975.TI",
+     "code": "885975",
+     "name": "电子身份证",
+     "pct": -0.954374,
+     "ret5": 2.87,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 6.78
+      },
+      {
+       "date": "12-22",
+       "pct": -4.4
+      },
+      {
+       "date": "12-23",
+       "pct": -1.8
+      },
+      {
+       "date": "12-24",
+       "pct": 3.61
+      },
+      {
+       "date": "12-25",
+       "pct": -0.95
+      }
+     ]
+    },
+    {
+     "thscode": "885866.TI",
+     "code": "885866",
+     "name": "数字货币",
+     "pct": -1.240228,
+     "ret5": 1.89,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 6.1
+      },
+      {
+       "date": "12-22",
+       "pct": -3.58
+      },
+      {
+       "date": "12-23",
+       "pct": -1.74
+      },
+      {
+       "date": "12-24",
+       "pct": 2.64
+      },
+      {
+       "date": "12-25",
+       "pct": -1.24
+      }
+     ]
+    },
+    {
+     "thscode": "885663.TI",
+     "code": "885663",
+     "name": "证金持股",
+     "pct": 0.60507,
+     "ret5": 1.42,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": -0.21
+      },
+      {
+       "date": "12-22",
+       "pct": 0.95
+      },
+      {
+       "date": "12-23",
+       "pct": 0.64
+      },
+      {
+       "date": "12-24",
+       "pct": -0.57
+      },
+      {
+       "date": "12-25",
+       "pct": 0.61
+      }
+     ]
+    },
+    {
+     "thscode": "886008.TI",
+     "code": "886008",
+     "name": "减速器",
+     "pct": -4.630618,
+     "ret5": 1.15,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 3.51
+      },
+      {
+       "date": "12-22",
+       "pct": 0.32
+      },
+      {
+       "date": "12-23",
+       "pct": -2.64
+      },
+      {
+       "date": "12-24",
+       "pct": 4.91
+      },
+      {
+       "date": "12-25",
+       "pct": -4.63
+      }
+     ]
+    },
+    {
+     "thscode": "885343.TI",
+     "code": "885343",
+     "name": "稀土永磁",
+     "pct": 0.561878,
+     "ret5": 1.1,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 1.76
+      },
+      {
+       "date": "12-22",
+       "pct": 0.1
+      },
+      {
+       "date": "12-23",
+       "pct": -1.59
+      },
+      {
+       "date": "12-24",
+       "pct": 0.29
+      },
+      {
+       "date": "12-25",
+       "pct": 0.56
+      }
+     ]
+    },
+    {
+     "thscode": "886040.TI",
+     "code": "886040",
+     "name": "MLOps概念",
+     "pct": -2.577772,
+     "ret5": 0.93,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 7.61
+      },
+      {
+       "date": "12-22",
+       "pct": -3.5
+      },
+      {
+       "date": "12-23",
+       "pct": -3.05
+      },
+      {
+       "date": "12-24",
+       "pct": 2.9
+      },
+      {
+       "date": "12-25",
+       "pct": -2.58
+      }
+     ]
+    },
+    {
+     "thscode": "885844.TI",
+     "code": "885844",
+     "name": "国产操作系统",
+     "pct": -1.150258,
+     "ret5": 0.44,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 5.41
+      },
+      {
+       "date": "12-22",
+       "pct": -3.04
+      },
+      {
+       "date": "12-23",
+       "pct": -2.33
+      },
+      {
+       "date": "12-24",
+       "pct": 1.79
+      },
+      {
+       "date": "12-25",
+       "pct": -1.15
+      }
+     ]
+    },
+    {
+     "thscode": "885942.TI",
+     "code": "885942",
+     "name": "数据安全",
+     "pct": -1.848912,
+     "ret5": 0.25,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 6.56
+      },
+      {
+       "date": "12-22",
+       "pct": -3.25
+      },
+      {
+       "date": "12-23",
+       "pct": -2.95
+      },
+      {
+       "date": "12-24",
+       "pct": 2.08
+      },
+      {
+       "date": "12-25",
+       "pct": -1.85
+      }
+     ]
+    },
+    {
+     "thscode": "885865.TI",
+     "code": "885865",
+     "name": "金属钴",
+     "pct": 0.19128,
+     "ret5": 0.1,
+     "days": [
+      {
+       "date": "12-21",
+       "pct": 1.58
+      },
+      {
+       "date": "12-22",
+       "pct": -0.36
+      },
+      {
+       "date": "12-23",
+       "pct": -1.13
+      },
+      {
+       "date": "12-24",
+       "pct": -0.15
+      },
+      {
+       "date": "12-25",
+       "pct": 0.19
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "financials": {
+  "report": "2026-3",
+  "date": "2026-12-25",
+  "items": [
+   {
+    "thscode": "002045.SZ",
+    "code": "002045",
+    "name": "国光电器",
+    "hotRank": 1,
+    "heat": "4861305",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -22.200996,
+    "pe_mrq": -30.089909,
+    "pb_mrq": 1.612765,
+    "ps_ttm": 0.929485,
+    "revenueYoy": -13.559423,
+    "netProfitYoy": -954.941848,
+    "roe": -3.92,
+    "grossMargin": 10.2281,
+    "netMargin": -3.0109,
+    "debtRatio": 62.9786,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002212.SZ",
+    "code": "002212",
+    "name": "天融信",
+    "hotRank": 2,
+    "heat": "4444974",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -56.957036,
+    "pe_mrq": -15.44593,
+    "pb_mrq": 1.100087,
+    "ps_ttm": 4.500176,
+    "revenueYoy": -29.278432,
+    "netProfitYoy": -106.012442,
+    "roe": -5.19,
+    "grossMargin": 56.0953,
+    "netMargin": -57.0449,
+    "debtRatio": 17.0079,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002104.SZ",
+    "code": "002104",
+    "name": "恒宝股份",
+    "hotRank": 3,
+    "heat": "4039530",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -189.001914,
+    "pe_mrq": -99.400339,
+    "pb_mrq": 4.637492,
+    "ps_ttm": 13.841519,
+    "revenueYoy": -29.178483,
+    "netProfitYoy": -292.449664,
+    "roe": -3.39,
+    "grossMargin": 19.3586,
+    "netMargin": -16.5026,
+    "debtRatio": 11.5492,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002086.SZ",
+    "code": "002086",
+    "name": "东方海洋",
+    "hotRank": 4,
+    "heat": "3943285",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -120.044523,
+    "pe_mrq": -152.69319,
+    "pb_mrq": 11.312839,
+    "ps_ttm": 38.740829,
+    "revenueYoy": 0.367586,
+    "netProfitYoy": 35.551089,
+    "roe": -5.45,
+    "grossMargin": 3.7678,
+    "netMargin": -27.7967,
+    "debtRatio": 17.8397,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002268.SZ",
+    "code": "002268",
+    "name": "电科网安",
+    "hotRank": 5,
+    "heat": "3838344",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 414.366853,
+    "pe_mrq": -85.14419,
+    "pb_mrq": 4.454907,
+    "ps_ttm": 11.195553,
+    "revenueYoy": -14.72545,
+    "netProfitYoy": 0.290402,
+    "roe": -3.84,
+    "grossMargin": 37.5007,
+    "netMargin": -33.0277,
+    "debtRatio": 21.9764,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "603232.SH",
+    "code": "603232",
+    "name": "格尔软件",
+    "hotRank": 6,
+    "heat": "3579266",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -57.303956,
+    "pe_mrq": -53.303143,
+    "pb_mrq": 4.586024,
+    "ps_ttm": 15.945545,
+    "revenueYoy": 0.636501,
+    "netProfitYoy": -23.151752,
+    "roe": -6.26,
+    "grossMargin": 40.9524,
+    "netMargin": -33.9791,
+    "debtRatio": 18.892,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002242.SZ",
+    "code": "002242",
+    "name": "九阳股份",
+    "hotRank": 7,
+    "heat": "3282494",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 346.565299,
+    "pe_mrq": 238.47758,
+    "pb_mrq": 7.10173,
+    "ps_ttm": 2.981841,
+    "revenueYoy": -9.545509,
+    "netProfitYoy": -41.749311,
+    "roe": 2.15,
+    "grossMargin": 24.5377,
+    "netMargin": 1.5101,
+    "debtRatio": 49.0682,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "000888.SZ",
+    "code": "000888",
+    "name": "峨眉山A",
+    "hotRank": 8,
+    "heat": "3060306",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 52.514435,
+    "pe_mrq": 36.763241,
+    "pb_mrq": 3.732011,
+    "ps_ttm": 12.053706,
+    "revenueYoy": -9.093648,
+    "netProfitYoy": -8.991006,
+    "roe": 7.79,
+    "grossMargin": 50.2545,
+    "netMargin": 32.0597,
+    "debtRatio": 25.4388,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "000158.SZ",
+    "code": "000158",
+    "name": "常山北明",
+    "hotRank": 9,
+    "heat": "2954154",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 778.622212,
+    "pe_mrq": -128.545117,
+    "pb_mrq": 5.095967,
+    "ps_ttm": 3.434911,
+    "revenueYoy": 3.56574,
+    "netProfitYoy": 0.395898,
+    "roe": -2.92,
+    "grossMargin": 11.8083,
+    "netMargin": -2.9662,
+    "debtRatio": 65.8542,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002467.SZ",
+    "code": "002467",
+    "name": "二六三",
+    "hotRank": 10,
+    "heat": "2767448",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -25.72126,
+    "pe_mrq": -693.488783,
+    "pb_mrq": 6.15516,
+    "ps_ttm": 10.628949,
+    "revenueYoy": 16.846074,
+    "netProfitYoy": -113.59443,
+    "roe": -0.66,
+    "grossMargin": 34.5923,
+    "netMargin": -0.5305,
+    "debtRatio": 18.812,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002439.SZ",
+    "code": "002439",
+    "name": "启明星辰",
+    "hotRank": 11,
+    "heat": "2751075",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -66.289123,
+    "pe_mrq": 411.875897,
+    "pb_mrq": 1.938794,
+    "ps_ttm": 8.347392,
+    "revenueYoy": 12.212774,
+    "netProfitYoy": 117.799894,
+    "roe": 0.35,
+    "grossMargin": 55.9579,
+    "netMargin": 2.2113,
+    "debtRatio": 14.7237,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "300308.SZ",
+    "code": "300308",
+    "name": "中际旭创",
+    "hotRank": 12,
+    "heat": "2699780",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 16.370607,
+    "pe_mrq": 14.301643,
+    "pb_mrq": 4.493837,
+    "ps_ttm": 2.564019,
+    "revenueYoy": 178.13482,
+    "netProfitYoy": 211.808044,
+    "roe": 44.26,
+    "grossMargin": 46.3947,
+    "netMargin": 34.6462,
+    "debtRatio": 23.46,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "000795.SZ",
+    "code": "000795",
+    "name": "英洛华",
+    "hotRank": 13,
+    "heat": "2411542",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 50.802125,
+    "pe_mrq": 47.341929,
+    "pb_mrq": 4.714851,
+    "ps_ttm": 2.740944,
+    "revenueYoy": 28.855378,
+    "netProfitYoy": 1.027551,
+    "roe": 7.5,
+    "grossMargin": 19.403,
+    "netMargin": 5.8692,
+    "debtRatio": 42.7411,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002101.SZ",
+    "code": "002101",
+    "name": "广东鸿图",
+    "hotRank": 14,
+    "heat": "2142268",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 33.170533,
+    "pe_mrq": 87.325856,
+    "pb_mrq": 0.897904,
+    "ps_ttm": 0.780924,
+    "revenueYoy": -2.263964,
+    "netProfitYoy": -71.096379,
+    "roe": 0.76,
+    "grossMargin": 11.1667,
+    "netMargin": 0.6087,
+    "debtRatio": 41.2456,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002017.SZ",
+    "code": "002017",
+    "name": "东信和平",
+    "hotRank": 15,
+    "heat": "2104982",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 70.83025,
+    "pe_mrq": 75.312707,
+    "pb_mrq": 6.570377,
+    "ps_ttm": 9.123181,
+    "revenueYoy": 1.729743,
+    "netProfitYoy": 7.962881,
+    "roe": 6.56,
+    "grossMargin": 34.8973,
+    "netMargin": 12.4833,
+    "debtRatio": 38.382,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002889.SZ",
+    "code": "002889",
+    "name": "东方嘉盛",
+    "hotRank": 16,
+    "heat": "2064992",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 78.423583,
+    "pe_mrq": 40.872642,
+    "pb_mrq": 2.674799,
+    "ps_ttm": 2.744702,
+    "revenueYoy": -41.864233,
+    "netProfitYoy": -10.190478,
+    "roe": 5.02,
+    "grossMargin": 15.6338,
+    "netMargin": 8.1866,
+    "debtRatio": 44.2464,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "603906.SH",
+    "code": "603906",
+    "name": "龙蟠科技",
+    "hotRank": 17,
+    "heat": "1800996",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 26.561088,
+    "pe_mrq": 17.478299,
+    "pb_mrq": 2.347682,
+    "ps_ttm": 0.529555,
+    "revenueYoy": 110.720194,
+    "netProfitYoy": 558.174491,
+    "roe": 12.39,
+    "grossMargin": 18.1286,
+    "netMargin": 5.999,
+    "debtRatio": 78.2726,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "600392.SH",
+    "code": "600392",
+    "name": "盛和资源",
+    "hotRank": 18,
+    "heat": "1773488",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 23.302384,
+    "pe_mrq": 18.274917,
+    "pb_mrq": 2.136645,
+    "ps_ttm": 1.505887,
+    "revenueYoy": 30.847556,
+    "netProfitYoy": 42.939638,
+    "roe": 8.76,
+    "grossMargin": 11.7191,
+    "netMargin": 8.4683,
+    "debtRatio": 38.6006,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "000721.SZ",
+    "code": "000721",
+    "name": "西安饮食",
+    "hotRank": 19,
+    "heat": "1744630",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -42.345266,
+    "pe_mrq": -66.78423,
+    "pb_mrq": 49.548957,
+    "ps_ttm": 9.900005,
+    "revenueYoy": -14.048489,
+    "netProfitYoy": 34.121711,
+    "roe": -43.53,
+    "grossMargin": 0.9088,
+    "netMargin": -15.3519,
+    "debtRatio": 90.8401,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002969.SZ",
+    "code": "002969",
+    "name": "嘉美包装",
+    "hotRank": 20,
+    "heat": "1684032",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 99.247141,
+    "pe_mrq": 120.916134,
+    "pb_mrq": 3.801948,
+    "ps_ttm": 4.296675,
+    "revenueYoy": 1.75743,
+    "netProfitYoy": 94.001543,
+    "roe": 2.42,
+    "grossMargin": 14.3689,
+    "netMargin": 3.6611,
+    "debtRatio": 26.0959,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002368.SZ",
+    "code": "002368",
+    "name": "太极股份",
+    "hotRank": 21,
+    "heat": "1665450",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -9.152181,
+    "pe_mrq": -18.340269,
+    "pb_mrq": 3.156594,
+    "ps_ttm": 2.137321,
+    "revenueYoy": -52.225373,
+    "netProfitYoy": -11436.886832,
+    "roe": -11.94,
+    "grossMargin": 27.105,
+    "netMargin": -19.9051,
+    "debtRatio": 73.9129,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "600120.SH",
+    "code": "600120",
+    "name": "浙江东方",
+    "hotRank": 22,
+    "heat": "1636792",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 19.834038,
+    "pe_mrq": 17.79603,
+    "pb_mrq": 0.949839,
+    "ps_ttm": 8.880443,
+    "revenueYoy": 20.008186,
+    "netProfitYoy": -14.162513,
+    "roe": 4.01,
+    "grossMargin": 63.206,
+    "netMargin": 111.6412,
+    "debtRatio": 69.0162,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "600410.SH",
+    "code": "600410",
+    "name": "华胜天成",
+    "hotRank": 23,
+    "heat": "1630287",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -32.440077,
+    "pe_mrq": -55.370791,
+    "pb_mrq": 4.732379,
+    "ps_ttm": 3.596777,
+    "revenueYoy": 20.833553,
+    "netProfitYoy": -172.323509,
+    "roe": -6.12,
+    "grossMargin": 11.0893,
+    "netMargin": -9.1388,
+    "debtRatio": 53.1021,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "000573.SZ",
+    "code": "000573",
+    "name": "粤宏远A",
+    "hotRank": 24,
+    "heat": "1627034",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 165.904654,
+    "pe_mrq": 103.574412,
+    "pb_mrq": 2.88203,
+    "ps_ttm": 6.951236,
+    "revenueYoy": 31.143782,
+    "netProfitYoy": -55.145255,
+    "roe": 2.08,
+    "grossMargin": 4.6166,
+    "netMargin": 6.8118,
+    "debtRatio": 22.2749,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002235.SZ",
+    "code": "002235",
+    "name": "安妮股份",
+    "hotRank": 25,
+    "heat": "1599449",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -284.388677,
+    "pe_mrq": 2890.414661,
+    "pb_mrq": 5.501605,
+    "ps_ttm": 10.488404,
+    "revenueYoy": -1.750686,
+    "netProfitYoy": 178.71159,
+    "roe": 0.08,
+    "grossMargin": 14.2266,
+    "netMargin": 0.2092,
+    "debtRatio": 33.5441,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002583.SZ",
+    "code": "002583",
+    "name": "海能达",
+    "hotRank": 26,
+    "heat": "1490254",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -75.777218,
+    "pe_mrq": 68.425287,
+    "pb_mrq": 8.225249,
+    "ps_ttm": 3.098393,
+    "revenueYoy": -2.088714,
+    "netProfitYoy": 8.224019,
+    "roe": 9.33,
+    "grossMargin": 53.2806,
+    "netMargin": 4.8793,
+    "debtRatio": 77.8783,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "600868.SH",
+    "code": "600868",
+    "name": "梅雁吉祥",
+    "hotRank": 27,
+    "heat": "1472701",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -67.094666,
+    "pe_mrq": -458.675623,
+    "pb_mrq": 2.570088,
+    "ps_ttm": 10.074155,
+    "revenueYoy": 60.774136,
+    "netProfitYoy": 73.539011,
+    "roe": -0.4308,
+    "grossMargin": 20.5525,
+    "netMargin": -12.6611,
+    "debtRatio": 30.4487,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "000837.SZ",
+    "code": "000837",
+    "name": "秦川机床",
+    "hotRank": 28,
+    "heat": "1410980",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 182.082173,
+    "pe_mrq": 147.058259,
+    "pb_mrq": 2.717457,
+    "ps_ttm": 3.087992,
+    "revenueYoy": 10.046161,
+    "netProfitYoy": 45.80114,
+    "roe": 1.4,
+    "grossMargin": 17.8589,
+    "netMargin": 2.6352,
+    "debtRatio": 43.3675,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002642.SZ",
+    "code": "002642",
+    "name": "荣联科技",
+    "hotRank": 29,
+    "heat": "1404882",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 430.874027,
+    "pe_mrq": 1292.559919,
+    "pb_mrq": 6.568005,
+    "ps_ttm": 3.826294,
+    "revenueYoy": 8.926632,
+    "netProfitYoy": -29.150414,
+    "roe": 0.38,
+    "grossMargin": 11.8176,
+    "netMargin": 0.3946,
+    "debtRatio": 54.6129,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "300502.SZ",
+    "code": "300502",
+    "name": "新易盛",
+    "hotRank": 30,
+    "heat": "1401369",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": 14.960466,
+    "pe_mrq": 14.38235,
+    "pb_mrq": 7.800407,
+    "ps_ttm": 5.426664,
+    "revenueYoy": 92.973636,
+    "netProfitYoy": 79.740229,
+    "roe": 49.22,
+    "grossMargin": 47.6946,
+    "netMargin": 36.0044,
+    "debtRatio": 36.9035,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "603221.SH",
+    "code": "603221",
+    "name": "爱丽家居",
+    "hotRank": null,
+    "heat": null,
+    "board": 3,
+    "boardText": "3连板",
+    "pe_ttm": -58.559487,
+    "pe_mrq": -46.554217,
+    "pb_mrq": 3.043408,
+    "ps_ttm": 4.482048,
+    "revenueYoy": -13.62178,
+    "netProfitYoy": -439.600543,
+    "roe": -4.73,
+    "grossMargin": 5.1869,
+    "netMargin": -12.0177,
+    "debtRatio": 27.6242,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002193.SZ",
+    "code": "002193",
+    "name": "ST如意",
+    "hotRank": null,
+    "heat": null,
+    "board": 2,
+    "boardText": "2连板",
+    "pe_ttm": -1.848563,
+    "pe_mrq": -3.638985,
+    "pb_mrq": 5.037667,
+    "ps_ttm": 2.008605,
+    "revenueYoy": 3.720879,
+    "netProfitYoy": -27.23154,
+    "roe": -68,
+    "grossMargin": 2.2562,
+    "netMargin": -61.6311,
+    "debtRatio": 93.8661,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "000985.SZ",
+    "code": "000985",
+    "name": "大庆华科",
+    "hotRank": null,
+    "heat": null,
+    "board": 2,
+    "boardText": "2连板",
+    "pe_ttm": 239.684514,
+    "pe_mrq": 113.916761,
+    "pb_mrq": 3.87586,
+    "ps_ttm": 1.21863,
+    "revenueYoy": 8.901952,
+    "netProfitYoy": 19.71485,
+    "roe": 2.58,
+    "grossMargin": 5.4111,
+    "netMargin": 1.0153,
+    "debtRatio": 16.1155,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "600293.SH",
+    "code": "600293",
+    "name": "三峡新材",
+    "hotRank": null,
+    "heat": null,
+    "board": 2,
+    "boardText": "2连板",
+    "pe_ttm": -31.158525,
+    "pe_mrq": -18.885061,
+    "pb_mrq": 2.449455,
+    "ps_ttm": 4.172435,
+    "revenueYoy": -29.276299,
+    "netProfitYoy": -156.334649,
+    "roe": 9.28,
+    "grossMargin": -4.9667,
+    "netMargin": -25.2511,
+    "debtRatio": 51.0085,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "000078.SZ",
+    "code": "000078",
+    "name": "ST海王",
+    "hotRank": null,
+    "heat": null,
+    "board": 2,
+    "boardText": "2连板",
+    "pe_ttm": -2.331134,
+    "pe_mrq": -4.525751,
+    "pb_mrq": 2.611456,
+    "ps_ttm": 0.10487,
+    "revenueYoy": -24.829968,
+    "netProfitYoy": -1541.938661,
+    "roe": -35.58,
+    "grossMargin": 9.5389,
+    "netMargin": -2.2733,
+    "debtRatio": 92.3976,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "600579.SH",
+    "code": "600579",
+    "name": "中化装备",
+    "hotRank": null,
+    "heat": null,
+    "board": 2,
+    "boardText": "2连板",
+    "pe_ttm": -25.616992,
+    "pe_mrq": -251.797375,
+    "pb_mrq": 2.374819,
+    "ps_ttm": 3.794646,
+    "revenueYoy": -10.659244,
+    "netProfitYoy": -123.82525,
+    "roe": -0.7,
+    "grossMargin": 17.2035,
+    "netMargin": -0.5249,
+    "debtRatio": 67.7343,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "600265.SH",
+    "code": "600265",
+    "name": "*ST景谷",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": -65.470806,
+    "pe_mrq": 549.939011,
+    "pb_mrq": 5.898836,
+    "ps_ttm": 14.446357,
+    "revenueYoy": -41.905557,
+    "netProfitYoy": 101.258929,
+    "roe": 0.98,
+    "grossMargin": 34.8252,
+    "netMargin": 7.3151,
+    "debtRatio": 22.8072,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "603138.SH",
+    "code": "603138",
+    "name": "海量数据",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": -53.516746,
+    "pe_mrq": -29.543066,
+    "pb_mrq": 5.569368,
+    "ps_ttm": 7.965527,
+    "revenueYoy": 5.148335,
+    "netProfitYoy": -41.608889,
+    "roe": -13.39,
+    "grossMargin": 38.1401,
+    "netMargin": -33.1372,
+    "debtRatio": 25.857,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "600058.SH",
+    "code": "600058",
+    "name": "五矿发展",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": -94.676057,
+    "pe_mrq": 26753.44964,
+    "pb_mrq": 1.8709,
+    "ps_ttm": 0.188429,
+    "revenueYoy": -12.87697,
+    "netProfitYoy": -99.779647,
+    "roe": -0.97,
+    "grossMargin": 3.2596,
+    "netMargin": 0.0137,
+    "debtRatio": 69.1749,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002702.SZ",
+    "code": "002702",
+    "name": "海欣食品",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": -61.356324,
+    "pe_mrq": -81.549219,
+    "pb_mrq": 2.876749,
+    "ps_ttm": 1.696743,
+    "revenueYoy": 17.631828,
+    "netProfitYoy": 6.246236,
+    "roe": -2.61,
+    "grossMargin": 19.6131,
+    "netMargin": -2.4266,
+    "debtRatio": 45.6036,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002474.SZ",
+    "code": "002474",
+    "name": "榕基软件",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": -46.953262,
+    "pe_mrq": -61.750923,
+    "pb_mrq": 3.075779,
+    "ps_ttm": 10.4193,
+    "revenueYoy": -27.914519,
+    "netProfitYoy": -46.487733,
+    "roe": -3.66,
+    "grossMargin": 22.3968,
+    "netMargin": -18.9485,
+    "debtRatio": 45.017,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002012.SZ",
+    "code": "002012",
+    "name": "凯恩股份",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": 100.108922,
+    "pe_mrq": 161.880271,
+    "pb_mrq": 1.709414,
+    "ps_ttm": 4.065574,
+    "revenueYoy": 6.5484,
+    "netProfitYoy": -29.116335,
+    "roe": 0.81,
+    "grossMargin": 17.1141,
+    "netMargin": 5.3294,
+    "debtRatio": 8.3211,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002882.SZ",
+    "code": "002882",
+    "name": "金龙羽",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": 169.339895,
+    "pe_mrq": 131.907241,
+    "pb_mrq": 4.284163,
+    "ps_ttm": 1.938791,
+    "revenueYoy": 1.146497,
+    "netProfitYoy": -50.72412,
+    "roe": 2.44,
+    "grossMargin": 10.5152,
+    "netMargin": 1.1356,
+    "debtRatio": 65.7702,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002645.SZ",
+    "code": "002645",
+    "name": "华宏科技",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": 21.350812,
+    "pe_mrq": 16.278441,
+    "pb_mrq": 2.279488,
+    "ps_ttm": 0.93314,
+    "revenueYoy": 56.635476,
+    "netProfitYoy": 139.065269,
+    "roe": 11.02,
+    "grossMargin": 12.747,
+    "netMargin": 6.0922,
+    "debtRatio": 38.674,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "300340.SZ",
+    "code": "300340",
+    "name": "科恒股份",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": -16.274556,
+    "pe_mrq": -29.238682,
+    "pb_mrq": 81.330724,
+    "ps_ttm": 1.085687,
+    "revenueYoy": 0.841851,
+    "netProfitYoy": 57.839642,
+    "roe": -102.11,
+    "grossMargin": 7.6313,
+    "netMargin": -6.2594,
+    "debtRatio": 103.2814,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "600152.SH",
+    "code": "600152",
+    "name": "维科技术",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": -40.841216,
+    "pe_mrq": -51.7213,
+    "pb_mrq": 2.322741,
+    "ps_ttm": 2.231591,
+    "revenueYoy": 25.24545,
+    "netProfitYoy": 8.614333,
+    "roe": -3.31,
+    "grossMargin": 13.1916,
+    "netMargin": -4.3605,
+    "debtRatio": 47.9415,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "002514.SZ",
+    "code": "002514",
+    "name": "*ST宝馨",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": -5.418339,
+    "pe_mrq": -13.18928,
+    "pb_mrq": -11.534784,
+    "ps_ttm": 6.220962,
+    "revenueYoy": -14.557882,
+    "netProfitYoy": -30.827316,
+    "roe": null,
+    "grossMargin": 30.5404,
+    "netMargin": -55.4746,
+    "debtRatio": 107.295,
+    "report": "2026-3"
+   },
+   {
+    "thscode": "300338.SZ",
+    "code": "300338",
+    "name": "*ST开元",
+    "hotRank": null,
+    "heat": null,
+    "board": 1,
+    "boardText": "首板",
+    "pe_ttm": -5.231281,
+    "pe_mrq": -10.15888,
+    "pb_mrq": -4.010434,
+    "ps_ttm": 5.102553,
+    "revenueYoy": -10.740522,
+    "netProfitYoy": 26.492569,
+    "roe": null,
+    "grossMargin": 46.9311,
+    "netMargin": -46.494,
+    "debtRatio": 144.4629,
+    "report": "2026-3"
+   }
+  ]
+ }
 }

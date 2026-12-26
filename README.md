@@ -1,4 +1,4 @@
-# 云图策略 · A股早盘竞价终端
+# 涨见 · A股早盘竞价终端
 
 手机版 A股早盘竞价与实时技术分析终端，主打 **一进二（1进2）** 早盘竞价选股。
 
@@ -10,7 +10,7 @@
 - 尾盘隔夜策略
 - 连板梯队、自选股和K线分析
 - 资金流向、龙虎榜及财经日历
-- 同花顺数据中心（集合竞价机会、涨停池、龙虎榜机构榜、人气/飙升热榜、严重异动监控、7×24 快讯、新股日历）
+- 同花顺数据中心（热门板块与5日轮动、估值财务、集合竞价机会、涨停池、龙虎榜机构榜、人气/飙升热榜、严重异动监控、7×24 快讯、新股日历）
 
 本工具仅用于行情分析和策略复盘，不构成投资建议。
 
@@ -23,7 +23,7 @@
 
 1. 用 Safari 打开 https://yuovo.github.io/a-share-analysis-panel/
 2. 点底部“分享” → “添加到主屏幕” → “添加”
-3. 之后从主屏幕图标启动：全屏无地址栏，名称“云图策略”，带离线外壳缓存（`sw.js`）与独立启动画面配置（`manifest.json`）
+3. 之后从主屏幕图标启动：全屏无地址栏，名称“涨见”，带离线外壳缓存（`sw.js`）与独立启动画面配置（`manifest.json`）
 
 说明：这是无需上架 App Store 的“主屏幕 Web App”。真实 `.ipa`（Xcode/Capacitor 打包、签名、TestFlight）需要 Mac 和 Apple Developer 账号。
 
@@ -43,7 +43,24 @@
 ## 同花顺数据（⑮ 同花顺数据）
 
 - 数据来自同花顺金融数据官方接口（Hithink Financial API），由 `update-ths-data.mjs` 抓取并生成静态快照 `ths-data.json`，前端只读取该 JSON，不在浏览器里暴露 API Key。
-- 快照内容：集合竞价机会（当日按类型分类）、涨停池 / 跌停池 / 炸板池、封板率与连板梯队、龙虎榜（全部 / 机构榜）、人气热榜 / 飙升榜 / 严重异动监控、A股 7×24 快讯、新股申购与上市日历。
+- 快照内容：热门板块（行业/概念 当日涨幅 TOP10 + 5日轮动 TOP10，含龙头股与相关个股）、估值财务（热榜前 30 + 涨停池补至 50 只的 PE/PB/ROE/营收净利同比/毛利率/负债率）、集合竞价机会（当日按类型分类）、涨停池 / 跌停池 / 炸板池、封板率与连板梯队、龙虎榜（全部 / 机构榜）、人气热榜 / 飙升榜 / 严重异动监控、A股 7×24 快讯、新股申购与上市日历。
+- 子页：热门板块、估值财务、竞价机会、涨停池、龙虎榜、热榜、7×24 快讯、新股；右上角工具按钮支持导出 CSV / JSON 与跳转 K 线搜索，点击任意股票代码直接打开 K 线。
 - 自动更新：`.github/workflows/update-ths-data.yml` 每 30 分钟运行一次（`5,35 * * * *`），也可手动 `workflow_dispatch`。
 - 首次使用需在 GitHub 仓库 **Settings → Secrets and variables → Actions → New repository secret** 添加 `HITHINK_FINANCE_API_KEY`（同花顺金融数据 API Key）。未配置时工作流会失败并给出提示，页面仍展示仓库里最近一次快照。
 - 本地生成：`HITHINK_FINANCE_API_KEY=xxx node update-ths-data.mjs .`（Windows PowerShell 用 `$env:HITHINK_FINANCE_API_KEY='xxx'; node update-ths-data.mjs .`）。
+
+## 行情提醒推送到微信 / 手机（可选）
+
+`notify.mjs` 支持 6 种推送通道，在 GitHub 仓库 **Settings → Secrets and variables → Actions** 里配置任意一个 Secret 即自动启用（不配置则静默跳过，不影响数据更新）：
+
+| Secret | 通道 | 说明 |
+| --- | --- | --- |
+| `WECOM_WEBHOOK` | 企业微信群机器人 | 群聊添加机器人拿 webhook；手机企业微信或微信插件都能收到 |
+| `PUSHPLUS_TOKEN` | PushPlus 推送加 | 个人微信，关注公众号后扫码取 token，免费额度够用 |
+| `SERVERCHAN_KEY` | Server酱 | 个人微信，微信扫码绑定即可 |
+| `BARK_URL` | Bark（iOS） | 形如 `https://api.day.app/xxxxxxxx`，iPhone 锁屏推送 |
+| `FEISHU_WEBHOOK` | 飞书群机器人 | 群聊添加自定义机器人 |
+| `DINGTALK_WEBHOOK` | 钉钉群机器人 | 群聊添加自定义机器人（关键词：涨见） |
+
+推送内容：每次同花顺数据更新后发送摘要（交易日、行业/概念涨幅 TOP3、5日轮动 TOP3、涨停家数/最高连板/竞价机会数）；实盘 09:25 定稿产出 1进2 优选时额外推送一次名单（回填重建榜不推送）。
+触发频率取决于 GitHub Actions 定时任务，通常有 5～15 分钟延迟；需要“秒级”盯盘提醒请直接用 App 内 30 秒自动刷新 + 自选股。

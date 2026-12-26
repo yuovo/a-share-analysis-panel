@@ -6,19 +6,19 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-ths-data" />
+<meta name="apanel-build" content="2026-12-27-zhangjian" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="云图策略" />
+<meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-ths-data" />
+<meta name="app-version" content="20261227-zhangjian" />
 <meta name="theme-color" content="#f2f2f7" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="icon" href="favicon-64.png" />
 <link rel="manifest" href="manifest.json" />
-<title>云图策略 · A股早盘竞价终端</title>
+<title>涨见 · A股早盘竞价终端</title>
 <script>
 (function(){
   try{
@@ -3422,6 +3422,37 @@ html[data-theme=dark] body.mob #sec-auction .auction-recommend-top{border-color:
 #sec-ths .tbl-wrap{overflow:auto;}
 #sec-ths .ths-empty{padding:18px 0;text-align:center;color:var(--muted);font-size:12.5px;}
 html[data-theme] body.mob #sec-ths .cal-filter{border-radius:999px;padding:7px 12px;}
+
+/* ---- 热门板块（行业 / 概念）：涨幅榜 + 龙头相关股 + 5日轮动 ---- */
+#sec-ths .ths-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+#sec-ths .ths-tools .btn{padding:5px 12px;font-size:12px;border-radius:999px;}
+#sec-ths .ths-sector{padding:12px 0;border-bottom:1px solid var(--line);}
+#sec-ths .ths-sector:last-child{border-bottom:none;padding-bottom:2px;}
+#sec-ths .ths-sector-head{display:flex;align-items:center;gap:10px;}
+#sec-ths .ths-sector-rank{flex:none;width:24px;height:24px;border-radius:8px;background:var(--v4-soft,#ececec);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--v4-muted,#6b6b6b);font-variant-numeric:tabular-nums;}
+#sec-ths .ths-sector:nth-of-type(-n+3) .ths-sector-rank{background:var(--tint,#007aff);color:#fff;}
+#sec-ths .ths-sector-name{flex:1;min-width:0;font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#sec-ths .ths-sector-pct{flex:none;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}
+#sec-ths .ths-sector-meta{margin:2px 0 0 34px;font-size:11.5px;color:var(--muted);}
+#sec-ths .ths-sector-label{margin:8px 0 5px 34px;font-size:11px;color:var(--muted);letter-spacing:.02em;}
+#sec-ths .ths-chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:34px;}
+#sec-ths .ths-chips .chip{padding:4px 9px;font-size:12px;border-radius:999px;display:inline-flex;gap:5px;align-items:center;box-shadow:none;}
+#sec-ths .ths-chips .chip b{font-weight:700;font-variant-numeric:tabular-nums;}
+#sec-ths .ths-chip-sub{font-size:10.5px;color:var(--muted);}
+#sec-ths .ths-five{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:10px;}
+#sec-ths .ths-five-item{padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--v4-card,var(--panel));}
+#sec-ths .ths-five-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+#sec-ths .ths-five-rank{flex:none;width:16px;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
+#sec-ths .ths-five-name{flex:1;min-width:0;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#sec-ths .ths-five-ret{flex:none;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;}
+#sec-ths .ths-days{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
+#sec-ths .ths-day{border-radius:7px;padding:4px 0;text-align:center;line-height:1.25;font-variant-numeric:tabular-nums;background:rgba(118,118,128,.08);}
+#sec-ths .ths-day span{display:block;font-size:9.5px;color:var(--v4-muted,var(--muted));}
+#sec-ths .ths-day b{display:block;font-size:10.5px;font-weight:700;color:var(--v4-muted,var(--muted));}
+#sec-ths .ths-day.up{background:var(--red-bg,rgba(224,52,44,.08));}
+#sec-ths .ths-day.up b{color:var(--red,#d33);}
+#sec-ths .ths-day.down{background:var(--green-bg,rgba(29,143,85,.08));}
+#sec-ths .ths-day.down b{color:var(--green,#1d8f55);}
 </style>
 </head>
 
@@ -3431,11 +3462,11 @@ html[data-theme] body.mob #sec-ths .cal-filter{border-radius:999px;padding:7px 1
   <div class="side-brand">
     <div class="side-brand-row">
       <div class="logo side-logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M4 18V9m5 9V5m5 13v-7m5 7V3"/><path d="M3 20h18"/></svg>
+        <img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;" />
       </div>
       <div class="side-brand-copy">
-        <h1>云图策略</h1>
-        <p>YUNTU STRATEGY</p>
+        <h1>涨见</h1>
+        <p>ZHANGJIAN · A-SHARE INTELLIGENCE</p>
       </div>
     </div>
     <button class="side-collapse" id="navCollapse" type="button" aria-label="收起侧边栏" title="收起侧边栏">
@@ -4643,15 +4674,22 @@ html[data-theme] body.mob #sec-ths .cal-filter{border-radius:999px;padding:7px 1
   <div class="card" style="margin-bottom:12px;">
     <div class="card-head">
       <div class="card-title">数据中心</div>
-      <div class="card-sub" id="thsSub">竞价机会 · 涨停池 · 龙虎榜 · 热榜 · 7×24 快讯 · 新股日历</div>
+      <div class="card-sub" id="thsSub">热门板块 · 估值财务 · 竞价机会 · 涨停池 · 龙虎榜 · 热榜 · 7×24 快讯 · 新股日历</div>
     </div>
     <div class="ths-tabs" id="thsTabs" role="tablist" aria-label="同花顺数据分类">
-      <button type="button" class="cal-filter on" data-ths-tab="opps">竞价机会</button>
+      <button type="button" class="cal-filter on" data-ths-tab="sector">热门板块</button>
+      <button type="button" class="cal-filter" data-ths-tab="fin">估值财务</button>
+      <button type="button" class="cal-filter" data-ths-tab="opps">竞价机会</button>
       <button type="button" class="cal-filter" data-ths-tab="pool">涨停池</button>
       <button type="button" class="cal-filter" data-ths-tab="lhb">龙虎榜</button>
       <button type="button" class="cal-filter" data-ths-tab="hot">热榜</button>
       <button type="button" class="cal-filter" data-ths-tab="news">7×24快讯</button>
       <button type="button" class="cal-filter" data-ths-tab="ipo">新股</button>
+    </div>
+    <div class="ths-tools">
+      <button type="button" class="btn" id="thsExportCsv">导出 CSV</button>
+      <button type="button" class="btn" id="thsExportJson">导出 JSON</button>
+      <button type="button" class="btn" id="thsGoSearch">搜股票</button>
     </div>
   </div>
   <div id="thsBody"><div class="card"><div class="card-sub">同花顺数据加载中…</div></div></div>
@@ -19081,7 +19119,7 @@ function startLoops() {
    ================================================================== */
 const THS = {
   at: 0, data: null, loading: null, error: '',
-  tab: 'opps', oppType: 'all', poolTab: 'up', lhbTab: 'org'
+  tab: 'sector', sectorType: 'industry', oppType: 'all', poolTab: 'up', lhbTab: 'org'
 };
 const THS_TTL = 60000;
 const THS_OPP_LIMIT = 40;
@@ -19157,7 +19195,9 @@ function renderThs() {
     b.classList.toggle('on', b.getAttribute('data-ths-tab') === THS.tab);
   });
   let html = thsErrHtml(d);
-  if (THS.tab === 'pool') html += thsPoolHtml(d);
+  if (THS.tab === 'sector') html += thsSectorHtml(d);
+  else if (THS.tab === 'fin') html += thsFinHtml(d);
+  else if (THS.tab === 'pool') html += thsPoolHtml(d);
   else if (THS.tab === 'lhb') html += thsLhbHtml(d);
   else if (THS.tab === 'hot') html += thsHotHtml(d);
   else if (THS.tab === 'news') html += thsNewsHtml(d);
@@ -19364,6 +19404,177 @@ function thsIpoHtml(d) {
   return '<div class="grid g2">' + (cards || '<div class="card"><div class="ths-empty">暂无新股数据</div></div>') + '</div>';
 }
 
+
+/* ---- 热门板块（行业 / 概念）：涨幅 TOP10 + 龙头人气股 + 高度相关股 + 5日轮动 ---- */
+function thsSectorHtml(d) {
+  const s = d.sectors;
+  const kind = THS.sectorType === 'concept' ? 'concept' : 'industry';
+  const kindName = kind === 'concept' ? '概念' : '行业';
+  const block = (s && s[kind]) || {};
+  const top1d = Array.isArray(block.top1d) ? block.top1d : [];
+  const top5d = Array.isArray(block.top5d) ? block.top5d : [];
+  const pctTxt = (v) => {
+    const n = Number(v);
+    return (v !== null && v !== undefined && Number.isFinite(n)) ? (n > 0 ? '+' : '') + n.toFixed(2) + '%' : '--';
+  };
+  const amtTxt = (v) => {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return '--';
+    if (n >= 1e12) return (n / 1e12).toFixed(2) + '万亿';
+    if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿';
+    if (n >= 1e4) return (n / 1e4).toFixed(1) + '万';
+    return n.toFixed(0);
+  };
+  const chip = (x, lead) => {
+    const sub = [];
+    if (lead) {
+      if (x.hotRank) sub.push('人气#' + x.hotRank);
+      if ((x.board || 0) >= 2) sub.push(x.boardText || (x.board + '板'));
+    }
+    return '<button type="button" class="chip" data-code="' + esc(x.code) + '" data-name="' + esc(x.name) + '">' +
+      '<span>' + esc(x.name) + '</span>' +
+      (sub.length ? '<span class="ths-chip-sub">' + esc(sub.join(' · ')) + '</span>' : '') +
+      '<b class="' + colorCls(x.pct) + '">' + pctTxt(x.pct) + '</b></button>';
+  };
+  const rows1d = top1d.map((x, i) => {
+    const leaders = Array.isArray(x.leaders) ? x.leaders : [];
+    const related = Array.isArray(x.related) ? x.related : [];
+    return '<div class="ths-sector">' +
+      '<div class="ths-sector-head"><span class="ths-sector-rank">' + (i + 1) + '</span>' +
+      '<span class="ths-sector-name">' + esc(x.name) + '</span>' +
+      '<span class="ths-sector-pct ' + colorCls(x.pct) + '">' + pctTxt(x.pct) + '</span></div>' +
+      '<div class="ths-sector-meta">成交额 ' + amtTxt(x.turnover) + ' · 板块代码 ' + esc(x.code) + '</div>' +
+      '<div class="ths-sector-label">龙头人气股</div>' +
+      '<div class="ths-chips">' + (leaders.length ? leaders.map((l) => chip(l, true)).join('') : '<span class="hint">暂无</span>') + '</div>' +
+      '<div class="ths-sector-label">高度相关股</div>' +
+      '<div class="ths-chips">' + (related.length ? related.map((l) => chip(l, false)).join('') : '<span class="hint">暂无</span>') + '</div>' +
+      '</div>';
+  }).join('');
+  const rows5d = top5d.map((x, i) => {
+    const days = Array.isArray(x.days) ? x.days : [];
+    return '<div class="ths-five-item"><div class="ths-five-head"><span class="ths-five-rank">' + (i + 1) + '</span>' +
+      '<span class="ths-five-name">' + esc(x.name) + '</span>' +
+      '<span class="ths-five-ret ' + colorCls(x.ret5) + '">' + pctTxt(x.ret5) + '</span></div>' +
+      '<div class="ths-days">' + days.map((dd) => '<div class="ths-day ' + colorCls(dd.pct) + '"><span>' + esc(dd.date) + '</span><b>' + pctTxt(dd.pct) + '</b></div>').join('') + '</div></div>';
+  }).join('');
+  return '<div class="card" style="margin-bottom:12px;">' +
+    '<div class="card-head"><div class="card-title">板块涨幅 TOP10 · ' + kindName + '板块</div><div class="card-sub">' +
+    esc((s && s.date) || d.tradeDate || '--') + ' · ' + kindName + ' ' + (block.count || top1d.length || '--') + ' 个 · 更新 ' +
+    esc((s && s.updatedAt) || d.generatedAt || '--') + '</div></div>' +
+    '<div class="ths-tabs" style="margin-bottom:4px;">' +
+    '<button type="button" class="cal-filter' + (kind === 'industry' ? ' on' : '') + '" data-ths-sector="industry">行业板块</button>' +
+    '<button type="button" class="cal-filter' + (kind === 'concept' ? ' on' : '') + '" data-ths-sector="concept">概念板块</button></div>' +
+    (rows1d || '<div class="ths-empty">板块数据尚未生成，稍后自动更新</div>') +
+    '<div class="hint" style="margin-top:8px;">按当日板块涨幅排序。龙头人气股综合同花顺人气排名与涨停连板筛选；高度相关股为板块内领涨成分股；点击股票可查看 K 线。</div></div>' +
+    '<div class="card"><div class="card-head"><div class="card-title">5日热点轮动 TOP10 · ' + kindName + '板块</div><div class="card-sub">最近 5 个交易日累计涨幅（日线收盘价） · 每日涨跌为单日表现</div></div>' +
+    (rows5d ? '<div class="ths-five">' + rows5d + '</div>' : '<div class="ths-empty">暂无 5 日轮动数据</div>') + '</div>';
+}
+
+/* ---- 估值与财务指标 ---- */
+function thsFinHtml(d) {
+  const f = d.financials || {};
+  const items = Array.isArray(f.items) ? f.items : [];
+  if (!items.length) {
+    return '<div class="card"><div class="card-head"><div class="card-title">估值与财务指标</div><div class="card-sub">当前快照尚未包含财务数据，稍后自动更新</div></div></div>';
+  }
+  const numTxt = (v, suffix) => {
+    if (v === null || v === undefined || !Number.isFinite(Number(v))) return '--';
+    return Number(v).toFixed(2) + (suffix || '');
+  };
+  const rows = items.map((x) => '<tr class="clickable" data-code="' + esc(x.code) + '">' +
+    '<td><span class="name">' + esc(x.name) + '</span> <span class="code">' + esc(x.code) + '</span>' +
+    (x.boardText ? ' <span class="tag red">' + esc(x.boardText) + '</span>' : '') + '</td>' +
+    '<td class="mono">' + numTxt(x.pe_ttm) + '</td>' +
+    '<td class="mono">' + numTxt(x.pb_mrq) + '</td>' +
+    '<td class="mono">' + numTxt(x.roe, '%') + '</td>' +
+    '<td class="mono ' + colorCls(x.revenueYoy) + '">' + numTxt(x.revenueYoy, '%') + '</td>' +
+    '<td class="mono ' + colorCls(x.netProfitYoy) + '">' + numTxt(x.netProfitYoy, '%') + '</td>' +
+    '<td class="mono">' + numTxt(x.grossMargin, '%') + '</td>' +
+    '<td class="mono">' + numTxt(x.debtRatio, '%') + '</td></tr>').join('');
+  return '<div class="card">' +
+    '<div class="card-head"><div class="card-title">估值与财务指标</div><div class="card-sub">热榜 TOP30 + 涨停池高连板 · 财报期 ' +
+    esc(f.report || '--') + ' · ' + items.length + ' 只 · 点击行查看 K 线</div></div>' +
+    '<div class="tbl-wrap" style="max-height:560px;"><table class="tbl"><thead><tr><th>名称</th><th>PE(TTM)</th><th>PB</th><th>ROE</th><th>营收同比</th><th>净利同比</th><th>毛利率</th><th>负债率</th></tr></thead><tbody>' +
+    rows + '</tbody></table></div>' +
+    '<div class="hint" style="margin-top:8px;">估值来自同花顺估值快照；ROE / 毛利率 / 负债率与同比增速来自最近一期财报指标（个别标的未披露则显示 --）。</div></div>';
+}
+
+/* ---- 导出：CSV / 整包 JSON / 跳转股票搜索 ---- */
+function thsCsvText() {
+  const d = THS.data;
+  if (!d) return '';
+  const q = (v) => {
+    const t = v == null ? '' : String(v);
+    return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  };
+  const pct = (v) => (v !== null && v !== undefined && Number.isFinite(Number(v)) ? Number(v).toFixed(2) : '');
+  const val = (v) => (v !== null && v !== undefined && Number.isFinite(Number(v)) ? Number(v) : '');
+  if (THS.tab === 'sector') {
+    const s = d.sectors || {};
+    const kind = THS.sectorType === 'concept' ? 'concept' : 'industry';
+    const block = s[kind] || {};
+    const lines = [['排名', '板块', '涨幅%', '成交额', '龙头人气股', '高度相关股'].join(',')];
+    (block.top1d || []).forEach((x, i) => {
+      lines.push([i + 1, q(x.name), pct(x.pct), val(x.turnover),
+        q((x.leaders || []).map((l) => l.name + ' ' + pct(l.pct) + '%' + (l.boardText ? ' ' + l.boardText : '')).join(' / ')),
+        q((x.related || []).map((l) => l.name + ' ' + pct(l.pct) + '%').join(' / '))].join(','));
+    });
+    lines.push('', ['5日轮动排名', '板块', '5日涨幅%', '每日涨跌'].join(','));
+    (block.top5d || []).forEach((x, i) => {
+      lines.push([i + 1, q(x.name), pct(x.ret5),
+        q((x.days || []).map((dd) => dd.date + ' ' + pct(dd.pct) + '%').join(' / '))].join(','));
+    });
+    return lines.join('\r\n');
+  }
+  if (THS.tab === 'fin') {
+    const f = d.financials || {};
+    const lines = [['名称', '代码', 'PE(TTM)', 'PB', 'ROE%', '营收同比%', '净利同比%', '毛利率%', '负债率%', '人气排名', '连板', '财报期'].join(',')];
+    (f.items || []).forEach((x) => lines.push([q(x.name), q(x.code), val(x.pe_ttm), val(x.pb_mrq), val(x.roe),
+      val(x.revenueYoy), val(x.netProfitYoy), val(x.grossMargin), val(x.debtRatio), x.hotRank || '', q(x.boardText || ''), q(x.report || f.report || '')].join(',')));
+    return lines.join('\r\n');
+  }
+  const tables = Array.from(document.querySelectorAll('#thsBody table.tbl'));
+  if (!tables.length) return '';
+  return tables.map((t) => Array.from(t.querySelectorAll('tr')).map((tr) =>
+    Array.from(tr.children).map((c) => q(c.textContent.replace(/\s+/g, ' ').trim())).join(',')).join('\r\n')).join('\r\n\r\n');
+}
+
+function thsDownload(name, text, type) {
+  try {
+    const blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  } catch (e) {
+    showPanelToast('导出失败：' + (e && e.message ? e.message : e));
+  }
+}
+
+(function bindThsTools() {
+  const csvBtn = $('thsExportCsv'), jsonBtn = $('thsExportJson'), searchBtn = $('thsGoSearch');
+  if (csvBtn) csvBtn.addEventListener('click', () => {
+    const text = thsCsvText();
+    if (!text) { showPanelToast('当前标签暂无可导出的表格'); return; }
+    thsDownload('涨见-同花顺-' + THS.tab + '-' + ((THS.data && THS.data.tradeDate) || ymdCompact(0)) + '.csv',
+      '\ufeff' + text, 'text/csv;charset=utf-8');
+  });
+  if (jsonBtn) jsonBtn.addEventListener('click', () => {
+    if (!THS.data) { showPanelToast('数据尚未加载'); return; }
+    thsDownload('涨见-同花顺-' + ((THS.data && THS.data.tradeDate) || ymdCompact(0)) + '.json',
+      JSON.stringify(THS.data, null, 1), 'application/json;charset=utf-8');
+  });
+  if (searchBtn) searchBtn.addEventListener('click', () => {
+    activateSection('sec-kline');
+    setTimeout(() => {
+      const el = $('codeInput');
+      if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    }, 420);
+  });
+})();
+
 /* 同花顺模块内部：子标签 / 竞价类型 / 涨停池 / 龙虎榜切换 */
 document.addEventListener('click', (ev) => {
   const t = ev.target.closest('[data-ths-tab]');
@@ -19374,6 +19585,8 @@ document.addEventListener('click', (ev) => {
   if (p) { THS.poolTab = p.getAttribute('data-ths-pooltab') || 'up'; renderThs(); return; }
   const l = ev.target.closest('[data-ths-lhbtab]');
   if (l) { THS.lhbTab = l.getAttribute('data-ths-lhbtab') || 'org'; renderThs(); return; }
+  const sec2 = ev.target.closest('[data-ths-sector]');
+  if (sec2) { THS.sectorType = sec2.getAttribute('data-ths-sector') === 'concept' ? 'concept' : 'industry'; renderThs(); return; }
 });
 
 /* ---------------- 初始化 ---------------- */
