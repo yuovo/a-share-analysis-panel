@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-fix-update" />
+<meta name="apanel-build" content="2026-12-27-watch-robot" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-fix-update" />
+<meta name="app-version" content="20261227-watch-robot" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -3732,6 +3732,62 @@ html[data-theme="dark"] #apUpdateX{color:#555;}
 .settings-ipa-actions .settings-action[hidden]{display:none;}
 #apIpaDownload[hidden]{display:none;}
 .settings-ipa-hint{margin:0;padding:0 2px 10px;font-size:11px;line-height:1.6;color:var(--muted,#6a7880);}
+
+/* ==== 2026-12-27 · 自选股：买入后高抛低吸 + 介入机器人实时监控 ==== */
+.wt-sub, .rb-sub{font-size:12.5px;line-height:1.7;color:var(--muted);margin:6px 0 10px;}
+.wt-list{display:flex;flex-direction:column;gap:10px;}
+.wt-empty{font-size:12.5px;line-height:1.7;color:var(--muted);padding:4px 0;}
+.wt-row{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--panel2);display:flex;flex-direction:column;gap:8px;}
+.wt-row.hot{border-color:color-mix(in srgb, var(--red) 50%, var(--line));}
+.wt-row.low{border-color:color-mix(in srgb, var(--green) 50%, var(--line));}
+.wt-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.wt-name{font-weight:700;font-size:14px;}
+.wt-code{font-size:11.5px;color:var(--muted);font-family:Consolas,Menlo,monospace;}
+.wt-pnl{margin-left:auto;font-weight:700;font-family:Consolas,Menlo,monospace;}
+.wt-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+.wt-lv{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line);min-width:0;}
+.wt-lv i{font-style:normal;font-size:10.5px;color:var(--muted);}
+.wt-lv b{font-size:13px;font-family:Consolas,Menlo,monospace;white-space:nowrap;}
+.wt-lv em{font-style:normal;font-size:10.5px;color:var(--muted);white-space:nowrap;}
+.wt-lv.sell b{color:var(--red);}
+.wt-lv.buy b{color:var(--green);}
+.wt-advice{font-size:12.5px;line-height:1.65;color:var(--text);}
+.wt-meta{font-size:11px;line-height:1.6;color:var(--muted);}
+.wt-ops{display:flex;gap:8px;flex-wrap:wrap;}
+.rb-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.rb-dot{width:8px;height:8px;border-radius:50%;background:var(--line);margin-left:auto;}
+.rb-dot.on{background:var(--green);animation:rbPulse 1.6s infinite;}
+@keyframes rbPulse{0%{box-shadow:0 0 0 0 rgba(48,209,88,.5);}70%{box-shadow:0 0 0 7px rgba(48,209,88,0);}100%{box-shadow:0 0 0 0 rgba(48,209,88,0);}}
+.rb-state{font-size:12.5px;color:var(--muted);}
+.rb-feed{display:flex;flex-direction:column;gap:8px;}
+.rb-empty{font-size:12.5px;line-height:1.7;color:var(--muted);}
+.rb-item{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:8px 10px;background:var(--panel2);}
+.rb-item.buy{border-left-color:var(--red);}
+.rb-item.sell{border-left-color:var(--green);}
+.rb-it-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;}
+.rb-lbl{font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(0,122,255,.12);color:var(--blue);font-size:11px;}
+.rb-item.buy .rb-lbl{background:var(--red-bg);color:var(--red);}
+.rb-item.sell .rb-lbl{background:var(--green-bg);color:var(--green);}
+.rb-name{font-weight:600;}
+.rb-code{font-size:11px;color:var(--muted);font-family:Consolas,Menlo,monospace;}
+.rb-time{margin-left:auto;color:var(--muted);font-size:11px;font-family:Consolas,Menlo,monospace;}
+.rb-txt{font-size:12px;line-height:1.6;color:var(--muted);margin-top:3px;}
+#robotCard .btn.primary{background:var(--text);color:var(--panel);border-color:var(--text);}
+/* 记买入弹层 */
+.wt-dlg{position:fixed;inset:0;z-index:2147483000;display:none;align-items:flex-end;justify-content:center;}
+.wt-dlg.show{display:flex;}
+.wt-dlg-back{position:absolute;inset:0;background:rgba(0,0,0,.5);}
+.wt-dlg-box{position:relative;width:min(460px,100%);background:var(--panel);color:var(--text);border-radius:20px 20px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:0 -8px 30px rgba(0,0,0,.28);}
+@media (min-width:720px){.wt-dlg{align-items:center;}.wt-dlg-box{border-radius:20px;}}
+.wt-dlg-head{display:flex;align-items:center;gap:8px;}
+.wt-dlg-head b{font-size:16px;}
+.wt-dlg-head .wt-x{margin-left:auto;border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);padding:0 4px;}
+.wt-dlg-hint{font-size:12px;line-height:1.6;color:var(--muted);}
+.wt-dlg label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.wt-dlg-input{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:0 12px;font-size:15px;font-family:Consolas,Menlo,monospace;}
+.wt-dlg-msg{font-size:12px;color:var(--red);min-height:16px;}
+.wt-dlg-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.wt-clear{border:0;background:transparent;color:var(--red);font-size:12.5px;padding:6px 2px;text-decoration:underline;}
 </style>
 </head>
 
@@ -4809,6 +4865,26 @@ html[data-theme="dark"] #apUpdateX{color:#555;}
         <div class="watch-condition down"><b>任何情况跌破 -3%</b><span>按硬止损执行，不把短线单拖成中线。</span></div>
       </div>
     </div>
+
+    <!-- 2026-12-27 · 买入后高抛低吸提示 -->
+    <div class="card wt-card" id="watchTBoard">
+      <div class="card-head"><div class="card-title">买入后高抛低吸</div><span class="tag gold">做 T 参考</span></div>
+      <div class="wt-sub">记录买入成本后，按分时均价与日内振幅自动给出高抛参考、低吸参考与止损参考；红字高抛、绿字低吸，跌破止损停止做 T。</div>
+      <div class="wt-list" id="watchTList"></div>
+    </div>
+
+    <!-- 2026-12-27 · 介入机器人实时监控 -->
+    <div class="card rb-card" id="robotCard">
+      <div class="card-head"><div class="card-title">介入机器人 · 实时监控</div><span class="rb-dot" id="robotDot"></span></div>
+      <div class="rb-bar">
+        <span class="rb-state" id="robotState">未开启</span>
+        <button class="btn sm primary" id="btnRobotToggle" type="button">开启监控</button>
+        <button class="btn sm" id="btnRobotNotify" type="button">开启通知</button>
+      </div>
+      <div class="rb-sub">每 15 秒扫描自选股：计划买区 / 回踩企稳 / 放量突破 / 支撑低吸，以及持仓的高抛、低吸与止损提醒；同一信号 8–15 分钟内不重复提示。</div>
+      <div class="rb-feed" id="robotFeed"></div>
+    </div>
+
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="watchChips"></div>
     <div class="tbl-wrap" style="max-height:none;">
       <table class="tbl" id="watchTable"></table>
@@ -5158,6 +5234,17 @@ html[data-theme="dark"] #apUpdateX{color:#555;}
   </div>
 </section>
 <div class="apanel-toast" id="apanelToast" role="status" aria-live="polite"></div>
+<div class="wt-dlg" id="wtDlg" role="dialog" aria-hidden="true">
+  <div class="wt-dlg-back"></div>
+  <div class="wt-dlg-box">
+    <div class="wt-dlg-head"><b id="wtDlgTitle">记一笔买入</b><button class="wt-x" id="wtDlgX" type="button" aria-label="关闭">&times;</button></div>
+    <div class="wt-dlg-hint">填成本价后，自选股会实时显示高抛参考、低吸参考、止损参考与做 T 提示。仅保存在本机浏览器，不上传。</div>
+    <label>成本价<input class="wt-dlg-input" id="wtDlgCost" type="number" inputmode="decimal" step="0.001" min="0" placeholder="如 12.35"></label>
+    <label>股数<input class="wt-dlg-input" id="wtDlgQty" type="number" inputmode="numeric" step="1" min="0" placeholder="可选，用于记录"></label>
+    <div class="wt-dlg-msg" id="wtDlgMsg"></div>
+    <div class="wt-dlg-actions"><button class="btn primary" id="wtDlgSave" type="button">保存</button><button class="btn" id="wtDlgCancel" type="button">取消</button><button class="wt-clear" id="wtDlgClear" type="button">清除记录</button></div>
+  </div>
+</div>
 
 <nav class="m-tabbar" id="mTabbar" aria-label="主导航"></nav>
 
@@ -9448,8 +9535,9 @@ function renderWatch() {
         '<td class="mono muted">' + fmtP(q.low) + '</td>' +
         '<td class="mono muted">' + (Number.isFinite(q.amount) ? fmtAmt(q.amount) : '--') + '</td>' +
         '<td class="mono muted">' + (Number.isFinite(q.turnover) ? fmt(q.turnover, 2) + '%' : '--') + '</td>' +
-        '<td>' + favDelBtnHtml(c) + '</td></tr>';
+        '<td>' + watchBuyBtnHtml(c) + ' ' + favDelBtnHtml(c) + '</td></tr>';
     }).join('') + '</tbody>';
+  try { watchRenderTBoard(); robotRenderFeed(); } catch (e) {}
 }
 
 async function watchBatch() {
@@ -18957,6 +19045,7 @@ function renderWatchPanel(items) {
       '<div class="wm-hold"><b>持有判断：</b>' + esc(holding.action) + '<br><span class="dim">' + esc(holding.next) + '</span></div>' +
       '<div class="wm-line dim">分时：' + (it.minute ? ('交易日 ' + esc(it.minute.date || '--') + ' · ' + it.minute.points.length + ' 个分钟点') : esc(it.minuteErr || '未取到')) + '</div>' +
       '<div class="wm-actions">' +
+        '<button class="btn sm" data-act="buy" data-code="' + esc(it.code) + '">' + (WTRADES.byCode[it.code] ? '改成本' : '记买入') + '</button>' +
         '<button class="btn sm" data-act="load" data-code="' + esc(it.code) + '">看K线</button>' +
         '<button class="btn sm" data-act="rm" data-code="' + esc(it.code) + '">移出自选</button>' +
       '</div>' +
@@ -18971,6 +19060,371 @@ function renderWatchPanel(items) {
   const srcs = Array.from(new Set(items.map((it) => it.minute && it.minute.src).filter(Boolean)));
   const srcText = srcs.map((x) => x === 'eastmoney' ? '东方财富备用源' : x === 'sina' ? '新浪备用源' : '腾讯财经').join(' / ') || '分时源暂不可用';
   if (hint) hint.textContent = '分时：' + srcText + '（每分钟一点）· 点评：按日线规则实时计算 · 更新 ' + nowHms();
+  try { watchRenderTBoard(); robotScanLocal(); } catch (e) {}
+}
+
+
+/* =====================================================================
+   自选股 · 买入后高抛低吸 + 介入机器人实时监控（2026-12-27）
+   - 买入记录保存在本机 localStorage，仅用于计算提示，不上传；
+   - 机器人按本地规则实时扫描自选行情与分时：计划买区 / 回踩企稳 / 放量突破 /
+     支撑低吸，以及持仓的高抛 / 低吸 / 止损提醒。
+   ===================================================================== */
+const WTRADE_KEY = 'apanel_watch_trades_v1';
+const WTRADES = { list: [], byCode: {} };
+const ROBOT_KEY = 'apanel_robot_v1';
+const ROBOT = { on: true, alerts: [], cool: {}, lastScan: 0, timer: null, scanning: false };
+let WTDLG_CODE = '';
+let WT_BIND = false;
+
+function watchHms(ts) {
+  const d = new Date(ts || Date.now());
+  return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+}
+function watchTradesLoad() {
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(WTRADE_KEY) || '[]'); } catch (e) { arr = []; }
+  if (!Array.isArray(arr)) arr = [];
+  const list = [];
+  const byCode = {};
+  arr.forEach((x) => {
+    if (!x || !x.code) return;
+    const cost = Number(x.cost);
+    if (!(cost > 0)) return;
+    const rec = { code: x.code, name: x.name || codeName(x.code), cost: cost, qty: Number(x.qty) > 0 ? Number(x.qty) : 0, at: x.at || 0 };
+    list.push(rec); byCode[rec.code] = rec;
+  });
+  WTRADES.list = list; WTRADES.byCode = byCode;
+}
+function watchTradesSave() {
+  try { localStorage.setItem(WTRADE_KEY, JSON.stringify(WTRADES.list)); } catch (e) { /* ignore */ }
+}
+function watchTradeUpsert(code, name, cost, qty) {
+  const prev = WTRADES.byCode[code];
+  if (prev) {
+    prev.cost = cost;
+    if (qty > 0) prev.qty = qty;
+    prev.name = name || prev.name || codeName(code);
+    prev.at = Date.now();
+  } else {
+    const rec = { code: code, name: name || codeName(code), cost: cost, qty: qty > 0 ? qty : 0, at: Date.now() };
+    WTRADES.list.push(rec); WTRADES.byCode[code] = rec;
+  }
+  watchTradesSave();
+}
+function watchTradeRemove(code) {
+  WTRADES.list = WTRADES.list.filter((x) => x.code !== code);
+  delete WTRADES.byCode[code];
+  watchTradesSave();
+}
+function watchBuyBtnHtml(code) {
+  return '<button class="btn sm" data-act="buy" data-code="' + esc(code) + '">' + (WTRADES.byCode[code] ? '改成本' : '记买入') + '</button>';
+}
+function watchTTipOf(code, h) {
+  const q = DATA.quotes[code] || null;
+  const it = (WATCHP.items || []).filter((x) => x.code === code)[0] || null;
+  const pts = (it && it.minute && it.minute.points) || [];
+  const lastP = pts.length ? pts[pts.length - 1] : null;
+  const price = q && Number(q.price) > 0 ? Number(q.price) : (lastP && Number(lastP.price) > 0 ? Number(lastP.price) : NaN);
+  const avg = lastP && Number(lastP.avg) > 0 ? Number(lastP.avg) : NaN;
+  let high = q && Number(q.high) > 0 ? Number(q.high) : NaN;
+  let low = q && Number(q.low) > 0 ? Number(q.low) : NaN;
+  let prev = q && Number(q.prevClose) > 0 ? Number(q.prevClose) : NaN;
+  if (pts.length) {
+    pts.forEach((p) => {
+      if (Number.isFinite(p.price)) { high = Number.isFinite(high) ? Math.max(high, p.price) : p.price; low = Number.isFinite(low) ? Math.min(low, p.price) : p.price; }
+    });
+    if (!Number.isFinite(prev)) prev = pts[0].price;
+  }
+  const cost = h && Number(h.cost) > 0 ? Number(h.cost) : NaN;
+  const pnl = Number.isFinite(cost) && Number.isFinite(price) && cost > 0 ? (price / cost - 1) * 100 : NaN;
+  const base = Number.isFinite(avg) ? avg : (Number.isFinite(prev) ? prev : (Number.isFinite(price) ? price : NaN));
+  const amp = Number.isFinite(high) && Number.isFinite(low) && Number.isFinite(prev) && prev > 0 ? (high - low) / prev * 100 : NaN;
+  const wide = Number.isFinite(amp) && amp >= 5, mid = Number.isFinite(amp) && amp >= 3;
+  const sellRef = Number.isFinite(base) ? base * (wide ? 1.03 : mid ? 1.02 : 1.012) : NaN;
+  const buyRef = Number.isFinite(base) ? base * (wide ? 0.97 : mid ? 0.982 : 0.99) : NaN;
+  const fundLike = (typeof isFundCode === 'function' && isFundCode(code)) || /^(sh000|sz399)/.test(code);
+  const stopRef = Number.isFinite(cost) ? cost * (fundLike ? 0.94 : 0.93) : (Number.isFinite(low) ? low * 0.985 : NaN);
+  let zone = 'mid', tone = 'gold', badge = '持有观察', advice = '';
+  if (Number.isFinite(price) && Number.isFinite(stopRef) && price <= stopRef) {
+    zone = 'stop'; tone = 'green'; badge = '跌破止损';
+    advice = '现价 ' + fmtP(price) + ' 已跌破止损参考 ' + fmtP(stopRef) + '：停止做 T、控制仓位，不补仓摊低成本。';
+  } else if (Number.isFinite(price) && Number.isFinite(sellRef) && price >= sellRef) {
+    zone = 'high'; tone = 'red'; badge = '高抛区';
+    advice = '已到高抛参考 ' + fmtP(sellRef) + '：先减 1/3～1/2 的做 T 仓位，回落分时均价 ' + (Number.isFinite(avg) ? fmtP(avg) : '--') + ' 附近再接回；不追涨。';
+  } else if (Number.isFinite(price) && Number.isFinite(buyRef) && price <= buyRef) {
+    zone = 'low'; tone = 'green'; badge = '低吸区';
+    advice = '已到低吸参考 ' + fmtP(buyRef) + '：分时止跌、重新站上均价 ' + (Number.isFinite(avg) ? fmtP(avg) : '--') + ' 再低吸接回高抛部分；跌破止损 ' + fmtP(stopRef) + ' 不补。';
+  } else {
+    advice = '区间中部：持有为主；冲高到 ' + fmtP(sellRef) + ' 附近高抛，回落到 ' + fmtP(buyRef) + ' 附近低吸；跌破 ' + fmtP(stopRef) + ' 停止做 T。';
+  }
+  return { price: price, avg: avg, high: high, low: low, prev: prev, cost: cost, pnl: pnl, amp: amp, sellRef: sellRef, buyRef: buyRef, stopRef: stopRef, zone: zone, tone: tone, badge: badge, advice: advice, qty: h ? Number(h.qty) || 0 : 0 };
+}
+function watchRenderTBoard() {
+  const box = $('watchTList');
+  if (!box) return;
+  const list = WTRADES.list.slice();
+  if (!list.length) {
+    box.innerHTML = '<div class="wt-empty">还没有记录买入。在上方自选表格或下方卡片点「记买入」，填写成本价后，这里会实时显示高抛 / 低吸参考、浮盈亏与做 T 提示。</div>';
+    return;
+  }
+  box.innerHTML = list.map((h) => {
+    const t = watchTTipOf(h.code, h);
+    const q = DATA.quotes[h.code] || null;
+    const name = (q && q.name) || h.name || codeName(h.code);
+    const cls = t.zone === 'high' ? ' hot' : t.zone === 'low' ? ' low' : '';
+    const pc = pctCls(t.pnl);
+    const sellPct = Number.isFinite(t.price) && Number.isFinite(t.sellRef) && t.price > 0 ? (t.sellRef / t.price - 1) * 100 : NaN;
+    const buyPct = Number.isFinite(t.price) && Number.isFinite(t.buyRef) && t.price > 0 ? (t.buyRef / t.price - 1) * 100 : NaN;
+    return '<div class="wt-row' + cls + '" data-wt="' + esc(h.code) + '">' +
+      '<div class="wt-head"><span class="wt-name">' + esc(name) + '</span><span class="wt-code">' + esc(dispCode(h.code)) + '</span>' +
+      '<span class="tag ' + t.tone + '">' + esc(t.badge) + '</span>' +
+      '<span class="wt-pnl ' + pc + '">' + (Number.isFinite(t.pnl) ? sign(t.pnl) + '%' : '--') + '</span></div>' +
+      '<div class="wt-levels">' +
+        '<span class="wt-lv sell"><i>高抛参考</i><b>' + fmtP(t.sellRef) + '</b><em>' + (Number.isFinite(sellPct) ? sign(sellPct) + '%' : '--') + '</em></span>' +
+        '<span class="wt-lv"><i>持仓成本</i><b>' + fmtP(t.cost) + '</b><em>现价 ' + fmtP(t.price) + '</em></span>' +
+        '<span class="wt-lv buy"><i>低吸参考</i><b>' + fmtP(t.buyRef) + '</b><em>' + (Number.isFinite(buyPct) ? sign(buyPct) + '%' : '--') + '</em></span>' +
+        '<span class="wt-lv"><i>止损参考</i><b>' + fmtP(t.stopRef) + '</b><em>跌破不补</em></span>' +
+      '</div>' +
+      '<div class="wt-advice">' + esc(t.advice) + '</div>' +
+      '<div class="wt-meta">分时均价 ' + fmtP(t.avg) + ' · 日高 ' + fmtP(t.high) + ' · 日低 ' + fmtP(t.low) + ' · 振幅 ' + (Number.isFinite(t.amp) ? fmt(t.amp, 2) + '%' : '--') + (t.qty > 0 ? ' · 数量 ' + t.qty + ' 股' : '') + '</div>' +
+      '<div class="wt-ops"><button class="btn sm" data-act="buy" data-code="' + esc(h.code) + '">改成本</button><button class="btn sm" data-act="tclear" data-code="' + esc(h.code) + '">清除记录</button></div>' +
+    '</div>';
+  }).join('');
+}
+function watchOpenBuyDialog(code) {
+  if (!code) return;
+  const dlg = $('wtDlg'); if (!dlg) return;
+  WTDLG_CODE = code;
+  const h = WTRADES.byCode[code];
+  const q = DATA.quotes[code];
+  const cur = q && Number(q.price) > 0 ? Number(q.price) : (h ? h.cost : 0);
+  const name = (q && q.name) || (h && h.name) || codeName(code);
+  const title = $('wtDlgTitle'); if (title) title.textContent = (h ? '改买入成本 · ' : '记一笔买入 · ') + name + ' ' + dispCode(code);
+  const costEl = $('wtDlgCost'); if (costEl) costEl.value = h ? String(h.cost) : (cur > 0 ? String(Math.round(cur * 1000) / 1000) : '');
+  const qtyEl = $('wtDlgQty'); if (qtyEl) qtyEl.value = h && h.qty > 0 ? String(h.qty) : '';
+  const msg = $('wtDlgMsg'); if (msg) msg.textContent = '';
+  const clr = $('wtDlgClear'); if (clr) clr.style.display = h ? '' : 'none';
+  dlg.classList.add('show'); dlg.setAttribute('aria-hidden', 'false');
+  try { if (costEl) { costEl.focus(); if (costEl.select) costEl.select(); } } catch (e) { /* ignore */ }
+}
+function watchRefreshDesk() {
+  try { watchRenderTBoard(); } catch (e) {}
+  try { renderWatch(); } catch (e) {}
+  try { if (WATCHP.items && WATCHP.items.length) renderWatchPanel(WATCHP.items); } catch (e) {}
+}
+function watchCloseBuyDialog() {
+  const dlg = $('wtDlg'); if (!dlg) return;
+  dlg.classList.remove('show'); dlg.setAttribute('aria-hidden', 'true'); WTDLG_CODE = '';
+}
+function watchBuyDialogSave() {
+  const code = WTDLG_CODE; if (!code) return;
+  const cost = Number(($('wtDlgCost') || {}).value);
+  const qty = Number(($('wtDlgQty') || {}).value);
+  const msg = $('wtDlgMsg');
+  if (!(cost > 0) || !Number.isFinite(cost)) { if (msg) msg.textContent = '请输入有效的成本价（大于 0）'; return; }
+  const q = DATA.quotes[code];
+  const name = (q && q.name) || codeName(code);
+  watchTradeUpsert(code, name, cost, qty > 0 ? Math.floor(qty) : 0);
+  watchCloseBuyDialog();
+  const rec = WTRADES.byCode[code];
+  showPanelToast('已记录 ' + name + ' 买入成本 ' + fmtP(cost) + (rec && rec.qty > 0 ? ' · ' + rec.qty + ' 股' : ''));
+  watchRefreshDesk();
+  try { robotScanLocal(); } catch (e) {}
+}
+function robotLoad() {
+  let o = {};
+  try { o = JSON.parse(localStorage.getItem(ROBOT_KEY) || '{}') || {}; } catch (e) { o = {}; }
+  ROBOT.on = o.on === undefined ? true : !!o.on;
+  ROBOT.alerts = Array.isArray(o.alerts) ? o.alerts.slice(0, 40) : [];
+  ROBOT.cool = o.cool && typeof o.cool === 'object' ? o.cool : {};
+}
+function robotSave() {
+  try { localStorage.setItem(ROBOT_KEY, JSON.stringify({ on: ROBOT.on, alerts: ROBOT.alerts.slice(0, 40), cool: ROBOT.cool })); } catch (e) { /* ignore */ }
+}
+function robotMinuteInfo(code) {
+  const it = (WATCHP.items || []).filter((x) => x.code === code)[0] || null;
+  const pts = (it && it.minute && it.minute.points) || [];
+  const last = pts.length ? pts[pts.length - 1] : null;
+  const avg = last && Number(last.avg) > 0 ? Number(last.avg) : NaN;
+  return { avg: avg, pts: pts, review: it ? it.review : null };
+}
+function robotPushAlert(code, name, type, label, text, price) {
+  const key = code + '|' + type;
+  const cooldown = (type === 'high' || type === 'low') ? 600000 : type === 'stop' ? 900000 : 480000;
+  const now = Date.now();
+  if (ROBOT.cool[key] && now - ROBOT.cool[key] < cooldown) return;
+  ROBOT.cool[key] = now;
+  const a = { code: code, name: name, type: type, label: label, text: text, price: Number.isFinite(price) ? price : 0, at: now };
+  ROBOT.alerts.unshift(a);
+  if (ROBOT.alerts.length > 40) ROBOT.alerts.length = 40;
+  robotSave();
+  try { showPanelToast('🤖 ' + name + ' · ' + label + '：' + String(text || '').slice(0, 28)); } catch (e) {}
+  robotRenderFeed();
+  try {
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+      const n = new Notification('涨见 · 介入机器人 · ' + name + ' ' + label, { body: text, tag: key });
+      n.onclick = function () { try { window.focus(); } catch (e) {} n.close(); };
+    }
+  } catch (e) {}
+}
+function robotCodes() {
+  const seen = {};
+  const out = [];
+  UI.watch.forEach((c) => { if (c && !seen[c]) { seen[c] = 1; out.push(c); } });
+  WTRADES.list.forEach((t) => { if (t && t.code && !seen[t.code]) { seen[t.code] = 1; out.push(t.code); } });
+  return out;
+}
+function robotRenderFeed() {
+  const state = $('robotState'), dot = $('robotDot'), btn = $('btnRobotToggle'), nbtn = $('btnRobotNotify'), feed = $('robotFeed');
+  if (state) state.textContent = ROBOT.on ? ('监控中 · ' + robotCodes().length + ' 只' + (ROBOT.lastScan ? ' · 最近扫描 ' + watchHms(ROBOT.lastScan) : ' · 等待首次扫描')) : '未开启';
+  if (dot) dot.classList.toggle('on', !!ROBOT.on);
+  if (btn) { btn.textContent = ROBOT.on ? '暂停监控' : '开启监控'; btn.classList.toggle('primary', !ROBOT.on); }
+  if (nbtn) {
+    if (typeof Notification === 'undefined') { nbtn.style.display = 'none'; }
+    else if (Notification.permission === 'granted') { nbtn.style.display = ''; nbtn.textContent = '通知已开'; nbtn.disabled = true; }
+    else { nbtn.style.display = ''; nbtn.disabled = false; nbtn.textContent = Notification.permission === 'denied' ? '通知被拒' : '开启通知'; }
+  }
+  if (!feed) return;
+  const list = ROBOT.alerts.slice(0, 12);
+  if (!list.length) {
+    feed.innerHTML = '<div class="rb-empty">' + (ROBOT.on ? '监控中：出现「计划买区 / 回踩企稳 / 放量突破 / 支撑低吸」或持仓的「高抛 / 低吸 / 止损」时会在这里实时提示。' : '开启监控后，会在这里实时显示介入、高抛、低吸与止损提醒。') + '</div>';
+    return;
+  }
+  feed.innerHTML = list.map((a) => {
+    const ic = (a.type === 'high' || a.type === 'low' || a.type === 'stop') ? 'sell' : 'buy';
+    return '<div class="rb-item ' + ic + '">' +
+      '<div class="rb-it-top"><span class="rb-lbl">' + esc(a.label) + '</span><span class="rb-name">' + esc(a.name) + '</span><span class="rb-code">' + esc(dispCode(a.code)) + '</span><span class="rb-time">' + watchHms(a.at) + '</span></div>' +
+      '<div class="rb-txt">' + esc(a.text) + (a.price ? '（' + fmtP(a.price) + '）' : '') + '</div>' +
+    '</div>';
+  }).join('');
+}
+function robotEvalStock(code) {
+  const q = DATA.quotes[code];
+  if (!q || !(Number(q.price) > 0)) return;
+  const name = q.name || codeName(code);
+  const price = Number(q.price);
+  const chg = Number(q.chgPct);
+  const hi = Number(q.high);
+  const volRatio = Number(q.volRatio);
+  const turnover = Number(q.turnover);
+  const m = robotMinuteInfo(code);
+  const avg = m.avg, rev = m.review;
+  const holding = WTRADES.byCode[code];
+  if (holding) {
+    const t = watchTTipOf(code, holding);
+    if (t.zone === 'stop') robotPushAlert(code, name, 'stop', '止损提示', t.advice, price);
+    else if (t.zone === 'high') robotPushAlert(code, name, 'high', '高抛提示', t.advice, price);
+    else if (t.zone === 'low') robotPushAlert(code, name, 'low', '低吸提示', t.advice, price);
+  }
+  const plan = rev && rev.plan;
+  const bv = rev && rev.bv;
+  const a = rev && rev.a;
+  const inPlan = !!(plan && Number.isFinite(plan.entryLow) && Number.isFinite(plan.entryHigh) && price >= plan.entryLow && price <= plan.entryHigh && bv && bv.tone === 'up');
+  const nearVwapHold = Number.isFinite(avg) && price >= avg && price <= avg * 1.004 && Number.isFinite(chg) && chg > -2 && chg < 3.5;
+  const breakout = Number.isFinite(hi) && hi > 0 && price >= hi * 0.997 && Number.isFinite(chg) && chg >= 2.5 && (volRatio >= 1.5 || turnover >= 2.5);
+  const support = !!(a && a.nearSupport && Number.isFinite(a.nearSupport.price) && price <= a.nearSupport.price * 1.01 && price >= a.nearSupport.price * 0.99 && Number.isFinite(chg) && chg > -4 && Number(a.score) >= 10);
+  if (inPlan) {
+    robotPushAlert(code, name, 'plan', '计划买区', '进入计划买区 ' + fmtP(plan.entryLow) + '~' + fmtP(plan.entryHigh) + '，按计划分批小仓，止损 ' + fmtP(plan.stop), price);
+  } else if (nearVwapHold) {
+    robotPushAlert(code, name, 'pullback', '回踩企稳', '回踩分时均价 ' + fmtP(avg) + ' 不破，可小仓试错（现价 ' + fmtP(price) + '）', price);
+  } else if (breakout) {
+    robotPushAlert(code, name, 'break', '放量突破', '现价 ' + fmtP(price) + ' 涨 ' + fmt(chg, 2) + '% 逼近日内高点 ' + fmtP(hi) + '，量比 ' + fmt(volRatio, 2) + '，回踩不破可介入', price);
+  } else if (support) {
+    robotPushAlert(code, name, 'support', '支撑低吸', '回踩支撑 ' + fmtP(a.nearSupport.price) + ' 附近止跌可轻仓介入，破位止损（现价 ' + fmtP(price) + '）', price);
+  }
+}
+function robotScanLocal() {
+  if (!ROBOT.on || ROBOT.scanning) return;
+  robotRenderFeed();
+  const codes = robotCodes();
+  if (!codes.length) return;
+  ROBOT.lastScan = Date.now();
+  codes.forEach((c) => { try { robotEvalStock(c); } catch (e) {} });
+  robotRenderFeed();
+}
+async function robotTick() {
+  if (!ROBOT.on || ROBOT.scanning) return;
+  if (navigator.onLine === false) return;
+  const codes = robotCodes();
+  if (!codes.length) { robotRenderFeed(); return; }
+  try { if (typeof loadWatchPanel === 'function' && !WATCHP.loading && (!WATCHP.at || Date.now() - WATCHP.at > 170000)) loadWatchPanel(false).catch(function () {}); } catch (e) {}
+  ROBOT.scanning = true;
+  try {
+    try {
+      const q = await fetchQuotes(codes.slice());
+      if (q) Object.assign(DATA.quotes, q);
+    } catch (e) { /* keep old quotes */ }
+    ROBOT.lastScan = Date.now();
+    codes.forEach((c) => { try { robotEvalStock(c); } catch (e) {} });
+    if (ACTIVE_SECTION === 'sec-watch') { renderWatch(); watchRenderTBoard(); }
+  } finally {
+    ROBOT.scanning = false;
+    robotRenderFeed();
+  }
+}
+function robotStart() {
+  if (ROBOT.timer) clearInterval(ROBOT.timer);
+  ROBOT.timer = setInterval(function () { robotTick().catch(function () {}); }, 15000);
+  robotTick().catch(function () {});
+}
+function robotStop() {
+  if (ROBOT.timer) { clearInterval(ROBOT.timer); ROBOT.timer = null; }
+}
+function robotToggle() {
+  ROBOT.on = !ROBOT.on;
+  robotSave();
+  if (ROBOT.on) { robotStart(); showPanelToast('介入机器人已开启 · 每 15 秒扫描自选'); }
+  else { robotStop(); showPanelToast('介入机器人已暂停'); }
+  robotRenderFeed();
+}
+function robotAskNotify() {
+  if (typeof Notification === 'undefined') { showPanelToast('当前浏览器不支持桌面通知，仍会显示页面内提示'); robotRenderFeed(); return; }
+  if (Notification.permission === 'granted') { showPanelToast('桌面通知已开启'); robotRenderFeed(); return; }
+  if (Notification.permission === 'denied') { showPanelToast('通知权限已被拒绝，可在浏览器设置里重新开启'); robotRenderFeed(); return; }
+  try {
+    const p = Notification.requestPermission();
+    if (p && p.then) p.then(function (r) { showPanelToast(r === 'granted' ? '桌面通知已开启' : '未授权桌面通知，仍会显示页面内提示'); robotRenderFeed(); }).catch(function () {});
+  } catch (e) {}
+}
+function watchDeskBoot() {
+  watchTradesLoad();
+  robotLoad();
+  robotRenderFeed();
+  watchRenderTBoard();
+  if (ROBOT.on) robotStart();
+}
+if (!WT_BIND) {
+  WT_BIND = true;
+  document.addEventListener('click', function (ev) {
+    const tg = ev.target;
+    if (!tg || !tg.closest) return;
+    const buy = tg.closest('[data-act="buy"]');
+    if (buy) { ev.preventDefault(); ev.stopPropagation(); watchOpenBuyDialog(buy.getAttribute('data-code') || ''); return; }
+    const clr = tg.closest('[data-act="tclear"]');
+    if (clr) {
+      ev.preventDefault(); ev.stopPropagation();
+      const c = clr.getAttribute('data-code') || '';
+      watchTradeRemove(c);
+      delete ROBOT.cool[c + '|high']; delete ROBOT.cool[c + '|low']; delete ROBOT.cool[c + '|stop'];
+      robotSave(); watchRefreshDesk(); showPanelToast('已清除买入记录'); return;
+    }
+    if (tg.closest('#btnRobotToggle')) { ev.preventDefault(); robotToggle(); return; }
+    if (tg.closest('#btnRobotNotify')) { ev.preventDefault(); robotAskNotify(); return; }
+    if (tg.closest('#wtDlgSave')) { ev.preventDefault(); watchBuyDialogSave(); return; }
+    if (tg.closest('#wtDlgClear')) {
+      ev.preventDefault();
+      const code = WTDLG_CODE;
+      if (code) {
+        watchTradeRemove(code);
+        delete ROBOT.cool[code + '|high']; delete ROBOT.cool[code + '|low']; delete ROBOT.cool[code + '|stop'];
+        robotSave(); watchCloseBuyDialog(); watchRefreshDesk(); showPanelToast('已清除买入记录');
+      }
+      return;
+    }
+    if (tg.closest('#wtDlgCancel') || tg.closest('#wtDlgX') || tg.closest('.wt-dlg-back')) { ev.preventDefault(); watchCloseBuyDialog(); return; }
+  }, true);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') watchCloseBuyDialog(); });
 }
 
 /* ---------------- 交互 ---------------- */
@@ -20439,6 +20893,7 @@ async function init() {
   step('buildQuickChips', function () { buildQuickChips(); });
   step('buildEtfChips', function () { buildEtfChips(); });
   step('loadWatch', function () { loadWatch(); });
+  step('watchDesk', function () { if (typeof watchDeskBoot === 'function') watchDeskBoot(); });
   step('loadSearchHistory', function () { loadSearchHistory(); });
   step('renderCalendar', function () { renderCalendar(); });
   step('importWatchFromUrl', function () { importWatchFromUrl(); });
