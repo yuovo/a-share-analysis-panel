@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build": "2026-12-27-ipa-wx",
+  "version": "20261227-ipa-wx",
+  "shortVersion": "2026.12.27",
+  "buildNumber": "202612277",
+  "tag": "ios-v3",
+  "name": "ZhangJian-unsigned.ipa",
+  "size": 4621681,
+  "sha256": "717420016646814b31932bd41d78e2f651ab0a2e4d8262187d6b538072c7a97a",
+  "url": "https://github.com/yuovo/a-share-analysis-panel/releases/download/ios-v3/ZhangJian-unsigned.ipa",
+  "builtAt": "2026-12-27T17:14:45.088Z"
+}
