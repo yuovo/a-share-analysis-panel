@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-mono2" />
+<meta name="apanel-build" content="2026-12-27-mono3" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-mono2" />
+<meta name="app-version" content="20261227-mono3" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -3573,29 +3573,21 @@ html[data-theme] body.mob #sec-ths .cal-filter{border-radius:999px;padding:7px 1
 
 /* ==== 2026-12-27 · 应用内部：黑白极简（恢复 v4 黑白交互；仅启动页保留青柠） ==== */
 html[data-theme="light"]{
-  --red:#1c1c1e; --green:#636366; --gold:#6e6e73; --orange:#6e6e73; --blue:#48484a;
-  --red-bg:#f1f1ef; --green-bg:#f1f1ef; --gold-bg:#f1f1ef; --orange-bg:#f1f1ef; --blue-bg:#f1f1ef;
   --accent:#0e0e0e; --accent-contrast:#ffffff;
 }
 html[data-theme="dark"]{
-  --red:#f5f5f7; --green:#98989d; --gold:#b0b0b5; --orange:#b0b0b5; --blue:#aeaeb2;
-  --red-bg:#202020; --green-bg:#202020; --gold-bg:#202020; --orange-bg:#202020; --blue-bg:#202020;
   --accent:#f5f5f7; --accent-contrast:#0b0b0b;
 }
 html[data-theme] body.mob,body.mob{
   --v4-bg:#f5f5f4; --v4-card:#ffffff; --v4-soft:#ececeb; --v4-line:rgba(0,0,0,.09); --v4-line2:rgba(0,0,0,.18);
   --v4-ink:#0e0e0e; --v4-ink2:#3c3c3c; --v4-muted:#8a8a8a; --v4-dim:#b8b8b8;
   --tint:#0e0e0e; --tint-bg:#ececeb; --lime:#0e0e0e; --lime-soft:#ececeb;
-  --red:#0e0e0e; --green:#7d7d7d; --gold:#5c5c5c; --orange:#5c5c5c; --blue:#6e6e6e;
-  --red-bg:#ececeb; --green-bg:#ececeb; --gold-bg:#ececeb; --orange-bg:#ececeb; --blue-bg:#ececeb;
   --accent:#0e0e0e; --accent-contrast:#ffffff;
 }
 html[data-theme="dark"] body.mob{
   --v4-bg:#000000; --v4-card:#141414; --v4-soft:#1f1f1f; --v4-line:rgba(255,255,255,.12); --v4-line2:rgba(255,255,255,.22);
   --v4-ink:#f5f5f5; --v4-ink2:#d6d6d6; --v4-muted:rgba(255,255,255,.56); --v4-dim:rgba(255,255,255,.3);
   --tint:#f5f5f5; --tint-bg:#1f1f1f; --lime:#f5f5f5; --lime-soft:#1f1f1f;
-  --red:#f5f5f5; --green:#9a9a9a; --gold:#bdbdbd; --orange:#bdbdbd; --blue:#a8a8a8;
-  --red-bg:#1f1f1f; --green-bg:#1f1f1f; --gold-bg:#1f1f1f; --orange-bg:#1f1f1f; --blue-bg:#1f1f1f;
   --accent:#f5f5f5; --accent-contrast:#0b0b0b;
 }
 html[data-theme="light"]:has(body.mob){background:#f5f5f4}
@@ -3647,14 +3639,14 @@ html[data-theme] body.mob #indexCards .idx-card.on{background:var(--v4-ink)!impo
 html[data-theme="dark"] body.mob #indexCards .idx-card.on{background:#f5f5f5!important;border-color:#f5f5f5!important}
 html[data-theme] body.mob #indexCards .idx-card.on .card-title{color:var(--v4-bg)!important}
 html[data-theme] body.mob #indexCards .idx-card.on .price{color:var(--v4-bg)!important}
-html[data-theme] body.mob #indexCards .idx-card.on .price.up,html[data-theme] body.mob #indexCards .idx-card.on .chg.up{color:#d0d0d0!important}
-html[data-theme] body.mob #indexCards .idx-card.on .price.down,html[data-theme] body.mob #indexCards .idx-card.on .chg.down{color:#b8b8b8!important}
-html[data-theme] body.mob #indexCards .idx-card.on .chg.flat{color:#d0d0d0!important}
+html[data-theme] body.mob #indexCards .idx-card.on .price.up,html[data-theme] body.mob #indexCards .idx-card.on .chg.up{color:#ff7a70!important}
+html[data-theme] body.mob #indexCards .idx-card.on .price.down,html[data-theme] body.mob #indexCards .idx-card.on .chg.down{color:#5fe095!important}
+html[data-theme] body.mob #indexCards .idx-card.on .chg.flat{color:#d7d7d7!important}
 html[data-theme] body.mob #indexCards .idx-card.on .kv{color:rgba(255,255,255,.62)!important}
 html[data-theme] body.mob #indexCards .idx-card.on .kv b{color:var(--v4-bg)!important}
-html[data-theme="dark"] body.mob #indexCards .idx-card.on .price.up,html[data-theme="dark"] body.mob #indexCards .idx-card.on .chg.up{color:#3f3f3f!important}
-html[data-theme="dark"] body.mob #indexCards .idx-card.on .price.down,html[data-theme="dark"] body.mob #indexCards .idx-card.on .chg.down{color:#6a6a6a!important}
-html[data-theme="dark"] body.mob #indexCards .idx-card.on .chg.flat{color:#3f3f3f!important}
+html[data-theme="dark"] body.mob #indexCards .idx-card.on .price.up,html[data-theme="dark"] body.mob #indexCards .idx-card.on .chg.up{color:#c9334d!important}
+html[data-theme="dark"] body.mob #indexCards .idx-card.on .price.down,html[data-theme="dark"] body.mob #indexCards .idx-card.on .chg.down{color:#08775d!important}
+html[data-theme="dark"] body.mob #indexCards .idx-card.on .chg.flat{color:#3c3c3c!important}
 html[data-theme="dark"] body.mob #indexCards .idx-card.on .kv{color:rgba(0,0,0,.55)!important}
 html[data-theme="dark"] body.mob #indexCards .idx-card.on .kv b{color:#0b0b0b!important}
 html[data-theme] body.mob .ths-sector:nth-of-type(-n+3) .ths-sector-rank{background:var(--v4-ink)!important;color:var(--v4-bg)!important}
@@ -3668,8 +3660,6 @@ html[data-theme="dark"] body.mob .settings-seg{background:rgba(255,255,255,.08)!
 html[data-theme] body.mob .settings-seg button.on{background:var(--v4-ink)!important;color:var(--v4-bg)!important;box-shadow:none!important}
 html[data-theme] body.mob .switch[aria-checked="true"]{background:var(--v4-ink)!important}
 html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-action{font-weight:700!important}
-/* 兜底：应用内部（非启动页）只保留黑白灰，硬编码彩色一律灰度化 */
-main{filter:grayscale(1);-webkit-filter:grayscale(1)}
 
 
 /* 2026-12-27 · 涨停优选候选 / 连板池 / 当日个股人气榜（移植自参考站，与竞价打板模块统一） */
@@ -20448,11 +20438,11 @@ if (document.readyState === 'loading') {
       grid: 'rgba(60,60,67,.12)',
       axis: '#8e8e93',
       text: '#6c6c70',
-      red: '#1c1c1e',
-      green: '#636366',
-      gold: '#6e6e73',
-      blue: '#48484a',
-      purple: '#8e8e93',
+      red: '#e0342c',
+      green: '#1d8f55',
+      gold: '#b25e00',
+      blue: '#007aff',
+      purple: '#af52de',
       white: '#1c1c1e',
       cross: 'rgba(60,60,67,.34)',
       labelBg: 'rgba(255,255,255,.94)',
@@ -20462,11 +20452,11 @@ if (document.readyState === 'loading') {
       grid: 'rgba(235,235,245,.12)',
       axis: '#8e8e93',
       text: '#98989d',
-      red: '#f5f5f7',
-      green: '#98989d',
-      gold: '#c7c7cc',
-      blue: '#aeaeb2',
-      purple: '#8e8e93',
+      red: '#ff453a',
+      green: '#30d158',
+      gold: '#ff9f0a',
+      blue: '#0a84ff',
+      purple: '#bf5af2',
       white: '#f5f5f7',
       cross: 'rgba(235,235,245,.34)',
       labelBg: 'rgba(28,28,30,.94)',
