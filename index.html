@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-launch-lime" />
+<meta name="apanel-build" content="2026-12-27-merged-ref2" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-launch-lime" />
+<meta name="app-version" content="20261227-merged-ref2" />
 <meta name="theme-color" content="#f3f5ec" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -3657,6 +3657,55 @@ html[data-theme] body.mob .settings-seg button.on{background:var(--lime)!importa
 html[data-theme] body.mob .switch[aria-checked="true"]{background:var(--lime)!important}
 html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-action{font-weight:700!important}
 
+
+/* 2026-12-27 · 涨停优选候选 / 连板池 / 当日个股人气榜（移植自参考站，与竞价打板模块统一） */
+.auction-nc{display:flex;flex-direction:column;gap:7px;}
+.auction-nc-row{border:1px solid var(--line);border-radius:14px;padding:9px 12px 8px;background:var(--panel);cursor:pointer;transition:background .15s ease;}
+.auction-nc-row:active{background:var(--panel2);}
+.auction-nc-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.auction-nc-head b{font-size:15px;font-weight:700;}
+.auction-nc-head .code{font-size:11px;color:var(--muted);}
+.auction-nc-badge{font-size:10.5px;padding:1px 7px;border-radius:999px;background:var(--gold-bg);color:var(--gold);font-weight:600;}
+.auction-nc-score{margin-left:auto;font-size:19px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.auction-nc-score small{font-size:10px;color:var(--muted);font-weight:500;margin-left:3px;}
+.auction-nc-sub{font-size:11.5px;color:var(--muted);margin:2px 0 6px;line-height:1.5;}
+.auction-nc-fs{display:flex;flex-wrap:wrap;gap:5px;}
+.auction-nc-f{font-size:10.5px;padding:2px 7px;border-radius:8px;background:var(--bg2);color:var(--muted);border:1px solid var(--line);white-space:nowrap;}
+.auction-nc-f.ok{background:var(--green-bg);color:var(--green);border-color:transparent;}
+.auction-nc-f.risk{background:var(--red-bg);color:var(--red);border-color:transparent;}
+.auction-nc-f.warn{background:var(--gold-bg);color:var(--gold);border-color:transparent;}
+.auction-nc-gate{font-size:11px;line-height:1.5;margin:5px 0 0;color:var(--muted);}
+.auction-nc-gate.risk{color:var(--red);} .auction-nc-gate.ok{color:var(--green);} .auction-nc-gate.warn{color:var(--gold);}
+.auction-lb-tier{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);}
+.auction-lb-tier:first-child{border-top:0;padding-top:2px;}
+.auction-lb-h{flex:0 0 46px;font-size:13px;font-weight:800;color:var(--gold);line-height:1.9;font-variant-numeric:tabular-nums;}
+.auction-lb-items{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.auction-lb-chip{border:1px solid var(--line);border-radius:12px;padding:5px 9px;background:var(--panel);font-size:12px;cursor:pointer;line-height:1.35;}
+.auction-lb-chip:active{background:var(--panel2);}
+.auction-lb-chip b{font-size:12.5px;}
+.auction-lb-chip .code{font-size:10px;color:var(--muted);font-weight:500;}
+.auction-lb-chip small{display:block;font-size:10px;color:var(--muted);margin-top:1px;}
+.auction-pop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;}
+.auction-pop-row{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:11px;padding:5px 8px;font-size:12px;cursor:pointer;min-width:0;background:var(--panel);}
+.auction-pop-row:active{background:var(--panel2);}
+.auction-pop-rank{flex:0 0 22px;text-align:center;font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
+.auction-pop-row.top1 .auction-pop-rank,.auction-pop-row.top2 .auction-pop-rank,.auction-pop-row.top3 .auction-pop-rank{color:var(--gold);}
+.auction-pop-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:12px;}
+.auction-pop-name .code{font-size:10px;color:var(--muted);font-weight:500;}
+.auction-pop-pct{flex:0 0 auto;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;}
+@media (max-width:350px){.auction-pop{grid-template-columns:1fr;}}
+
+/* 2026-12-27 · 复盘步骤导航 / 完成勾选 / 结论 */
+.review-concl{font-size:14px;line-height:1.6;font-weight:700;margin:4px 0 8px;color:var(--text);}
+.review-nav{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 2px;}
+.review-chip{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;background:var(--panel);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:5px;line-height:1.2;}
+.review-chip:active{background:var(--panel2);}
+.review-chip.done{border-color:transparent;background:var(--green-bg);color:var(--green);}
+.review-chip .rc-dot{font-size:10px;opacity:.85;}
+.review-step{scroll-margin-top:96px;}
+.review-done-btn{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;background:var(--panel);color:var(--muted);cursor:pointer;white-space:nowrap;}
+.review-done-btn.done{border-color:transparent;background:var(--green-bg);color:var(--green);}
+.review-step.done{border-color:rgba(48,209,88,.5);}
 </style>
 </head>
 
@@ -4008,6 +4057,37 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
       <span class="tag gray">最多展示 12 只</span>
     </div>
     <div class="tbl-wrap" style="max-height:none;"><table class="tbl" id="auctionCandidates"></table></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px;">
+    <div class="card-head">
+      <div class="card-title">涨停优选候选 · 下一交易日参考</div>
+      <div class="card-sub" id="auctionNextCandSub">昨日涨停池优选 · 按明日封板条件评估排序 · 点击查看 K 线</div>
+      <div class="spacer"></div>
+      <span class="tag gray" id="auctionNextCandCount">加载中…</span>
+    </div>
+    <div class="auction-nc" id="auctionNextCand"><div class="muted">正在加载涨停优选候选…</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px;">
+    <div class="card-head">
+      <div class="card-title">连板池 · 今日高度梯队</div>
+      <div class="card-sub" id="auctionLadderPoolSub">2 板及以上 · 按高度分档 · 点击查看 K 线</div>
+      <div class="spacer"></div>
+      <span class="tag gray" id="auctionLadderPoolCount">加载中…</span>
+    </div>
+    <div id="auctionLadderPool"><div class="muted">正在加载连板池…</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px;">
+    <div class="card-head">
+      <div class="card-title">当日个股人气榜</div>
+      <div class="card-sub" id="auctionPopSub">东方财富个股人气榜 TOP100 · 点击查看 K 线</div>
+      <div class="spacer"></div>
+      <button class="btn sm" id="btnAuctionPop" type="button">刷新</button>
+      <span class="tag gray" id="auctionPopCount">--</span>
+    </div>
+    <div class="auction-pop" id="auctionPop"><div class="muted">正在加载人气榜…</div></div>
   </div>
 
   <div class="card" style="margin-bottom:12px;">
@@ -4457,11 +4537,30 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
       <span class="tag gray" id="reviewUpdated">--</span>
     </div>
     <div class="grid g3 review-overview" id="reviewOverview"></div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="card-head">
+        <div class="card-title">复盘步骤 · 按顺序过一遍</div>
+        <div class="card-sub" id="reviewProgressText">0 / 7 步已完成 · 点击步骤可跳转，完成后逐项打勾</div>
+        <div class="spacer"></div>
+        <button class="btn sm" id="btnReviewCopy" type="button">复制复盘摘要</button>
+      </div>
+      <div class="review-concl" id="reviewConclusion">——</div>
+      <div class="review-nav" id="reviewStepNav">
+        <button class="review-chip" type="button" data-review-go="1"><span class="rc-dot">○</span>① 情绪</button>
+        <button class="review-chip" type="button" data-review-go="2"><span class="rc-dot">○</span>② 梯队</button>
+        <button class="review-chip" type="button" data-review-go="3"><span class="rc-dot">○</span>③ 板块</button>
+        <button class="review-chip" type="button" data-review-go="4"><span class="rc-dot">○</span>④ 资金</button>
+        <button class="review-chip" type="button" data-review-go="5"><span class="rc-dot">○</span>⑤ 亏钱效应</button>
+        <button class="review-chip" type="button" data-review-go="6"><span class="rc-dot">○</span>⑥ 重点票</button>
+        <button class="review-chip" type="button" data-review-go="7"><span class="rc-dot">○</span>⑦ 明日计划</button>
+      </div>
+    </div>
     <div class="grid g2">
       <div class="card review-step">
         <div class="card-head">
           <div class="card-title"><span class="review-step-no">01</span>整体情绪</div>
           <span class="tag gray" id="reviewSentimentTag">读取中</span>
+          <button class="review-done-btn" type="button" data-review-done="1">标记完成</button>
         </div>
         <div class="list" id="reviewSummary"></div>
       </div>
@@ -4469,6 +4568,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
         <div class="card-head">
           <div class="card-title"><span class="review-step-no">02</span>连板梯队</div>
           <span class="tag gray" id="reviewLadderTag">读取中</span>
+          <button class="review-done-btn" type="button" data-review-done="2">标记完成</button>
         </div>
         <div class="list" id="reviewLadder"></div>
       </div>
@@ -4476,6 +4576,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
         <div class="card-head">
           <div class="card-title"><span class="review-step-no">03</span>板块结构</div>
           <span class="tag gray" id="reviewSectorTag">读取中</span>
+          <button class="review-done-btn" type="button" data-review-done="3">标记完成</button>
         </div>
         <div class="list" id="reviewSector"></div>
       </div>
@@ -4483,6 +4584,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
         <div class="card-head">
           <div class="card-title"><span class="review-step-no">04</span>资金流向</div>
           <span class="tag gray" id="reviewFlowTag">读取中</span>
+          <button class="review-done-btn" type="button" data-review-done="4">标记完成</button>
         </div>
         <div class="list" id="reviewFlow"></div>
       </div>
@@ -4490,6 +4592,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
         <div class="card-head">
           <div class="card-title"><span class="review-step-no">05</span>亏钱效应</div>
           <span class="tag gray" id="reviewLossTag">读取中</span>
+          <button class="review-done-btn" type="button" data-review-done="5">标记完成</button>
         </div>
         <div class="list" id="reviewLoss"></div>
       </div>
@@ -4497,6 +4600,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
         <div class="card-head">
           <div class="card-title"><span class="review-step-no">06</span>标记重点票</div>
           <span class="tag gray" id="reviewKeyTag">读取中</span>
+          <button class="review-done-btn" type="button" data-review-done="6">标记完成</button>
         </div>
         <div class="list" id="reviewKey"></div>
       </div>
@@ -4505,6 +4609,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
       <div class="card-head">
         <div class="card-title"><span class="review-step-no">07</span>次日观察与执行计划</div>
         <span class="tag gold" id="reviewPlanTag">先验证，后出手</span>
+        <button class="review-done-btn" type="button" data-review-done="7">标记完成</button>
       </div>
       <div class="list" id="reviewPlan"></div>
     </div>
@@ -8831,11 +8936,21 @@ function reviewSetTag(id, text, cls) {
 
 function reviewLimitCount(name, kind) {
   const source = FLOW.boardLimit && (kind === 'concept' ? FLOW.boardLimit.concept : FLOW.boardLimit.industry);
-  if (!source || !name) return NaN;
-  if (Number.isFinite(Number(source[name]))) return Number(source[name]);
-  const target = swBoardKey(name);
-  const key = Object.keys(source).filter((x) => swBoardKey(x) === target)[0];
-  return key ? Number(source[key]) : NaN;
+  if (source && name) {
+    if (Number.isFinite(Number(source[name]))) return Number(source[name]);
+    const target = swBoardKey(name);
+    const key = Object.keys(source).filter((x) => swBoardKey(x) === target)[0];
+    if (key) return Number(source[key]);
+  }
+  if (name && kind !== 'concept') {
+    try {
+      const ztNow = (typeof ZT !== 'undefined' && ZT && ZT.data && Array.isArray(ZT.data.zt)) ? ZT.data.zt : [];
+      const target = swBoardKey(name);
+      const n = ztNow.filter((x) => x && x.hybk && swBoardKey(x.hybk) === target).length;
+      if (n > 0) return n;
+    } catch (e) {}
+  }
+  return NaN;
 }
 
 function reviewStockChip(code, name, label, value, cls) {
@@ -8847,6 +8962,108 @@ function reviewStockChip(code, name, label, value, cls) {
     (value ? '<span class="zf ' + (cls || '') + '">' + esc(value) + '</span>' : '') +
     '</span>';
 }
+
+const REVIEW_DONE_KEY = 'apanel_review_done_v1';
+function reviewDay() {
+  const z = (typeof ZT !== 'undefined' && ZT && ZT.data) ? ZT.data : null;
+  return (z && z.day) ? String(z.day) : ymdCompact(0);
+}
+function reviewLoadDone() {
+  const day = reviewDay();
+  try {
+    const raw = JSON.parse(localStorage.getItem(REVIEW_DONE_KEY) || 'null');
+    if (raw && raw.day === day && Array.isArray(raw.done)) {
+      REVIEW.doneAt = day;
+      REVIEW.done = raw.done.map(Number).filter((n) => n >= 1 && n <= 7);
+      return;
+    }
+  } catch (e) {}
+  REVIEW.doneAt = day;
+  REVIEW.done = [];
+}
+function reviewSaveDone() {
+  try { localStorage.setItem(REVIEW_DONE_KEY, JSON.stringify({ day: REVIEW.doneAt || reviewDay(), done: REVIEW.done })); } catch (e) {}
+}
+function reviewRenderNav() {
+  const day = reviewDay();
+  if (REVIEW.doneAt !== day) reviewLoadDone();
+  const nav = $('reviewStepNav');
+  if (nav) {
+    Array.prototype.forEach.call(nav.querySelectorAll('[data-review-go]'), (b) => {
+      const n = Number(b.getAttribute('data-review-go'));
+      const on = REVIEW.done.indexOf(n) >= 0;
+      b.classList.toggle('done', on);
+      const dot = b.querySelector('.rc-dot');
+      if (dot) dot.textContent = on ? '✓' : '○';
+    });
+  }
+  const steps = document.querySelectorAll('#sec-review .review-step');
+  Array.prototype.forEach.call(steps, (el, i) => { el.classList.toggle('done', REVIEW.done.indexOf(i + 1) >= 0); });
+  Array.prototype.forEach.call(document.querySelectorAll('#sec-review [data-review-done]'), (b) => {
+    const n = Number(b.getAttribute('data-review-done'));
+    const on = REVIEW.done.indexOf(n) >= 0;
+    b.classList.toggle('done', on);
+    b.textContent = on ? '已完成 ✓' : '标记完成';
+  });
+  const pt = $('reviewProgressText');
+  if (pt) pt.textContent = REVIEW.done.length + ' / 7 步已完成 · 点击步骤可跳转，完成后逐项打勾';
+}
+function reviewToggleDone(n) {
+  if (!(n >= 1 && n <= 7)) return;
+  if (REVIEW.doneAt !== reviewDay()) reviewLoadDone();
+  const i = REVIEW.done.indexOf(n);
+  if (i >= 0) REVIEW.done.splice(i, 1); else REVIEW.done.push(n);
+  REVIEW.done.sort((a, b) => a - b);
+  reviewSaveDone();
+  reviewRenderNav();
+}
+function reviewCopyText() {
+  const blocks = [];
+  blocks.push('涨见 · 每日复盘 ' + (($('reviewUpdated') || {}).textContent || ''));
+  const cc = $('reviewConclusion');
+  if (cc && cc.textContent) blocks.push('结论：' + cc.textContent);
+  ['reviewSummary', 'reviewLadder', 'reviewSector', 'reviewFlow', 'reviewLoss', 'reviewKey'].forEach((id) => {
+    const el = $(id);
+    if (el && el.innerText.trim()) blocks.push(el.innerText.trim());
+  });
+  const pl = $('reviewPlan');
+  if (pl && pl.innerText.trim()) blocks.push('次日计划：\n' + pl.innerText.trim());
+  return blocks.join('\n\n');
+}
+function reviewCopyFallback(txt) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  } catch (e) {}
+}
+function reviewCopySummary() {
+  const txt = reviewCopyText();
+  const done = () => { if (typeof showPanelToast === 'function') showPanelToast('复盘摘要已复制'); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, () => { reviewCopyFallback(txt); done(); });
+      return;
+    }
+  } catch (e) {}
+  reviewCopyFallback(txt);
+  done();
+}
+document.addEventListener('click', function (ev) {
+  const t = ev.target && ev.target.closest ? ev.target : null;
+  if (!t) return;
+  const go = t.closest('[data-review-go]');
+  if (go) {
+    const n = Number(go.getAttribute('data-review-go'));
+    const steps = document.querySelectorAll('#sec-review .review-step');
+    const el = steps[n - 1];
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  const dn = t.closest('[data-review-done]');
+  if (dn) { reviewToggleDone(Number(dn.getAttribute('data-review-done'))); return; }
+  if (t.closest('#btnReviewCopy')) reviewCopySummary();
+});
 
 async function hydrateReview() {
   if (REVIEW.loading) return;
@@ -8944,6 +9161,9 @@ function renderReview() {
       '</div><div class="card-sub">' + esc(r[2]) + '</div></div>').join('');
   }
 
+  const conclEl = $('reviewConclusion');
+  if (conclEl) conclEl.textContent = stage + ' · ' + (mainline ? '主线 ' + mainline.name : '主线待确认') + ' · 明日仓位 ' + stageMeta.pos + (riskFlags.length ? ' · 风险：' + riskFlags[0] : ' · 风险未触发');
+  reviewRenderNav();
   reviewSetTag('reviewSentimentTag', stage, stageMeta.cls);
   const summary = [];
   if (idx.length) {
@@ -9065,11 +9285,12 @@ function renderReview() {
 
   reviewSetTag('reviewPlanTag', stageMeta.pos, stageMeta.cls);
   const plan = [
-    '<b>市场闸门：</b>明日09:25先看昨日最高标竞价；低于 -3% 或竞价跌停数继续扩散，今天不做，不把“看起来强”当作信号。',
-    '<b>主线：</b>' + (mainline ? '只跟踪 ' + esc(mainline.name) + ' 等主线前排，先看核心是否高开、板块是否有2只以上同步走强；孤立异动直接放弃。' : '先等板块数据刷新，没有清晰主线就不选股。'),
-    '<b>个股地位：</b>情绪龙头 > 板块前排趋势票 > 低位补涨；1进2只小仓试错，2进3看助攻和弱转强，3进4要求高辨识度，4进5以上只轻仓或不做。',
-    '<b>执行节奏：</b>09:30–10:00只看不做；10:00后建立候选池；14:30–14:55再看涨幅3%–5%、量比和分时均价线，回踩不破且板块不背离才考虑。',
-    '<b>风控：</b>' + stageMeta.action + ' 单票不超过总资金20%，同板块不超过40%，止损 -3% 至 -4%；不补仓、不扛单、不把隔夜做成中线。'
+    '<b>09:25 竞价核对：</b>先看昨日最高标竞价；低于 -3%、跌停数继续扩散，今天不做，不把“看起来强”当作信号。',
+    '<b>09:25 优选复核：</b>' + (mainline ? '只跟踪 ' + esc(mainline.name) + ' 主线前排，等板块有 2 只以上同步走强；1进2 只在前排与板块联动确认后小仓试错，孤立异动直接放弃。' : '先等板块数据刷新，没有清晰主线就不选股。'),
+    '<b>09:30–10:00 承接验证：</b>只看不做；观察核心是否站上开盘价与分时均价、板块是否继续共振。',
+    '<b>10:00–14:30 建立候选池：</b>情绪龙头 > 板块前排趋势票 > 低位补涨；2进3看助攻与弱转强，3进4要求高辨识度，4进5以上只轻仓或不做。',
+    '<b>14:30–14:55 尾盘确认：</b>涨幅 3%–5%、量比与分时均价线不破、板块不背离才考虑；单票不超过总资金 20%，同板块不超过 40%，止损 -3% 至 -4%，不补仓、不扛单。',
+    '<b>仓位基调：</b>' + stageMeta.pos + ' · ' + stageMeta.action
   ];
   $('reviewPlan').innerHTML = liHtml(plan, ['red', 'gold', 'blue', 'gold', 'orange']);
 
@@ -14338,7 +14559,7 @@ function activateSection(id, noScroll) {
     runLazy(id);
     refreshMobSection(id);
     /* 09:25 后首次进入竞价页时主动补取并展示定稿，不依赖“一键选股”。 */
-    if (id === 'sec-auction') auctionEnsure(false).catch(() => {});
+    if (id === 'sec-auction') { auctionEnsure(false).catch(() => {}); try { auctionLoadRefData(false); auctionRenderLadderPool(); } catch (e) {} }
   }, 40);
 }
 
@@ -14355,7 +14576,7 @@ function refreshMobSection(id) {
       loadAsiaPacific(true).catch(() => {});
     }
     if (id === 'sec-market') { renderMarket(); renderIndexMinute(true); ensureBoardsLoaded(); }
-    else if (id === 'sec-auction') { renderAuction(); }
+    else if (id === 'sec-auction') { renderAuction(); try { auctionLoadRefData(false); auctionRenderLadderPool(); } catch (e) {} }
     else if (id === 'sec-kline') { renderKlineHead(); renderKlinePanel(true); renderAnalyze(); }
     else if (id === 'sec-global') { renderGlobalGrid(); renderGlobalSummary(); renderAsiaCard(); }
     else if (id === 'sec-flow') { renderFlow(); if (!FLOW.sample.length) refreshFlowModule(); ensureBoardsLoaded(); }
@@ -15787,7 +16008,7 @@ function lazySection(id, task) {
 
 const ZT = { at: 0, data: null, loading: false };
 const ZT_NEXT = { at: 0, items: [], loading: false, market: null };
-const REVIEW = { ztAt: 0, flowAt: 0, boardAt: 0, loading: false };
+const REVIEW = { ztAt: 0, flowAt: 0, boardAt: 0, loading: false, doneAt: '', done: [] };
 const AUCTION = { at: 0, data: null, loading: false, nextAutoAt: 0, fromArchive: false, fromSnapshot: false, armed: false, activeDay: '' };
 const AUCTION_PICK_KEY = 'apanel_auction_picks_v1';
 const AUCTION_LOCK_KEY = 'apanel_auction_lock_v1';
@@ -16112,6 +16333,7 @@ function renderZt() {
       '④ <b>炸板率</b>高（如 &gt;40%）代表盘中封不住、有人借涨停出货，此时追高最危险；<br>' +
       '⑤ <b>封板时间</b>越早（集合竞价一字、9:30 秒板）资金越坚决，尾盘才封的板第二天容易低开。';
   }
+  try { if (typeof auctionRenderLadderPool === 'function') auctionRenderLadderPool(); } catch (e) {}
 }
 
 function ztNextQuickScore(x, sectorCount) {
@@ -16284,6 +16506,13 @@ function auctionLoadSharedArchive(force) {
     let payload = null;
     let error = null;
     if (!AUCTION_ARCHIVE.records.length) auctionRestoreArchiveCache();
+    const preA = window.__ZJ_PRELOAD;
+    if (!force && preA && preA.arch && preA.archAt && Date.now() - preA.archAt < 60000 && auctionApplySharedArchive(preA.arch)) {
+      AUCTION_ARCHIVE.error = '';
+      AUCTION_ARCHIVE.ready = AUCTION_ARCHIVE.records.length > 0;
+      AUCTION_ARCHIVE.at = Date.now();
+      return AUCTION_ARCHIVE;
+    }
     if (location.protocol !== 'file:') {
       try {
         const response = await fetch('./auction-daily.json?v=' + Date.now(), { cache: 'no-store' });
@@ -16801,6 +17030,322 @@ function auctionBaselineFromSnapshot(snapshot, code) {
   };
 }
 
+
+/* ================= 整合自参考站「早盘集合竞价」：涨停优选候选 / 连板池 / 当日个股人气榜 ================= */
+const AUCTION_CANDIDATES_URL = './auction-candidates.json';
+const AUCTION_CAND_CACHE = 'apanel_auction_candidates_cache_v1';
+const AUCTION_POP_CACHE = 'apanel_auction_popularity_cache_v1';
+const AUCTION_REF = {
+  cand: null, candAt: 0, candLoading: null, candError: '',
+  pop: null, popAt: 0, popLoading: null, popError: ''
+};
+
+function auctionAmtText(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n) || n <= 0) return '--';
+  if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿';
+  if (n >= 1e4) return (n / 1e4).toFixed(1) + '万';
+  return Math.round(n) + '元';
+}
+function auctionFlowText(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '待核查';
+  const a = Math.abs(n);
+  const sg = n > 0 ? '+' : n < 0 ? '-' : '';
+  if (a >= 1e8) return sg + (a / 1e8).toFixed(2) + '亿';
+  if (a >= 1e4) return sg + (a / 1e4).toFixed(0) + '万';
+  return sg + a.toFixed(0) + '元';
+}
+function auctionCapInfo(floatCap) {
+  const n = Number(floatCap);
+  if (!Number.isFinite(n) || n <= 0) return { text: '流通市值待补', score: 0, tier: 'unknown' };
+  const yi = n / 1e8;
+  if (yi <= 80) return { text: yi.toFixed(yi < 10 ? 1 : 0) + '亿·小盘', score: 2, tier: 'small' };
+  if (yi <= 300) return { text: yi.toFixed(0) + '亿·中盘', score: 1, tier: 'mid' };
+  if (yi <= 800) return { text: yi.toFixed(0) + '亿·大盘', score: -1, tier: 'large' };
+  return { text: yi.toFixed(0) + '亿·超大盘', score: -3, tier: 'huge' };
+}
+function auctionBoardText(x) {
+  const d = Math.max(1, Number(x && x.streakDays) || 0);
+  const c = Math.max(1, Number(x && x.streakCount) || Number(x && x.boards) || 1);
+  return d + '天' + c + '板';
+}
+function auctionMainEligible(code, name) {
+  const c = String(code || '').toLowerCase();
+  if (!/^(sh|sz)\d{6}$/.test(c)) return false;
+  if (/^sz30[01]/.test(c) || /^sh68[89]/.test(c)) return false;
+  if (/ST|退/i.test(String(name || ''))) return false;
+  return true;
+}
+function auctionRefClock(ms) {
+  const d = new Date(Number(ms) || Date.now());
+  const p = (x) => String(x).padStart(2, '0');
+  return p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function auctionRefTimeText(t) {
+  const s = String(t == null ? '' : t).replace(/[^0-9]/g, '').padStart(6, '0');
+  if (s.length > 6) return '--';
+  return s.slice(0, 2) + ':' + s.slice(2, 4) + ':' + s.slice(4);
+}
+
+/** 明日封板条件评估（移植自参考站 nextDaySealAssessment） */
+function auctionNextDayAssessment(x) {
+  const board = Math.max(1, Number(x.boards) || 1);
+  const floatCap = Number(x.floatCap) || 0;
+  const amount = Number(x.amount) || 0;
+  const sealAmount = Number(x.sealAmount) || 0;
+  const turnover = Number(x.turnover) || 0;
+  const base = Number(x.candidateScore);
+  const cap = auctionCapInfo(floatCap);
+  const sealRatio = (amount > 0 && sealAmount > 0) ? (sealAmount / amount * 100) : NaN;
+  const sealRate = (turnover >= 20 ? 0.012 : turnover >= 10 ? 0.010 : 0.008) + (board >= 3 ? 0.002 : 0);
+  const requiredSeal = floatCap > 0 ? Math.min(1200000000, Math.max(30000000, floatCap * sealRate)) : NaN;
+  const coverage = (requiredSeal > 0 && sealAmount > 0) ? (sealAmount / requiredSeal) : NaN;
+  const ann = x.announcement || null;
+  const mf = x.mainFlow || null;
+  const mainFlow = mf ? Number(mf.main) : NaN;
+  let score = Number.isFinite(base) ? base : 0;
+  let annTone = 'warn', annText = '待核查';
+  if (ann) {
+    if (ann.risk) { score -= 18; annTone = 'risk'; annText = '有风险'; }
+    else if (ann.status === 'ok') { score += 2; annTone = 'ok'; annText = '核查通过'; }
+  }
+  let flowTone = 'warn', flowText = '待核查';
+  if (Number.isFinite(mainFlow)) {
+    if (mainFlow > 0) { score += 4; flowTone = 'ok'; }
+    else if (mainFlow < 0) { score -= 5; flowTone = 'risk'; }
+    flowText = auctionFlowText(mainFlow);
+  }
+  let sealTone = 'warn';
+  if (sealAmount > 0) {
+    if (sealRatio >= 20) score += 5;
+    else if (sealRatio >= 10) score += 3;
+    else if (sealRatio >= 5) score += 1;
+    else if (sealRatio < 1) score -= 2;
+    if (Number.isFinite(coverage)) {
+      if (coverage >= 1) { sealTone = 'ok'; score += 4; }
+      else if (coverage >= 0.7) score += 1;
+      else if (coverage < 0.5) score -= 3;
+    }
+  }
+  score += cap.score;
+  score = Math.round(Math.min(99, Math.max(0, score)) * 10) / 10;
+  const requiredText = Number.isFinite(requiredSeal) ? auctionAmtText(requiredSeal) : '待估算';
+  const sealText = sealAmount > 0
+    ? (auctionAmtText(sealAmount) + (Number.isFinite(sealRatio) ? '·' + sealRatio.toFixed(1) + '%' : ''))
+    : '封单待补';
+  let tone = 'warn';
+  if (ann && ann.risk) tone = 'risk';
+  else if (!ann || !Number.isFinite(mainFlow) || mainFlow < 0 || !Number.isFinite(coverage) || coverage < 0.7) tone = 'warn';
+  else tone = 'ok';
+  let gate = '';
+  if (ann && ann.risk) gate = '公告存在风险，明日默认放弃封板接力';
+  else if (!ann) gate = '公告待核查，核查通过前不确认封板条件';
+  else if (!Number.isFinite(mainFlow)) gate = '主力资金待核查，明日需转为净流入';
+  else if (mainFlow < 0) gate = '主力净流出，明日必须转为净流入并出现封单承接';
+  else if (!Number.isFinite(coverage)) gate = '明日封单参考需≥' + requiredText;
+  else if (coverage < 0.7) gate = '今日封单仅达参考值的' + Math.round(coverage * 100) + '%，明日需≥' + requiredText;
+  else gate = '封板条件基本达标，仍需明日竞价与 09:30–09:45 承接确认';
+  return {
+    score: score, baseScore: Number.isFinite(base) ? base : 0,
+    annTone: annTone, annText: annText, flowTone: flowTone, flowText: flowText,
+    sealTone: sealTone, sealText: sealText, capText: cap.text, requiredText: requiredText,
+    gate: gate, tone: tone
+  };
+}
+
+function auctionRenderNextCandidates() {
+  const host = $('auctionNextCand');
+  if (!host) return;
+  const sub = $('auctionNextCandSub');
+  const cnt = $('auctionNextCandCount');
+  const data = AUCTION_REF.cand;
+  if (!data || !Array.isArray(data.rows)) {
+    host.innerHTML = '<div class="muted">' + (AUCTION_REF.candError ? '涨停优选候选加载失败：' + esc(AUCTION_REF.candError) : '正在加载涨停优选候选…') + '</div>';
+    return;
+  }
+  const list = data.rows.map((r) => {
+    let a;
+    try { a = auctionNextDayAssessment(r); }
+    catch (e) { a = { score: Number(r.nextDayScore) || 0, baseScore: Number(r.candidateScore) || 0, annTone: 'warn', annText: '待核查', flowTone: 'warn', flowText: '待核查', sealTone: 'warn', sealText: '--', capText: '--', requiredText: '--', gate: '', tone: 'warn' }; }
+    return { r: r, a: a };
+  }).filter((o) => auctionMainEligible(o.r.code, o.r.name));
+  list.sort((x, y) => {
+    if (y.a.score !== x.a.score) return y.a.score - x.a.score;
+    const bc = (Number(y.r.candidateScore) || 0) - (Number(x.r.candidateScore) || 0);
+    if (bc) return bc;
+    return (Number(y.r.boards) || 0) - (Number(x.r.boards) || 0);
+  });
+  const top = list.slice(0, 12);
+  if (cnt) cnt.textContent = '共 ' + list.length + ' 只';
+  if (sub) sub.textContent = (data.day ? auctionDateText(String(data.day)) + ' 涨停池 · ' : '') +
+    '明日封板分 = 基础分 ± 公告 / 主力资金 / 封单覆盖 / 流通市值 · 仅作下一交易日竞价核对，不构成投资建议';
+  if (!top.length) { host.innerHTML = '<div class="muted">暂无涨停候选数据。</div>'; return; }
+  host.innerHTML = top.map((o) => {
+    const r = o.r, a = o.a;
+    const sectorTxt = r.sectorRank ? ('板块第' + r.sectorRank + (r.sectorLeader ? ' · 龙头' : ' · 跟风')) : '';
+    return '<div class="auction-nc-row" data-code="' + esc(r.code || '') + '" data-name="' + esc(r.name || '') + '">' +
+      '<div class="auction-nc-head"><b>' + esc(r.name || '--') + '</b><span class="code">' + esc(dispCode(r.code || '')) + '</span>' +
+      (r.sector ? '<span class="auction-nc-badge">' + esc(r.sector) + '</span>' : '') +
+      '<span class="auction-nc-badge" style="background:var(--red-bg);color:var(--red);">' + esc(auctionBoardText(r)) + '</span>' +
+      '<span class="auction-nc-score">' + a.score.toFixed(1) + '<small>明日封板分</small></span></div>' +
+      '<div class="auction-nc-sub">首封 ' + esc(auctionRefTimeText(r.firstTime)) + ' · 基础分 ' + (Number(r.candidateScore) || 0).toFixed(1) + (sectorTxt ? ' · ' + esc(sectorTxt) : '') + '</div>' +
+      '<div class="auction-nc-fs">' +
+      '<span class="auction-nc-f ' + a.annTone + '">公告 ' + esc(a.annText) + '</span>' +
+      '<span class="auction-nc-f ' + a.flowTone + '">主力 ' + esc(a.flowText) + '</span>' +
+      '<span class="auction-nc-f ' + a.sealTone + '">封单 ' + esc(a.sealText) + '</span>' +
+      '<span class="auction-nc-f">流通 ' + esc(a.capText) + '</span>' +
+      '<span class="auction-nc-f">明日需封≥' + esc(a.requiredText) + '</span>' +
+      '</div>' + (a.gate ? '<div class="auction-nc-gate ' + a.tone + '">' + esc(a.gate) + '</div>' : '') + '</div>';
+  }).join('');
+}
+
+function auctionLoadCandidates(force) {
+  if (AUCTION_REF.candLoading) return AUCTION_REF.candLoading;
+  if (!force && AUCTION_REF.cand && Date.now() - AUCTION_REF.candAt < 60000) return Promise.resolve(AUCTION_REF.cand);
+  if (!force && !AUCTION_REF.cand) {
+    const pre = window.__ZJ_PRELOAD;
+    if (pre && pre.candidates && pre.candidatesAt && Date.now() - pre.candidatesAt < 60000) {
+      AUCTION_REF.cand = pre.candidates; AUCTION_REF.candAt = pre.candidatesAt; AUCTION_REF.candError = '';
+    } else {
+      try {
+        const raw = localStorage.getItem(AUCTION_CAND_CACHE);
+        if (raw) { const o = JSON.parse(raw); if (o && o.data) { AUCTION_REF.cand = o.data; AUCTION_REF.candAt = o.at || 0; } }
+      } catch (e) {}
+    }
+  }
+  AUCTION_REF.candLoading = fetch(AUCTION_CANDIDATES_URL + '?v=' + Date.now(), { cache: 'no-store' })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((d) => {
+      if (!d || !Array.isArray(d.rows)) throw new Error('涨停候选数据格式无效');
+      AUCTION_REF.cand = d; AUCTION_REF.candAt = Date.now(); AUCTION_REF.candError = '';
+      try { localStorage.setItem(AUCTION_CAND_CACHE, JSON.stringify({ at: AUCTION_REF.candAt, data: d })); } catch (e) {}
+    })
+    .catch((e) => { AUCTION_REF.candError = (e && e.message) ? e.message : '加载失败'; })
+    .then(() => { AUCTION_REF.candLoading = null; auctionRenderNextCandidates(); });
+  auctionRenderNextCandidates();
+  return AUCTION_REF.candLoading;
+}
+
+function auctionRenderLadderPool() {
+  const host = $('auctionLadderPool');
+  if (!host) return;
+  const sub = $('auctionLadderPoolSub');
+  const cnt = $('auctionLadderPoolCount');
+  const d = (typeof ZT !== 'undefined' && ZT && ZT.data) ? ZT.data : null;
+  const zt = (d && Array.isArray(d.zt)) ? d.zt : null;
+  if (!zt) {
+    host.innerHTML = '<div class="muted">正在加载连板池…</div>';
+    if (typeof loadZtData === 'function') { try { Promise.resolve(loadZtData(false)).catch(() => {}); } catch (e) {} }
+    return;
+  }
+  const rows = zt.filter((x) => (Number(x.lbc) || 1) >= 2).map((x) => ({
+    raw: x, code: ztCode(x), name: x.n || '', sector: x.hybk || '',
+    lbc: Math.max(2, Number(x.lbc) || 2), fbt: Number(x.fbt) || 0, seal: Number(x.fund) || 0
+  }));
+  const counts = {};
+  zt.forEach((x) => { const k = x.hybk || ''; if (k) counts[k] = (counts[k] || 0) + 1; });
+  const byH = {};
+  rows.forEach((x) => { (byH[x.lbc] = byH[x.lbc] || []).push(x); });
+  const hs = Object.keys(byH).map(Number).sort((a, b) => b - a);
+  if (cnt) cnt.textContent = '共 ' + rows.length + ' 只' + (hs.length ? ' · ' + hs.length + ' 档' : '');
+  if (sub) sub.textContent = (d.day ? auctionDateText(String(d.day)) : '--') + ' 连板池 · 2 板及以上按高度分档，组内按首封时间排序 · 点击查看 K 线';
+  if (!hs.length) { host.innerHTML = '<div class="muted">今日暂无 2 板及以上连板股。</div>'; return; }
+  host.innerHTML = hs.map((h) => {
+    const arr = byH[h].slice().sort((a, b) => (a.fbt || 999999) - (b.fbt || 999999) || (b.seal || 0) - (a.seal || 0));
+    return '<div class="auction-lb-tier"><div class="auction-lb-h">' + h + ' 板</div><div class="auction-lb-items">' + arr.map((x) => {
+      const sc = x.sector ? (counts[x.sector] || 0) : 0;
+      return '<span class="auction-lb-chip" data-code="' + esc(x.code) + '" data-name="' + esc(x.name) + '"><b>' + esc(x.name) + '</b> <span class="code">' + esc(dispCode(x.code)) + '</span><small>' + esc(x.sector || '--') + (sc >= 2 ? ' · 板块' + sc + '家' : '') + ' · 首封 ' + esc(ztTime(x.raw.fbt)) + '</small></span>';
+    }).join('') + '</div></div>';
+  }).join('');
+}
+
+function auctionRenderPopularity() {
+  const host = $('auctionPop');
+  if (!host) return;
+  const sub = $('auctionPopSub');
+  const cnt = $('auctionPopCount');
+  const d = AUCTION_REF.pop;
+  if (!d || !Array.isArray(d.items) || !d.items.length) {
+    host.innerHTML = '<div class="muted">' + (AUCTION_REF.popError ? '人气榜加载失败：' + esc(AUCTION_REF.popError) : '正在加载人气榜…') + '</div>';
+    return;
+  }
+  const items = d.items.slice(0, 100);
+  if (cnt) cnt.textContent = items.length + ' 只';
+  if (sub) sub.textContent = '东方财富个股人气榜 TOP' + items.length + ' · 更新 ' + auctionRefClock(d.at) + ' · 点击查看 K 线';
+  host.innerHTML = items.map((x) => {
+    const cls = x.rank === 1 ? ' top1' : x.rank === 2 ? ' top2' : x.rank === 3 ? ' top3' : '';
+    return '<div class="auction-pop-row' + cls + '" data-code="' + esc(x.code) + '" data-name="' + esc(x.name) + '">' +
+      '<span class="auction-pop-rank">' + (Number(x.rank) || '--') + '</span>' +
+      '<span class="auction-pop-name">' + esc(x.name) + ' <span class="code">' + esc(dispCode(x.code)) + '</span></span>' +
+      '<span class="auction-pop-pct ' + pctCls(x.pct) + '">' + (Number.isFinite(x.pct) ? sign(x.pct, 2) + '%' : '--') + '</span></div>';
+  }).join('');
+}
+
+function auctionLoadPopularity(force) {
+  if (AUCTION_REF.popLoading) return AUCTION_REF.popLoading;
+  if (!force && AUCTION_REF.pop && Date.now() - AUCTION_REF.popAt < 60000) return Promise.resolve(AUCTION_REF.pop);
+  if (!force && !AUCTION_REF.pop) {
+    try {
+      const raw = sessionStorage.getItem(AUCTION_POP_CACHE);
+      if (raw) { const o = JSON.parse(raw); if (o && Array.isArray(o.items) && o.items.length) { AUCTION_REF.pop = o; AUCTION_REF.popAt = o.at || 0; } }
+    } catch (e) {}
+  }
+  AUCTION_REF.popLoading = (async () => {
+    try {
+      const resp = await fetch('https://emappdata.eastmoney.com/stockrank/getAllCurrentList', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ appId: 'appId01', globalId: '786e4c21-70dc-435a-93bb-38', marketType: '', pageNo: 1, pageSize: 100 })
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const j = await resp.json();
+      const arr = Array.isArray(j) ? j : (Array.isArray(j && j.data) ? j.data : (j && j.data && Array.isArray(j.data.list) ? j.data.list : []));
+      const codes = arr.map((x) => String((x && (x.sc || x.code)) || '').toLowerCase()).filter(Boolean);
+      if (!codes.length) throw new Error('人气榜返回为空');
+      const qs = await fetchQuotes(codes);
+      const items = arr.map((x, i) => {
+        const c = String((x && (x.sc || x.code)) || '').toLowerCase();
+        const q = qs[c] || {};
+        return { code: c, name: q.name || (x && x.name) || c, pct: Number(q.chgPct), rank: Number(x && (x.rk || x.rank)) || (i + 1) };
+      }).filter((x) => x.code);
+      if (!items.length) throw new Error('人气榜行情为空');
+      AUCTION_REF.pop = { items: items, at: Date.now() };
+      AUCTION_REF.popAt = AUCTION_REF.pop.at;
+      AUCTION_REF.popError = '';
+      try { sessionStorage.setItem(AUCTION_POP_CACHE, JSON.stringify(AUCTION_REF.pop)); } catch (e) {}
+    } catch (e) {
+      AUCTION_REF.popError = (e && e.message) ? e.message : '加载失败';
+    }
+    AUCTION_REF.popLoading = null;
+    auctionRenderPopularity();
+  })();
+  auctionRenderPopularity();
+  return AUCTION_REF.popLoading;
+}
+
+function auctionLoadRefData(force) {
+  try { auctionLoadCandidates(force); } catch (e) {}
+  try { auctionLoadPopularity(force); } catch (e) {}
+  try {
+    if (typeof loadZtData === 'function' && typeof ZT !== 'undefined') {
+      const fresh = ZT.data && Date.now() - (ZT.at || 0) < 60000;
+      if (force || !fresh) Promise.resolve(loadZtData(!!force)).then(() => auctionRenderLadderPool(), () => auctionRenderLadderPool());
+    }
+  } catch (e) {}
+}
+
+document.addEventListener('click', function (ev) {
+  const t = ev.target && ev.target.closest ? ev.target.closest('.auction-nc-row[data-code], .auction-lb-chip[data-code], .auction-pop-row[data-code]') : null;
+  if (t) {
+    const c = t.getAttribute('data-code');
+    if (c && typeof loadCode === 'function') loadCode(c, { name: t.getAttribute('data-name') || '' });
+    return;
+  }
+  const b = ev.target && ev.target.closest ? ev.target.closest('#btnAuctionPop') : null;
+  if (b) { auctionLoadPopularity(true); }
+});
+
 function auctionAction(c) {
   if (c.filtered) return c.filtered;
   if (c.watchOnly) return '仅观察';
@@ -17030,6 +17575,7 @@ function renderAuction() {
     ' 定稿日 ' + auctionDateText(d.day) + '；' +
     (d.candidatePoolDate ? '候选池 ' + auctionDateText(d.candidatePoolDate) + ' · ' : '') +
     '竞价量比基线不足 5 日时会明确标注“成交额占昨额代理”，不伪造量比。本页不构成投资建议。';
+  try { auctionLoadRefData(false); auctionRenderLadderPool(); } catch (e) {}
 }
 
 function auctionDateText(day) {
@@ -19330,6 +19876,7 @@ const THS = {
 const THS_TTL = 60000;
 const THS_OPP_LIMIT = 40;
 const THS_POOL_LIMIT = 60;
+const THS_CACHE_KEY = 'apanel_ths_cache_v2';
 
 /** 毫秒/秒时间戳 → 北京时间（HH:MM 或 YYYY-MM-DD HH:MM） */
 function thsClock(ms, withDate) {
@@ -19362,15 +19909,34 @@ function thsHeatText(v) {
   return String(Math.round(n));
 }
 
+function thsRestoreCache() {
+  try {
+    const raw = localStorage.getItem(THS_CACHE_KEY);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    return (o && o.data && o.data.statistics) ? o : null;
+  } catch (e) { return null; }
+}
+function thsSaveCache(d) {
+  try { localStorage.setItem(THS_CACHE_KEY, JSON.stringify({ at: Date.now(), data: d })); } catch (e) {}
+}
 function loadThs(force) {
   if (THS.loading) return THS.loading;
   if (!force && THS.data && Date.now() - THS.at < THS_TTL) return Promise.resolve(THS.data);
-  THS.loading = fetch('./ths-data.json?v=' + Date.now(), { cache: 'no-store' })
+  if (!force && !THS.data) {
+    const pre = window.__ZJ_PRELOAD;
+    if (pre && pre.ths && pre.thsAt) { THS.data = pre.ths; THS.at = pre.thsAt; THS.error = ''; renderThs(); }
+    else {
+      const cached = thsRestoreCache();
+      if (cached) { THS.data = cached.data; THS.at = cached.at || 0; THS.error = ''; renderThs(); }
+    }
+  }
+  THS.loading = fetch('./ths-data.json', { cache: 'default' })
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then((d) => { THS.data = d; THS.error = ''; })
+    .then((d) => { THS.data = d; THS.error = ''; THS.at = Date.now(); thsSaveCache(d); })
     .catch((e) => { THS.error = (e && e.message) ? e.message : '加载失败'; })
-    .then(() => { THS.at = Date.now(); THS.loading = null; renderThs(); return THS.data; });
-  renderThs();
+    .then(() => { THS.loading = null; renderThs(); return THS.data; });
+  if (!THS.data) renderThs();
   return THS.loading;
 }
 
@@ -19828,7 +20394,7 @@ renderCalendar();
   renderFlow();
   renderLHB();
 /* ③ 早盘竞价 / ⑧ 连板股 / ⑪ ETF 专区：进入页面时再触发加载，先保留首屏性能 */
-  lazySection('sec-auction', () => auctionEnsure(false));
+  lazySection('sec-auction', () => { try { auctionLoadRefData(false); } catch (e) {} return auctionEnsure(false); });
   lazySection('sec-zt', () => loadZtData(false).then(() => loadZtTop5(false)));
   lazySection('sec-etf', () => loadEtfData(false));
   lazySection('sec-watch', () => loadWatchPanel(false));
@@ -20417,8 +20983,12 @@ if (document.readyState === 'loading') {
   setTicker(['09:25 竞价定稿 · 一进二专版','热门板块 TOP10 · 5日轮动','同花顺 · 涨停池 / 龙虎榜 / 快讯','估值 · PE / PB / ROE','K线 · 买卖分析']);
   Promise.all([
     loadJson('./ths-data.json?v='+Date.now()),
-    loadJson('./auction-daily.json?v='+Date.now())
+    loadJson('./auction-daily.json?v='+Date.now()),
+    loadJson('./auction-candidates.json?v='+Date.now())
   ]).then(function(res){
+    try{
+      window.__ZJ_PRELOAD = { ths: res[0]||null, thsAt: Date.now(), arch: res[1]||null, archAt: Date.now(), candidates: res[2]||null, candidatesAt: Date.now() };
+    }catch(e){}
     try{
       var ths=res[0]||{}, arch=res[1]||{};
       var st=ths.statistics||{};
