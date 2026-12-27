@@ -76,6 +76,14 @@ jobs:
           ls -la www
           echo "$APP_DIR" > "$RUNNER_TEMP/appdir.txt"
 
+      - name: Sync bundled web assets into iOS project
+        run: |
+          set -e
+          APP_DIR="$(cat "$RUNNER_TEMP/appdir.txt")"
+          cd "$APP_DIR"
+          if [ ! -d ios ]; then npx cap add ios; fi
+          npx cap copy ios
+
       - name: Configure app icon, display name, version
         run: |
           set -e
@@ -95,14 +103,6 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$PLIST"
           ls -la "$ICON_DIR"
-
-      - name: Sync bundled web assets into iOS project
-        run: |
-          set -e
-          APP_DIR="$(cat "$RUNNER_TEMP/appdir.txt")"
-          cd "$APP_DIR"
-          if [ ! -d ios ]; then npx cap add ios; fi
-          npx cap copy ios
 
       - name: Build unsigned iOS app
         run: |
