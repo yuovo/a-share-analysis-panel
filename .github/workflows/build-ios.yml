@@ -141,11 +141,6 @@ jobs:
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
           echo "size=$SIZE bytes sha=$SHA"
 
-      - name: Upload IPA artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ZhangJian-unsigned-ipa
-          path: ${{ github.workspace }}/ZhangJian-unsigned.ipa
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
