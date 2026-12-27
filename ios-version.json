@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "build": "2026-12-28-anomaly",
-  "version": "20261228-anomaly",
+  "build": "2026-12-28-auto",
+  "version": "20261228-auto",
   "shortVersion": "2026.12.28",
-  "buildNumber": "2026122810",
+  "buildNumber": "2026122812",
   "tag": "ios-v3",
   "name": "ZhangJian-unsigned.ipa",
-  "size": 4627570,
-  "sha256": "1c7c1b4d671c54f3546ebb421f6306c786897828524b67d857a4e2ded404b67f",
+  "size": 4628959,
+  "sha256": "2e0ea6565f9e5e3a0c4efdeae7b3bcc7e825b97bba9d3d93f884024ad09710c4",
   "url": "https://github.com/yuovo/a-share-analysis-panel/releases/download/ios-v3/ZhangJian-unsigned.ipa",
-  "builtAt": "2026-12-27T19:19:39.941Z"
+  "builtAt": "2026-12-27T19:47:56.216Z"
 }
