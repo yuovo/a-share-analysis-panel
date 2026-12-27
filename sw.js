@@ -1,9 +1,11 @@
-/* 娑ㄨ 路 Service Worker
- * 2026-12-27 fix1锛氱綉缁滀紭鍏?+ 4s 瓒呮椂鍥為€€缂撳瓨锛堜笉鍐嶆棤闄愮瓑缃戠粶锛屼篃涓嶄細鍗℃鍦ㄦ棫椤碉級
- * - 瀵艰埅璇锋眰锛氱綉缁?瓒呮椂鍥為€€) 鈫?缂撳瓨 鈫?index.html 鈫?绂荤嚎椤? * - 闈欐€佽祫婧愶細缃戠粶(瓒呮椂鍥為€€) 鈫?缂撳瓨锛堜笉鎴愬姛鍝嶅簲涓嶈惤缂撳瓨锛? * - 鍙竻鐞嗘湰搴旂敤鍓嶇紑鐨勬棫缂撳瓨锛屼笉纰板悓涓€鍩熷悕涓嬬殑鍏跺畠缂撳瓨
+/* 涨见 · Service Worker
+ * 2026-12-27 fix1：网络优先 + 4s 超时回退缓存（不再无限等网络，也不会卡死在旧页）
+ * - 导航请求：网络(超时回退) → 缓存 → index.html → 离线页
+ * - 静态资源：网络(超时回退) → 缓存（不成功响应不落缓存）
+ * - 只清理本应用前缀的旧缓存，不碰同一域名下的其它缓存
  */
 const PREFIX = 'apanel-shell-';
-const CACHE = 'apanel-shell-2026-12-28-anomaly1';
+const CACHE = 'apanel-shell-2026-12-28-auto1';
 const NET_TIMEOUT = 4000;
 const PRECACHE = [
   './',
@@ -86,7 +88,7 @@ self.addEventListener('fetch', function (e) {
           if (isNav) {
             return caches.match('./index.html', { ignoreSearch: true }).then(function (shell) {
               return shell || new Response(
-                '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>娑ㄨ 路 绂荤嚎</title><body style="background:#0b0c0a;color:#f2f2ef;font-family:-apple-system,sans-serif;padding:40px 22px"><h2 style="font-size:20px">缃戠粶涓嶅彲鐢?/h2><p style="color:#9a9a96;line-height:1.7">褰撳墠璁惧杩炰笉涓婃湇鍔″櫒锛屽凡缂撳瓨鐨勯〉闈篃杩樻病鍑嗗濂姐€傛仮澶嶇綉缁滃悗涓嬫媺鎴栭噸杩涘嵆鍙€?/p></body>',
+                '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>涨见 · 离线</title><body style="background:#0b0c0a;color:#f2f2ef;font-family:-apple-system,sans-serif;padding:40px 22px"><h2 style="font-size:20px">网络不可用</h2><p style="color:#9a9a96;line-height:1.7">当前设备连不上服务器，已缓存的页面也还没准备好。恢复网络后下拉或重进即可。</p></body>',
                 { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
               );
             });
