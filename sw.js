@@ -3,7 +3,7 @@
  * - 瀵艰埅璇锋眰锛氱綉缁?瓒呮椂鍥為€€) 鈫?缂撳瓨 鈫?index.html 鈫?绂荤嚎椤? * - 闈欐€佽祫婧愶細缃戠粶(瓒呮椂鍥為€€) 鈫?缂撳瓨锛堜笉鎴愬姛鍝嶅簲涓嶈惤缂撳瓨锛? * - 鍙竻鐞嗘湰搴旂敤鍓嶇紑鐨勬棫缂撳瓨锛屼笉纰板悓涓€鍩熷悕涓嬬殑鍏跺畠缂撳瓨
  */
 const PREFIX = 'apanel-shell-';
-const CACHE = 'apanel-shell-2026-12-28-ths2';
+const CACHE = 'apanel-shell-2026-12-28-anomaly1';
 const NET_TIMEOUT = 4000;
 const PRECACHE = [
   './',
@@ -15,7 +15,8 @@ const PRECACHE = [
   './icon-512.png',
   './icon-1024.png',
   './trading-holidays.json',
-  './ths-data.json'
+  './ths-data.json',
+  './anomaly.html'
 ];
 
 self.addEventListener('install', function (e) {
