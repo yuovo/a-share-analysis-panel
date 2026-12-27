@@ -6,14 +6,14 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-intro-auth" />
+<meta name="apanel-build" content="2026-12-27-launch-lime" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-intro-auth" />
-<meta name="theme-color" content="#030a14" />
+<meta name="app-version" content="20261227-launch-lime" />
+<meta name="theme-color" content="#f3f5ec" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="icon" href="favicon-64.png" />
@@ -3454,141 +3454,208 @@ html[data-theme] body.mob #sec-ths .cal-filter{border-radius:999px;padding:7px 1
 #sec-ths .ths-day.down{background:var(--green-bg,rgba(29,143,85,.08));}
 #sec-ths .ths-day.down b{color:var(--green,#1d8f55);}
 
-/* ==== 2026-12-27 · 移动端启动：核心功能 → Face ID 身份验证 ==== */
-#faBoot{position:fixed;inset:0;z-index:2147483600;display:none;overflow:hidden;color:#fff;
-  background:radial-gradient(120% 78% at 50% 0%,#0d2239 0%,#08172c 40%,#040d1a 76%,#02070e 100%);
+/* ==== 2026-12-27 · 移动端启动首页（动态交互 · 无身份验证） ==== */
+#zjLaunch{position:fixed;inset:0;z-index:2147483600;display:none;overflow:hidden;color:#0c1208;
+  background:linear-gradient(160deg,#e9f9b7 0%,#f6fbe8 36%,#e4f2ff 72%,#f3e9ff 100%);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
-  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
-#faBoot.fa-show{display:block}
-#faBoot.fa-out{opacity:0;transition:opacity .55s ease}
-#faBoot *{box-sizing:border-box}
-#faBoot .fa-phone{position:relative;display:flex;flex-direction:column;height:100%;width:100%;max-width:460px;margin:0 auto;
-  padding:0 24px calc(env(safe-area-inset-bottom,0px) + 8px)}
-#faBoot .fa-status{display:flex;align-items:center;justify-content:space-between;flex:none;
-  padding:calc(env(safe-area-inset-top,14px) + 10px) 6px 0;height:calc(env(safe-area-inset-top,14px) + 42px);
-  font-size:15px;font-weight:600;letter-spacing:.02em;color:#eaf2fb}
-#faBoot .fa-status-icons{display:flex;align-items:center;gap:5px;opacity:.94}
-#faBoot .fa-status-icons svg{display:block}
-#faBoot .fa-panels{position:relative;flex:1 1 auto;min-height:0}
-#faBoot .fa-intro,#faBoot .fa-verify{position:absolute;inset:0;display:flex;flex-direction:column;
-  transition:opacity .42s ease,transform .42s cubic-bezier(.2,.72,.2,1)}
-#faBoot .fa-intro{opacity:0;pointer-events:none;transform:translateY(10px);padding-top:4vh}
-#faBoot.fa-step-intro .fa-intro{opacity:1;pointer-events:auto;transform:none}
-#faBoot .fa-verify{opacity:0;pointer-events:none}
-#faBoot.fa-step-verify .fa-verify{opacity:1;pointer-events:auto}
-
-/* ---- 第一屏：核心功能 ---- */
-#faBoot .fa-brand{display:flex;align-items:baseline;gap:10px;flex:none;font-size:12px;letter-spacing:.42em;color:#6f8ba9;opacity:0}
-#faBoot .fa-brand b{font-size:15px;font-weight:600;letter-spacing:.34em;color:#dbe8f8}
-#faBoot.fa-step-intro .fa-brand{animation:faRise .6s cubic-bezier(.2,.72,.2,1) .02s both}
-#faBoot .fa-intro h1{margin:16px 0 0;flex:none;font-size:clamp(27px,8.4vw,33px);font-weight:600;letter-spacing:.12em;line-height:1.2;color:#fff;opacity:0}
-#faBoot .fa-intro .fa-sub{margin:10px 0 0;flex:none;font-size:13px;letter-spacing:.05em;color:#8ea6c1;line-height:1.55;opacity:0}
-#faBoot.fa-step-intro .fa-intro h1{animation:faRise .6s cubic-bezier(.2,.72,.2,1) .08s both}
-#faBoot.fa-step-intro .fa-intro .fa-sub{animation:faRise .6s cubic-bezier(.2,.72,.2,1) .16s both}
-#faBoot .fa-feats{list-style:none;margin:clamp(14px,2.4vh,22px) 0 0;padding:0;display:flex;flex-direction:column;flex:none}
-#faBoot .fa-feat{display:flex;align-items:flex-start;gap:12px;padding:clamp(8px,1.6vh,13px) 0;border-top:1px solid rgba(150,200,255,.10);opacity:0}
-#faBoot .fa-feat:last-child{border-bottom:1px solid rgba(150,200,255,.10)}
-#faBoot.fa-step-intro .fa-feat{animation:faFeat .55s cubic-bezier(.2,.72,.2,1) both}
-#faBoot.fa-step-intro .fa-feat:nth-child(1){animation-delay:.26s}
-#faBoot.fa-step-intro .fa-feat:nth-child(2){animation-delay:.34s}
-#faBoot.fa-step-intro .fa-feat:nth-child(3){animation-delay:.42s}
-#faBoot.fa-step-intro .fa-feat:nth-child(4){animation-delay:.50s}
-#faBoot.fa-step-intro .fa-feat:nth-child(5){animation-delay:.58s}
-#faBoot.fa-step-intro .fa-feat:nth-child(6){animation-delay:.66s}
-#faBoot .fa-feat-i{flex:none;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(150,210,255,.22);background:linear-gradient(180deg,rgba(44,96,158,.26),rgba(14,32,60,.26));
-  box-shadow:inset 0 0 14px rgba(80,160,255,.10);color:#a6d4ff}
-#faBoot .fa-feat-i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-#faBoot .fa-feat-b{flex:1;min-width:0}
-#faBoot .fa-feat-b b{display:block;font-size:14.5px;font-weight:600;letter-spacing:.03em;color:#eef5ff;line-height:1.35}
-#faBoot .fa-feat-b span{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:#86a0be;letter-spacing:.01em}
-#faBoot .fa-next{flex:none;margin-top:auto;text-align:center;padding:12px 0 2px;font-size:12px;letter-spacing:.26em;text-indent:.26em;color:#6f8bb0;opacity:0}
-#faBoot.fa-step-intro .fa-next{animation:faRise .6s ease .95s both}
-#faBoot .fa-next i{font-style:normal;display:inline-block;margin-left:6px;animation:faNudge 1.6s ease-in-out infinite}
-
-/* ---- 第二屏：Face ID 身份验证 ---- */
-#faBoot .fa-head{margin-top:10vh;text-align:center;flex:none}
-#faBoot.fa-step-verify .fa-head{animation:faRise .55s ease .12s both}
-#faBoot .fa-head h1{margin:0;font-size:30px;font-weight:600;letter-spacing:.24em;text-indent:.24em;line-height:1.25;color:#fff}
-#faBoot .fa-head p{margin:13px 0 0;font-size:13.5px;line-height:1.55;letter-spacing:.08em;color:#8ea6c1}
-#faBoot .fa-stage{flex:1 1 auto;position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
-#faBoot .fa-halo{position:absolute;width:340px;height:340px;border-radius:50%;pointer-events:none;filter:blur(8px);
-  background:radial-gradient(circle,rgba(64,150,255,.22) 0%,rgba(40,110,220,.10) 40%,rgba(20,60,140,0) 70%);
-  animation:faHalo 5.6s ease-in-out infinite alternate}
-#faBoot .fa-frame{position:relative;width:min(258px,62vw);aspect-ratio:4/5;border-radius:36px;
-  border:1.2px solid rgba(150,215,255,.42);
-  background:linear-gradient(180deg,rgba(24,56,96,.30) 0%,rgba(10,26,48,.32) 100%);
-  box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 0 34px rgba(70,160,255,.22),0 0 90px rgba(40,110,255,.16);
-  animation:faFrameIn .62s cubic-bezier(.2,.72,.2,1) both, faBreath 2.6s ease-in-out .62s infinite}
-#faBoot .fa-grid{position:absolute;inset:12px;border-radius:26px;overflow:hidden;transition:opacity .5s ease;
-  background-image:linear-gradient(rgba(150,210,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(150,210,255,.10) 1px,transparent 1px);
-  background-size:14px 14px;
-  -webkit-mask-image:radial-gradient(120% 100% at 50% 50%,#000 42%,rgba(0,0,0,.25) 100%);
-  mask-image:radial-gradient(120% 100% at 50% 50%,#000 42%,rgba(0,0,0,.25) 100%)}
-#faBoot .fa-parts{position:absolute;inset:0;pointer-events:none;overflow:hidden;transition:opacity .4s ease}
-#faBoot .fa-parts i{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;
-  background:rgba(170,225,255,.9);box-shadow:0 0 6px 1px rgba(110,190,255,.55);opacity:0;
-  animation:faConverge 2.9s ease-in-out infinite}
-#faBoot .fa-scan{position:absolute;left:14px;right:14px;height:2.5px;border-radius:2px;top:12%;opacity:.9;
-  background:linear-gradient(90deg,transparent 0%,rgba(150,225,255,.55) 22%,rgba(205,242,255,.95) 50%,rgba(150,225,255,.55) 78%,transparent 100%);
-  box-shadow:0 0 14px 2px rgba(90,185,255,.55),0 0 34px 8px rgba(60,140,255,.22);
-  animation:faScan 2.2s cubic-bezier(.42,.05,.58,.95) infinite}
-#faBoot .fa-corners{position:absolute;inset:0;pointer-events:none}
-#faBoot .fa-corners i{position:absolute;width:22px;height:22px;border:2px solid rgba(190,232,255,.85);border-radius:6px;opacity:.92}
-#faBoot .fa-corners .tl{left:-6px;top:-6px;border-right:0;border-bottom:0}
-#faBoot .fa-corners .tr{right:-6px;top:-6px;border-left:0;border-bottom:0}
-#faBoot .fa-corners .bl{left:-6px;bottom:-6px;border-right:0;border-top:0}
-#faBoot .fa-corners .br{right:-6px;bottom:-6px;border-left:0;border-top:0}
-#faBoot .fa-check{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;opacity:0;transform:scale(.7);
-  transition:opacity .3s ease,transform .5s cubic-bezier(.2,.8,.25,1);pointer-events:none}
-#faBoot .fa-check circle{fill:none;stroke:rgba(110,255,215,.85);stroke-width:2}
-#faBoot .fa-check path{fill:none;stroke:#8dffdd;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:72;stroke-dashoffset:72;transition:stroke-dashoffset .55s .12s ease}
-#faBoot .fa-ripple{position:absolute;left:50%;top:50%;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;
-  border:1.2px solid rgba(110,255,215,.55);opacity:0;pointer-events:none;transform:scale(.35)}
-#faBoot .fa-cancel{margin:0 auto;display:block;background:transparent;border:0;color:#93a9c4;font-size:15px;letter-spacing:.3em;text-indent:.3em;
-  padding:14px 30px;font-family:inherit;cursor:pointer;transition:color .25s ease,opacity .25s ease}
-#faBoot .fa-cancel:active{opacity:.55}
-#faBoot .fa-homebar{width:134px;height:5px;border-radius:3px;margin:10px auto 12px;background:rgba(255,255,255,.5);flex:none}
-#faBoot .fa-halo,#faBoot .fa-frame,#faBoot .fa-scan,#faBoot .fa-parts i{animation-play-state:paused}
-#faBoot.fa-step-verify .fa-halo,#faBoot.fa-step-verify .fa-frame,#faBoot.fa-step-verify .fa-scan,#faBoot.fa-step-verify .fa-parts i{animation-play-state:running}
-#faBoot.fa-ok .fa-scan{animation:none;top:50%;margin-top:-1.2px;background:linear-gradient(90deg,transparent 0%,rgba(120,255,215,.55) 22%,rgba(190,255,236,.98) 50%,rgba(120,255,215,.55) 78%,transparent 100%);
-  box-shadow:0 0 16px 2px rgba(70,240,180,.6),0 0 40px 10px rgba(40,210,160,.25);transition:top .18s ease,background .18s ease}
-#faBoot.fa-ok .fa-frame{border-color:rgba(120,255,215,.75);
-  box-shadow:0 0 0 1px rgba(120,255,215,.10) inset,0 0 36px rgba(70,240,180,.34),0 0 96px rgba(40,210,160,.18);
-  animation:faFrameIn .62s cubic-bezier(.2,.72,.2,1) both, faOkPulse .9s ease-out both}
-#faBoot.fa-ok .fa-grid{opacity:.28}
-#faBoot.fa-ok .fa-parts{opacity:0}
-#faBoot.fa-ok .fa-check{opacity:1;transform:scale(1)}
-#faBoot.fa-ok .fa-check path{stroke-dashoffset:0}
-#faBoot.fa-ok .fa-ripple{animation:faRipple 1.15s cubic-bezier(.18,.6,.3,1) .05s both}
-#faBoot.fa-ok .fa-cancel{opacity:0;pointer-events:none}
-@keyframes faRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes faFeat{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-@keyframes faNudge{0%,100%{transform:translateX(0);opacity:.6}50%{transform:translateX(4px);opacity:1}}
-@keyframes faFrameIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
-@keyframes faBreath{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 0 30px rgba(70,160,255,.20),0 0 84px rgba(40,110,255,.14)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 0 46px rgba(80,180,255,.34),0 0 100px rgba(50,130,255,.22)}}
-@keyframes faScan{0%{top:12%;opacity:.85}50%{opacity:1}100%{top:87%;opacity:.85}}
-@keyframes faConverge{0%{opacity:0;transform:translate(var(--fx,0px),var(--fy,0px)) scale(.6)}18%{opacity:.75}72%{opacity:.85;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(0,0) scale(.35)}}
-@keyframes faOkPulse{0%{filter:brightness(1)}30%{filter:brightness(1.25)}100%{filter:brightness(1)}}
-@keyframes faRipple{0%{opacity:.7;transform:scale(.35)}100%{opacity:0;transform:scale(1.55)}}
-@keyframes faHalo{0%{opacity:.75;transform:scale(.96)}100%{opacity:1;transform:scale(1.04)}}
-@media (max-height:700px){#faBoot .fa-head{margin-top:7vh}#faBoot .fa-head h1{font-size:26px}#faBoot .fa-frame{width:min(226px,56vw)}
-  #faBoot .fa-intro{padding-top:2vh}#faBoot .fa-intro h1{margin-top:10px;font-size:26px}#faBoot .fa-feats{margin-top:12px}
-  #faBoot .fa-feat{padding:7px 0}#faBoot .fa-feat-b span{font-size:11.5px}}
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#zjLaunch.zj-show{display:block}
+#zjLaunch.zj-out{opacity:0;transform:scale(1.025);transition:opacity .42s ease,transform .42s ease}
+#zjLaunch *{box-sizing:border-box}
+.zj-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.zj-blob{position:absolute;border-radius:50%;filter:blur(8px);opacity:.95;animation:zjDrift 11s ease-in-out infinite alternate}
+.zj-b1{width:320px;height:320px;right:-100px;top:-110px;background:radial-gradient(circle at 35% 35%,#f4ffb0 0%,rgba(196,240,96,.82) 45%,rgba(196,240,96,0) 72%)}
+.zj-b2{width:300px;height:300px;left:-120px;top:32%;animation-duration:13s;animation-delay:-3s;background:radial-gradient(circle at 60% 40%,rgba(146,204,255,.85) 0%,rgba(146,204,255,0) 70%)}
+.zj-b3{width:280px;height:280px;right:-90px;bottom:6%;animation-duration:15s;animation-delay:-6s;background:radial-gradient(circle at 40% 40%,rgba(206,180,255,.8) 0%,rgba(206,180,255,0) 70%)}
+.zj-stk{position:absolute;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em;background:#fff;
+  box-shadow:0 10px 20px -10px rgba(20,40,0,.45);color:#0c1208;--r:0deg;transform:rotate(var(--r));
+  animation:zjBob 5s ease-in-out infinite alternate;translate:calc(var(--px,0)*14px) calc(var(--py,0)*14px)}
+.zj-stk1{left:4%;top:15%;--r:-7deg;background:#0c1208;color:#c8f169}
+.zj-stk2{right:4%;top:16.5%;--r:6deg;background:#ffe27a;animation-delay:-1.2s;padding:6px 10px;font-size:11.5px}
+.zj-stk3{left:2%;bottom:24%;--r:5deg;background:#bfe4ff;animation-delay:-2.4s}
+.zj-stk4{right:5%;bottom:19%;--r:-6deg;background:#e6d6ff;animation-delay:-3.1s}
+.zj-phone{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;width:100%;max-width:460px;margin:0 auto;
+  padding:0 22px calc(env(safe-area-inset-bottom,0px) + 4px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.zj-phone::-webkit-scrollbar{display:none}
+.zj-status{display:flex;align-items:center;justify-content:space-between;flex:none;
+  padding:calc(env(safe-area-inset-top,14px) + 10px) 4px 0;height:calc(env(safe-area-inset-top,14px) + 42px);
+  font-size:15px;font-weight:700;letter-spacing:.02em;color:#0c1208}
+.zj-status-icons{display:flex;align-items:center;gap:5px;opacity:.9}
+.zj-status-icons svg{display:block}
+.zj-top{display:flex;align-items:center;justify-content:space-between;flex:none;margin-top:2px}
+.zj-brand{display:flex;align-items:center;gap:8px}
+.zj-brand img{width:30px;height:30px;border-radius:9px;display:block;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.zj-brand b{font-size:17px;font-weight:800;letter-spacing:.02em}
+.zj-brand small{font-size:9px;font-weight:700;letter-spacing:.18em;color:rgba(12,18,8,.5)}
+.zj-date{padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(12,18,8,.08);
+  font-size:11px;font-weight:700;color:rgba(12,18,8,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
+.zj-title{margin:10px 0 0;flex:none;font-size:clamp(32px,9.6vw,40px);line-height:1.12;font-weight:900;letter-spacing:-.045em;color:#0c1208}
+.zj-title span{display:inline-block;padding:0 4px;margin-left:-4px;
+  background:linear-gradient(transparent 58%,#c8f169 58%) no-repeat 0 0/0% 100%;animation:zjHL .7s cubic-bezier(.2,.7,.2,1) .45s forwards}
+.zj-sub{margin:7px 0 0;flex:none;font-size:13px;letter-spacing:.01em;color:rgba(12,18,8,.58);font-weight:500}
+.zj-panel{flex:none;margin-top:10px;border-radius:24px;background:#0c1208;color:#fff;padding:12px 16px 12px;position:relative;overflow:hidden;
+  box-shadow:0 20px 36px -22px rgba(9,16,0,.65);translate:calc(var(--px,0)*-2.5px) calc(var(--py,0)*-2.5px)}
+.zj-panel::before{content:"";position:absolute;width:190px;height:190px;right:-70px;top:-86px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,241,105,.36),rgba(200,241,105,0) 70%)}
+.zj-panel-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;font-size:11px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.62)}
+.zj-panel-r{display:inline-flex;align-items:center;gap:8px}
+.zj-spark{width:56px;height:18px;display:block}
+.zj-spark path{fill:none;stroke:#c8f169;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:140;stroke-dashoffset:140;animation:zjDraw 1.7s ease .35s forwards}
+.zj-ready{display:inline-flex;align-items:center;gap:5px;color:#c8f169;letter-spacing:.04em}
+.zj-ready i{width:6px;height:6px;border-radius:50%;background:#c8f169;animation:zjPulse 1.8s ease-out infinite}
+.zj-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;position:relative}
+.zj-stat{min-width:0}
+.zj-stat em{font-style:normal;display:block;font-size:11px;color:rgba(255,255,255,.55);font-weight:600;letter-spacing:.02em}
+.zj-stat b{display:block;margin-top:3px;font-size:27px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zj-stat b u{text-decoration:none;font-size:12px;font-weight:700;color:rgba(255,255,255,.6);margin-left:2px}
+.zj-stat:first-child b{color:#c8f169}
+.zj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px;flex:none}
+.zj-f{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;border-radius:22px;
+  padding:10px 11px 10px;min-height:92px;font:inherit;color:#0c1208;cursor:pointer;background:var(--zc,#eef4e2);
+  box-shadow:0 12px 24px -18px rgba(10,20,0,.5);transition:transform .18s cubic-bezier(.2,.8,.3,1);-webkit-tap-highlight-color:transparent}
+.zj-f::after{content:"";position:absolute;right:-26px;bottom:-34px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.4);pointer-events:none}
+.zj-f:active{transform:scale(.96)}
+.zj-f .zj-ic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.66);position:relative;z-index:1;color:#0c1208}
+.zj-f .zj-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.zj-f .zj-arrow{position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.6);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0c1208;z-index:1}
+.zj-f b{position:relative;z-index:1;margin-top:8px;font-size:14px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.zj-f span.zj-fd{position:relative;z-index:1;margin-top:2px;font-size:10.5px;line-height:1.4;color:rgba(12,18,8,.62);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.zj-c1{--zc:linear-gradient(140deg,#dcf99b,#bdf05f)}
+.zj-c2{--zc:linear-gradient(140deg,#ffe89a,#ffd35c)}
+.zj-c3{--zc:linear-gradient(140deg,#c4e7ff,#97cffa)}
+.zj-c4{--zc:linear-gradient(140deg,#e0d3ff,#c4b2fb)}
+.zj-c5{--zc:linear-gradient(140deg,#ffd6c1,#ffb08f)}
+.zj-c6{--zc:linear-gradient(140deg,#cbf3db,#9fe9c3)}
+.zj-rip{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.8);pointer-events:none;
+  animation:zjRip .55s ease-out forwards;z-index:0}
+.zj-tick{margin-top:10px;flex:none;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.66);border:1px solid rgba(12,18,8,.06);
+  height:30px;display:flex;align-items:center;position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.zj-tick-track{display:flex;width:max-content;animation:zjMarquee 22s linear infinite;font-size:11.5px;font-weight:700;color:rgba(12,18,8,.72);white-space:nowrap}
+.zj-half{display:inline-flex;gap:16px;padding-right:16px;align-items:center}
+.zj-half i{font-style:normal;color:#9fd437}
+.zj-foot{margin-top:auto;flex:none;padding-top:10px;text-align:center}
+.zj-enter{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:0;border-radius:999px;background:#0c1208;color:#c8f169;
+  font:inherit;font-size:16px;font-weight:800;letter-spacing:.04em;cursor:pointer;box-shadow:0 16px 30px -16px rgba(12,18,8,.65);
+  position:relative;overflow:hidden;transition:transform .16s ease;-webkit-tap-highlight-color:transparent}
+.zj-enter:active{transform:scale(.97)}
+.zj-enter i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#c8f169;color:#0c1208;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.zj-enter::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:zjHalo 2.4s ease-out infinite}
+.zj-note{margin:6px 0 2px;font-size:11px;font-weight:600;letter-spacing:.02em;color:rgba(12,18,8,.5)}
+.zj-homebar{width:134px;height:5px;border-radius:3px;margin:2px auto 6px;background:rgba(12,18,8,.55);flex:none}
+.zj-in .zj-top{animation:zjUp .5s cubic-bezier(.2,.72,.2,1) .02s both}
+.zj-in .zj-title{animation:zjUp .6s cubic-bezier(.2,.72,.2,1) .08s both}
+.zj-in .zj-sub{animation:zjUp .55s cubic-bezier(.2,.72,.2,1) .16s both}
+.zj-in .zj-panel{animation:zjUp .6s cubic-bezier(.2,.72,.2,1) .2s both}
+.zj-in .zj-f{animation:zjPop .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(.24s + var(--i,0)*.075s)}
+.zj-in .zj-tick{animation:zjUp .5s cubic-bezier(.2,.72,.2,1) .62s both}
+.zj-in .zj-foot{animation:zjUp .55s cubic-bezier(.2,.72,.2,1) .7s both}
+@keyframes zjUp{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@keyframes zjPop{0%{opacity:0;transform:scale(.86) translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes zjDrift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-20px,24px,0) scale(1.08)}}
+@keyframes zjBob{0%{transform:rotate(var(--r,0deg)) translateY(0)}100%{transform:rotate(calc(var(--r,0deg) + 3deg)) translateY(-9px)}}
+@keyframes zjPulse{0%{box-shadow:0 0 0 0 rgba(200,241,105,.65)}100%{box-shadow:0 0 0 8px rgba(200,241,105,0)}}
+@keyframes zjDraw{to{stroke-dashoffset:0}}
+@keyframes zjHL{to{background-size:100% 100%}}
+@keyframes zjRip{from{transform:scale(0);opacity:.85}to{transform:scale(9);opacity:0}}
+@keyframes zjMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes zjHalo{0%{box-shadow:inset 0 0 0 0 rgba(200,241,105,.5)}70%{box-shadow:inset 0 0 0 18px rgba(200,241,105,0)}100%{box-shadow:inset 0 0 0 0 rgba(200,241,105,0)}}
 @media (prefers-reduced-motion: reduce){
-  #faBoot .fa-frame,#faBoot .fa-halo,#faBoot .fa-scan,#faBoot .fa-parts i{animation:none}
-  #faBoot .fa-scan{top:50%}
-  #faBoot.fa-step-intro .fa-brand,#faBoot.fa-step-intro .fa-intro h1,#faBoot.fa-step-intro .fa-intro .fa-sub,#faBoot.fa-step-intro .fa-feat,#faBoot.fa-step-intro .fa-next,#faBoot.fa-step-verify .fa-head{animation:none;opacity:1}
-  #faBoot .fa-next i{animation:none}
-  #faBoot .fa-halo,#faBoot .fa-parts{display:none}
-  #faBoot .fa-frame{transform:scale(1)}
-  #faBoot .fa-check path{transition:none}
+  #zjLaunch .zj-blob,#zjLaunch .zj-stk,#zjLaunch .zj-enter::after,#zjLaunch .zj-spark path,#zjLaunch .zj-ready i,#zjLaunch .zj-tick-track{animation:none}
+  #zjLaunch .zj-stk{transform:rotate(var(--r,0deg))}
+  #zjLaunch .zj-spark path{stroke-dashoffset:0}
+  #zjLaunch .zj-title span{animation:none;background-size:100% 100%}
+  #zjLaunch .zj-in .zj-top,#zjLaunch .zj-in .zj-title,#zjLaunch .zj-in .zj-sub,#zjLaunch .zj-in .zj-panel,#zjLaunch .zj-in .zj-f,#zjLaunch .zj-in .zj-tick,#zjLaunch .zj-in .zj-foot{animation:none;opacity:1;transform:none}
+  #zjLaunch .zj-rip{display:none}
 }
-/* 行情卡片等待态骨架（不显示"等待/尚未就绪"文字） */
-.skel{display:inline-block;vertical-align:middle;border-radius:5px;
-  background:linear-gradient(90deg,rgba(118,118,128,.10) 25%,rgba(118,118,128,.20) 37%,rgba(118,118,128,.10) 63%);
-  background-size:300% 100%;animation:skelShine 1.5s ease-in-out infinite}
-@keyframes skelShine{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+/* ==== 2026-12-27 · 移动端 涨见 v7：青柠 × 墨黑（年轻化金融 UI） ==== */
+html[data-theme] body.mob,body.mob{
+  --v4-bg:#f3f5ec; --v4-card:#ffffff; --v4-soft:#e9eedb; --v4-line:rgba(18,26,10,.10); --v4-line2:rgba(18,26,10,.2);
+  --v4-ink:#0c1208; --v4-ink2:#273219; --v4-muted:rgba(18,26,10,.58); --v4-dim:rgba(18,26,10,.34);
+  --tint:#0c1208; --tint-bg:#dff98e; --lime:#c8f169; --lime-soft:#eefbc4;
+  --red:#e0342c; --green:#1d8f55; --gold:#a86500; --orange:#c2410c; --blue:#2f6bff;
+  --red-bg:rgba(255,59,48,.11); --green-bg:rgba(52,199,89,.14); --gold-bg:rgba(255,149,0,.12); --orange-bg:rgba(255,149,0,.12); --blue-bg:rgba(47,107,255,.10);
+}
+html[data-theme="dark"] body.mob{
+  --v4-bg:#0b0d09; --v4-card:#151812; --v4-soft:#1f2416; --v4-line:rgba(235,245,220,.10); --v4-line2:rgba(235,245,220,.2);
+  --v4-ink:#f2f6e6; --v4-ink2:#dbe3cc; --v4-muted:rgba(235,245,220,.56); --v4-dim:rgba(235,245,220,.3);
+  --tint:#c8f169; --tint-bg:rgba(200,241,105,.16); --lime:#c8f169; --lime-soft:#232b17;
+  --red:#ff5a4e; --green:#37d67a; --gold:#f2b84b; --orange:#ff9f43; --blue:#6aa8ff;
+  --red-bg:rgba(255,90,78,.16); --green-bg:rgba(55,214,122,.16); --gold-bg:rgba(242,184,75,.15); --orange-bg:rgba(255,159,67,.15); --blue-bg:rgba(106,168,255,.16);
+}
+html[data-theme="light"]:has(body.mob){background:#f3f5ec}
+html[data-theme="dark"]:has(body.mob){background:#0b0d09}
+html[data-theme] body.mob{background:var(--v4-bg)!important}
+html[data-theme] body.mob .stick{background:rgba(243,245,236,.86)!important;border-bottom:1px solid rgba(18,26,10,.08)!important;
+  -webkit-backdrop-filter:saturate(160%) blur(18px)!important;backdrop-filter:saturate(160%) blur(18px)!important}
+html[data-theme="dark"] body.mob .stick{background:rgba(11,13,9,.82)!important;border-bottom-color:rgba(235,245,220,.10)!important}
+html[data-theme] body.mob #currentSectionTitle{font-weight:800!important;letter-spacing:-.03em!important}
+html[data-theme] body.mob #btnSettings{background:#fff!important;border:1px solid var(--v4-line)!important;color:var(--v4-ink)!important;
+  box-shadow:0 6px 14px -10px rgba(10,20,0,.35)!important}
+html[data-theme="dark"] body.mob #btnSettings{background:#1c2116!important}
+html[data-theme] body.mob .m-subnav-inner{background:rgba(18,26,10,.06)!important;border-radius:12px;padding:3px!important}
+html[data-theme="dark"] body.mob .m-subnav-inner{background:rgba(235,245,220,.08)!important}
+html[data-theme] body.mob .m-subchip{color:var(--v4-ink2)!important;height:30px!important;border-radius:9px!important;font-weight:600!important}
+html[data-theme] body.mob .m-subchip.on{background:var(--lime)!important;color:#0c1208!important;box-shadow:none!important;font-weight:700!important}
+html[data-theme] body.mob .card,html[data-theme] body.mob .advice,html[data-theme] body.mob .tbl-wrap,
+html[data-theme] body.mob .review-step,html[data-theme] body.mob .analysis-block{border-radius:22px!important;border:1px solid var(--v4-line)!important;
+  box-shadow:0 10px 24px -18px rgba(10,20,0,.28)!important}
+html[data-theme="dark"] body.mob .card,html[data-theme="dark"] body.mob .advice,html[data-theme="dark"] body.mob .tbl-wrap,
+html[data-theme="dark"] body.mob .review-step,html[data-theme="dark"] body.mob .analysis-block{box-shadow:none!important}
+html[data-theme] body.mob .card-title{font-weight:700!important}
+html[data-theme] body.mob .panel-head{border-bottom-color:var(--v4-line)!important}
+html[data-theme] body.mob .v4-hero-eyebrow{display:inline-block;margin:0 0 12px!important;padding:4px 10px;border-radius:999px;
+  background:var(--lime);color:#0c1208!important;font-size:10px!important;font-weight:800!important;letter-spacing:.14em!important}
+html[data-theme] body.mob .v4-hero-title{font-size:36px!important;font-weight:800!important;letter-spacing:-.045em!important}
+html[data-theme] body.mob .v4-hero-sub{color:var(--v4-muted)!important}
+html[data-theme] body.mob .v4-quick{font-size:11.5px!important;font-weight:600!important;color:var(--v4-ink2)!important}
+html[data-theme] body.mob .v4-quick i{width:54px!important;height:54px!important;border-radius:50%!important;background:var(--lime-soft)!important;
+  border:0!important;color:var(--v4-ink)!important;box-shadow:none!important;transition:transform .2s ease,background .2s ease}
+html[data-theme] body.mob .v4-quick:active i{background:var(--lime)!important;color:#0c1208!important;transform:scale(.92)}
+html[data-theme] body.mob .tag{border-radius:999px!important}
+html[data-theme] body.mob .btn{background:var(--v4-soft)!important;color:var(--v4-ink)!important;font-weight:700!important}
+html[data-theme] body.mob .btn.primary{background:#0c1208!important;color:#c8f169!important}
+html[data-theme="dark"] body.mob .btn.primary{background:var(--lime)!important;color:#0c1208!important}
+html[data-theme] body.mob .input,html[data-theme] body.mob select.input{background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;border-radius:14px!important}
+html[data-theme] body.mob .segs{background:rgba(18,26,10,.06)!important;border-radius:12px!important;padding:3px!important}
+html[data-theme="dark"] body.mob .segs{background:rgba(235,245,220,.08)!important}
+html[data-theme] body.mob .segs button.on{background:var(--lime)!important;color:#0c1208!important;box-shadow:none!important;font-weight:700!important}
+html[data-theme] body.mob .seg-btn.on,html[data-theme] body.mob .chip.on{background:#0c1208!important;color:#c8f169!important}
+html[data-theme="dark"] body.mob .seg-btn.on,html[data-theme="dark"] body.mob .chip.on{background:var(--lime)!important;color:#0c1208!important}
+html[data-theme] body.mob .cal-filter{border:1px solid var(--v4-line)!important;background:var(--v4-card)!important;color:var(--v4-ink2)!important;
+  border-radius:999px!important;padding:7px 12px!important;font-weight:600!important}
+html[data-theme] body.mob .cal-filter.on{background:#0c1208!important;color:#c8f169!important;border-color:#0c1208!important}
+html[data-theme="dark"] body.mob .cal-filter.on{background:var(--lime)!important;color:#0c1208!important;border-color:transparent!important}
+html[data-theme] body.mob .m-dock-base{background:rgba(255,255,255,.86)!important;border:1px solid rgba(18,26,10,.06)!important;
+  box-shadow:0 14px 32px rgba(10,20,0,.16),inset 0 1px 0 rgba(255,255,255,.8)!important}
+html[data-theme="dark"] body.mob .m-dock-base{background:rgba(21,24,18,.86)!important;border-color:rgba(235,245,220,.1)!important}
+html[data-theme] body.mob .m-lens-refract{background:var(--lime)!important;box-shadow:0 4px 14px -4px rgba(130,180,30,.6)!important}
+html[data-theme] body.mob .m-tab.on,html[data-theme] body.mob .m-tab.cover{color:#0c1208!important}
+html[data-theme] body.mob #indexCards .idx-card.on{background:#0c1208!important;border-color:#0c1208!important;
+  box-shadow:0 14px 28px -16px rgba(9,16,0,.6)!important}
+html[data-theme="dark"] body.mob #indexCards .idx-card.on{background:#1a2011!important;border-color:rgba(200,241,105,.55)!important}
+html[data-theme] body.mob #indexCards .idx-card.on .card-title{color:#fff!important}
+html[data-theme] body.mob #indexCards .idx-card.on .price{color:#fff!important}
+html[data-theme] body.mob #indexCards .idx-card.on .price.up,html[data-theme] body.mob #indexCards .idx-card.on .chg.up{color:#ff7a70!important}
+html[data-theme] body.mob #indexCards .idx-card.on .price.down,html[data-theme] body.mob #indexCards .idx-card.on .chg.down{color:#5fe095!important}
+html[data-theme] body.mob #indexCards .idx-card.on .chg.flat{color:#c8f169!important}
+html[data-theme] body.mob #indexCards .idx-card.on .kv{color:rgba(255,255,255,.6)!important}
+html[data-theme] body.mob #indexCards .idx-card.on .kv b{color:#fff!important}
+html[data-theme] body.mob .ths-sector:nth-of-type(-n+3) .ths-sector-rank{background:var(--lime)!important;color:#0c1208!important}
+html[data-theme] body.mob .ths-five-item{border-radius:16px!important}
+html[data-theme] body.mob #sec-auction .auction-recommend-top{border:1px solid rgba(140,190,40,.45)!important;
+  background:linear-gradient(180deg,rgba(200,241,105,.22) 0%,var(--v4-card) 70%)!important;box-shadow:0 14px 30px -22px rgba(90,130,10,.45)!important}
+html[data-theme="dark"] body.mob #sec-auction .auction-recommend-top{border-color:rgba(200,241,105,.35)!important;
+  background:linear-gradient(180deg,rgba(200,241,105,.10) 0%,var(--v4-card) 70%)!important}
+html[data-theme] body.mob .settings-card{border:1px solid var(--v4-line)!important}
+html[data-theme] body.mob .settings-seg{background:rgba(18,26,10,.06)!important}
+html[data-theme="dark"] body.mob .settings-seg{background:rgba(235,245,220,.08)!important}
+html[data-theme] body.mob .settings-seg button.on{background:var(--lime)!important;color:#0c1208!important;box-shadow:none!important}
+html[data-theme] body.mob .switch[aria-checked="true"]{background:var(--lime)!important}
+html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-action{font-weight:700!important}
 
 </style>
 </head>
@@ -19847,7 +19914,7 @@ if (document.readyState === 'loading') {
     root.style.colorScheme = next;
   if (typeof CLR !== 'undefined' && CLR) Object.assign(CLR, chartPalettes[next]);
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#000000' : '#f2f2f7');
+  if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#0b0d09' : '#f3f5ec');
     const appleStatusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (appleStatusMeta) appleStatusMeta.setAttribute('content', next === 'dark' ? 'black-translucent' : 'default');
     if (themeToggle) {
@@ -20178,114 +20245,207 @@ if (document.readyState === 'loading') {
 })();
 </script>
 
-<!-- ==== 2026-12-27 · 移动端启动：核心功能 → Face ID 身份验证 ==== -->
-<div id="faBoot" role="dialog" aria-modal="true" aria-label="启动 · 身份验证">
-  <div class="fa-phone">
-    <div class="fa-status">
-      <span id="faTime">9:41</span>
-      <span class="fa-status-icons" aria-hidden="true">
+<!-- ==== 2026-12-27 · 移动端启动首页（动态交互 · 无身份验证） ==== -->
+<div id="zjLaunch" role="dialog" aria-modal="true" aria-label="涨见启动首页">
+  <div class="zj-bg" aria-hidden="true">
+    <span class="zj-blob zj-b1"></span><span class="zj-blob zj-b2"></span><span class="zj-blob zj-b3"></span>
+    <span class="zj-stk zj-stk2">+5.12%</span>
+  </div>
+  <div class="zj-phone">
+    <div class="zj-status">
+      <span id="zjTime">9:41</span>
+      <span class="zj-status-icons" aria-hidden="true">
         <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.7" y="5" width="3" height="6" rx="1"/><rect x="9.4" y="2.5" width="3" height="8.5" rx="1"/><rect x="14" y="0" width="3" height="11" rx="1"/></svg>
         <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.4 4.2a9.4 9.4 0 0 1 13.2 0"/><path d="M3.7 6.7a6 6 0 0 1 8.6 0"/><path d="M6 9.2a2.8 2.8 0 0 1 4 0"/><circle cx="8" cy="10.6" r="1" fill="currentColor" stroke="none"/></svg>
         <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.6" y="0.6" width="21" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".55"/><rect x="2.2" y="2.2" width="17.8" height="7.6" rx="1.8" fill="currentColor"/><path d="M23.2 4v4" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>
       </span>
     </div>
-    <div class="fa-panels">
-      <section class="fa-intro" id="faIntro" aria-label="核心功能">
-        <div class="fa-brand"><b>涨见</b><span>ZHANGJIAN</span></div>
-        <h1>核心功能</h1>
-        <p class="fa-sub">为早盘决策而生的 A 股研究工作台</p>
-        <ul class="fa-feats">
-          <li class="fa-feat"><span class="fa-feat-i"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-auction"/></svg></span><div class="fa-feat-b"><b>早盘竞价 · 一进二</b><span>09:25 自动定稿，首板早盘强势 + 板块联动，去重后最多 2 只优选</span></div></li>
-          <li class="fa-feat"><span class="fa-feat-i"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-rank"/></svg></span><div class="fa-feat-b"><b>热门板块 · 5日轮动</b><span>行业 / 概念涨幅 TOP10，板块龙头人气股与高度相关股</span></div></li>
-          <li class="fa-feat"><span class="fa-feat-i"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-ths"/></svg></span><div class="fa-feat-b"><b>同花顺数据中心</b><span>涨停 / 跌停 / 炸板池、龙虎榜、热榜、7×24 快讯、新股日历</span></div></li>
-          <li class="fa-feat"><span class="fa-feat-i"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-flow"/></svg></span><div class="fa-feat-b"><b>估值与财务</b><span>PE / PB / ROE、营收与净利同比、毛利率、负债率</span></div></li>
-          <li class="fa-feat"><span class="fa-feat-i"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-kline"/></svg></span><div class="fa-feat-b"><b>K线 · 买卖分析</b><span>分时 / 日 / 周 / 月 + MACD、KDJ、RSI 与买卖点提示</span></div></li>
-          <li class="fa-feat"><span class="fa-feat-i"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-review"/></svg></span><div class="fa-feat-b"><b>自选 · 复盘 · 排行榜</b><span>自选跟踪、每日复盘、资金流向与每日排行榜</span></div></li>
-        </ul>
-        <div class="fa-next">轻触继续<i>›</i></div>
-      </section>
-      <section class="fa-verify" id="faVerify" aria-label="身份验证">
-        <div class="fa-head">
-          <h1>身份验证</h1>
-          <p>正在识别面部，请保持面部位于框内</p>
-        </div>
-        <div class="fa-stage">
-          <div class="fa-halo" aria-hidden="true"></div>
-          <i class="fa-ripple" aria-hidden="true"></i>
-          <div class="fa-frame" id="faFrame">
-            <div class="fa-grid" aria-hidden="true"></div>
-            <div class="fa-parts" id="faParts" aria-hidden="true"></div>
-            <div class="fa-scan" aria-hidden="true"></div>
-            <div class="fa-corners" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-            <svg class="fa-check" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44"/><path d="M39 62 L53 76 L83 44"/></svg>
-          </div>
-        </div>
-        <button class="fa-cancel" id="faCancel" type="button">取消</button>
-      </section>
+    <div class="zj-top">
+      <div class="zj-brand"><img src="icon-192.png" alt="" /><b>涨见</b><small>ZHANGJIAN</small></div>
+      <span class="zj-date" id="zjDate">A股 · 研究工作台</span>
     </div>
-    <div class="fa-homebar" aria-hidden="true"></div>
+    <h1 class="zj-title">看懂早盘<br><span>先人一步</span></h1>
+    <p class="zj-sub">竞价 · 板块 · 资金 · 财务，一屏读懂 A 股</p>
+    <div class="zj-panel">
+      <div class="zj-panel-top">
+        <span id="zjSnapDate">今日快照</span>
+        <span class="zj-panel-r">
+          <svg class="zj-spark" viewBox="0 0 56 18" aria-hidden="true"><path d="M2 14 L9 12 L15 13 L22 8 L28 10 L35 5 L42 6 L54 2"/></svg>
+          <span class="zj-ready"><i></i><span id="zjReadyText">实时快照</span></span>
+        </span>
+      </div>
+      <div class="zj-stats">
+        <div class="zj-stat"><em>涨停家数</em><b><span id="zjK1">--</span><u>家</u></b></div>
+        <div class="zj-stat"><em>最高连板</em><b><span id="zjK2">--</span><u>板</u></b></div>
+        <div class="zj-stat"><em>1进2 优选</em><b><span id="zjK3">--</span><u>只</u></b></div>
+      </div>
+    </div>
+    <div class="zj-grid">
+      <button class="zj-f zj-c1" type="button" style="--i:0" data-go="sec-auction" data-tab="">
+        <span class="zj-arrow">↗</span><span class="zj-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-auction"/></svg></span>
+        <b>早盘竞价 · 一进二</b><span class="zj-fd">09:25 定稿 · 首板强势优选</span>
+      </button>
+      <button class="zj-f zj-c2" type="button" style="--i:1" data-go="sec-ths" data-tab="sector">
+        <span class="zj-arrow">↗</span><span class="zj-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-rank"/></svg></span>
+        <b>热门板块 · 5日轮动</b><span class="zj-fd">行业/概念 TOP10 · 龙头人气</span>
+      </button>
+      <button class="zj-f zj-c3" type="button" style="--i:2" data-go="sec-ths" data-tab="pool">
+        <span class="zj-arrow">↗</span><span class="zj-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-ths"/></svg></span>
+        <b>同花顺数据中心</b><span class="zj-fd">涨停池 · 龙虎榜 · 快讯</span>
+      </button>
+      <button class="zj-f zj-c4" type="button" style="--i:3" data-go="sec-ths" data-tab="fin">
+        <span class="zj-arrow">↗</span><span class="zj-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-flow"/></svg></span>
+        <b>估值与财务</b><span class="zj-fd">PE · PB · ROE · 营收净利</span>
+      </button>
+      <button class="zj-f zj-c5" type="button" style="--i:4" data-go="sec-kline" data-tab="">
+        <span class="zj-arrow">↗</span><span class="zj-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-kline"/></svg></span>
+        <b>K线 · 买卖分析</b><span class="zj-fd">分时/日K · MACD · KDJ</span>
+      </button>
+      <button class="zj-f zj-c6" type="button" style="--i:5" data-go="sec-watch" data-tab="">
+        <span class="zj-arrow">↗</span><span class="zj-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-review"/></svg></span>
+        <b>自选 · 复盘 · 排行榜</b><span class="zj-fd">自选 · 复盘 · 排行榜</span>
+      </button>
+    </div>
+    <div class="zj-tick" aria-hidden="true"><div class="zj-tick-track" id="zjTicker"></div></div>
+    <div class="zj-foot">
+      <button class="zj-enter" id="zjEnter" type="button">进入涨见 <i>→</i></button>
+      <p class="zj-note">轻触上方任一分区，直达对应功能</p>
+    </div>
+    <div class="zj-homebar" aria-hidden="true"></div>
   </div>
 </div>
 
-
 <script>
 (function(){
-  var boot=document.getElementById('faBoot');
-  if(!boot) return;
-  var mobile = (typeof isMobile==='function') ? isMobile() : (window.matchMedia&&window.matchMedia('(max-width:760px)').matches);
+  var z=document.getElementById('zjLaunch');
+  if(!z) return;
+  var mobile=(typeof isMobile==='function')?isMobile():(window.matchMedia&&window.matchMedia('(max-width:760px)').matches);
   if(!mobile) return;
   if(/[?&]skipboot=1/.test(location.search)) return;
   var reduce=false;
   try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  var timers=[], finished=false, clockTimer=null, step='', tStep=null;
+  var timers=[], autoT=null, clockTimer=null, finished=false;
   function setT(fn,ms){ var t=setTimeout(fn,ms); timers.push(t); return t; }
-  function clearT(){ for(var i=0;i<timers.length;i++) clearTimeout(timers[i]); timers=[]; }
-  function fmtTime(){ var d=new Date(), h=d.getHours(), m=d.getMinutes(); return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; }
-  function syncClock(){ var el=document.getElementById('faTime'); if(el) el.textContent=fmtTime(); }
+  function fmtClock(){ var d=new Date(); var h=d.getHours(), m=d.getMinutes(); return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; }
+  function syncClock(){ var el=document.getElementById('zjTime'); if(el) el.textContent=fmtClock(); }
   syncClock(); clockTimer=setInterval(syncClock,15000);
-  var parts=document.getElementById('faParts');
-  if(parts){
-    for(var i=0;i<18;i++){
-      var p=document.createElement('i');
-      var a=Math.random()*Math.PI*2, r=70+Math.random()*80;
-      p.style.setProperty('--fx',(Math.cos(a)*r).toFixed(1)+'px');
-      p.style.setProperty('--fy',(Math.sin(a)*r).toFixed(1)+'px');
-      p.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';
-      p.style.animationDuration=(2.6+Math.random()*0.9).toFixed(2)+'s';
-      parts.appendChild(p);
-    }
-  }
+  var dt=document.getElementById('zjDate');
+  if(dt){ try{ var d=new Date(); var wd=['日','一','二','三','四','五','六'][d.getDay()]; dt.textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 · 周'+wd; }catch(e){} }
   var prevOverflow=document.documentElement.style.overflow;
   document.documentElement.style.overflow='hidden';
-  function finish(){
-    if(finished) return;
-    finished=true; clearT();
-    if(clockTimer){ clearInterval(clockTimer); clockTimer=null; }
-    boot.classList.add('fa-out');
-    setT(function(){ boot.classList.remove('fa-show','fa-step-intro','fa-step-verify'); document.documentElement.style.overflow=prevOverflow; }, reduce?220:580);
+  z.classList.remove('zj-out','zj-in');
+  z.classList.add('zj-show');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ z.classList.add('zj-in'); }); });
+  function stopAuto(){ if(autoT){ clearTimeout(autoT); autoT=null; } }
+  function clearAll(){ for(var i=0;i<timers.length;i++) clearTimeout(timers[i]); timers=[]; stopAuto(); if(clockTimer){ clearInterval(clockTimer); clockTimer=null; } }
+  function done(go){
+    if(finished) return; finished=true; clearAll();
+    z.classList.add('zj-out');
+    setT(function(){
+      z.classList.remove('zj-show','zj-in');
+      document.documentElement.style.overflow=prevOverflow;
+      if(go){
+        try{
+          if(go==='sec-ths' && typeof THS!=='undefined'){
+            if(THS) { THS.tab = THS_TARGET_TAB || THS.tab; }
+          }
+        }catch(e){}
+        try{ if(typeof activateSection==='function') activateSection(go); }catch(e){}
+        try{ if(typeof renderThs==='function') setT(function(){ try{ renderThs(); }catch(e){} }, 120); }catch(e){}
+      }
+    }, reduce?140:460);
   }
-  function toVerify(){
-    if(step==='verify' || finished) return;
-    step='verify';
-    if(tStep){ clearTimeout(tStep); tStep=null; }
-    boot.classList.remove('fa-step-intro');
-    boot.classList.add('fa-step-verify');
-    if(reduce){
-      setT(function(){ boot.classList.add('fa-ok'); }, 300);
-      setT(finish, 1100);
-    }else{
-      setT(function(){ boot.classList.add('fa-ok'); }, 2600);
-      setT(finish, 3900);
+  var THS_TARGET_TAB='';
+  armAuto();
+  function armAuto(){ stopAuto(); autoT=setT(function(){ done(null); }, reduce?2200:6500); }
+  z.addEventListener('pointerdown', function(e){
+    stopAuto();
+    var f=e.target.closest('.zj-f');
+    if(f){
+      var r=f.getBoundingClientRect();
+      var sp=document.createElement('span');
+      sp.className='zj-rip';
+      sp.style.left=(e.clientX-r.left)+'px'; sp.style.top=(e.clientY-r.top)+'px';
+      f.appendChild(sp);
+      setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 600);
     }
+  }, {passive:true});
+  z.addEventListener('pointermove', function(e){
+    if(reduce) return;
+    var r=z.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width*2-1, y=(e.clientY-r.top)/r.height*2-1;
+    z.style.setProperty('--px', x.toFixed(3));
+    z.style.setProperty('--py', y.toFixed(3));
+  }, {passive:true});
+  z.addEventListener('wheel', function(){ stopAuto(); }, {passive:true});
+  z.addEventListener('click', function(e){
+    var f=e.target.closest('.zj-f');
+    if(f){
+      var go=f.getAttribute('data-go')||'sec-market';
+      THS_TARGET_TAB=f.getAttribute('data-tab')||'';
+      if(go==='sec-ths' && THS_TARGET_TAB){
+        try{ if(typeof THS!=='undefined' && THS){ THS.tab=THS_TARGET_TAB; if(THS_TARGET_TAB==='sector') THS.sectorType='industry'; } }catch(e){}
+      }
+      done(go);
+      return;
+    }
+    var en=e.target.closest('#zjEnter');
+    if(en){ done(null); }
+  });
+  function loadJson(url){
+    try{ return fetch(url,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
+    catch(e){ return Promise.resolve(null); }
   }
-  var cancel=document.getElementById('faCancel');
-  if(cancel) cancel.addEventListener('click', function(e){ e.stopPropagation(); finish(); });
-  var intro=document.getElementById('faIntro');
-  if(intro) intro.addEventListener('click', toVerify);
-  boot.classList.remove('fa-out','fa-ok','fa-step-intro','fa-step-verify');
-  step='intro';
-  boot.classList.add('fa-show','fa-step-intro');
-  tStep=setT(toVerify, reduce?900:2600);
+  function setTicker(items){
+    var track=document.getElementById('zjTicker'); if(!track) return;
+    var h='';
+    for(var i=0;i<items.length;i++) h+='<span>'+String(items[i]).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span><i>·</i>';
+    track.innerHTML='<span class="zj-half">'+h+'</span><span class="zj-half">'+h+'</span>';
+  }
+  function countTo(id,v){
+    var el=document.getElementById(id); if(!el) return;
+    v=Number(v); if(!isFinite(v)){ el.textContent='--'; return; }
+    if(reduce){ el.textContent=String(Math.round(v)); return; }
+    var t0=performance.now(), dur=680, from=0;
+    function step(now){
+      var k=Math.min(1,(now-t0)/dur); k=1-Math.pow(1-k,3);
+      el.textContent=String(Math.round(from+(v-from)*k));
+      if(k<1 && !finished) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  setTicker(['09:25 竞价定稿 · 一进二专版','热门板块 TOP10 · 5日轮动','同花顺 · 涨停池 / 龙虎榜 / 快讯','估值 · PE / PB / ROE','K线 · 买卖分析']);
+  Promise.all([
+    loadJson('./ths-data.json?v='+Date.now()),
+    loadJson('./auction-daily.json?v='+Date.now())
+  ]).then(function(res){
+    try{
+      var ths=res[0]||{}, arch=res[1]||{};
+      var st=ths.statistics||{};
+      var lu=(st.limitUpCount!=null)?st.limitUpCount:((ths.limitUp&&ths.limitUp.count!=null)?ths.limitUp.count:null);
+      var lb=0;
+      if(ths.ladder&&ths.ladder.boards&&ths.ladder.boards.length){ var b0=ths.ladder.boards[0]; lb=b0.level||b0.board||0; }
+      var recs=(arch.records&&arch.records.length)?arch.records:[];
+      var last=recs.length?recs[recs.length-1]:null;
+      var picks=(last&&last.picks)?last.picks.length:0;
+      if(lu!=null) countTo('zjK1', lu);
+      if(lb) countTo('zjK2', lb);
+      if(last) countTo('zjK3', picks);
+      if(ths.tradeDate){ var sd=document.getElementById('zjSnapDate'); if(sd) sd.textContent='快照 '+String(ths.tradeDate).slice(5); }
+      var rdy=document.getElementById('zjReadyText'); if(rdy) rdy.textContent='数据已就绪';
+      var items=[];
+      if(lu!=null) items.push('涨停 '+lu+' 家');
+      if(lb) items.push('最高 '+lb+' 板');
+      if(last) items.push('1进2 优选 '+picks+' 只');
+      var sec=ths.sectors||{};
+      var ind=sec.industry&&sec.industry.top1d&&sec.industry.top1d[0];
+      if(ind&&ind.name&&ind.pct!=null) items.push('热门行业 '+ind.name+' '+(ind.pct>=0?'+':'')+Number(ind.pct).toFixed(2)+'%');
+      var fiv=sec.industry&&sec.industry.top5d&&sec.industry.top5d[0];
+      if(fiv&&fiv.name&&fiv.ret5!=null) items.push('5日轮动 '+fiv.name+' '+(fiv.ret5>=0?'+':'')+Number(fiv.ret5).toFixed(2)+'%');
+      if(ths.tradeDate) items.push('数据日期 '+ths.tradeDate);
+      if(items.length) setTicker(items);
+    }catch(e){}
+  });
 })();
 </script>
 
