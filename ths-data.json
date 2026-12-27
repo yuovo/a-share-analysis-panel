@@ -2,8 +2,8 @@
  "source": "同花顺",
  "sourceUrl": "https://fuyao.aicubes.cn",
  "version": 2,
- "generatedAt": "2026-12-27 08:39:52",
- "generatedAtMs": 1798331992405,
+ "generatedAt": "2026-12-27 09:49:44",
+ "generatedAtMs": 1798336184045,
  "today": "2026-12-27",
  "tradeDate": "2026-12-25",
  "calendar": {
@@ -4291,7 +4291,7 @@
    "code": "002045",
    "name": "国光电器",
    "rank": 1,
-   "heat": "4827977",
+   "heat": "4752767",
    "change": 0,
    "trend": "flat"
   },
@@ -4300,7 +4300,7 @@
    "code": "002212",
    "name": "天融信",
    "rank": 2,
-   "heat": "4467056",
+   "heat": "4509961",
    "change": 0,
    "trend": "flat"
   },
@@ -4309,7 +4309,7 @@
    "code": "002104",
    "name": "恒宝股份",
    "rank": 3,
-   "heat": "4068066",
+   "heat": "4108500",
    "change": 0,
    "trend": "flat"
   },
@@ -4318,7 +4318,7 @@
    "code": "002086",
    "name": "东方海洋",
    "rank": 4,
-   "heat": "3936714",
+   "heat": "3931082",
    "change": 0,
    "trend": "flat"
   },
@@ -4327,7 +4327,7 @@
    "code": "002268",
    "name": "电科网安",
    "rank": 5,
-   "heat": "3844487",
+   "heat": "3863406",
    "change": 0,
    "trend": "flat"
   },
@@ -4336,7 +4336,7 @@
    "code": "603232",
    "name": "格尔软件",
    "rank": 6,
-   "heat": "3585703",
+   "heat": "3584052",
    "change": 0,
    "trend": "flat"
   },
@@ -4345,7 +4345,7 @@
    "code": "002242",
    "name": "九阳股份",
    "rank": 7,
-   "heat": "3282159",
+   "heat": "3261153",
    "change": 0,
    "trend": "flat"
   },
@@ -4354,7 +4354,7 @@
    "code": "000888",
    "name": "峨眉山A",
    "rank": 8,
-   "heat": "3067042",
+   "heat": "3067851",
    "change": 0,
    "trend": "flat"
   },
@@ -4363,16 +4363,7 @@
    "code": "000158",
    "name": "常山北明",
    "rank": 9,
-   "heat": "2943835",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "002467.SZ",
-   "code": "002467",
-   "name": "二六三",
-   "rank": 10,
-   "heat": "2771146",
+   "heat": "2913511",
    "change": 0,
    "trend": "flat"
   },
@@ -4380,17 +4371,26 @@
    "thscode": "002439.SZ",
    "code": "002439",
    "name": "启明星辰",
+   "rank": 10,
+   "heat": "2797552",
+   "change": 1,
+   "trend": "up"
+  },
+  {
+   "thscode": "002467.SZ",
+   "code": "002467",
+   "name": "二六三",
    "rank": 11,
-   "heat": "2761951",
-   "change": 0,
-   "trend": "flat"
+   "heat": "2772296",
+   "change": -1,
+   "trend": "down"
   },
   {
    "thscode": "300308.SZ",
    "code": "300308",
    "name": "中际旭创",
    "rank": 12,
-   "heat": "2688014",
+   "heat": "2664789",
    "change": 0,
    "trend": "flat"
   },
@@ -4399,7 +4399,7 @@
    "code": "000795",
    "name": "英洛华",
    "rank": 13,
-   "heat": "2404490",
+   "heat": "2399470",
    "change": 0,
    "trend": "flat"
   },
@@ -4408,7 +4408,7 @@
    "code": "002101",
    "name": "广东鸿图",
    "rank": 14,
-   "heat": "2142225",
+   "heat": "2133804",
    "change": 0,
    "trend": "flat"
   },
@@ -4417,7 +4417,7 @@
    "code": "002017",
    "name": "东信和平",
    "rank": 15,
-   "heat": "2099709",
+   "heat": "2087786",
    "change": 0,
    "trend": "flat"
   },
@@ -4426,7 +4426,7 @@
    "code": "002889",
    "name": "东方嘉盛",
    "rank": 16,
-   "heat": "2060398",
+   "heat": "2064730",
    "change": 0,
    "trend": "flat"
   },
@@ -4435,7 +4435,7 @@
    "code": "603906",
    "name": "龙蟠科技",
    "rank": 17,
-   "heat": "1800804",
+   "heat": "1805593",
    "change": 0,
    "trend": "flat"
   },
@@ -4444,7 +4444,7 @@
    "code": "600392",
    "name": "盛和资源",
    "rank": 18,
-   "heat": "1765656",
+   "heat": "1757496",
    "change": 0,
    "trend": "flat"
   },
@@ -4453,7 +4453,7 @@
    "code": "000721",
    "name": "西安饮食",
    "rank": 19,
-   "heat": "1735418",
+   "heat": "1723391",
    "change": 0,
    "trend": "flat"
   },
@@ -4462,16 +4462,7 @@
    "code": "002969",
    "name": "嘉美包装",
    "rank": 20,
-   "heat": "1688099",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "002368.SZ",
-   "code": "002368",
-   "name": "太极股份",
-   "rank": 21,
-   "heat": "1661322",
+   "heat": "1677816",
    "change": 0,
    "trend": "flat"
   },
@@ -4479,17 +4470,26 @@
    "thscode": "600120.SH",
    "code": "600120",
    "name": "浙江东方",
+   "rank": 21,
+   "heat": "1666818",
+   "change": 1,
+   "trend": "up"
+  },
+  {
+   "thscode": "002368.SZ",
+   "code": "002368",
+   "name": "太极股份",
    "rank": 22,
-   "heat": "1645408",
-   "change": 0,
-   "trend": "flat"
+   "heat": "1657728",
+   "change": -1,
+   "trend": "down"
   },
   {
    "thscode": "600410.SH",
    "code": "600410",
    "name": "华胜天成",
    "rank": 23,
-   "heat": "1628856",
+   "heat": "1619177",
    "change": 0,
    "trend": "flat"
   },
@@ -4498,7 +4498,7 @@
    "code": "000573",
    "name": "粤宏远A",
    "rank": 24,
-   "heat": "1621418",
+   "heat": "1611961",
    "change": 0,
    "trend": "flat"
   },
@@ -4507,7 +4507,7 @@
    "code": "002235",
    "name": "安妮股份",
    "rank": 25,
-   "heat": "1602646",
+   "heat": "1605551",
    "change": 0,
    "trend": "flat"
   },
@@ -4516,7 +4516,7 @@
    "code": "002583",
    "name": "海能达",
    "rank": 26,
-   "heat": "1489333",
+   "heat": "1481936",
    "change": 0,
    "trend": "flat"
   },
@@ -4525,7 +4525,7 @@
    "code": "600868",
    "name": "梅雁吉祥",
    "rank": 27,
-   "heat": "1469756",
+   "heat": "1467653",
    "change": 0,
    "trend": "flat"
   },
@@ -4534,7 +4534,7 @@
    "code": "000837",
    "name": "秦川机床",
    "rank": 28,
-   "heat": "1411701",
+   "heat": "1411840",
    "change": 0,
    "trend": "flat"
   },
@@ -4543,7 +4543,7 @@
    "code": "002642",
    "name": "荣联科技",
    "rank": 29,
-   "heat": "1402909",
+   "heat": "1399565",
    "change": 0,
    "trend": "flat"
   },
@@ -4552,37 +4552,37 @@
    "code": "300502",
    "name": "新易盛",
    "rank": 30,
-   "heat": "1395668",
+   "heat": "1374548",
    "change": 0,
    "trend": "flat"
   }
  ],
  "skyrocket": [
   {
-   "thscode": "002104.SZ",
-   "code": "002104",
-   "name": "恒宝股份",
-   "rank": 1,
-   "heat": "28535.7",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
    "thscode": "002212.SZ",
    "code": "002212",
    "name": "天融信",
-   "rank": 2,
-   "heat": "22082.1",
+   "rank": 1,
+   "heat": "42905.6",
    "change": 0,
    "trend": "flat"
   },
   {
-   "thscode": "000826.SZ",
-   "code": "000826",
-   "name": "*ST启环",
+   "thscode": "002104.SZ",
+   "code": "002104",
+   "name": "恒宝股份",
+   "rank": 2,
+   "heat": "40434.3",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "002439.SZ",
+   "code": "002439",
+   "name": "启明星辰",
    "rank": 3,
-   "heat": "16525.8",
-   "change": 8,
+   "heat": "35601.5",
+   "change": 1,
    "trend": "up"
   },
   {
@@ -4590,88 +4590,34 @@
    "code": "002245",
    "name": "蔚蓝锂芯",
    "rank": 4,
-   "heat": "11845.3",
-   "change": 2,
+   "heat": "25750.1",
+   "change": 1,
    "trend": "up"
   },
   {
-   "thscode": "002439.SZ",
-   "code": "002439",
-   "name": "启明星辰",
+   "thscode": "000826.SZ",
+   "code": "000826",
+   "name": "*ST启环",
    "rank": 5,
-   "heat": "10876.0",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "600900.SH",
-   "code": "600900",
-   "name": "长江电力",
-   "rank": 6,
-   "heat": "9947.3",
-   "change": 1,
-   "trend": "up"
-  },
-  {
-   "thscode": "603080.SH",
-   "code": "603080",
-   "name": "新疆火炬",
-   "rank": 7,
-   "heat": "9058.6",
-   "change": 1,
+   "heat": "21540.5",
+   "change": 6,
    "trend": "up"
   },
   {
    "thscode": "600120.SH",
    "code": "600120",
    "name": "浙江东方",
-   "rank": 8,
-   "heat": "8616.5",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "601360.SH",
-   "code": "601360",
-   "name": "三六零",
-   "rank": 9,
-   "heat": "7933.5",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "600127.SH",
-   "code": "600127",
-   "name": "金健米业",
-   "rank": 10,
-   "heat": "7240.9",
-   "change": 2,
+   "rank": 6,
+   "heat": "21409.4",
+   "change": 1,
    "trend": "up"
   },
   {
-   "thscode": "000888.SZ",
-   "code": "000888",
-   "name": "峨眉山A",
-   "rank": 11,
-   "heat": "6736.2",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "601678.SH",
-   "code": "601678",
-   "name": "滨化股份",
-   "rank": 12,
-   "heat": "6592.5",
-   "change": 13,
-   "trend": "up"
-  },
-  {
-   "thscode": "002645.SZ",
-   "code": "002645",
-   "name": "华宏科技",
-   "rank": 13,
-   "heat": "6554.7",
+   "thscode": "002268.SZ",
+   "code": "002268",
+   "name": "电科网安",
+   "rank": 7,
+   "heat": "18919.7",
    "change": 0,
    "trend": "flat"
   },
@@ -4679,154 +4625,208 @@
    "thscode": "688066.SH",
    "code": "688066",
    "name": "*ST航图",
-   "rank": 14,
-   "heat": "6506.3",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "603232.SH",
-   "code": "603232",
-   "name": "格尔软件",
-   "rank": 15,
-   "heat": "6436.9",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "600895.SH",
-   "code": "600895",
-   "name": "张江高科",
-   "rank": 16,
-   "heat": "6417.1",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "688171.SH",
-   "code": "688171",
-   "name": "纬德信息",
-   "rank": 17,
-   "heat": "6291.7",
-   "change": 22,
-   "trend": "up"
-  },
-  {
-   "thscode": "002268.SZ",
-   "code": "002268",
-   "name": "电科网安",
-   "rank": 18,
-   "heat": "6142.9",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "002230.SZ",
-   "code": "002230",
-   "name": "科大讯飞",
-   "rank": 19,
-   "heat": "5696.8",
-   "change": 4,
-   "trend": "up"
-  },
-  {
-   "thscode": "600571.SH",
-   "code": "600571",
-   "name": "信雅达",
-   "rank": 20,
-   "heat": "5516.5",
+   "rank": 8,
+   "heat": "16565.3",
    "change": 2,
    "trend": "up"
   },
   {
-   "thscode": "603667.SH",
-   "code": "603667",
-   "name": "五洲新春",
-   "rank": 21,
-   "heat": "5504.3",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "300461.SZ",
-   "code": "300461",
-   "name": "田中精机",
-   "rank": 22,
-   "heat": "5412.1",
-   "change": 9,
-   "trend": "up"
-  },
-  {
-   "thscode": "300454.SZ",
-   "code": "300454",
-   "name": "深信服",
-   "rank": 23,
-   "heat": "5292.1",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "000333.SZ",
-   "code": "000333",
-   "name": "美的集团",
-   "rank": 24,
-   "heat": "5226.6",
-   "change": 0,
-   "trend": "flat"
-  },
-  {
-   "thscode": "300666.SZ",
-   "code": "300666",
-   "name": "江丰电子",
-   "rank": 25,
-   "heat": "4949.1",
-   "change": 5,
+   "thscode": "601360.SH",
+   "code": "601360",
+   "name": "三六零",
+   "rank": 9,
+   "heat": "14592.2",
+   "change": 2,
    "trend": "up"
   },
   {
    "thscode": "601991.SH",
    "code": "601991",
    "name": "大唐发电",
-   "rank": 26,
-   "heat": "4883.4",
-   "change": 4,
+   "rank": 10,
+   "heat": "11438.7",
+   "change": 20,
    "trend": "up"
   },
   {
-   "thscode": "300699.SZ",
-   "code": "300699",
-   "name": "光威复材",
-   "rank": 27,
-   "heat": "4807.1",
-   "change": 17,
+   "thscode": "601678.SH",
+   "code": "601678",
+   "name": "滨化股份",
+   "rank": 11,
+   "heat": "10790.4",
+   "change": 15,
+   "trend": "up"
+  },
+  {
+   "thscode": "000333.SZ",
+   "code": "000333",
+   "name": "美的集团",
+   "rank": 12,
+   "heat": "8922.6",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "600519.SH",
+   "code": "600519",
+   "name": "贵州茅台",
+   "rank": 13,
+   "heat": "8780.2",
+   "change": 2,
+   "trend": "up"
+  },
+  {
+   "thscode": "000026.SZ",
+   "code": "000026",
+   "name": "飞亚达",
+   "rank": 14,
+   "heat": "8606.3",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "603138.SH",
+   "code": "603138",
+   "name": "海量数据",
+   "rank": 15,
+   "heat": "8487.2",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "002050.SZ",
+   "code": "002050",
+   "name": "三花智控",
+   "rank": 16,
+   "heat": "8344.1",
+   "change": 5,
+   "trend": "up"
+  },
+  {
+   "thscode": "300454.SZ",
+   "code": "300454",
+   "name": "深信服",
+   "rank": 17,
+   "heat": "8302.0",
+   "change": 2,
+   "trend": "up"
+  },
+  {
+   "thscode": "002882.SZ",
+   "code": "002882",
+   "name": "金龙羽",
+   "rank": 18,
+   "heat": "7859.2",
+   "change": 0,
+   "trend": "flat"
+  },
+  {
+   "thscode": "000155.SZ",
+   "code": "000155",
+   "name": "川能动力",
+   "rank": 19,
+   "heat": "7563.8",
+   "change": 2,
    "trend": "up"
   },
   {
    "thscode": "002667.SZ",
    "code": "002667",
    "name": "*ST威领",
-   "rank": 28,
-   "heat": "4779.8",
-   "change": 20,
+   "rank": 20,
+   "heat": "7530.7",
+   "change": 36,
    "trend": "up"
   },
   {
-   "thscode": "688262.SH",
-   "code": "688262",
-   "name": "国芯科技",
-   "rank": 29,
-   "heat": "4758.0",
-   "change": 26,
+   "thscode": "688561.SH",
+   "code": "688561",
+   "name": "奇安信",
+   "rank": 21,
+   "heat": "7483.8",
+   "change": 3,
    "trend": "up"
   },
   {
-   "thscode": "601012.SH",
-   "code": "601012",
-   "name": "隆基绿能",
-   "rank": 30,
-   "heat": "4757.3",
+   "thscode": "688171.SH",
+   "code": "688171",
+   "name": "纬德信息",
+   "rank": 22,
+   "heat": "7182.5",
+   "change": 16,
+   "trend": "up"
+  },
+  {
+   "thscode": "603728.SH",
+   "code": "603728",
+   "name": "鸣志电器",
+   "rank": 23,
+   "heat": "7081.9",
+   "change": 4,
+   "trend": "up"
+  },
+  {
+   "thscode": "002979.SZ",
+   "code": "002979",
+   "name": "雷赛智能",
+   "rank": 24,
+   "heat": "6881.0",
+   "change": 5,
+   "trend": "up"
+  },
+  {
+   "thscode": "002139.SZ",
+   "code": "002139",
+   "name": "拓邦股份",
+   "rank": 25,
+   "heat": "6692.2",
+   "change": 1,
+   "trend": "up"
+  },
+  {
+   "thscode": "600446.SH",
+   "code": "600446",
+   "name": "金证股份",
+   "rank": 26,
+   "heat": "6545.0",
+   "change": 5,
+   "trend": "up"
+  },
+  {
+   "thscode": "300369.SZ",
+   "code": "300369",
+   "name": "绿盟科技",
+   "rank": 27,
+   "heat": "6517.4",
    "change": 0,
    "trend": "flat"
+  },
+  {
+   "thscode": "002703.SZ",
+   "code": "002703",
+   "name": "浙江世宝",
+   "rank": 28,
+   "heat": "6425.4",
+   "change": 16,
+   "trend": "up"
+  },
+  {
+   "thscode": "002474.SZ",
+   "code": "002474",
+   "name": "榕基软件",
+   "rank": 29,
+   "heat": "6365.6",
+   "change": 1,
+   "trend": "up"
+  },
+  {
+   "thscode": "600547.SH",
+   "code": "600547",
+   "name": "山东黄金",
+   "rank": 30,
+   "heat": "6190.5",
+   "change": 11,
+   "trend": "up"
   }
  ],
  "monitor": {
@@ -6293,6 +6293,71 @@
   "tagId": 21103,
   "items": [
    {
+    "id": "5972609",
+    "title": "国家统计局： 1—11月份，全国规模以上工业企业实现利润总额74548.5亿元，同比增长14.8%",
+    "url": "https://news.10jqka.com.cn/20261227/082c2982081061159f3.shtml",
+    "time": 1798335079000,
+    "summary": "国家统计局： 1—11月份，全国规模以上工业企业实现利润总额74548.5亿元，同比增长14.8%。1—11月份，规模以上工业企业中，国有控股企业实现利润总额22676.9亿元，同比增长12.1%；股份制企业实现利润总额57958.6亿元，增长19.6%；外商及港澳台投资企业实现利润总额16289.6亿元，增长0.6%；私营企业实现利润总额19825.7亿元，增长8.8%。",
+    "tags": [
+     "A股"
+    ]
+   },
+   {
+    "id": "5972605",
+    "title": "我国成功发射吉利星座07组卫星",
+    "url": "https://news.10jqka.com.cn/20261227/95c26110133390790db.shtml",
+    "time": 1798334260000,
+    "summary": "北京时间2026年12月27日8时51分，我国太原卫星发射中心在山东海阳附近海域使用捷龙三号运载火箭，成功将吉利星座07组卫星发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。此次任务是捷龙三号运载火箭的第13次飞行。（央视新闻）",
+    "tags": [
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5972603",
+    "title": "美国加紧策划对古巴秘密袭击 俄媒称约20架美国军机佛罗里达集结",
+    "url": "https://news.10jqka.com.cn/20261227/caa1589538502608d6f.shtml",
+    "time": 1798334253000,
+    "summary": "今日俄罗斯通讯社26日援引公开飞行数据报道称，当天，大约20架美国空军飞机从美国多座基地抵达佛罗里达州。该州与古巴的最近距离约150公里。报道称，约20架不同型号军机于25日夜间开始飞往佛罗里达州，包括KC-135“同温层”加油机、KC-46A“飞马”加油机和C-17“环球霸王”III运输机等。报道称，这些军机分别从美国加利福尼亚州、华盛顿州、缅因州、新泽西州和堪萨斯州起飞。雷达信息还显示，一架波音E－3B“哨兵”预警机被发现在亚拉巴马州上空消失，随后又出现在佛罗里达州上空。飞行数据还显示，一架C-17“环球霸王”III运输机从德国拉姆施泰因空军基地起飞，飞往美国南部，随后在南卡罗来纳州上空从雷达上消失。据美国媒体近日披露，美国政府正加紧策划对古巴实施军事打击或秘密袭击。当地时间24日，有目击者拍摄到一艘美军军舰出现在古巴近海海域。（新华社）",
+    "tags": [
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5972601",
+    "title": "三星显示将于CES 2027展出新一代QD-OLED面板",
+    "url": "https://news.10jqka.com.cn/20261227/40e1601696024987d45.shtml",
+    "time": 1798333479000,
+    "summary": "三星显示周日表示，将于下月在拉斯维加斯举办的全球规模最大科技展会CES 2027上展示全新量子点有机发光二极管（QD-OLED）面板系列。该系列的核心产品为一块27英寸QD-OLED面板，刷新率最高可达1100赫兹，刷新现有OLED显示器最高纪录，高于此前720赫兹的纪录。（新浪财经）",
+    "tags": [
+     "美股",
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5972599",
+    "title": "古巴国家主席：古巴不会投降，也不会措手不及",
+    "url": "https://news.10jqka.com.cn/20261227/c69421514896852725f.shtml",
+    "time": 1798333242000,
+    "summary": "古巴国家主席迪亚斯-卡内尔26日表示，古巴非常清楚面临的挑战和可能遭受侵略的潜在危险，一直在为此做准备。古巴不会投降，也不会措手不及。据古巴共产党中央机关报《格拉玛报》26日报道，迪亚斯－卡内尔当天在中部城市圣克拉拉市人民政权代表大会会议上作出上述表态。他说，古巴目前不仅面临能源封锁等各种经济压力，还面临一场针对国家未来的心理战和舆论攻势。古巴一贯以智慧和冷静予以应对。迪亚斯－卡内尔说，古巴必须在极其艰难的环境下赢得这场经济战，这是当前捍卫祖国和革命的最佳途径。他还强调了推进落实经济和社会改革方案的重要性。美国长期对古巴实施经济、金融封锁和贸易禁运。继今年早些时候对委内瑞拉、伊朗相继发动军事行动后，美国又对古巴发出威胁，并进一步加大对古巴施压，实施石油封锁。为应对美国持续施压，古巴6月推出经济和社会改革方案，旨在强化银行和金融体系，提高生产力，确保更公平的收入分配。据美国媒体近日披露，美国政府正加紧谋划对古巴实施军事打击或秘密袭击。当地时间24日，有目击者拍摄到一艘美军军舰出现在古巴近海海域。今日俄罗斯通讯社26日援引公开飞行数据报道称，当天大约20架美国空军飞机从美国多座军事基地抵达佛罗里达州。该州与古巴的最近距离约150公里。(新华社)",
+    "tags": [
+     "A股"
+    ]
+   },
+   {
+    "id": "5972597",
+    "title": "全国大部晴朗干燥持续 气温将陆续回升",
+    "url": "https://news.10jqka.com.cn/20261227/f471129249622643ad3.shtml",
+    "time": 1798333168000,
+    "summary": "今明两天（12月27日至28日），全国大部地区晴朗天气居多，多地空气十分干燥，新疆、西藏等地降雪频繁，部分地区需注意防范强降雪。与此同时，气温也将陆续回升，但最低气温回升较慢，多地早晚时段依然寒凉。（央视新闻）",
+    "tags": [
+     "港股",
+     "A股"
+    ]
+   },
+   {
     "id": "5972595",
     "title": "以军就打击黎真主党武装参谋长修改声明 未言明其生死",
     "url": "https://news.10jqka.com.cn/20261227/c319852916956825406.shtml",
@@ -6319,7 +6384,7 @@
     "title": "Sk海力士宣布面向AI的下一代超高性能HBM4E研发完成、开启量产",
     "url": "https://news.10jqka.com.cn/20261227/19b683428232864119e.shtml",
     "time": 1798328790000,
-    "summary": "Sk海力士宣布面向AI的下一代超高性能HBM4E研发完成、开启量产。（财联社）",
+    "summary": "SK海力士12月27日宣布，公司已完成面向AI的下一代超高性能DRAM新产品HBM4E的开发，并提前开始量产。该产品较上一代HBM4，性能和能效均实现全面提升。其引脚速率达16Gbps以上，实现了业界最高水平的数据处理速度，并将能效提升20%以上，满足了客户在多样化人工智能系统环境中的性能要求。公司将凭借通过前几代HBM产品积累的量产与质量管理能力，根据客户需求逐步扩大HBM4E的量产规模。与此同时，公司将扩大涵盖8层和12层的标准型HBM4E产品供应，并与主要客户紧密协作，开发针对各客户AI系统与工作负载优化的定制化HBM，为下一代AI基础设施的性能与效率提升做出贡献。 （财联社）",
     "tags": [
      "A股"
     ]
@@ -6638,70 +6703,6 @@
     "tags": [
      "A股"
     ]
-   },
-   {
-    "id": "5972197",
-    "title": "乌克兰外长称愿向芬兰提供防空援助",
-    "url": "https://news.10jqka.com.cn/20261226/34dd045047247240104.shtml",
-    "time": 1798270426000,
-    "summary": "乌克兰外交部长瑟比加25日表示，乌克兰愿在俄罗斯导弹侵入芬兰领空事件后向芬兰提供帮助，包括分享实战经验，并通过“无人机协议”等合作机制，为芬兰加强防空能力提供实际支持。瑟比加表示，俄罗斯的行为对整个波罗的海地区及北约国家的安全构成威胁。他强调，对于俄罗斯侵犯他国领空和升级局势的行为，有必要采取共同应对措施。（央视）",
-    "tags": [
-     "A股"
-    ]
-   },
-   {
-    "id": "5972195",
-    "title": "到2030年全国居民健康素养水平力争提升到40%",
-    "url": "https://news.10jqka.com.cn/20261226/90b26155505178481c2.shtml",
-    "time": 1798269805000,
-    "summary": "国家卫生健康委、国家中医药局、国家疾控局日前联合印发《卫生健康宣传教育“十五五”规划》，到2030年，全国居民健康素养水平力争提升到40%。在重点任务举措方面，规划明确，强化卫生健康文化价值引领，强调通过巩固壮大主流思想舆论、大力弘扬崇高职业精神、打造健康文化精品等，夯实健康中国建设的思想和文化根基；加大多层级全方位健康知识供给和传播，明确了7项具体任务；建强卫生健康宣传教育服务体系，包括5个方面具体措施；加强健康素养监测与干预策略研究，包括升级完善现有健康素养评价体系、工具和方法，综合监测结果和其他数据资源开展健康文明生活方式普及策略措施研究等。",
-    "tags": [
-     "A股"
-    ]
-   },
-   {
-    "id": "5972189",
-    "title": "济滨高铁开通运营 山东高铁运营里程超3500公里",
-    "url": "https://news.10jqka.com.cn/20261226/6de7434434511997937.shtml",
-    "time": 1798269071000,
-    "summary": "据山东省交通运输厅消息，12月26日上午，济滨高铁正式开通运营，山东省高铁运营里程突破3500公里。济滨高铁是连接济南与滨州的高铁通道，正线全长145.3公里，途经济南、滨州2市7个县区，设济南东、遥墙机场、济阳、商河、惠民、滨州6座车站。济滨高铁的开通运营，结束了滨州市主城区不通高铁的历史。",
-    "tags": [
-     "A股"
-    ]
-   },
-   {
-    "id": "5972187",
-    "title": "2026贺岁档总票房破16亿",
-    "url": "https://news.10jqka.com.cn/20261226/7c35553966216721184.shtml",
-    "time": 1798268325000,
-    "summary": "据灯塔专业版，截至12月26日，2026年贺岁档（11月27日—12月31日）档期总票房（含预售）突破16亿，《复仇者联盟5》《王俊凯“当·潮汐漫溢”演唱会》《悲惨世界》暂列档期票房前三。",
-    "tags": [
-     "港股",
-     "A股"
-    ]
-   },
-   {
-    "id": "5972185",
-    "title": "韩国出版文化协会：近1/4受访的韩国出版社收到疑似AI训练“焚书”大单",
-    "url": "https://news.10jqka.com.cn/20261226/3352124469487329e45.shtml",
-    "time": 1798267880000,
-    "summary": "大量购买实体图书，将书页切割下来逐一扫描，用于人工智能（AI）模型训练，随后将原书销毁——美国AI公司Anthropic的这一做法正持续引发争议。据韩联社报道，受Anthropic“巴拿马计划”的影响，韩国出版文化协会近日针对AI企业大规模采购韩国图书的情况展开调查，发现近1/4的受访出版社曾收到疑似用于AI训练的大宗图书订单。（环球时报）",
-    "tags": [
-     "美股",
-     "港股",
-     "A股"
-    ]
-   },
-   {
-    "id": "5972175",
-    "title": "大唐发电：潮州三期项目全容量投产",
-    "url": "https://news.10jqka.com.cn/20261226/76ef329900537938f42.shtml",
-    "time": 1798267125000,
-    "summary": "据大唐发电消息，12月25日，潮州发电公司三期2×100万千瓦扩建工程项目6号机组顺利通过168小时满负荷试运行，正式移交生产并投入商业运营。继11月28日5号机组投运后，该项目实现“年内双投”，标志着三期项目全容量投产。至此，该公司在役总装机容量达到526万千瓦，成为中国大唐在南方区域装机规模最大的火力发电企业。（人民财讯）",
-    "tags": [
-     "港股",
-     "A股"
-    ]
    }
   ]
  },
@@ -6778,7 +6779,7 @@
  ],
  "sectors": {
   "date": "2026-12-25",
-  "updatedAt": "2026-12-27 08:39:52",
+  "updatedAt": "2026-12-27 09:49:44",
   "industry": {
    "count": 320,
    "top1d": [
@@ -6798,7 +6799,7 @@
        "price": 15.65,
        "turnover": 1494507900,
        "hotRank": 18,
-       "heat": "1765656",
+       "heat": "1757496",
        "board": 1,
        "boardText": "首板",
        "time": "09:30"
@@ -6810,8 +6811,8 @@
        "pct": 3.685574,
        "price": 36.01,
        "turnover": 3942478600,
-       "hotRank": 41,
-       "heat": "1222689",
+       "hotRank": 42,
+       "heat": "1210311",
        "board": null,
        "boardText": "",
        "time": ""
@@ -6824,7 +6825,7 @@
        "price": 42.72,
        "turnover": 2375106000,
        "hotRank": 57,
-       "heat": "980554",
+       "heat": "970365",
        "board": null,
        "boardText": "",
        "time": ""
@@ -6852,7 +6853,7 @@
        "price": 15.65,
        "turnover": 1494507900,
        "hotRank": 18,
-       "heat": "1765656",
+       "heat": "1757496",
        "board": 1,
        "boardText": "首板",
        "time": "09:30"
@@ -6865,7 +6866,7 @@
        "price": 42.72,
        "turnover": 2375106000,
        "hotRank": 57,
-       "heat": "980554",
+       "heat": "970365",
        "board": null,
        "boardText": "",
        "time": ""
@@ -6877,8 +6878,8 @@
        "pct": 3.685574,
        "price": 36.01,
        "turnover": 3942478600,
-       "hotRank": 41,
-       "heat": "1222689",
+       "hotRank": 42,
+       "heat": "1210311",
        "board": null,
        "boardText": "",
        "time": ""
@@ -7043,7 +7044,7 @@
        "price": 8.47,
        "turnover": 936637880,
        "hotRank": 2,
-       "heat": "4467056",
+       "heat": "4509961",
        "board": 2,
        "boardText": "2连板",
        "time": "09:30"
@@ -7056,7 +7057,7 @@
        "price": 24.62,
        "turnover": 1658561300,
        "hotRank": 6,
-       "heat": "3585703",
+       "heat": "3584052",
        "board": 1,
        "boardText": "首板",
        "time": "14:30"
@@ -7068,8 +7069,8 @@
        "pct": 9.981049,
        "price": 17.41,
        "turnover": 2304310300,
-       "hotRank": 11,
-       "heat": "2761951",
+       "hotRank": 10,
+       "heat": "2797552",
        "board": 1,
        "boardText": "首板",
        "time": "09:51"
@@ -7082,7 +7083,7 @@
        "price": 14.33,
        "turnover": 261936080,
        "hotRank": 45,
-       "heat": "1102726",
+       "heat": "1111213",
        "board": 1,
        "boardText": "首板",
        "time": "09:31"
@@ -7097,7 +7098,7 @@
        "price": 24.62,
        "turnover": 1658561300,
        "hotRank": 6,
-       "heat": "3585703",
+       "heat": "3584052",
        "board": 1,
        "boardText": "首板",
        "time": "14:30"
@@ -7110,7 +7111,7 @@
        "price": 8.47,
        "turnover": 936637880,
        "hotRank": 2,
-       "heat": "4467056",
+       "heat": "4509961",
        "board": 2,
        "boardText": "2连板",
        "time": "09:30"
@@ -7122,8 +7123,8 @@
        "pct": 9.981049,
        "price": 17.41,
        "turnover": 2304310300,
-       "hotRank": 11,
-       "heat": "2761951",
+       "hotRank": 10,
+       "heat": "2797552",
        "board": 1,
        "boardText": "首板",
        "time": "09:51"
@@ -7136,7 +7137,7 @@
        "price": 14.33,
        "turnover": 261936080,
        "hotRank": 45,
-       "heat": "1102726",
+       "heat": "1111213",
        "board": 1,
        "boardText": "首板",
        "time": "09:31"
@@ -7390,8 +7391,8 @@
        "pct": 1.472254,
        "price": 8.96,
        "turnover": 3479085800,
-       "hotRank": 65,
-       "heat": "939440",
+       "hotRank": 63,
+       "heat": "938323",
        "board": null,
        "boardText": "",
        "time": ""
@@ -7457,8 +7458,8 @@
        "pct": 1.472254,
        "price": 8.96,
        "turnover": 3479085800,
-       "hotRank": 65,
-       "heat": "939440",
+       "hotRank": 63,
+       "heat": "938323",
        "board": null,
        "boardText": "",
        "time": ""
@@ -7533,7 +7534,7 @@
        "price": 14.91,
        "turnover": 781408860,
        "hotRank": 17,
-       "heat": "1800804",
+       "heat": "1805593",
        "board": 1,
        "boardText": "首板",
        "time": "10:13"
@@ -7546,7 +7547,7 @@
        "price": 8.21,
        "turnover": 334659890,
        "hotRank": 39,
-       "heat": "1251878",
+       "heat": "1241913",
        "board": 1,
        "boardText": "首板",
        "time": "10:55"
@@ -7587,7 +7588,7 @@
        "price": 8.21,
        "turnover": 334659890,
        "hotRank": 39,
-       "heat": "1251878",
+       "heat": "1241913",
        "board": 1,
        "boardText": "首板",
        "time": "10:55"
@@ -7600,7 +7601,7 @@
        "price": 14.91,
        "turnover": 781408860,
        "hotRank": 17,
-       "heat": "1800804",
+       "heat": "1805593",
        "board": 1,
        "boardText": "首板",
        "time": "10:13"
@@ -7675,7 +7676,7 @@
        "price": 11.47,
        "turnover": 2662993600,
        "hotRank": 13,
-       "heat": "2404490",
+       "heat": "2399470",
        "board": null,
        "boardText": "",
        "time": ""
@@ -7729,7 +7730,7 @@
        "price": 11.47,
        "turnover": 2662993600,
        "hotRank": 13,
-       "heat": "2404490",
+       "heat": "2399470",
        "board": null,
        "boardText": "",
        "time": ""
@@ -7959,7 +7960,7 @@
        "price": 44.09,
        "turnover": 3399459000,
        "hotRank": 97,
-       "heat": "678967",
+       "heat": "679822",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8052,7 +8053,7 @@
        "price": 44.09,
        "turnover": 3399459000,
        "hotRank": 97,
-       "heat": "678967",
+       "heat": "679822",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8397,8 +8398,8 @@
        "pct": 1.472254,
        "price": 8.96,
        "turnover": 3479085800,
-       "hotRank": 65,
-       "heat": "939440",
+       "hotRank": 63,
+       "heat": "938323",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8411,7 +8412,7 @@
        "price": 95.7,
        "turnover": 1881222800,
        "hotRank": 78,
-       "heat": "828888",
+       "heat": "837810",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8503,8 +8504,8 @@
        "pct": 1.472254,
        "price": 8.96,
        "turnover": 3479085800,
-       "hotRank": 65,
-       "heat": "939440",
+       "hotRank": 63,
+       "heat": "938323",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8517,7 +8518,7 @@
        "price": 95.7,
        "turnover": 1881222800,
        "hotRank": 78,
-       "heat": "828888",
+       "heat": "837810",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8540,7 +8541,7 @@
        "price": 15.65,
        "turnover": 1494507900,
        "hotRank": 18,
-       "heat": "1765656",
+       "heat": "1757496",
        "board": 1,
        "boardText": "首板",
        "time": "09:30"
@@ -8553,7 +8554,7 @@
        "price": 8.21,
        "turnover": 334659890,
        "hotRank": 39,
-       "heat": "1251878",
+       "heat": "1241913",
        "board": 1,
        "boardText": "首板",
        "time": "10:55"
@@ -8566,7 +8567,7 @@
        "price": 13.54,
        "turnover": 836751330,
        "hotRank": 38,
-       "heat": "1275388",
+       "heat": "1272645",
        "board": 1,
        "boardText": "首板",
        "time": "10:46"
@@ -8579,7 +8580,7 @@
        "price": 11.47,
        "turnover": 2662993600,
        "hotRank": 13,
-       "heat": "2404490",
+       "heat": "2399470",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8594,7 +8595,7 @@
        "price": 8.21,
        "turnover": 334659890,
        "hotRank": 39,
-       "heat": "1251878",
+       "heat": "1241913",
        "board": 1,
        "boardText": "首板",
        "time": "10:55"
@@ -8633,7 +8634,7 @@
        "price": 13.54,
        "turnover": 836751330,
        "hotRank": 38,
-       "heat": "1275388",
+       "heat": "1272645",
        "board": 1,
        "boardText": "首板",
        "time": "10:46"
@@ -8646,7 +8647,7 @@
        "price": 15.65,
        "turnover": 1494507900,
        "hotRank": 18,
-       "heat": "1765656",
+       "heat": "1757496",
        "board": 1,
        "boardText": "首板",
        "time": "09:30"
@@ -8659,7 +8660,7 @@
        "price": 11.47,
        "turnover": 2662993600,
        "hotRank": 13,
-       "heat": "2404490",
+       "heat": "2399470",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8682,7 +8683,7 @@
        "price": 13.54,
        "turnover": 836751330,
        "hotRank": 38,
-       "heat": "1275388",
+       "heat": "1272645",
        "board": 1,
        "boardText": "首板",
        "time": "10:46"
@@ -8736,7 +8737,7 @@
        "price": 13.54,
        "turnover": 836751330,
        "hotRank": 38,
-       "heat": "1275388",
+       "heat": "1272645",
        "board": 1,
        "boardText": "首板",
        "time": "10:46"
@@ -8824,7 +8825,7 @@
        "price": 42.72,
        "turnover": 2375106000,
        "hotRank": 57,
-       "heat": "980554",
+       "heat": "970365",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8837,7 +8838,7 @@
        "price": 30.91,
        "turnover": 1935612300,
        "hotRank": 56,
-       "heat": "992520",
+       "heat": "992816",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8849,8 +8850,8 @@
        "pct": 1.472254,
        "price": 8.96,
        "turnover": 3479085800,
-       "hotRank": 65,
-       "heat": "939440",
+       "hotRank": 63,
+       "heat": "938323",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8863,7 +8864,7 @@
        "price": 44.09,
        "turnover": 3399459000,
        "hotRank": 97,
-       "heat": "678967",
+       "heat": "679822",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8878,7 +8879,7 @@
        "price": 42.72,
        "turnover": 2375106000,
        "hotRank": 57,
-       "heat": "980554",
+       "heat": "970365",
        "board": null,
        "boardText": "",
        "time": ""
@@ -8966,7 +8967,7 @@
        "price": 95.7,
        "turnover": 1881222800,
        "hotRank": 78,
-       "heat": "828888",
+       "heat": "837810",
        "board": null,
        "boardText": "",
        "time": ""
@@ -9107,8 +9108,8 @@
        "pct": 9.907834,
        "price": 4.77,
        "turnover": 1018826890,
-       "hotRank": 22,
-       "heat": "1645408",
+       "hotRank": 21,
+       "heat": "1666818",
        "board": 1,
        "boardText": "首板",
        "time": "10:34"
@@ -9161,8 +9162,8 @@
        "pct": 9.907834,
        "price": 4.77,
        "turnover": 1018826890,
-       "hotRank": 22,
-       "heat": "1645408",
+       "hotRank": 21,
+       "heat": "1666818",
        "board": 1,
        "boardText": "首板",
        "time": "10:34"
@@ -9533,8 +9534,8 @@
        "pct": 3.685574,
        "price": 36.01,
        "turnover": 3942478600,
-       "hotRank": 41,
-       "heat": "1222689",
+       "hotRank": 42,
+       "heat": "1210311",
        "board": null,
        "boardText": "",
        "time": ""
@@ -9546,8 +9547,8 @@
        "pct": 0.310463,
        "price": 1531.49,
        "turnover": 3166580600,
-       "hotRank": 43,
-       "heat": "1208146",
+       "hotRank": 41,
+       "heat": "1216926",
        "board": null,
        "boardText": "",
        "time": ""
@@ -9560,20 +9561,20 @@
        "price": 206.4,
        "turnover": 4999792300,
        "hotRank": 46,
-       "heat": "1100472",
+       "heat": "1094620",
        "board": null,
        "boardText": "",
        "time": ""
       },
       {
-       "thscode": "600900.SH",
-       "code": "600900",
-       "name": "长江电力",
-       "pct": -0.032342,
-       "price": 30.91,
-       "turnover": 1935612300,
-       "hotRank": 56,
-       "heat": "992520",
+       "thscode": "601012.SH",
+       "code": "601012",
+       "name": "隆基绿能",
+       "pct": -2.167488,
+       "price": 9.93,
+       "turnover": 607346920,
+       "hotRank": 53,
+       "heat": "1003802",
        "board": null,
        "boardText": "",
        "time": ""
@@ -9600,8 +9601,8 @@
        "pct": 3.685574,
        "price": 36.01,
        "turnover": 3942478600,
-       "hotRank": 41,
-       "heat": "1222689",
+       "hotRank": 42,
+       "heat": "1210311",
        "board": null,
        "boardText": "",
        "time": ""
@@ -9676,7 +9677,7 @@
        "price": 8.21,
        "turnover": 334659890,
        "hotRank": 39,
-       "heat": "1251878",
+       "heat": "1241913",
        "board": 1,
        "boardText": "首板",
        "time": "10:55"
@@ -9689,7 +9690,7 @@
        "price": 206.4,
        "turnover": 4999792300,
        "hotRank": 46,
-       "heat": "1100472",
+       "heat": "1094620",
        "board": null,
        "boardText": "",
        "time": ""
@@ -9701,8 +9702,8 @@
        "pct": 0.739372,
        "price": 10.9,
        "turnover": 2061548300,
-       "hotRank": 50,
-       "heat": "1031703",
+       "hotRank": 49,
+       "heat": "1057453",
        "board": null,
        "boardText": "",
        "time": ""
@@ -9715,7 +9716,7 @@
        "price": 15.82,
        "turnover": 1227337070,
        "hotRank": 58,
-       "heat": "965511",
+       "heat": "969495",
        "board": null,
        "boardText": "",
        "time": ""
@@ -9730,7 +9731,7 @@
        "price": 8.21,
        "turnover": 334659890,
        "hotRank": 39,
-       "heat": "1251878",
+       "heat": "1241913",
        "board": 1,
        "boardText": "首板",
        "time": "10:55"
@@ -9782,7 +9783,7 @@
        "price": 15.82,
        "turnover": 1227337070,
        "hotRank": 58,
-       "heat": "965511",
+       "heat": "969495",
        "board": null,
        "boardText": "",
        "time": ""
@@ -10106,7 +10107,7 @@
     "code": "002045",
     "name": "国光电器",
     "hotRank": 1,
-    "heat": "4827977",
+    "heat": "4752767",
     "board": null,
     "boardText": "",
     "pe_ttm": -22.200996,
@@ -10126,7 +10127,7 @@
     "code": "002212",
     "name": "天融信",
     "hotRank": 2,
-    "heat": "4467056",
+    "heat": "4509961",
     "board": null,
     "boardText": "",
     "pe_ttm": -56.957036,
@@ -10146,7 +10147,7 @@
     "code": "002104",
     "name": "恒宝股份",
     "hotRank": 3,
-    "heat": "4068066",
+    "heat": "4108500",
     "board": null,
     "boardText": "",
     "pe_ttm": -189.001914,
@@ -10166,7 +10167,7 @@
     "code": "002086",
     "name": "东方海洋",
     "hotRank": 4,
-    "heat": "3936714",
+    "heat": "3931082",
     "board": null,
     "boardText": "",
     "pe_ttm": -120.044523,
@@ -10186,7 +10187,7 @@
     "code": "002268",
     "name": "电科网安",
     "hotRank": 5,
-    "heat": "3844487",
+    "heat": "3863406",
     "board": null,
     "boardText": "",
     "pe_ttm": 414.366853,
@@ -10206,7 +10207,7 @@
     "code": "603232",
     "name": "格尔软件",
     "hotRank": 6,
-    "heat": "3585703",
+    "heat": "3584052",
     "board": null,
     "boardText": "",
     "pe_ttm": -57.303956,
@@ -10226,7 +10227,7 @@
     "code": "002242",
     "name": "九阳股份",
     "hotRank": 7,
-    "heat": "3282159",
+    "heat": "3261153",
     "board": null,
     "boardText": "",
     "pe_ttm": 346.565299,
@@ -10246,7 +10247,7 @@
     "code": "000888",
     "name": "峨眉山A",
     "hotRank": 8,
-    "heat": "3067042",
+    "heat": "3067851",
     "board": null,
     "boardText": "",
     "pe_ttm": 52.514435,
@@ -10266,7 +10267,7 @@
     "code": "000158",
     "name": "常山北明",
     "hotRank": 9,
-    "heat": "2943835",
+    "heat": "2913511",
     "board": null,
     "boardText": "",
     "pe_ttm": 778.622212,
@@ -10282,31 +10283,11 @@
     "report": "2026-3"
    },
    {
-    "thscode": "002467.SZ",
-    "code": "002467",
-    "name": "二六三",
-    "hotRank": 10,
-    "heat": "2771146",
-    "board": null,
-    "boardText": "",
-    "pe_ttm": -25.72126,
-    "pe_mrq": -693.488783,
-    "pb_mrq": 6.15516,
-    "ps_ttm": 10.628949,
-    "revenueYoy": 16.846074,
-    "netProfitYoy": -113.59443,
-    "roe": -0.66,
-    "grossMargin": 34.5923,
-    "netMargin": -0.5305,
-    "debtRatio": 18.812,
-    "report": "2026-3"
-   },
-   {
     "thscode": "002439.SZ",
     "code": "002439",
     "name": "启明星辰",
-    "hotRank": 11,
-    "heat": "2761951",
+    "hotRank": 10,
+    "heat": "2797552",
     "board": null,
     "boardText": "",
     "pe_ttm": -66.289123,
@@ -10322,11 +10303,31 @@
     "report": "2026-3"
    },
    {
+    "thscode": "002467.SZ",
+    "code": "002467",
+    "name": "二六三",
+    "hotRank": 11,
+    "heat": "2772296",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -25.72126,
+    "pe_mrq": -693.488783,
+    "pb_mrq": 6.15516,
+    "ps_ttm": 10.628949,
+    "revenueYoy": 16.846074,
+    "netProfitYoy": -113.59443,
+    "roe": -0.66,
+    "grossMargin": 34.5923,
+    "netMargin": -0.5305,
+    "debtRatio": 18.812,
+    "report": "2026-3"
+   },
+   {
     "thscode": "300308.SZ",
     "code": "300308",
     "name": "中际旭创",
     "hotRank": 12,
-    "heat": "2688014",
+    "heat": "2664789",
     "board": null,
     "boardText": "",
     "pe_ttm": 16.370607,
@@ -10346,7 +10347,7 @@
     "code": "000795",
     "name": "英洛华",
     "hotRank": 13,
-    "heat": "2404490",
+    "heat": "2399470",
     "board": null,
     "boardText": "",
     "pe_ttm": 50.802125,
@@ -10366,7 +10367,7 @@
     "code": "002101",
     "name": "广东鸿图",
     "hotRank": 14,
-    "heat": "2142225",
+    "heat": "2133804",
     "board": null,
     "boardText": "",
     "pe_ttm": 33.170533,
@@ -10386,7 +10387,7 @@
     "code": "002017",
     "name": "东信和平",
     "hotRank": 15,
-    "heat": "2099709",
+    "heat": "2087786",
     "board": null,
     "boardText": "",
     "pe_ttm": 70.83025,
@@ -10406,7 +10407,7 @@
     "code": "002889",
     "name": "东方嘉盛",
     "hotRank": 16,
-    "heat": "2060398",
+    "heat": "2064730",
     "board": null,
     "boardText": "",
     "pe_ttm": 78.423583,
@@ -10426,7 +10427,7 @@
     "code": "603906",
     "name": "龙蟠科技",
     "hotRank": 17,
-    "heat": "1800804",
+    "heat": "1805593",
     "board": null,
     "boardText": "",
     "pe_ttm": 26.561088,
@@ -10446,7 +10447,7 @@
     "code": "600392",
     "name": "盛和资源",
     "hotRank": 18,
-    "heat": "1765656",
+    "heat": "1757496",
     "board": null,
     "boardText": "",
     "pe_ttm": 23.302384,
@@ -10466,7 +10467,7 @@
     "code": "000721",
     "name": "西安饮食",
     "hotRank": 19,
-    "heat": "1735418",
+    "heat": "1723391",
     "board": null,
     "boardText": "",
     "pe_ttm": -42.345266,
@@ -10486,7 +10487,7 @@
     "code": "002969",
     "name": "嘉美包装",
     "hotRank": 20,
-    "heat": "1688099",
+    "heat": "1677816",
     "board": null,
     "boardText": "",
     "pe_ttm": 99.247141,
@@ -10502,31 +10503,11 @@
     "report": "2026-3"
    },
    {
-    "thscode": "002368.SZ",
-    "code": "002368",
-    "name": "太极股份",
-    "hotRank": 21,
-    "heat": "1661322",
-    "board": null,
-    "boardText": "",
-    "pe_ttm": -9.152181,
-    "pe_mrq": -18.340269,
-    "pb_mrq": 3.156594,
-    "ps_ttm": 2.137321,
-    "revenueYoy": -52.225373,
-    "netProfitYoy": -11436.886832,
-    "roe": -11.94,
-    "grossMargin": 27.105,
-    "netMargin": -19.9051,
-    "debtRatio": 73.9129,
-    "report": "2026-3"
-   },
-   {
     "thscode": "600120.SH",
     "code": "600120",
     "name": "浙江东方",
-    "hotRank": 22,
-    "heat": "1645408",
+    "hotRank": 21,
+    "heat": "1666818",
     "board": null,
     "boardText": "",
     "pe_ttm": 19.834038,
@@ -10542,11 +10523,31 @@
     "report": "2026-3"
    },
    {
+    "thscode": "002368.SZ",
+    "code": "002368",
+    "name": "太极股份",
+    "hotRank": 22,
+    "heat": "1657728",
+    "board": null,
+    "boardText": "",
+    "pe_ttm": -9.152181,
+    "pe_mrq": -18.340269,
+    "pb_mrq": 3.156594,
+    "ps_ttm": 2.137321,
+    "revenueYoy": -52.225373,
+    "netProfitYoy": -11436.886832,
+    "roe": -11.94,
+    "grossMargin": 27.105,
+    "netMargin": -19.9051,
+    "debtRatio": 73.9129,
+    "report": "2026-3"
+   },
+   {
     "thscode": "600410.SH",
     "code": "600410",
     "name": "华胜天成",
     "hotRank": 23,
-    "heat": "1628856",
+    "heat": "1619177",
     "board": null,
     "boardText": "",
     "pe_ttm": -32.440077,
@@ -10566,7 +10567,7 @@
     "code": "000573",
     "name": "粤宏远A",
     "hotRank": 24,
-    "heat": "1621418",
+    "heat": "1611961",
     "board": null,
     "boardText": "",
     "pe_ttm": 165.904654,
@@ -10586,7 +10587,7 @@
     "code": "002235",
     "name": "安妮股份",
     "hotRank": 25,
-    "heat": "1602646",
+    "heat": "1605551",
     "board": null,
     "boardText": "",
     "pe_ttm": -284.388677,
@@ -10606,7 +10607,7 @@
     "code": "002583",
     "name": "海能达",
     "hotRank": 26,
-    "heat": "1489333",
+    "heat": "1481936",
     "board": null,
     "boardText": "",
     "pe_ttm": -75.777218,
@@ -10626,7 +10627,7 @@
     "code": "600868",
     "name": "梅雁吉祥",
     "hotRank": 27,
-    "heat": "1469756",
+    "heat": "1467653",
     "board": null,
     "boardText": "",
     "pe_ttm": -67.094666,
@@ -10646,7 +10647,7 @@
     "code": "000837",
     "name": "秦川机床",
     "hotRank": 28,
-    "heat": "1411701",
+    "heat": "1411840",
     "board": null,
     "boardText": "",
     "pe_ttm": 182.082173,
@@ -10666,7 +10667,7 @@
     "code": "002642",
     "name": "荣联科技",
     "hotRank": 29,
-    "heat": "1402909",
+    "heat": "1399565",
     "board": null,
     "boardText": "",
     "pe_ttm": 430.874027,
@@ -10686,7 +10687,7 @@
     "code": "300502",
     "name": "新易盛",
     "hotRank": 30,
-    "heat": "1395668",
+    "heat": "1374548",
     "board": null,
     "boardText": "",
     "pe_ttm": 14.960466,
