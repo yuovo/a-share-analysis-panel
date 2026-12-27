@@ -67,3 +67,23 @@
 
 推送内容：每次同花顺数据更新后发送摘要（交易日、行业/概念涨幅 TOP3、5日轮动 TOP3、涨停家数/最高连板/竞价机会数）；实盘 09:25 定稿产出 早盘竞价优选时额外推送一次名单（回填重建榜不推送）。
 触发频率取决于 GitHub Actions 定时任务，通常有 5～15 分钟延迟；需要“秒级”盯盘提醒请直接用 App 内 30 秒自动刷新 + 自选股。
+
+## iOS IPA（本地内置版，不需网页版）
+
+- `.github/workflows/build-ios.yml` 在每次 `index.html` / `sw.js` / 工作流自身变更时自动构建未签名 IPA（作品发布 `ios-v3`，资源 `ZhangJian-unsigned.ipa`）：页面、脚本、样式、图标和快照数据全部打进 IPA 内（`www/`），不再让 WKWebView 远程加载网页版。
+- 构建同时写入 `www/version.json`（IPA 内置版本）并把 `ios-version.json` 提交到仓库根（发布版本清单，含版本号、大小、SHA256、下载地址）。
+- App 内「设置 → 应用版本与更新」自动对比 当前版本（IPA 内置 `version.json`）与 发布版本（`ios-version.json`）：打开 App、切回前台、每 10 分钟、点设置时自动检查；发现新版本会在顶部弹出「发现新版本 … / 下载新 IPA」，点击即打开下载；也保留「复制下载链接」。
+- 注意：iOS 对未签名 IPA 的安装仍需自行签名（AltStore / SideStore / TrollStore 等）；下载的是新的 `.ipa` 文件，不会自动覆盖安装。
+
+## 机器人微信提醒（App 内设置）
+
+自选股「介入机器人 · 实时监控」触发买点 / 高抛 / 低吸 / 止损预警时，除页面 toast、流水与系统通知外，还可用「机器人卡 → 微信提醒」或「设置 → 机器人微信提醒」配置以下任一渠道（保存在本机 localStorage `apanel_wxpush_v1`，不上传）：
+
+| 字段 | 渠道 | 获取方式 |
+| --- | --- | --- |
+| Server酱 SendKey | 微信（「方糖」服务号） | sct.ftqq.com 微信扫码登录后复制 SendKey（推荐） |
+| PushPlus Token | 微信（pushplus 公众号） | pushplus.plus 微信扫码登录复制 token |
+| 企业微信群机器人 Webhook | 企业微信 | 群聊 → 添加群机器人 → 复制 Webhook 地址 |
+| Bark Key / 地址 | iPhone 推送 | Bark App 里复制 key 或完整 `https://api.day.app/xxx` 地址 |
+
+保存后可点「发送测试消息」验证：能收到即配置成功；「清除配置」可移除。提示：机器人扫描依赖页面处于前台运行（WebView 退后台/锁屏后 JS 会被暂停），所以微信推送是「App 活跃时触发即发」；App 内流水会保留最近 40 条。

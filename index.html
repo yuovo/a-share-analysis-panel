@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-watch-robot" />
+<meta name="apanel-build" content="2026-12-27-ipa-wx" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-watch-robot" />
+<meta name="app-version" content="20261227-ipa-wx" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -3788,6 +3788,12 @@ html[data-theme="dark"] #apUpdateX{color:#555;}
 .wt-dlg-msg{font-size:12px;color:var(--red);min-height:16px;}
 .wt-dlg-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .wt-clear{border:0;background:transparent;color:var(--red);font-size:12.5px;padding:6px 2px;text-decoration:underline;}
+
+/* 2026-12-27 · App 内更新与机器人微信提醒设置 */
+.wx-push-input{width:100%;box-sizing:border-box;margin:0 0 8px;padding:11px 12px;border-radius:12px;border:1px solid var(--line,#e3e9ec);background:var(--panel2,#f5f5f7);color:var(--text,#111);font:13px/1.4 inherit;outline:none}
+.wx-push-input:focus{border-color:var(--accent,#151718)}
+.wx-push-actions{display:flex;flex-wrap:wrap;gap:8px;padding:10px 2px 6px}
+.wx-push-state{padding:0 2px 12px;font-size:12px;line-height:1.55;color:var(--muted,#6a7880)}
 </style>
 </head>
 
@@ -4880,6 +4886,7 @@ html[data-theme="dark"] #apUpdateX{color:#555;}
         <span class="rb-state" id="robotState">未开启</span>
         <button class="btn sm primary" id="btnRobotToggle" type="button">开启监控</button>
         <button class="btn sm" id="btnRobotNotify" type="button">开启通知</button>
+        <button class="btn sm" id="btnRobotWx" type="button">微信提醒</button>
       </div>
       <div class="rb-sub">每 15 秒扫描自选股：计划买区 / 回踩企稳 / 放量突破 / 支撑低吸，以及持仓的高抛、低吸与止损提醒；同一信号 8–15 分钟内不重复提示。</div>
       <div class="rb-feed" id="robotFeed"></div>
@@ -5196,41 +5203,79 @@ html[data-theme="dark"] #apUpdateX{color:#555;}
       </div>
     </div>
     <div class="settings-group">
-      <span class="settings-label">版本与更新</span>
+      <span class="settings-label">应用版本与更新</span>
       <div class="settings-card">
         <div class="settings-row">
           <div class="settings-row-main">
-            <strong>网页版</strong>
-            <span class="settings-desc" id="apWebBuild">当前版本 --</span>
-          </div>
-          <button class="settings-pill" id="btnCheckWeb" type="button">检查更新</button>
-        </div>
-        <div class="settings-row">
-          <div class="settings-row-main">
-            <strong>iOS 安装包（IPA）</strong>
-            <span class="settings-desc" id="apIpaInfo">点右侧按钮查询 GitHub 最新发布</span>
+            <strong>涨见 App（IPA）</strong>
+            <span class="settings-desc" id="apAppBuild">当前版本 --</span>
           </div>
           <button class="settings-pill" id="btnCheckIpa" type="button">检测更新</button>
         </div>
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>发布版本对比</strong>
+            <span class="settings-desc" id="apIpaInfo">打开应用时自动对比发布版本</span>
+          </div>
+        </div>
         <div class="settings-ipa-actions" id="apIpaActions" hidden>
-          <a class="settings-action" id="apIpaDownload" href="https://github.com/yuovo/a-share-analysis-panel/releases/latest" target="_blank" rel="noopener">下载最新 IPA</a>
+          <a class="settings-action" id="apIpaDownload" href="https://github.com/yuovo/a-share-analysis-panel/releases/latest" target="_system" rel="noopener">下载新版本 IPA</a>
           <button class="settings-action" id="apIpaCopy" type="button">复制下载链接</button>
         </div>
-        <p class="settings-note settings-ipa-hint" id="apIpaHint">网页数据每 30 分钟刷新，IPA 外壳只在需要时重新安装。Safari 下载完成后点地址栏左侧的下载项，再点分享按钮 →「存储到“文件”」即可保存安装包。</p>
+        <p class="settings-note settings-ipa-hint" id="apIpaHint">本应用完全运行在 IPA 内部，不依赖网页版。打开 App 或切回前台时会自动与 GitHub 发布版本对比；发现新版本会在顶部提示并给出新 IPA 下载。下载完成后用签名工具安装即可。</p>
+      </div>
+    </div>
+    <div class="settings-group" id="wxPushGroup">
+      <span class="settings-label">机器人微信提醒</span>
+      <div class="settings-card">
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>Server酱 SendKey</strong>
+            <span class="settings-desc">微信关注「方糖」服务号取得 SendKey，填这一项即可收到微信提醒（推荐）</span>
+          </div>
+        </div>
+        <input class="input wx-push-input" id="wxScKey" type="text" autocomplete="off" placeholder="例如 SCTxxxxxx" />
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>PushPlus Token</strong>
+            <span class="settings-desc">pushplus.plus 微信推送 token（可选）</span>
+          </div>
+        </div>
+        <input class="input wx-push-input" id="wxPpToken" type="text" autocomplete="off" placeholder="pushplus token" />
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>企业微信群机器人</strong>
+            <span class="settings-desc">群机器人 Webhook，消息发到企业微信（可选）</span>
+          </div>
+        </div>
+        <input class="input wx-push-input" id="wxWecom" type="text" autocomplete="off" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=..." />
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>Bark</strong>
+            <span class="settings-desc">iPhone Bark 推送 Key 或地址（可选）</span>
+          </div>
+        </div>
+        <input class="input wx-push-input" id="wxBark" type="text" autocomplete="off" placeholder="https://api.day.app/你的key" />
+        <div class="wx-push-actions">
+          <button class="settings-pill" id="wxPushSave" type="button">保存</button>
+          <button class="settings-pill" id="wxPushTest" type="button">发送测试</button>
+          <button class="settings-pill" id="wxPushClear" type="button">清除配置</button>
+        </div>
+        <p class="wx-push-state" id="wxPushState">未配置。</p>
       </div>
     </div>
     <div class="settings-group">
       <span class="settings-label">其他</span>
       <div class="settings-card">
         <ul class="settings-list-note" style="margin:0;padding:10px 0;font-size:12px;line-height:1.6;color:var(--muted,#6a7880);list-style:none;">
-          <li>· 清理本地缓存并更新：重新拉取网页文件（不会删除自选与设置）</li>
+          <li>· 重新加载应用：重新载入本地应用文件（不会删除自选与设置）</li>
           <li>· 恢复默认设置：主题、刷新频率与默认模块恢复初始值</li>
         </ul>
-        <button class="settings-action" id="setClearCache" type="button">清理本地缓存并更新</button>
+        <button class="settings-action" id="setClearCache" type="button">重新加载应用</button>
         <button class="settings-action" id="setReset" type="button">恢复默认设置</button>
       </div>
     </div>
-    <p class="settings-note">所有设置仅保存在本机浏览器中，不会上传。行情数据来自公开接口，存在延迟与误差。</p>
+    <p class="settings-note">所有设置仅保存在本机设备中，不会上传。行情数据来自公开接口，存在延迟与误差。</p>
   </div>
 </section>
 <div class="apanel-toast" id="apanelToast" role="status" aria-live="polite"></div>
@@ -19261,6 +19306,7 @@ function robotPushAlert(code, name, type, label, text, price) {
   robotSave();
   try { showPanelToast('🤖 ' + name + ' · ' + label + '：' + String(text || '').slice(0, 28)); } catch (e) {}
   robotRenderFeed();
+  try { if (window.ZJWxPush && window.ZJWxPush.alert) window.ZJWxPush.alert(a); } catch (e) {}
   try {
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
       const n = new Notification('涨见 · 介入机器人 · ' + name + ' ' + label, { body: text, tag: key });
@@ -19285,6 +19331,8 @@ function robotRenderFeed() {
     else if (Notification.permission === 'granted') { nbtn.style.display = ''; nbtn.textContent = '通知已开'; nbtn.disabled = true; }
     else { nbtn.style.display = ''; nbtn.disabled = false; nbtn.textContent = Notification.permission === 'denied' ? '通知被拒' : '开启通知'; }
   }
+  const wxb = $('btnRobotWx');
+  if (wxb) wxb.textContent = (window.ZJWxPush && window.ZJWxPush.has && window.ZJWxPush.has()) ? '微信提醒已开' : '微信提醒';
   if (!feed) return;
   const list = ROBOT.alerts.slice(0, 12);
   if (!list.length) {
@@ -19411,6 +19459,7 @@ if (!WT_BIND) {
     }
     if (tg.closest('#btnRobotToggle')) { ev.preventDefault(); robotToggle(); return; }
     if (tg.closest('#btnRobotNotify')) { ev.preventDefault(); robotAskNotify(); return; }
+    if (tg.closest('#btnRobotWx')) { ev.preventDefault(); try { if (window.openWxPushSettings) window.openWxPushSettings(); } catch (e) {} return; }
     if (tg.closest('#wtDlgSave')) { ev.preventDefault(); watchBuyDialogSave(); return; }
     if (tg.closest('#wtDlgClear')) {
       ev.preventDefault();
@@ -21407,144 +21456,159 @@ if (document.readyState === 'loading') {
 })();
 </script>
 <script>
-/* ===== 2026-12-27 应用内更新通道：网页版本检查 + iOS IPA 下载 ===== */
+/* ===== 2026-12-27 · 涨见 App 内：IPA 版本自动对比更新 + 机器人微信提醒 ===== */
 (function () {
+  'use strict';
   var REPO = 'yuovo/a-share-analysis-panel';
-  var RELEASE_API = 'https://api.github.com/repos/' + REPO + '/releases/latest';
-  var RELEASES_PAGE = 'https://github.com/' + REPO + '/releases/latest';
-  var IPA_CHECK_KEY = 'apanel_ipa_check_at';
-  var IPA_INFO_KEY = 'apanel_ipa_info_v1';
-  var SKIP_KEY = 'apanel_skip_build_v1';
+  var RAW_BASE = 'https://raw.githubusercontent.com/' + REPO + '/main/';
+  var RELEASE_PAGE = 'https://github.com/' + REPO + '/releases/latest';
+  var VER_MANIFEST = RAW_BASE + 'ios-version.json';
+  var LAST_KEY = 'apanel_app_update_v1';
+  var SKIP_KEY = 'apanel_skip_ipa_build_v1';
 
-  function metaBuild() {
-    var m = document.querySelector('meta[name="apanel-build"]');
-    return m ? (m.getAttribute('content') || '') : '';
-  }
   function toast(msg) { try { if (typeof showPanelToast === 'function') showPanelToast(msg); } catch (e) {} }
-  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
-  var CUR_BUILD = metaBuild();
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmtSize(n) { n = Number(n); if (!isFinite(n) || n <= 0) return ''; return n >= 1048576 ? (n / 1048576).toFixed(2) + ' MB' : Math.round(n / 1024) + ' KB'; }
+  function fmtWhen(s) { try { var d = new Date(s); if (isNaN(d.getTime())) return String(s || ''); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); } catch (e) { return String(s || ''); } }
+  function metaBuild() { var m = document.querySelector('meta[name="apanel-build"]'); return m ? (m.getAttribute('content') || '') : ''; }
+  function inIpaApp() {
+    try { var C = window.Capacitor; if (!C) return false; return typeof C.isNativePlatform === 'function' ? !!C.isNativePlatform() : true; } catch (e) { return false; }
+  }
 
-  function parseBuild(html) {
-    var m = /name="apanel-build"\s+content="([^"]+)"/.exec(html || '');
-    return m ? m[1] : '';
-  }
-  function fetchLatestBuild() {
-    return fetch('./index.html?uc=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+  /* ---------- App（IPA）内：动态数据优先拉仓库最新数据，失败回落内置快照 ---------- */
+  (function patchDataFetch() {
+    if (typeof window.fetch !== 'function') return;
+    var orig = window.fetch;
+    var pat = /(?:^|\/)(ths-data|auction-daily|auction-candidates|trading-holidays)\.json(?:\?.*)?$/;
+    window.fetch = function (input, init) {
+      try {
+        if (inIpaApp()) {
+          var url = typeof input === 'string' ? input : ((input && input.url) || '');
+          var m = pat.exec(url);
+          if (m && !/^https?:/i.test(url)) {
+            var remote = RAW_BASE + m[1] + '.json?t=' + Date.now();
+            return orig.call(window, remote, init).then(function (r) {
+              if (r && r.ok) return r;
+              return orig.call(window, input, init);
+            }).catch(function () { return orig.call(window, input, init); });
+          }
+        }
+      } catch (e) {}
+      return orig.call(window, input, init);
+    };
+  })();
+
+  /* ---------- 当前版本（IPA 内置 version.json）与发布版本（仓库 ios-version.json）对比 ---------- */
+  var curState = { build: '', version: '', at: 0 };
+  var curPromise = null;
+  function loadCurrent() {
+    if (curPromise) return curPromise;
+    curPromise = fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(parseBuild);
+      return r.json();
+    }).then(function (j) {
+      j = j || {};
+      curState.build = String(j.build || '');
+      curState.version = String(j.version || '');
+      curState.at = Date.parse(j.builtAt || '') || 0;
+      if (!curState.build) curState.build = metaBuild();
+      return curState;
+    }).catch(function () {
+      curState.build = metaBuild();
+      return curState;
+    });
+    return curPromise;
   }
-  function reloadLatest() {
+
+  var appState = { cur: '', curVer: '', latest: '', latestVer: '', latestAt: 0, url: '', size: 0, newer: false, status: 'idle', err: '', at: 0 };
+  var checking = false;
+
+  function paint() {
+    var buildEl = document.getElementById('apAppBuild');
+    if (buildEl) buildEl.textContent = '当前版本 ' + (appState.cur || '--') + (appState.curVer ? ' · ' + appState.curVer : '') + (inIpaApp() ? '' : ' · 网页预览');
+    var infoEl = document.getElementById('apIpaInfo');
+    if (infoEl) {
+      if (appState.status === 'checking') infoEl.textContent = '正在对比发布版本…';
+      else if (appState.status === 'new') infoEl.textContent = '发现新版本 ' + appState.latest + (appState.size ? ' · ' + fmtSize(appState.size) : '') + (appState.latestAt ? ' · ' + fmtWhen(appState.latestAt) : '');
+      else if (appState.status === 'ok') infoEl.textContent = '已是最新版本（发布版 ' + (appState.latest || appState.cur) + '）';
+      else if (appState.status === 'error') infoEl.textContent = '对比失败：' + appState.err + ' · 可点下方按钮打开发布页';
+      else infoEl.textContent = '打开应用时自动对比发布版本';
+    }
+    var actsEl = document.getElementById('apIpaActions');
+    if (actsEl) actsEl.hidden = !(appState.status === 'new' || appState.status === 'error');
+    var dlEl = document.getElementById('apIpaDownload');
+    if (dlEl) { dlEl.href = appState.url || RELEASE_PAGE; }
+  }
+
+  function fetchRemote() {
+    return fetch(VER_MANIFEST + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) { if (!j || !j.build) throw new Error('版本清单无效'); return j; });
+  }
+
+  function checkAppUpdate(force) {
+    if (checking) return Promise.resolve();
+    if (!force && Date.now() - appState.at < 60000) return Promise.resolve();
+    checking = true; appState.status = 'checking'; paint();
+    return loadCurrent().then(function (cur) {
+      appState.cur = cur.build || metaBuild(); appState.curVer = cur.version || '';
+      return fetchRemote();
+    }).then(function (rm) {
+      checking = false;
+      appState.latest = String(rm.build || '');
+      appState.latestVer = String(rm.version || '');
+      appState.latestAt = Date.parse(rm.builtAt || '') || 0;
+      appState.url = rm.url || RELEASE_PAGE;
+      appState.size = Number(rm.size) || 0;
+      appState.at = Date.now();
+      appState.newer = !!(appState.latest && appState.latest !== appState.cur);
+      appState.err = '';
+      appState.status = appState.newer ? 'new' : 'ok';
+      try { localStorage.setItem(LAST_KEY, JSON.stringify(appState)); } catch (e) {}
+      paint();
+      if (appState.newer) {
+        var skipped = ''; try { skipped = sessionStorage.getItem(SKIP_KEY) || ''; } catch (e) {}
+        if (force || skipped !== appState.latest) showIpaBar();
+      } else if (force) { toast('已是最新版本 ' + (appState.cur || '')); }
+    }).catch(function (e) {
+      checking = false; appState.at = Date.now(); appState.status = 'error';
+      appState.err = (e && e.message) ? e.message : String(e);
+      paint();
+      if (force) toast('检查更新失败：' + appState.err);
+    });
+  }
+
+  function openIpa(url) {
+    url = url || appState.url || RELEASE_PAGE;
     try {
-      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
-        navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update(); }).catch(function () {});
-      }
+      if (inIpaApp()) { window.open(url, '_system'); return; }
     } catch (e) {}
-    try { sessionStorage.removeItem(SKIP_KEY); } catch (e) {}
-    try {
-      var u = new URL(location.href);
-      u.searchParams.set('v', String(Date.now()));
-      location.replace(u.toString());
-    } catch (e) { try { location.reload(); } catch (e2) {} }
+    try { window.open(url, '_blank', 'noopener'); } catch (e) { try { location.href = url; } catch (e2) {} }
   }
 
   var bar = null;
   function hideBar() { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; }
-  function showBar(latest) {
+  function showIpaBar() {
     if (bar) return;
     bar = document.createElement('div');
     bar.id = 'apUpdateBar';
-    bar.innerHTML = '<span class="ap-ub-t">发现新版本 ' + esc(latest) + '</span>' +
-      '<button type="button" id="apUpdateGo">立即更新</button>' +
+    bar.innerHTML = '<span class="ap-ub-t">发现新版本 ' + esc(appState.latest) + '</span>' +
+      '<button type="button" id="apUpdateGo">下载新 IPA</button>' +
       '<button type="button" id="apUpdateX">稍后</button>';
     document.body.appendChild(bar);
-    bar.querySelector('#apUpdateGo').addEventListener('click', function () { reloadLatest(); });
+    bar.querySelector('#apUpdateGo').addEventListener('click', function () { hideBar(); openIpa(); });
     bar.querySelector('#apUpdateX').addEventListener('click', function () {
-      try { sessionStorage.setItem(SKIP_KEY, latest); } catch (e) {}
+      try { sessionStorage.setItem(SKIP_KEY, appState.latest); } catch (e) {}
       hideBar();
     });
   }
 
-  var webBusy = false, lastWebCheck = 0;
-  function checkWebUpdate(opts) {
-    opts = opts || {};
-    if (webBusy) return;
-    if (!opts.force && Date.now() - lastWebCheck < 30000) return;
-    webBusy = true; lastWebCheck = Date.now();
-    if (opts.force) toast('正在检查网页版本…');
-    fetchLatestBuild().then(function (latest) {
-      webBusy = false;
-      if (!latest) throw new Error('未读到版本号');
-      if (latest === CUR_BUILD) { if (opts.force) toast('已是最新版本 ' + CUR_BUILD); return; }
-      var skipped = ''; try { skipped = sessionStorage.getItem(SKIP_KEY) || ''; } catch (e) {}
-      if (!opts.force && skipped === latest) return;
-      showBar(latest);
-    }).catch(function (e) {
-      webBusy = false;
-      if (opts.force) toast('检查更新失败：' + ((e && e.message) || e));
-    });
-  }
-
-  /* ---------- GitHub 最新 IPA ---------- */
-  var ipaUrl = '', ipaName = '', ipaLoaded = false, ipaBusy = false;
-  var infoEl = document.getElementById('apIpaInfo');
-  var actsEl = document.getElementById('apIpaActions');
-  var dlEl = document.getElementById('apIpaDownload');
+  var btnCheck = document.getElementById('btnCheckIpa');
+  if (btnCheck) btnCheck.addEventListener('click', function () { checkAppUpdate(true); });
   var copyEl = document.getElementById('apIpaCopy');
-  var checkIpaBtn = document.getElementById('btnCheckIpa');
-
-  function fmtSize(n) {
-    n = Number(n);
-    if (!isFinite(n) || n <= 0) return '--';
-    if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB';
-    return Math.round(n / 1024) + ' KB';
-  }
-  function fmtDay(s) {
-    try { var d = new Date(s); if (isNaN(d.getTime())) return String(s || ''); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } catch (e) { return String(s || ''); }
-  }
-  function applyIpaData(d) {
-    if (!d) return;
-    ipaUrl = d.url || ''; ipaName = d.name || 'ZhangJian-unsigned.ipa'; ipaLoaded = true;
-    if (infoEl) infoEl.textContent = (d.tag || '最新发布') + ' · ' + fmtSize(d.size) + (d.date ? ' · ' + d.date : '') + (d.assets > 1 ? ' · 共 ' + d.assets + ' 个文件' : '');
-    if (actsEl) actsEl.hidden = false;
-    if (dlEl) { dlEl.href = ipaUrl || RELEASES_PAGE; }
-  }
-  function loadIpaInfo(force) {
-    if (ipaBusy) return;
-    if (!force) {
-      try {
-        var saved = JSON.parse(localStorage.getItem(IPA_INFO_KEY) || 'null');
-        if (saved && saved.at && Date.now() - saved.at < 6 * 3600 * 1000 && saved.data) { applyIpaData(saved.data); return; }
-      } catch (e) {}
-    }
-    ipaBusy = true;
-    if (infoEl) infoEl.textContent = '正在查询 GitHub 最新发布…';
-    fetch(RELEASE_API, { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json' } })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (rel) {
-        ipaBusy = false;
-        var list = (rel && rel.assets) || [], pick = null;
-        for (var i = 0; i < list.length; i++) { if (/\.ipa$/i.test(list[i].name || '')) { pick = list[i]; break; } }
-        if (!pick) throw new Error('该发布中没有 IPA 文件');
-        var data = { tag: rel.tag_name || '', name: pick.name || '', size: pick.size || 0, url: pick.browser_download_url || '', date: fmtDay(rel.published_at || rel.updated_at || ''), assets: list.length };
-        try { localStorage.setItem(IPA_INFO_KEY, JSON.stringify({ at: Date.now(), data: data })); localStorage.setItem(IPA_CHECK_KEY, String(Date.now())); } catch (e) {}
-        applyIpaData(data);
-        if (force) toast('已找到安装包：' + data.name + ' · ' + fmtSize(data.size));
-      })
-      .catch(function (e) {
-        ipaBusy = false;
-        if (infoEl) infoEl.textContent = '查询失败（' + ((e && e.message) || e) + '）· 可点下方按钮直接打开 GitHub 发布页';
-        if (actsEl) actsEl.hidden = false;
-        if (dlEl) { dlEl.href = RELEASES_PAGE; ipaUrl = ''; }
-        if (force) toast('检查安装包更新失败：' + ((e && e.message) || e));
-      });
-  }
-
-  if (checkIpaBtn) checkIpaBtn.addEventListener('click', function () { loadIpaInfo(true); });
-  var webBtn = document.getElementById('btnCheckWeb');
-  if (webBtn) webBtn.addEventListener('click', function () { checkWebUpdate({ force: true }); });
   if (copyEl) copyEl.addEventListener('click', function () {
-    var url = ipaUrl || RELEASES_PAGE;
+    var url = appState.url || RELEASE_PAGE;
     function done(ok) { toast(ok ? '下载链接已复制，可在 Safari 打开下载' : '复制失败：' + url); }
     function fallback() {
       try {
@@ -21558,24 +21622,126 @@ if (document.readyState === 'loading') {
       else fallback();
     } catch (e) { fallback(); }
   });
-
   var btnSettings = document.getElementById('btnSettings');
   if (btnSettings) btnSettings.addEventListener('click', function () {
-    var wb = document.getElementById('apWebBuild');
-    if (wb && CUR_BUILD) wb.textContent = '当前版本 ' + CUR_BUILD;
-    loadIpaInfo(false);
+    loadCurrent().then(function (cur) { appState.cur = cur.build || metaBuild(); appState.curVer = cur.version || ''; paint(); });
+    checkAppUpdate(false);
   });
 
-  window.__apCheckWebUpdate = checkWebUpdate;
+  window.__apCheckIpa = checkAppUpdate;
+  window.__apOpenIpa = openIpa;
 
-  window.addEventListener('load', function () {
-    setTimeout(function () { checkWebUpdate({ force: false }); }, 2500);
-    try { loadIpaInfo(false); } catch (e) {}
-  });
-  setInterval(function () { checkWebUpdate({ force: false }); }, 5 * 60 * 1000);
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible') { lastWebCheck = 0; checkWebUpdate({ force: false }); }
-  });
+  function bootCheck() {
+    loadCurrent().then(function (cur) { appState.cur = cur.build || metaBuild(); appState.curVer = cur.version || ''; paint(); checkAppUpdate(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(bootCheck, 1800); });
+  else setTimeout(bootCheck, 1800);
+  setInterval(function () { if (document.visibilityState !== 'hidden') checkAppUpdate(false); }, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && Date.now() - appState.at > 120000) checkAppUpdate(false); });
+  try {
+    var saved = JSON.parse(localStorage.getItem(LAST_KEY) || 'null');
+    if (saved && saved.cur) { appState.cur = saved.cur; appState.curVer = saved.curVer || ''; }
+  } catch (e) {}
+
+  /* ================= 机器人微信提醒（Server酱 / PushPlus / 企业微信 / Bark） ================= */
+  var WX_KEY = 'apanel_wxpush_v1';
+  var wx = { sc: '', pp: '', wecom: '', bark: '' };
+  function wxLoad() {
+    try {
+      var o = JSON.parse(localStorage.getItem(WX_KEY) || '{}') || {};
+      wx.sc = String(o.sc || ''); wx.pp = String(o.pp || ''); wx.wecom = String(o.wecom || ''); wx.bark = String(o.bark || '');
+    } catch (e) {}
+  }
+  function wxSaveCfg() { try { localStorage.setItem(WX_KEY, JSON.stringify(wx)); } catch (e) {} }
+  function wxHas() { return !!(wx.sc || wx.pp || wx.wecom || wx.bark); }
+  function wxBeacon(url) { try { var img = new Image(); img.src = url; } catch (e) {} }
+  function wxSendGet(url) {
+    return fetch(url, { mode: 'no-cors', cache: 'no-store' }).then(function () { return true; }).catch(function () { wxBeacon(url); return true; });
+  }
+  function wxSendSc(title, text) {
+    if (!wx.sc) return Promise.resolve(false);
+    return wxSendGet('https://sctapi.ftqq.com/' + encodeURIComponent(wx.sc) + '.send?title=' + encodeURIComponent(title) + '&desp=' + encodeURIComponent(text));
+  }
+  function wxSendPp(title, text) {
+    if (!wx.pp) return Promise.resolve(false);
+    return wxSendGet('https://www.pushplus.plus/send?token=' + encodeURIComponent(wx.pp) + '&title=' + encodeURIComponent(title) + '&content=' + encodeURIComponent(text) + '&template=markdown');
+  }
+  function wxSendBark(title, text) {
+    if (!wx.bark) return Promise.resolve(false);
+    var b = String(wx.bark).trim();
+    var url = /^https?:\/\//i.test(b) ? (b.replace(/\/+$/, '') + '/' + encodeURIComponent(title) + '/' + encodeURIComponent(text))
+      : ('https://api.day.app/' + encodeURIComponent(b) + '/' + encodeURIComponent(title) + '/' + encodeURIComponent(text));
+    return wxSendGet(url);
+  }
+  function wxSendWecom(title, text) {
+    if (!wx.wecom) return Promise.resolve(false);
+    var url = String(wx.wecom).trim();
+    var body = { msgtype: 'markdown', markdown: { content: '**' + title + '**\n' + text } };
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return !!(r && (r.ok || r.type === 'opaque')); })
+      .catch(function () {
+        return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) })
+          .then(function () { return true; }).catch(function () { return false; });
+      });
+  }
+  function wxBroadcast(title, text) {
+    var jobs = [];
+    if (wx.sc) jobs.push(wxSendSc(title, text));
+    if (wx.pp) jobs.push(wxSendPp(title, text));
+    if (wx.bark) jobs.push(wxSendBark(title, text));
+    if (wx.wecom) jobs.push(wxSendWecom(title, text));
+    if (!jobs.length) return Promise.resolve(false);
+    return Promise.all(jobs).then(function (rs) { return rs.some(Boolean); }).catch(function () { return false; });
+  }
+  function wxAlert(a) {
+    if (!wxHas() || !a) return;
+    var code = ''; try { code = (typeof dispCode === 'function') ? dispCode(a.code) : a.code; } catch (e) { code = a.code || ''; }
+    var d = new Date(a.at || Date.now());
+    var hms = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
+    var title = '涨见 · 介入机器人 · ' + a.label;
+    var lines = ['【' + a.name + ' ' + code + '】' + a.label, String(a.text || ''), (a.price ? '价格 ' + a.price : ''), '时间 ' + hms];
+    wxBroadcast(title, lines.filter(Boolean).join('\n')).catch(function () {});
+  }
+  function wxSync() {
+    var map = { sc: 'wxScKey', pp: 'wxPpToken', wecom: 'wxWecom', bark: 'wxBark' };
+    Object.keys(map).forEach(function (k) { var el = document.getElementById(map[k]); if (el) el.value = wx[k] || ''; });
+    var st = document.getElementById('wxPushState');
+    if (st) st.textContent = wxHas()
+      ? ('已配置：' + [wx.sc && 'Server酱', wx.pp && 'PushPlus', wx.wecom && '企业微信机器人', wx.bark && 'Bark'].filter(Boolean).join(' / ') + ' · 机器人触发时同步发送')
+      : '未配置。机器人触发买点 / 高抛 / 低吸 / 止损时，会同步发到微信。';
+    var wb = document.getElementById('btnRobotWx');
+    if (wb) wb.textContent = wxHas() ? '微信提醒已开' : '微信提醒';
+  }
+  function wxGrab() {
+    ['sc', 'pp', 'wecom', 'bark'].forEach(function (k) {
+      var el = document.getElementById({ sc: 'wxScKey', pp: 'wxPpToken', wecom: 'wxWecom', bark: 'wxBark' }[k]);
+      if (el) wx[k] = String(el.value || '').trim();
+    });
+  }
+  function wxInit() {
+    wxLoad();
+    var saveBtn = document.getElementById('wxPushSave');
+    var testBtn = document.getElementById('wxPushTest');
+    var clearBtn = document.getElementById('wxPushClear');
+    if (saveBtn) saveBtn.addEventListener('click', function () { wxGrab(); wxSaveCfg(); wxSync(); toast('微信提醒配置已保存'); });
+    if (testBtn) testBtn.addEventListener('click', function () {
+      wxGrab(); wxSaveCfg(); wxSync();
+      if (!wxHas()) { toast('请先填写至少一个推送渠道（如 Server酱 SendKey）'); return; }
+      toast('正在发送测试消息…');
+      wxBroadcast('涨见 · 微信提醒测试', '这是一条来自涨见 App 的测试消息\n时间 ' + new Date().toLocaleString()).then(function (ok) { toast(ok ? '测试消息已发送，请到微信查看' : '发送失败，请检查网络或推送地址'); });
+    });
+    if (clearBtn) clearBtn.addEventListener('click', function () { wx = { sc: '', pp: '', wecom: '', bark: '' }; wxSaveCfg(); wxSync(); toast('已清除微信提醒配置'); });
+    wxSync();
+  }
+  wxInit();
+
+  window.openWxPushSettings = function () {
+    try { var b = document.getElementById('btnSettings'); if (b) b.click(); } catch (e) {}
+    setTimeout(function () {
+      try { var g = document.getElementById('wxPushGroup'); if (g && g.scrollIntoView) g.scrollIntoView({ block: 'start' }); } catch (e) {}
+    }, 400);
+  };
+  window.ZJWxPush = { has: wxHas, alert: wxAlert, test: function () { return wxBroadcast('涨见 · 微信提醒测试', '测试消息 ' + new Date().toLocaleString()); } };
 })();
 </script>
 
