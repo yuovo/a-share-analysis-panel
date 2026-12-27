@@ -252,7 +252,7 @@ function interp(x, x1, y1, x2, y2) {
 }
 
 function scoreA(gap) {
-  // 1进2 专属：竞价温和高开 2%–3.5% 给满分，过高/过低都衰减
+  // 早盘竞价 专属：竞价温和高开 2%–3.5% 给满分，过高/过低都衰减
   if (!Number.isFinite(gap) || gap < -2.5 || gap > 6.5) return 0;
   if (gap < 0) return interp(gap, -2.5, 2, 0, 10);
   if (gap < 2) return interp(gap, 0, 10, 2, 14);
@@ -272,7 +272,7 @@ function scoreB(volumeRatio, amountRatio) {
 }
 
 function scoreC(firstTime) {
-  // 首板强度 = 昨日首次封板时间（主打 1进2，只看早盘强势首板）
+  // 首板强度 = 昨日首次封板时间（早盘竞价选股，只看早盘强势首板）
   const t = Number(firstTime);
   if (!Number.isFinite(t) || t <= 0 || t > 143000) return 0;
   if (t <= 93000) return 6;
@@ -304,7 +304,7 @@ function boardDowngraded(code) {
 
 function ladderStage(height) {
   const h = Math.max(1, Number(height) || 1);
-  return h === 1 ? '1进2' : h === 2 ? '2进3' : h === 3 ? '3进4' : '4进5以上';
+  return h === 1 ? '首板进阶' : h === 2 ? '2进3' : h === 3 ? '3进4' : '4进5以上';
 }
 
 function positionPctOf(height, cycleLabel) {
@@ -318,19 +318,19 @@ function positionPctOf(height, cycleLabel) {
 
 function ladderCycle(topGap, marketHeight, highOpenRatio) {
   if (!Number.isFinite(topGap) || topGap < -3 || highOpenRatio < 0.35) {
-    return { key: 'retreat', label: '退潮期', note: '只观察 1进2，未出现主线联动就空仓' };
+    return { key: 'retreat', label: '退潮期', note: '只观察 早盘竞价，未出现主线联动就空仓' };
   }
-  if (marketHeight <= 2) return { key: 'ice', label: '冰点期', note: '只允许主线1进2极小仓试错' };
+  if (marketHeight <= 2) return { key: 'ice', label: '冰点期', note: '只允许主线早盘竞价极小仓试错' };
   if (marketHeight >= 5 && topGap >= 2) return { key: 'climax', label: '高潮期', note: '只持筹、少新开，不接一致加速' };
   if (marketHeight >= 4 && topGap >= 0 && highOpenRatio >= 0.5) {
-    return { key: 'ferment', label: '发酵期', note: '主线完整时，1进2 早盘强势首板优先' };
+    return { key: 'ferment', label: '发酵期', note: '主线完整时，早盘强势首板优先' };
   }
-  if (topGap < 0 || highOpenRatio < 0.5) return { key: 'diverge', label: '分歧期', note: '1进2 只做弱转强或分歧回封' };
-  return { key: 'launch', label: '启动期', note: '1进2 优先板块前三辨识度' };
+  if (topGap < 0 || highOpenRatio < 0.5) return { key: 'diverge', label: '分歧期', note: '早盘竞价 只做弱转强或分歧回封' };
+  return { key: 'launch', label: '启动期', note: '早盘竞价 优先板块前三辨识度' };
 }
 
 function environment(topGap) {
-  // 与手机页一致：按最高标竞价环境调节阈值与乘数，主打 1进2
+  // 与手机页一致：按最高标竞价环境调节阈值与乘数，早盘竞价选股
   if (!Number.isFinite(topGap)) return { multiplier: 1, threshold: 80, maxPicks: 1, level: '数据缺失', tone: 'neutral' };
   if (topGap < -3) return { multiplier: 0.85, threshold: 80, maxPicks: 1, level: '高风险降权', tone: 'risk' };
   if (topGap < -1) return { multiplier: 0.95, threshold: 78, maxPicks: 1, level: '弱化', tone: 'risk' };
@@ -461,7 +461,7 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
     candidate.sectorHigher = !!(sector?.leader && sector.leader.code !== candidate.code && sector.leader.height > candidate.height);
     candidate.sectorLeaderGap = sector?.leader?.gap ?? null;
     candidate.mode = candidate.height === 1
-      ? (candidate.gap >= 2 && candidate.sectorCount >= 3 ? '1进2 · 板块共振' : candidate.gap >= 0 ? '1进2 · 竞价承接' : '1进2 · 弱转强')
+      ? (candidate.gap >= 2 && candidate.sectorCount >= 3 ? '早盘竞价 · 板块共振' : candidate.gap >= 0 ? '早盘竞价 · 竞价承接' : '早盘竞价 · 弱转强')
       : '高位参考';
   }
   const sectorGroups = new Map();
@@ -501,7 +501,7 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
     else if (candidate.firstTime > 133000 && candidate.gap < -1) candidate.filtered = '13:30 后封板且竞价低于 -1%';
     else if (candidate.sectorCount < 2) candidate.filtered = '无板块联动（孤立涨停）';
     else if (candidate.sectorRank > 3) candidate.filtered = '板块辨识度未进前三';
-    else if (candidate.height > 1) candidate.filtered = '非首板（2板及以上）· 主打 1进2 不参与';
+    else if (candidate.height > 1) candidate.filtered = '非首板（2板及以上）· 早盘竞价选股 不参与';
     else if (candidate.firstTime > 100000) candidate.filtered = '首板非早盘强势板（10:00 后封板）';
   }
 
@@ -593,17 +593,17 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
     highRatio: round(sector.gapN ? sector.high / sector.gapN : null, 4)
   })).sort((a, b) => b.count - a.count || (b.avgGap ?? -999) - (a.avgGap ?? -999));
   const reasons = [
-    '主打 1进2：只保留昨日首板、10:00 前封板、板块联动、竞价 -2.5%～6.5% 的候选；2 板及以上不进入优选。',
+    '早盘竞价选股：只保留昨日首板、10:00 前封板、板块联动、竞价 -2.5%～6.5% 的候选；2 板及以上不进入优选。',
     `昨日全市场最高连板 ${marketMaxHeight} 板；代表 ${representativeRow?.item?.n || representativeCode}（${representativeCode}）竞价 ${topGap == null ? '--' : `${topGap >= 0 ? '+' : ''}${round(topGap, 2)}%`}。`,
     `最高标环境 ${env.level}；乘数 ${env.multiplier}，动态阈值 ${env.threshold} 分，最多 ${env.maxPicks} 只。`,
     `全市场候选 ${rows.length} 只，按封板时间 / 成交额 / 连板高度截取 ${candidates.length} 只；竞价高开比例 ${highOpenRatio == null ? '--' : `${round(highOpenRatio * 100, 1)}%`}。`,
-    picks.length ? `今日 1进2 优选：${picks.map((pick) => `${pick.name}（${pick.sector || '--'}）${round(pick.finalScore, 1)} 分`).join(' / ')}` : '没有 1进2 候选达到动态阈值，今天空仓。'
+    picks.length ? `今日 早盘竞价优选：${picks.map((pick) => `${pick.name}（${pick.sector || '--'}）${round(pick.finalScore, 1)} 分`).join(' / ')}` : '没有达标候选达到动态阈值，今天空仓。'
   ];
   const risks = [];
   if (topGap < -3) risks.push('最高标代表竞价低于 -3%：全局乘数 0.85、阈值 80 分、最多 1 只。');
   if (topGap >= -3 && topGap < -1) risks.push('最高标代表竞价处于 -3% 至 -1%：全局乘数 0.95、阈值 78 分。');
   if (topGap >= 3) risks.push('最高标代表竞价高于 +3%：情绪可能过热，阈值 80 分，避免追一致高潮。');
-  risks.push('本页只做 1进2：昨日首板 + 10:00 前封板 + 板块联动；单票 ≤1 成，分两笔小仓试错，炸板转弱即走。');
+  risks.push('本页只做早盘强势首板：昨日首板 + 10:00 前封板 + 板块联动；单票 ≤1 成，分两笔小仓试错，炸板转弱即走。');
   if (filtered.length) risks.push(`硬过滤与动态阈值共剔除 ${filtered.length} 只。`);
   const rebuilt = snapshotMode !== 'live';
   const quoteClock = !rebuilt && beijingSecond() <= 33960
@@ -658,8 +658,8 @@ async function buildRecord(day, poolDay, pool, openMap, snapshotMode, poolType) 
       baseScore: 48, threshold: env.threshold, multiplier: env.multiplier, maxPicks: env.maxPicks,
       level: env.level, tone: picks.length ? env.tone : 'risk',
       verdict: rebuilt
-        ? `回填重建完成（仅复盘），1进2 模型优选 ${picks.length} 只；不是当日 09:25 发布的可执行推荐`
-        : (picks.length ? `竞价定稿完成，1进2 优选 ${picks.length} 只` : '无 1进2 达标，今日空仓'),
+        ? `回填重建完成（仅复盘），早盘竞价模型优选 ${picks.length} 只；不是当日 09:25 发布的可执行推荐`
+        : (picks.length ? `竞价定稿完成，早盘竞价优选 ${picks.length} 只` : '无达标候选，今日空仓'),
       summary: rebuilt
         ? '收盘后基于历史开盘价与 09:25 分钟量能回算，仅用于复盘和验证规则，不代表当天 09:25 已发布的可执行推荐。'
         : '首次完整快照已锁定；之后只更新展示行情，不改分数与排名。',
@@ -865,7 +865,7 @@ async function main() {
             '',
             `动态阈值 ${liveRecord.decision?.threshold ?? '--'} · 定稿 ${liveRecord.snapshotLockedAt || ''} · 仅作复盘参考，不构成投资建议。`
           ].join('\n');
-          await sendNotify({ title: `涨见 · 1进2优选 ${liveRecord.day}`, markdown: md });
+          await sendNotify({ title: `涨见 · 早盘竞价优选 ${liveRecord.day}`, markdown: md });
         }
       } catch (error) {
         console.warn('[notify] 跳过：' + (error && error.message || error));

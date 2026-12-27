@@ -6,14 +6,14 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-merged-ref2" />
+<meta name="apanel-build" content="2026-12-27-mono" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-merged-ref2" />
-<meta name="theme-color" content="#f3f5ec" />
+<meta name="app-version" content="20261227-mono" />
+<meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="icon" href="favicon-64.png" />
@@ -3394,7 +3394,7 @@ html[data-theme] body.mob #indexCards .idx-card.on .card-title{color:var(--v4-in
 html[data-theme] body.mob .grid > *{min-width:0!important;min-height:0;}
 html[data-theme] body.mob .tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
 
-/* v6：早盘竞价 1进2 —— 优选结果置顶强调 */
+/* v6：早盘竞价优选 —— 优选结果置顶强调 */
 body.mob #sec-auction .auction-recommend-top{position:relative;margin:0 0 12px;border:1px solid rgba(0,122,255,.28);background:linear-gradient(180deg,rgba(0,122,255,.06) 0%,var(--v5-card) 70%);/* 置顶卡 */box-shadow:0 14px 34px -24px rgba(0,122,255,.55),inset 0 1px 0 rgba(255,255,255,.7);}
 body.mob #sec-auction .auction-recommend-top .card-title{font-size:17px;}
 body.mob #sec-auction .auction-recommend-top .card-sub{max-width:22em;}
@@ -3571,91 +3571,105 @@ html[data-theme] body.mob #sec-ths .cal-filter{border-radius:999px;padding:7px 1
   #zjLaunch .zj-rip{display:none}
 }
 
-/* ==== 2026-12-27 · 移动端 涨见 v7：青柠 × 墨黑（年轻化金融 UI） ==== */
+/* ==== 2026-12-27 · 应用内部：黑白极简（恢复 v4 黑白交互；仅启动页保留青柠） ==== */
+html[data-theme="light"]{
+  --red:#1c1c1e; --green:#636366; --gold:#6e6e73; --orange:#6e6e73; --blue:#48484a;
+  --red-bg:#f1f1ef; --green-bg:#f1f1ef; --gold-bg:#f1f1ef; --orange-bg:#f1f1ef; --blue-bg:#f1f1ef;
+  --accent:#0e0e0e; --accent-contrast:#ffffff;
+}
+html[data-theme="dark"]{
+  --red:#f5f5f7; --green:#98989d; --gold:#b0b0b5; --orange:#b0b0b5; --blue:#aeaeb2;
+  --red-bg:#202020; --green-bg:#202020; --gold-bg:#202020; --orange-bg:#202020; --blue-bg:#202020;
+  --accent:#f5f5f7; --accent-contrast:#0b0b0b;
+}
 html[data-theme] body.mob,body.mob{
-  --v4-bg:#f3f5ec; --v4-card:#ffffff; --v4-soft:#e9eedb; --v4-line:rgba(18,26,10,.10); --v4-line2:rgba(18,26,10,.2);
-  --v4-ink:#0c1208; --v4-ink2:#273219; --v4-muted:rgba(18,26,10,.58); --v4-dim:rgba(18,26,10,.34);
-  --tint:#0c1208; --tint-bg:#dff98e; --lime:#c8f169; --lime-soft:#eefbc4;
-  --red:#e0342c; --green:#1d8f55; --gold:#a86500; --orange:#c2410c; --blue:#2f6bff;
-  --red-bg:rgba(255,59,48,.11); --green-bg:rgba(52,199,89,.14); --gold-bg:rgba(255,149,0,.12); --orange-bg:rgba(255,149,0,.12); --blue-bg:rgba(47,107,255,.10);
+  --v4-bg:#f5f5f4; --v4-card:#ffffff; --v4-soft:#ececeb; --v4-line:rgba(0,0,0,.09); --v4-line2:rgba(0,0,0,.18);
+  --v4-ink:#0e0e0e; --v4-ink2:#3c3c3c; --v4-muted:#8a8a8a; --v4-dim:#b8b8b8;
+  --tint:#0e0e0e; --tint-bg:#ececeb; --lime:#0e0e0e; --lime-soft:#ececeb;
+  --red:#0e0e0e; --green:#7d7d7d; --gold:#5c5c5c; --orange:#5c5c5c; --blue:#6e6e6e;
+  --red-bg:#ececeb; --green-bg:#ececeb; --gold-bg:#ececeb; --orange-bg:#ececeb; --blue-bg:#ececeb;
+  --accent:#0e0e0e; --accent-contrast:#ffffff;
 }
 html[data-theme="dark"] body.mob{
-  --v4-bg:#0b0d09; --v4-card:#151812; --v4-soft:#1f2416; --v4-line:rgba(235,245,220,.10); --v4-line2:rgba(235,245,220,.2);
-  --v4-ink:#f2f6e6; --v4-ink2:#dbe3cc; --v4-muted:rgba(235,245,220,.56); --v4-dim:rgba(235,245,220,.3);
-  --tint:#c8f169; --tint-bg:rgba(200,241,105,.16); --lime:#c8f169; --lime-soft:#232b17;
-  --red:#ff5a4e; --green:#37d67a; --gold:#f2b84b; --orange:#ff9f43; --blue:#6aa8ff;
-  --red-bg:rgba(255,90,78,.16); --green-bg:rgba(55,214,122,.16); --gold-bg:rgba(242,184,75,.15); --orange-bg:rgba(255,159,67,.15); --blue-bg:rgba(106,168,255,.16);
+  --v4-bg:#000000; --v4-card:#141414; --v4-soft:#1f1f1f; --v4-line:rgba(255,255,255,.12); --v4-line2:rgba(255,255,255,.22);
+  --v4-ink:#f5f5f5; --v4-ink2:#d6d6d6; --v4-muted:rgba(255,255,255,.56); --v4-dim:rgba(255,255,255,.3);
+  --tint:#f5f5f5; --tint-bg:#1f1f1f; --lime:#f5f5f5; --lime-soft:#1f1f1f;
+  --red:#f5f5f5; --green:#9a9a9a; --gold:#bdbdbd; --orange:#bdbdbd; --blue:#a8a8a8;
+  --red-bg:#1f1f1f; --green-bg:#1f1f1f; --gold-bg:#1f1f1f; --orange-bg:#1f1f1f; --blue-bg:#1f1f1f;
+  --accent:#f5f5f5; --accent-contrast:#0b0b0b;
 }
-html[data-theme="light"]:has(body.mob){background:#f3f5ec}
-html[data-theme="dark"]:has(body.mob){background:#0b0d09}
+html[data-theme="light"]:has(body.mob){background:#f5f5f4}
+html[data-theme="dark"]:has(body.mob){background:#000}
 html[data-theme] body.mob{background:var(--v4-bg)!important}
-html[data-theme] body.mob .stick{background:rgba(243,245,236,.86)!important;border-bottom:1px solid rgba(18,26,10,.08)!important;
-  -webkit-backdrop-filter:saturate(160%) blur(18px)!important;backdrop-filter:saturate(160%) blur(18px)!important}
-html[data-theme="dark"] body.mob .stick{background:rgba(11,13,9,.82)!important;border-bottom-color:rgba(235,245,220,.10)!important}
+html[data-theme] body.mob .stick{background:rgba(245,245,244,.86)!important;border-bottom:1px solid rgba(0,0,0,.08)!important;
+  -webkit-backdrop-filter:saturate(150%) blur(18px)!important;backdrop-filter:saturate(150%) blur(18px)!important}
+html[data-theme="dark"] body.mob .stick{background:rgba(0,0,0,.82)!important;border-bottom-color:rgba(255,255,255,.1)!important}
 html[data-theme] body.mob #currentSectionTitle{font-weight:800!important;letter-spacing:-.03em!important}
-html[data-theme] body.mob #btnSettings{background:#fff!important;border:1px solid var(--v4-line)!important;color:var(--v4-ink)!important;
-  box-shadow:0 6px 14px -10px rgba(10,20,0,.35)!important}
-html[data-theme="dark"] body.mob #btnSettings{background:#1c2116!important}
-html[data-theme] body.mob .m-subnav-inner{background:rgba(18,26,10,.06)!important;border-radius:12px;padding:3px!important}
-html[data-theme="dark"] body.mob .m-subnav-inner{background:rgba(235,245,220,.08)!important}
+html[data-theme] body.mob #btnSettings{background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;color:var(--v4-ink)!important;
+  box-shadow:0 6px 14px -10px rgba(0,0,0,.25)!important}
+html[data-theme] body.mob .m-subnav-inner{background:rgba(0,0,0,.05)!important;border-radius:12px;padding:3px!important}
+html[data-theme="dark"] body.mob .m-subnav-inner{background:rgba(255,255,255,.08)!important}
 html[data-theme] body.mob .m-subchip{color:var(--v4-ink2)!important;height:30px!important;border-radius:9px!important;font-weight:600!important}
-html[data-theme] body.mob .m-subchip.on{background:var(--lime)!important;color:#0c1208!important;box-shadow:none!important;font-weight:700!important}
+html[data-theme] body.mob .m-subchip.on{background:var(--v4-ink)!important;color:var(--v4-bg)!important;box-shadow:none!important;font-weight:700!important}
 html[data-theme] body.mob .card,html[data-theme] body.mob .advice,html[data-theme] body.mob .tbl-wrap,
 html[data-theme] body.mob .review-step,html[data-theme] body.mob .analysis-block{border-radius:22px!important;border:1px solid var(--v4-line)!important;
-  box-shadow:0 10px 24px -18px rgba(10,20,0,.28)!important}
+  box-shadow:0 10px 24px -18px rgba(0,0,0,.22)!important}
 html[data-theme="dark"] body.mob .card,html[data-theme="dark"] body.mob .advice,html[data-theme="dark"] body.mob .tbl-wrap,
 html[data-theme="dark"] body.mob .review-step,html[data-theme="dark"] body.mob .analysis-block{box-shadow:none!important}
 html[data-theme] body.mob .card-title{font-weight:700!important}
 html[data-theme] body.mob .panel-head{border-bottom-color:var(--v4-line)!important}
 html[data-theme] body.mob .v4-hero-eyebrow{display:inline-block;margin:0 0 12px!important;padding:4px 10px;border-radius:999px;
-  background:var(--lime);color:#0c1208!important;font-size:10px!important;font-weight:800!important;letter-spacing:.14em!important}
+  background:var(--v4-ink);color:var(--v4-bg)!important;font-size:10px!important;font-weight:800!important;letter-spacing:.14em!important}
 html[data-theme] body.mob .v4-hero-title{font-size:36px!important;font-weight:800!important;letter-spacing:-.045em!important}
 html[data-theme] body.mob .v4-hero-sub{color:var(--v4-muted)!important}
 html[data-theme] body.mob .v4-quick{font-size:11.5px!important;font-weight:600!important;color:var(--v4-ink2)!important}
-html[data-theme] body.mob .v4-quick i{width:54px!important;height:54px!important;border-radius:50%!important;background:var(--lime-soft)!important;
-  border:0!important;color:var(--v4-ink)!important;box-shadow:none!important;transition:transform .2s ease,background .2s ease}
-html[data-theme] body.mob .v4-quick:active i{background:var(--lime)!important;color:#0c1208!important;transform:scale(.92)}
+html[data-theme] body.mob .v4-quick i{width:54px!important;height:54px!important;border-radius:16px!important;background:var(--v4-soft)!important;
+  border:1px solid var(--v4-line)!important;color:var(--v4-ink)!important;box-shadow:none!important;transition:transform .2s ease,background .2s ease}
+html[data-theme] body.mob .v4-quick:active i{background:var(--v4-ink)!important;color:var(--v4-bg)!important;transform:scale(.94)}
 html[data-theme] body.mob .tag{border-radius:999px!important}
 html[data-theme] body.mob .btn{background:var(--v4-soft)!important;color:var(--v4-ink)!important;font-weight:700!important}
-html[data-theme] body.mob .btn.primary{background:#0c1208!important;color:#c8f169!important}
-html[data-theme="dark"] body.mob .btn.primary{background:var(--lime)!important;color:#0c1208!important}
+html[data-theme] body.mob .btn.primary{background:var(--v4-ink)!important;color:var(--v4-bg)!important}
 html[data-theme] body.mob .input,html[data-theme] body.mob select.input{background:var(--v4-card)!important;border:1px solid var(--v4-line)!important;border-radius:14px!important}
-html[data-theme] body.mob .segs{background:rgba(18,26,10,.06)!important;border-radius:12px!important;padding:3px!important}
-html[data-theme="dark"] body.mob .segs{background:rgba(235,245,220,.08)!important}
-html[data-theme] body.mob .segs button.on{background:var(--lime)!important;color:#0c1208!important;box-shadow:none!important;font-weight:700!important}
-html[data-theme] body.mob .seg-btn.on,html[data-theme] body.mob .chip.on{background:#0c1208!important;color:#c8f169!important}
-html[data-theme="dark"] body.mob .seg-btn.on,html[data-theme="dark"] body.mob .chip.on{background:var(--lime)!important;color:#0c1208!important}
+html[data-theme] body.mob .segs{background:rgba(0,0,0,.05)!important;border-radius:12px!important;padding:3px!important}
+html[data-theme="dark"] body.mob .segs{background:rgba(255,255,255,.08)!important}
+html[data-theme] body.mob .segs button.on{background:var(--v4-ink)!important;color:var(--v4-bg)!important;box-shadow:none!important;font-weight:700!important}
+html[data-theme] body.mob .seg-btn.on,html[data-theme] body.mob .chip.on{background:var(--v4-ink)!important;color:var(--v4-bg)!important}
 html[data-theme] body.mob .cal-filter{border:1px solid var(--v4-line)!important;background:var(--v4-card)!important;color:var(--v4-ink2)!important;
   border-radius:999px!important;padding:7px 12px!important;font-weight:600!important}
-html[data-theme] body.mob .cal-filter.on{background:#0c1208!important;color:#c8f169!important;border-color:#0c1208!important}
-html[data-theme="dark"] body.mob .cal-filter.on{background:var(--lime)!important;color:#0c1208!important;border-color:transparent!important}
-html[data-theme] body.mob .m-dock-base{background:rgba(255,255,255,.86)!important;border:1px solid rgba(18,26,10,.06)!important;
-  box-shadow:0 14px 32px rgba(10,20,0,.16),inset 0 1px 0 rgba(255,255,255,.8)!important}
-html[data-theme="dark"] body.mob .m-dock-base{background:rgba(21,24,18,.86)!important;border-color:rgba(235,245,220,.1)!important}
-html[data-theme] body.mob .m-lens-refract{background:var(--lime)!important;box-shadow:0 4px 14px -4px rgba(130,180,30,.6)!important}
-html[data-theme] body.mob .m-tab.on,html[data-theme] body.mob .m-tab.cover{color:#0c1208!important}
-html[data-theme] body.mob #indexCards .idx-card.on{background:#0c1208!important;border-color:#0c1208!important;
-  box-shadow:0 14px 28px -16px rgba(9,16,0,.6)!important}
-html[data-theme="dark"] body.mob #indexCards .idx-card.on{background:#1a2011!important;border-color:rgba(200,241,105,.55)!important}
-html[data-theme] body.mob #indexCards .idx-card.on .card-title{color:#fff!important}
-html[data-theme] body.mob #indexCards .idx-card.on .price{color:#fff!important}
-html[data-theme] body.mob #indexCards .idx-card.on .price.up,html[data-theme] body.mob #indexCards .idx-card.on .chg.up{color:#ff7a70!important}
-html[data-theme] body.mob #indexCards .idx-card.on .price.down,html[data-theme] body.mob #indexCards .idx-card.on .chg.down{color:#5fe095!important}
-html[data-theme] body.mob #indexCards .idx-card.on .chg.flat{color:#c8f169!important}
-html[data-theme] body.mob #indexCards .idx-card.on .kv{color:rgba(255,255,255,.6)!important}
-html[data-theme] body.mob #indexCards .idx-card.on .kv b{color:#fff!important}
-html[data-theme] body.mob .ths-sector:nth-of-type(-n+3) .ths-sector-rank{background:var(--lime)!important;color:#0c1208!important}
+html[data-theme] body.mob .cal-filter.on{background:var(--v4-ink)!important;color:var(--v4-bg)!important;border-color:var(--v4-ink)!important}
+html[data-theme] body.mob .m-dock-base{background:rgba(255,255,255,.86)!important;border:1px solid rgba(0,0,0,.06)!important;
+  box-shadow:0 14px 32px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.8)!important}
+html[data-theme="dark"] body.mob .m-dock-base{background:rgba(18,18,18,.88)!important;border-color:rgba(255,255,255,.1)!important}
+html[data-theme] body.mob .m-lens-refract{background:var(--v4-ink)!important;box-shadow:0 4px 14px -4px rgba(0,0,0,.45)!important}
+html[data-theme] body.mob .m-tab.on,html[data-theme] body.mob .m-tab.cover{color:var(--v4-bg)!important}
+html[data-theme] body.mob #indexCards .idx-card.on{background:var(--v4-ink)!important;border-color:var(--v4-ink)!important;
+  box-shadow:0 14px 28px -16px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] body.mob #indexCards .idx-card.on{background:#f5f5f5!important;border-color:#f5f5f5!important}
+html[data-theme] body.mob #indexCards .idx-card.on .card-title{color:var(--v4-bg)!important}
+html[data-theme] body.mob #indexCards .idx-card.on .price{color:var(--v4-bg)!important}
+html[data-theme] body.mob #indexCards .idx-card.on .price.up,html[data-theme] body.mob #indexCards .idx-card.on .chg.up{color:#d0d0d0!important}
+html[data-theme] body.mob #indexCards .idx-card.on .price.down,html[data-theme] body.mob #indexCards .idx-card.on .chg.down{color:#b8b8b8!important}
+html[data-theme] body.mob #indexCards .idx-card.on .chg.flat{color:#d0d0d0!important}
+html[data-theme] body.mob #indexCards .idx-card.on .kv{color:rgba(255,255,255,.62)!important}
+html[data-theme] body.mob #indexCards .idx-card.on .kv b{color:var(--v4-bg)!important}
+html[data-theme="dark"] body.mob #indexCards .idx-card.on .price.up,html[data-theme="dark"] body.mob #indexCards .idx-card.on .chg.up{color:#3f3f3f!important}
+html[data-theme="dark"] body.mob #indexCards .idx-card.on .price.down,html[data-theme="dark"] body.mob #indexCards .idx-card.on .chg.down{color:#6a6a6a!important}
+html[data-theme="dark"] body.mob #indexCards .idx-card.on .chg.flat{color:#3f3f3f!important}
+html[data-theme="dark"] body.mob #indexCards .idx-card.on .kv{color:rgba(0,0,0,.55)!important}
+html[data-theme="dark"] body.mob #indexCards .idx-card.on .kv b{color:#0b0b0b!important}
+html[data-theme] body.mob .ths-sector:nth-of-type(-n+3) .ths-sector-rank{background:var(--v4-ink)!important;color:var(--v4-bg)!important}
 html[data-theme] body.mob .ths-five-item{border-radius:16px!important}
-html[data-theme] body.mob #sec-auction .auction-recommend-top{border:1px solid rgba(140,190,40,.45)!important;
-  background:linear-gradient(180deg,rgba(200,241,105,.22) 0%,var(--v4-card) 70%)!important;box-shadow:0 14px 30px -22px rgba(90,130,10,.45)!important}
-html[data-theme="dark"] body.mob #sec-auction .auction-recommend-top{border-color:rgba(200,241,105,.35)!important;
-  background:linear-gradient(180deg,rgba(200,241,105,.10) 0%,var(--v4-card) 70%)!important}
+html[data-theme] body.mob #sec-auction .auction-recommend-top{border:1px solid var(--v4-line2)!important;
+  background:var(--v4-card)!important;box-shadow:0 14px 30px -22px rgba(0,0,0,.35)!important}
+html[data-theme="dark"] body.mob #sec-auction .auction-recommend-top{border-color:var(--v4-line2)!important;background:var(--v4-card)!important}
 html[data-theme] body.mob .settings-card{border:1px solid var(--v4-line)!important}
-html[data-theme] body.mob .settings-seg{background:rgba(18,26,10,.06)!important}
-html[data-theme="dark"] body.mob .settings-seg{background:rgba(235,245,220,.08)!important}
-html[data-theme] body.mob .settings-seg button.on{background:var(--lime)!important;color:#0c1208!important;box-shadow:none!important}
-html[data-theme] body.mob .switch[aria-checked="true"]{background:var(--lime)!important}
+html[data-theme] body.mob .settings-seg{background:rgba(0,0,0,.05)!important}
+html[data-theme="dark"] body.mob .settings-seg{background:rgba(255,255,255,.08)!important}
+html[data-theme] body.mob .settings-seg button.on{background:var(--v4-ink)!important;color:var(--v4-bg)!important;box-shadow:none!important}
+html[data-theme] body.mob .switch[aria-checked="true"]{background:var(--v4-ink)!important}
 html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-action{font-weight:700!important}
+/* 兜底：应用内部（非启动页）只保留黑白灰，硬编码彩色一律灰度化 */
+main{filter:grayscale(1);-webkit-filter:grayscale(1)}
 
 
 /* 2026-12-27 · 涨停优选候选 / 连板池 / 当日个股人气榜（移植自参考站，与竞价打板模块统一） */
@@ -3751,7 +3765,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
   <nav class="navbar" id="mainNav">
     <a href="#sec-market"><svg class="nav-ico" aria-hidden="true"><use href="#ni-market"></use></svg><span>① A股大盘</span></a>
     <a href="#sec-global"><svg class="nav-ico" aria-hidden="true"><use href="#ni-global"></use></svg><span>② 全球市场</span></a>
-    <a href="#sec-auction"><svg class="nav-ico" aria-hidden="true"><use href="#ni-auction"></use></svg><span>③ 早盘竞价 · 一进二</span></a>
+    <a href="#sec-auction"><svg class="nav-ico" aria-hidden="true"><use href="#ni-auction"></use></svg><span>③ 早盘竞价选股</span></a>
     <a href="#sec-zt"><svg class="nav-ico" aria-hidden="true"><use href="#ni-ladder"></use></svg><span>④ 连板股</span></a>
     <a href="#sec-watch"><svg class="nav-ico" aria-hidden="true"><use href="#ni-watch"></use></svg><span>⑤ 自选股</span></a>
     <a href="#sec-kline"><svg class="nav-ico" aria-hidden="true"><use href="#ni-kline"></use></svg><span>⑥ K线 · 买卖分析</span></a>
@@ -3826,7 +3840,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
 <div class="li"><span class="dot blue"></span><span><b>最近搜索</b>：⑥ 搜索框下方保留最近 10 个标的；点标签重新载入，点 × 删除单个，右侧「清空」全部清除。历史保存在本机浏览器。</span></div>
 <div class="li"><span class="dot blue"></span><span><b>点表格行＝载入</b>：⑩排行榜、⑧热点龙虎榜、④连板梯队、⑫ETF 榜、⑤自选股，点任意一行都会把它载入⑥，K线与买卖分析会在同一页同步生成。</span></div>
 <div class="li"><span class="dot gold"></span><span><b>①指数分时随点随换</b>：①A股大盘 的 8 张指数卡片，点任意一张就把下面那张分时图切成它；右上角「<b>载入 K 线图分析</b>」会把当前这个指数送进 ⑥ 做日线技术分析。</span></div>
-<div class="li"><span class="dot gold"></span><span><b>早盘竞价 · 一进二（③）</b>：主打昨日首板、10:00 前封板、板块联动的 1进2；每个交易日 09:25 生成一份固定定稿榜，优选结果置顶显示，手机和电脑读取同一份排名与分数。表格中的股票可直接载入⑥看K线与买卖结论。</span></div>
+<div class="li"><span class="dot gold"></span><span><b>早盘竞价选股（③）</b>：主打昨日首板、10:00 前封板、板块联动的早盘竞价；每个交易日 09:25 生成一份固定定稿榜，优选结果置顶显示，手机和电脑读取同一份排名与分数。表格中的股票可直接载入⑥看K线与买卖结论。</span></div>
 <div class="li"><span class="dot blue"></span><span><b>未来30天财经日历（⑭）</b>：按日期、星期列出国内外重要事件，标注确认/预计/待官宣、催化板块和个股观察；点个股标签可直接载入⑥的日线K线。</span></div>
 <div class="li"><span class="dot gold"></span><span><b>自选持有条件（⑤）</b>：自选搜索支持代码、中文名和拼音首字母；每只自选会结合当日分时与近期趋势显示“若已持有”的动作，并把次日高开、平开、低开时的处理条件放在同一页。</span></div>
             <div class="li"><span class="dot orange"></span><span><b>看图</b>：在 ⑥ K 线主图上移动鼠标（手机按住拖动）会出现十字光标与浮层：日期、开高低收、涨跌幅、量额、MA5/10/20/60、BOLL 上中下轨、MACD、KDJ、RSI、量比与当日综合评分。</span></div>
@@ -3977,17 +3991,17 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
 <!-- ===================== ③ 早盘竞价选股分析 ===================== -->
 <section class="panel" id="sec-auction">
   <div class="panel-head">
-    <h2><span class="num">③</span>早盘竞价 · 一进二专版</h2>
-    <span class="tag gold">主打 1进2 · 09:25:02 后自动定稿</span>
+    <h2><span class="num">③</span>早盘竞价选股</h2>
+    <span class="tag gold">早盘竞价选股 · 09:25:02 后自动定稿</span>
         <span class="tag blue" id="auctionPhase">等待定稿</span>
     <div class="spacer"></div>
-      <span class="hint" id="auctionStatus">主打 1进2：昨日首板 + 早盘封板 + 板块联动；09:25 后自动生成并锁定，创/科板入选则降级，由后续主板按分数递补</span>
+      <span class="hint" id="auctionStatus">早盘竞价选股：昨日首板 + 早盘封板 + 板块联动；09:25 后自动生成并锁定，创/科板入选则降级，由后续主板按分数递补</span>
     <button class="btn primary" id="btnAuctionScan">一键选股</button>
   </div>
 
   <div class="card auction-recommend-card auction-recommend-top">
     <div class="card-head">
-      <div class="card-title"><span id="auctionPlanTitle">今日 1进2 优选</span> <span class="auction-date-stamp" id="auctionDateLabel">--</span></div>
+      <div class="card-title"><span id="auctionPlanTitle">今日早盘竞价优选</span> <span class="auction-date-stamp" id="auctionDateLabel">--</span></div>
       <div class="card-sub">每天 09:25 后固定保存；两端只共享选股结果，不共享自选股和持仓</div>
     </div>
     <div class="list" id="auctionPlans"></div>
@@ -4004,7 +4018,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
     <div class="auction-verdict-row">
       <div>
         <div class="big" id="auctionVerdict">尚未分析竞价</div>
-        <div class="muted" id="auctionVerdictSub" style="margin-top:4px;">09:25:02 后后台自动定稿；主打 1进2：只保留昨日首板、早盘封板、板块联动的候选。</div>
+        <div class="muted" id="auctionVerdictSub" style="margin-top:4px;">09:25:02 后后台自动定稿；早盘竞价选股：只保留昨日首板、早盘封板、板块联动的候选。</div>
       </div>
       <div class="auction-score" id="auctionScore">--</div>
     </div>
@@ -4102,7 +4116,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
       <table class="tbl">
         <thead><tr><th>阶段</th><th>定位</th><th>操作要点</th><th>仓位上限</th></tr></thead>
         <tbody>
-          <tr><td class="up">1进2（主打）</td><td>今日优选的唯一阶段</td><td>只做主线内早盘强势首板：竞价温和高开、量能确认、板块联动，分两笔小仓试错。</td><td class="mono">≤1成</td></tr>
+          <tr><td class="up">首板进阶（主打）</td><td>今日优选的唯一阶段</td><td>只做主线内早盘强势首板：竞价温和高开、量能确认、板块联动，分两笔小仓试错。</td><td class="mono">≤1成</td></tr>
           <tr><td class="gold">2进3</td><td>主线真伪分水岭</td><td>重点观察，看同板块助攻与弱转强，不盲目主做。</td><td class="mono">确认后小仓</td></tr>
           <tr><td class="red">3进4</td><td>相对更优的核心观察节点</td><td>要求高辨识度、主线支撑、弱转强或分歧回封。</td><td class="mono">单票2–3成</td></tr>
           <tr><td class="orange">4进5以上</td><td>高位情绪博弈</td><td>只做情绪加速段，轻仓快进快出，不接一致高潮。</td><td class="mono">≤1成或不参与</td></tr>
@@ -4122,7 +4136,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
       <div>
         <div class="card-title">执行与风控</div>
         <div class="list">
-          <div class="li"><span class="dot red"></span><span>退潮期空仓或极轻仓；冰点只允许主线 1进2 试错。</span></div>
+          <div class="li"><span class="dot red"></span><span>退潮期空仓或极轻仓；冰点只允许主线内首板试错。</span></div>
           <div class="li"><span class="dot gold"></span><span>发酵期重点做 3进4；高潮期减仓，不打高位加速板。</span></div>
           <div class="li"><span class="dot orange"></span><span>炸板不回封、次日低开转弱或板块退潮，坚决处理。</span></div>
           <div class="li"><span class="dot blue"></span><span>盘前定主线与周期，盘中只做计划内，盘后复盘晋级率与炸板率。</span></div>
@@ -4130,7 +4144,7 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
       </div>
     </div>
     <div class="advice risk" style="margin-top:10px;padding:9px 11px;">
-      <b>一句话纪律：</b>主打一进二，早盘强势、板块联动为先；退潮空仓，冰点试错；炸板转弱即走，不补不扛。
+      <b>一句话纪律：</b>早盘强势首板，早盘强势、板块联动为先；退潮空仓，冰点试错；炸板转弱即走，不补不扛。
     </div>
   </div>
 
@@ -9121,7 +9135,7 @@ function renderReview() {
     else if (Number.isFinite(effect) && effect >= 60 && limitDownCount < 4) stage = '发酵';
     else stage = '分化';
   }
-  const stageMeta = stage.indexOf('退潮') >= 0 ? { pos: '0–1成', cls: 'green', action: '只允许主线1进2小仓试错；没有主线就空仓。' } :
+  const stageMeta = stage.indexOf('退潮') >= 0 ? { pos: '0–1成', cls: 'green', action: '只允许主线早盘竞价小仓试错；没有主线就空仓。' } :
     stage.indexOf('高潮') >= 0 ? { pos: '只持筹', cls: 'orange', action: '不新开高位，不接一致加速；已有盈利仓只做减仓和止盈。' } :
     stage.indexOf('发酵') >= 0 ? { pos: '2–4成', cls: 'red', action: '优先主线前排，重点看2进3、3进4；单票不超过2成。' } :
     { pos: '0–2成', cls: 'gold', action: '只做主线辨识度前排，等弱转强或分歧回封，不追孤立异动。' };
@@ -9286,7 +9300,7 @@ function renderReview() {
   reviewSetTag('reviewPlanTag', stageMeta.pos, stageMeta.cls);
   const plan = [
     '<b>09:25 竞价核对：</b>先看昨日最高标竞价；低于 -3%、跌停数继续扩散，今天不做，不把“看起来强”当作信号。',
-    '<b>09:25 优选复核：</b>' + (mainline ? '只跟踪 ' + esc(mainline.name) + ' 主线前排，等板块有 2 只以上同步走强；1进2 只在前排与板块联动确认后小仓试错，孤立异动直接放弃。' : '先等板块数据刷新，没有清晰主线就不选股。'),
+    '<b>09:25 优选复核：</b>' + (mainline ? '只跟踪 ' + esc(mainline.name) + ' 主线前排，等板块有 2 只以上同步走强；早盘竞价 只在前排与板块联动确认后小仓试错，孤立异动直接放弃。' : '先等板块数据刷新，没有清晰主线就不选股。'),
     '<b>09:30–10:00 承接验证：</b>只看不做；观察核心是否站上开盘价与分时均价、板块是否继续共振。',
     '<b>10:00–14:30 建立候选池：</b>情绪龙头 > 板块前排趋势票 > 低位补涨；2进3看助攻与弱转强，3进4要求高辨识度，4进5以上只轻仓或不做。',
     '<b>14:30–14:55 尾盘确认：</b>涨幅 3%–5%、量比与分时均价线不破、板块不背离才考虑；单票不超过总资金 20%，同板块不超过 40%，止损 -3% 至 -4%，不补仓、不扛单。',
@@ -16466,6 +16480,7 @@ async function loadZtTop5(force) {
 /** 两端共用一份每日归档；脚本方式加载，file:// 双击打开也能读取同目录数据。 */
 function auctionApplySharedArchive(payload) {
   if (!payload || !Array.isArray(payload.records)) return false;
+  try { payload = JSON.parse(JSON.stringify(payload).replace(/早盘竞价/g, '早盘竞价').replace(/早盘竞价/g, '早盘竞价')); } catch (e) {}
   const records = payload.records
     .filter((x) => x && /^\d{8}$/.test(String(x.day || '')) && Array.isArray(x.candidates) && Array.isArray(x.picks))
     .sort((a, b) => String(a.day).localeCompare(String(b.day)));
@@ -16840,7 +16855,7 @@ function auctionInterp(x, x1, y1, x2, y2) {
   return y1 + (y2 - y1) * t;
 }
 
-/** A：竞价高开钟形分段（1进2 专属，2%–3.5% 峰值区，过高/过低都衰减）。 */
+/** A：竞价高开钟形分段（早盘竞价 专属，2%–3.5% 峰值区，过高/过低都衰减）。 */
 function auctionScoreA(gap) {
   if (!Number.isFinite(gap) || gap < -2.5 || gap > 6.5) return 0;
   if (gap < 0) return auctionInterp(gap, -2.5, 2, 0, 10);
@@ -16861,7 +16876,7 @@ function auctionScoreB(volumeRatio, amountRatio) {
   return clamp(ratioScore + amountScore, 0, 14);
 }
 
-/** C：首板强度 = 昨日首次封板时间（1进2 只看早盘强势首板）。 */
+/** C：首板强度 = 昨日首次封板时间（早盘竞价 只看早盘强势首板）。 */
 function auctionScoreC(firstTime) {
   const t = Number(firstTime);
   if (!Number.isFinite(t) || t <= 0 || t > 143000) return 0;
@@ -16884,7 +16899,7 @@ function auctionScoreE(sectorCount) {
   return n >= 4 ? 6 : n === 3 ? 5 : n === 2 ? 3 : 0;
 }
 
-/** F：1进2 板块内身位：板块龙一优先，龙二次之。 */
+/** F：早盘竞价 板块内身位：板块龙一优先，龙二次之。 */
 function auctionScoreF(candidate) {
   const rank = Number(candidate && candidate.sectorRank) || 0;
   return rank === 1 ? 4 : rank === 2 ? 2 : 0;
@@ -16917,7 +16932,7 @@ function auctionEnvironment(topGap) {
 /** 连板打板阶段：昨日连板高度对应当天的晋级路径。 */
 function auctionLadderStage(height) {
   const h = Math.max(1, Number(height) || 1);
-  if (h === 1) return { name: '1进2', note: '本页主打阶段：昨日首板早盘强势 + 板块联动，小仓试错' };
+  if (h === 1) return { name: '首板进阶', note: '本页主打阶段：昨日首板早盘强势 + 板块联动，小仓试错' };
   if (h === 2) return { name: '2进3', note: '主线真伪分水岭，看助攻与弱转强' };
   if (h === 3) return { name: '3进4', note: '核心观察区，要求高辨识度与分歧回封' };
   return { name: '4进5以上', note: '高位情绪博弈，轻仓快进快出' };
@@ -16931,18 +16946,18 @@ function auctionLadderCycle(topGap, marketMaxHeight, highOpenRatio) {
     return { key: 'retreat', label: '退潮期', cls: 'down', note: '空仓或极轻仓；不打高位板，不给弱板找理由。' };
   }
   if (h <= 2) {
-    return { key: 'ice', label: '冰点期', cls: 'blue', note: '只允许主线内 1进2 首板极小仓试错，不铺量。' };
+    return { key: 'ice', label: '冰点期', cls: 'blue', note: '只允许主线内 早盘竞价 首板极小仓试错，不铺量。' };
   }
   if (h >= 5 && topGap >= 2) {
     return { key: 'climax', label: '高潮期', cls: 'orange', note: '只持筹、少新开；不接一致高潮后的缩量加速板。' };
   }
   if (h >= 4 && topGap >= 0 && open >= .5) {
-    return { key: 'ferment', label: '发酵期', cls: 'up', note: '主线梯队完整时，1进2 早盘强势首板优先，分批参与。' };
+    return { key: 'ferment', label: '发酵期', cls: 'up', note: '主线梯队完整时，主线内早盘强势首板优先，分批参与。' };
   }
   if (topGap < 0 || open < .5) {
-    return { key: 'diverge', label: '分歧期', cls: 'gold', note: '1进2 只做弱转强或分歧回封，降低频率与仓位。' };
+    return { key: 'diverge', label: '分歧期', cls: 'gold', note: '早盘竞价 只做弱转强或分歧回封，降低频率与仓位。' };
   }
-  return { key: 'launch', label: '启动期', cls: 'gold', note: '主线开始拓展，1进2 优先板块前三辨识度。' };
+  return { key: 'launch', label: '启动期', cls: 'gold', note: '主线开始拓展，早盘竞价 优先板块前三辨识度。' };
 }
 
 function auctionLadderPosition(c, cycle) {
@@ -16958,12 +16973,12 @@ function auctionLadderPosition(c, cycle) {
 
 function auctionLadderGuide(c, cycle) {
   const h = Math.max(1, Number(c && c.height) || 1);
-  if (cycle && cycle.key === 'retreat') return h >= 2 ? '退潮期高位板不新开；只有盘中等弱转强确认才允许极轻仓。' : '退潮期只观察 1进2，未出现主线联动就空仓。';
+  if (cycle && cycle.key === 'retreat') return h >= 2 ? '退潮期高位板不新开；只有盘中等弱转强确认才允许极轻仓。' : '退潮期只观察 早盘竞价，未出现主线联动就空仓。';
   if (c && c.boardDowngraded) return '创/科板保留评分，但今日优选降级，由主板按分数递补。';
   if (h >= 4) return '只做情绪加速段，禁止追一致高潮与缩量加速；炸板不回封立即放弃。';
   if (h === 3) return '重点看板块助攻、分歧回封与高辨识度；符合主线时作为核心观察。';
   if (h === 2) return '确认同板块 2–3 只联动、弱转强后再考虑小仓，不盲目主做。';
-  return '主打 1进2：只在主线内早盘强势首板中选，竞价温和高开 + 量能确认 + 板块联动，分两笔小仓试错。';
+  return '早盘竞价选股：只在主线内早盘强势首板中选，竞价温和高开 + 量能确认 + 板块联动，分两笔小仓试错。';
 }
 
 /** 5日同一时点 09:25 竞价量能基线；不足 3 日时返回不可用。 */
@@ -17394,7 +17409,7 @@ function auctionRenderMetrics(model) {
   const d = model.decision;
   host.innerHTML = [
     ['最高标竞价', Number.isFinite(d.topGap) ? sign(d.topGap) + '%' : '--', d.topGap >= 0 ? 'up' : 'down', esc(d.topName || '--') + ' · ' + esc(d.topCode || '--')],
-    ['动态阈值', d.threshold + ' 分', d.threshold >= 80 ? 'orange' : 'gold', '最多优选 ' + d.maxPicks + ' 只 · 主打 1进2'],
+    ['动态阈值', d.threshold + ' 分', d.threshold >= 80 ? 'orange' : 'gold', '最多优选 ' + d.maxPicks + ' 只 · 早盘竞价选股'],
     ['全局乘数', '×' + d.multiplier, d.multiplier < 1 ? 'down' : 'up', d.level + ' · 最高 ' + d.maxHeight + ' 板'],
     ['锁定时间', model.lockedAt || '--', 'blue', '定稿 ' + (model.finalizedAt || '--') + ' · 快照 ' + (model.quoteClock || '--')]
   ].map((r) => '<div class="card"><div class="card-title ' + r[2] + '">' + r[0] + '</div>' +
@@ -17450,7 +17465,7 @@ function renderAuction() {
     : (model.summary || phase.note);
   if (score) score.textContent = Number.isFinite(model.score) ? model.score : '--';
   if (dateLabel) dateLabel.textContent = auctionDateText(d.day);
-  if (planTitle) planTitle.textContent = rebuilt ? '回填重建榜（仅复盘）' : d.day === ymdCompact(0) ? '今日 1进2 优选' : '最近 1进2 优选';
+  if (planTitle) planTitle.textContent = rebuilt ? '回填重建榜（仅复盘）' : d.day === ymdCompact(0) ? '今日早盘竞价优选' : '最近早盘竞价优选';
   if (actionability) {
     actionability.innerHTML = rebuilt
       ? '<span class="orange"><b>仅复盘：</b></span>这份数据是收盘后根据历史竞价数据回算的，不是当天 09:25 已经可执行的推荐，不能据此倒推购买。'
@@ -17489,10 +17504,10 @@ function renderAuction() {
   const cand = $('auctionCandidates');
   const candSub = $('auctionCandSub');
   if (candSub) candSub.textContent = d.selectionSource === 'independent-snapshot'
-    ? '共享原始数据 + 本页独立 1进2 评分 · A竞价涨幅 B竞价量能 C首板封板时间 D开板次数 E板块联动 F板块身位'
+    ? '共享原始数据 + 本页独立 早盘竞价评分 · A竞价涨幅 B竞价量能 C首板封板时间 D开板次数 E板块联动 F板块身位'
     : d.archiveSource === 'shared'
-    ? '定稿日 ' + auctionDateText(d.day) + ' · 主打 1进2 · A竞价涨幅 B竞价量能 C首板封板时间 D开板次数 E板块联动 F板块身位'
-    : d.lockedAt ? '09:25 首次完整快照已锁定；主打 1进2（昨日首板 · 早盘封板 · 板块联动）；创/科板入选降级、主板递补；点击任意一行载入 K 线与买卖分析' : '主打 1进2，全榜按最终分排序；创/科板入选降级，主板按分数递补';
+    ? '定稿日 ' + auctionDateText(d.day) + ' · 早盘竞价选股 · A竞价涨幅 B竞价量能 C首板封板时间 D开板次数 E板块联动 F板块身位'
+    : d.lockedAt ? '09:25 首次完整快照已锁定；早盘竞价选股（昨日首板 · 早盘封板 · 板块联动）；创/科板入选降级、主板递补；点击任意一行载入 K 线与买卖分析' : '早盘竞价选股，全榜按最终分排序；创/科板入选降级，主板按分数递补';
   if (cand) {
     const rankedCandidates = d.candidates.filter((c) => !c.filtered && !c.watchOnly && Number.isFinite(c.finalScore))
       .sort((a, b) => b.finalScore - a.finalScore);
@@ -17510,7 +17525,7 @@ function renderAuction() {
         '<td class="mono" title="' + esc(c.volumeRatioMode) + '">' + fmt(c.volRatio, 2) + '<br><span class="code">' + esc(c.volumeRatioMode) + '</span></td>' +
         '<td class="mono ' + (c.finalScore >= 70 ? 'up' : c.finalScore >= d.decision.threshold ? 'gold' : 'muted') + '">' + fmt(c.finalScore, 1) + '</td>' +
         '<td><button class="btn sm" data-act="load" data-code="' + esc(c.code) + '">' + (d.actionable === false ? '查看复盘' : auctionAction(c)) + '</button></td></tr>').join('')
-        : '<tr><td class="muted" colspan="10">没有 1进2 候选通过硬过滤和动态阈值；空仓也是有效结果。</td></tr>') + '</tbody>';
+        : '<tr><td class="muted" colspan="10">没有达标候选通过硬过滤和动态阈值；空仓也是有效结果。</td></tr>') + '</tbody>';
   }
 
   const plans = $('auctionPlans');
@@ -17529,7 +17544,7 @@ function renderAuction() {
       '<br><b>竞价量能</b> ' + fmt(c.volRatio, 2) + '（' + esc(c.volumeRatioMode) + '） · <b>开板</b> ' + c.breaks + ' 次' +
       ' · <b>首封</b> ' + (Number.isFinite(c.firstTime) ? ztTime(c.firstTime) : '--') +
       tradeMethodHtml('auction', c.price, c.positionPct) + '</div></div>').join('')
-      : '<div class="muted">没有 1进2 候选通过硬过滤和动态阈值，今天保持空仓，不降低标准补票。</div>';
+      : '<div class="muted">没有达标候选通过硬过滤和动态阈值，今天保持空仓，不降低标准补票。</div>';
   }
   const watchHost = $('auctionWatchPool');
   const watchCount = $('auctionWatchCount');
@@ -17559,7 +17574,7 @@ function renderAuction() {
   const risks = $('auctionRisks');
   if (risks) {
     const items = (model.risks || []).concat([
-      '主打 1进2：只保留昨日首板（连板高度 = 1）；2 板及以上不参与优选，只出现在候选明细里作参考。',
+      '早盘竞价选股：只保留昨日首板（连板高度 = 1）；2 板及以上不参与优选，只出现在候选明细里作参考。',
       '首板封板时间晚于 10:00 直接过滤；竞价涨幅低于 -2.5% 或高开超过 6.5%：直接剔除。',
       '创业板 300/301 与科创板 688/689 正常参与评分；若进入优选前排则标记“降级”，由下一名主板股票按分数递补。',
       '昨日最高标代表竞价低于 -3%：该标的自过滤，同时全局乘数降至 0.85、阈值升至 80 分，最多只取 1 只。',
@@ -17570,7 +17585,7 @@ function renderAuction() {
     risks.innerHTML = items.map((x) => '<div class="li"><span class="dot red"></span><span>' + x + '</span></div>').join('');
   }
   const source = $('auctionSourceNote');
-  if (source) source.innerHTML = '“定稿”是每天09:25后第一次字段完整竞价结果锁定的榜单；后台自动完成，不依赖“一键选股”。本页主打 1进2：只对昨日首板、10:00 前封板、板块联动的候选评分并优选；2 板及以上不参与优选。创业板、科创板股票若进入优选前排会降级，不占优选名额，由后续主板股票按分数递补。之后只更新展示行情，不改股票、分数和最终排名。' +
+  if (source) source.innerHTML = '“定稿”是每天09:25后第一次字段完整竞价结果锁定的榜单；后台自动完成，不依赖“一键选股”。本页早盘竞价选股：只对昨日首板、10:00 前封板、板块联动的候选评分并优选；2 板及以上不参与优选。创业板、科创板股票若进入优选前排会降级，不占优选名额，由后续主板股票按分数递补。之后只更新展示行情，不改股票、分数和最终排名。' +
     (d.actionable === false ? '<span class="orange">当前记录属于历史回填，仅复盘。</span>' : '当前为实时定稿。') +
     ' 定稿日 ' + auctionDateText(d.day) + '；' +
     (d.candidatePoolDate ? '候选池 ' + auctionDateText(d.candidatePoolDate) + ' · ' : '') +
@@ -17647,7 +17662,8 @@ function auctionClockSecText(sec) {
 
 function auctionLoadLock() {
   try {
-    const lock = JSON.parse(localStorage.getItem(AUCTION_LOCK_KEY) || 'null');
+    let lock = JSON.parse(localStorage.getItem(AUCTION_LOCK_KEY) || 'null');
+    if (lock) { try { lock = JSON.parse(JSON.stringify(lock).replace(/早盘竞价/g, '早盘竞价').replace(/早盘竞价/g, '早盘竞价')); } catch (e) {} }
     return lock && lock.day === ymdCompact(0) &&
       lock.scoringVersion === AUCTION_SCORING_VERSION && lock.data ? lock : null;
   } catch (e) {
@@ -17699,7 +17715,7 @@ function renderAuctionPending(message) {
   const dateLabel = $('auctionDateLabel');
   if (dateLabel) dateLabel.textContent = date;
   const planTitle = $('auctionPlanTitle');
-  if (planTitle) planTitle.textContent = nonTrading ? '今日 1进2 优选 · 休市' : '今日 1进2 优选';
+  if (planTitle) planTitle.textContent = nonTrading ? '今日早盘竞价优选 · 休市' : '今日早盘竞价优选';
   const reasons = $('auctionReasons');
   if (reasons) reasons.innerHTML = '<div class="li"><span class="dot ' + (blocked ? 'red' : 'gray') + '"></span><span>' +
     esc(blocked ? message : nonTrading ? '当前为非交易日，今日不生成优选；上一交易日优选仅供复盘，下一交易日 ' + auctionDateText(verificationDay) + ' 09:25 自动生成。' : '等待 09:25:02 后的首次字段完整快照，不使用 09:24 可撤单数据。') + '</span></div>';
@@ -17908,7 +17924,7 @@ async function auctionEnsure(force) {
       c.sectorHigher = !!(s && s.leader && s.leader.code !== c.code && s.leader.height > c.height);
       c.sectorLeaderGap = s && s.leader ? s.leader.gap : NaN;
       c.mode = c.height === 1
-        ? (c.gap >= 2 && c.sectorCount >= 3 ? '1进2 · 板块共振' : c.gap >= 0 ? '1进2 · 竞价承接' : '1进2 · 弱转强')
+        ? (c.gap >= 2 && c.sectorCount >= 3 ? '早盘竞价 · 板块共振' : c.gap >= 0 ? '早盘竞价 · 竞价承接' : '早盘竞价 · 弱转强')
         : '高位参考';
     });
     const sectorGroups = {};
@@ -17965,7 +17981,7 @@ async function auctionEnsure(force) {
       else if (c.firstTime > 133000 && c.gap < -1) c.filtered = '13:30 后封板且竞价低于 -1%';
       else if (c.sectorCount < 2) c.filtered = '无板块联动（孤立涨停）';
       else if (c.sectorRank > 3) c.filtered = '板块辨识度未进前三';
-      else if (c.height > 1) c.filtered = '非首板（2板及以上）· 主打 1进2 不参与';
+      else if (c.height > 1) c.filtered = '非首板（2板及以上）· 早盘竞价选股 不参与';
       else if (c.firstTime > 100000) c.filtered = '首板非早盘强势板（10:00 后封板）';
     });
 
@@ -18063,19 +18079,19 @@ async function auctionEnsure(force) {
       };
     }).sort((a, b) => b.count - a.count || b.avgGap - a.avgGap);
     const reasons = [
-      '主打 1进2：只保留昨日首板、10:00 前封板、板块联动、竞价 -2.5%～6.5% 的候选；2 板及以上不进入优选。',
+      '早盘竞价选股：只保留昨日首板、10:00 前封板、板块联动、竞价 -2.5%～6.5% 的候选；2 板及以上不进入优选。',
       '昨日全市场最高连板 ' + marketMaxHeight + ' 板；代表 ' + (base.representative ? (base.representative.n || repCode) : '--') + '（' + repCode + '）竞价 ' + sign(topGap) + '%。',
       '最高标环境：' + env.level + '；乘数 ' + env.multiplier + '，动态阈值 ' + env.threshold + ' 分，最多 ' + env.maxPicks + ' 只。',
       '连板情绪周期：' + ladderCycle.label + '；' + ladderCycle.note,
       '昨日涨停 ' + base.allCount + ' 只；其中创/科板 ' + base.boardDowngradeCount + ' 只参与评分但入选时降级，主板递补池 ' + base.mainBoardCount +
         ' 只；按封板时间 / 成交额 / 连板高度截取 ' + base.raw.length + ' 只；竞价高开比例 ' + (Number.isFinite(highOpenRatio) ? fmt(highOpenRatio * 100, 1) + '%' : '--') + '。',
-      picks.length ? '今日 1进2 优选：' + picks.map((p) => p.name + '（' + (p.sector || '--') + '）' + fmt(p.finalScore, 1) + ' 分').join(' / ') : '没有 1进2 候选达到动态阈值，今天空仓。'
+      picks.length ? '今日早盘竞价优选：' + picks.map((p) => p.name + '（' + (p.sector || '--') + '）' + fmt(p.finalScore, 1) + ' 分').join(' / ') : '没有达标候选达到动态阈值，今天空仓。'
     ];
     const risks = [];
     if (topGap < -3) risks.push('最高标代表竞价低于 -3%：触发全局 0.85 乘数、80 分阈值，最多只取 1 只。');
     if (topGap >= -3 && topGap < -1) risks.push('最高标代表竞价处于 -3% 至 -1%：全局乘数 0.95，阈值上浮至 78 分。');
     if (topGap >= 3) risks.push('最高标代表竞价高于 +3%：情绪可能过热，阈值上浮至 80 分，避免追一致高潮。');
-    risks.push('本页只做 1进2：昨日首板 + 10:00 前封板 + 板块联动；单票 ≤1 成，分两笔小仓试错，炸板转弱即走。');
+    risks.push('本页只做早盘强势首板：昨日首板 + 10:00 前封板 + 板块联动；单票 ≤1 成，分两笔小仓试错，炸板转弱即走。');
     if (filteredList.length) risks.push('硬过滤与动态阈值共剔除 ' + filteredList.length + ' 只，明细见“被过滤名单”。');
     const result = {
       day: base.day, sourceLabel: base.sourceLabel, candidatePoolDate: base.day,
@@ -18095,7 +18111,7 @@ async function auctionEnsure(force) {
       decision: {
         baseScore: 48, threshold: env.threshold, multiplier: env.multiplier, maxPicks: env.maxPicks,
         level: env.level, tone: picks.length ? env.tone : 'risk',
-        verdict: picks.length ? '竞价定稿完成，1进2 优选 ' + picks.length + ' 只' : '无 1进2 达标，今日空仓',
+        verdict: picks.length ? '竞价定稿完成，早盘竞价优选 ' + picks.length + ' 只' : '无达标候选，今日空仓',
         summary: rebuilt
           ? '回填重建数据：收盘后基于历史开盘价与09:25分钟量能重建，仅用于复盘，不是当日09:25发布的实盘定稿。'
           : '首次完整快照已锁定；之后只更新展示行情，不改分数与排名。',
@@ -20431,11 +20447,11 @@ if (document.readyState === 'loading') {
       grid: 'rgba(60,60,67,.12)',
       axis: '#8e8e93',
       text: '#6c6c70',
-      red: '#e0342c',
-      green: '#1d8f55',
-      gold: '#b25e00',
-      blue: '#007aff',
-      purple: '#af52de',
+      red: '#1c1c1e',
+      green: '#636366',
+      gold: '#6e6e73',
+      blue: '#48484a',
+      purple: '#8e8e93',
       white: '#1c1c1e',
       cross: 'rgba(60,60,67,.34)',
       labelBg: 'rgba(255,255,255,.94)',
@@ -20445,11 +20461,11 @@ if (document.readyState === 'loading') {
       grid: 'rgba(235,235,245,.12)',
       axis: '#8e8e93',
       text: '#98989d',
-      red: '#ff453a',
-      green: '#30d158',
-      gold: '#ff9f0a',
-      blue: '#0a84ff',
-      purple: '#bf5af2',
+      red: '#f5f5f7',
+      green: '#98989d',
+      gold: '#c7c7cc',
+      blue: '#aeaeb2',
+      purple: '#8e8e93',
       white: '#f5f5f7',
       cross: 'rgba(235,235,245,.34)',
       labelBg: 'rgba(28,28,30,.94)',
@@ -20480,7 +20496,7 @@ if (document.readyState === 'loading') {
     root.style.colorScheme = next;
   if (typeof CLR !== 'undefined' && CLR) Object.assign(CLR, chartPalettes[next]);
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#0b0d09' : '#f3f5ec');
+  if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#000000' : '#ffffff');
     const appleStatusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (appleStatusMeta) appleStatusMeta.setAttribute('content', next === 'dark' ? 'black-translucent' : 'default');
     if (themeToggle) {
@@ -20843,13 +20859,13 @@ if (document.readyState === 'loading') {
       <div class="zj-stats">
         <div class="zj-stat"><em>涨停家数</em><b><span id="zjK1">--</span><u>家</u></b></div>
         <div class="zj-stat"><em>最高连板</em><b><span id="zjK2">--</span><u>板</u></b></div>
-        <div class="zj-stat"><em>1进2 优选</em><b><span id="zjK3">--</span><u>只</u></b></div>
+        <div class="zj-stat"><em>早盘竞价优选</em><b><span id="zjK3">--</span><u>只</u></b></div>
       </div>
     </div>
     <div class="zj-grid">
       <button class="zj-f zj-c1" type="button" style="--i:0" data-go="sec-auction" data-tab="">
         <span class="zj-arrow">↗</span><span class="zj-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-auction"/></svg></span>
-        <b>早盘竞价 · 一进二</b><span class="zj-fd">09:25 定稿 · 首板强势优选</span>
+        <b>早盘竞价选股</b><span class="zj-fd">09:25 定稿 · 首板强势优选</span>
       </button>
       <button class="zj-f zj-c2" type="button" style="--i:1" data-go="sec-ths" data-tab="sector">
         <span class="zj-arrow">↗</span><span class="zj-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-rank"/></svg></span>
@@ -20980,7 +20996,7 @@ if (document.readyState === 'loading') {
     }
     requestAnimationFrame(step);
   }
-  setTicker(['09:25 竞价定稿 · 一进二专版','热门板块 TOP10 · 5日轮动','同花顺 · 涨停池 / 龙虎榜 / 快讯','估值 · PE / PB / ROE','K线 · 买卖分析']);
+  setTicker(['09:25 竞价定稿 · 早盘竞价选股','热门板块 TOP10 · 5日轮动','同花顺 · 涨停池 / 龙虎榜 / 快讯','估值 · PE / PB / ROE','K线 · 买卖分析']);
   Promise.all([
     loadJson('./ths-data.json?v='+Date.now()),
     loadJson('./auction-daily.json?v='+Date.now()),
@@ -21006,7 +21022,7 @@ if (document.readyState === 'loading') {
       var items=[];
       if(lu!=null) items.push('涨停 '+lu+' 家');
       if(lb) items.push('最高 '+lb+' 板');
-      if(last) items.push('1进2 优选 '+picks+' 只');
+      if(last) items.push('早盘竞价优选 '+picks+' 只');
       var sec=ths.sectors||{};
       var ind=sec.industry&&sec.industry.top1d&&sec.industry.top1d[0];
       if(ind&&ind.name&&ind.pct!=null) items.push('热门行业 '+ind.name+' '+(ind.pct>=0?'+':'')+Number(ind.pct).toFixed(2)+'%');
