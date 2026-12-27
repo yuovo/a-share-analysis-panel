@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-ipa-wx" />
+<meta name="apanel-build" content="2026-12-28-ths2" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-ipa-wx" />
+<meta name="app-version" content="20261228-ths2" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -3794,6 +3794,37 @@ html[data-theme="dark"] #apUpdateX{color:#555;}
 .wx-push-input:focus{border-color:var(--accent,#151718)}
 .wx-push-actions{display:flex;flex-wrap:wrap;gap:8px;padding:10px 2px 6px}
 .wx-push-state{padding:0 2px 12px;font-size:12px;line-height:1.55;color:var(--muted,#6a7880)}
+
+/* ==== 2026-12-28 · 排版精修（借鉴 openui / shadcn 的语义化卡片、间距节奏） ==== */
+main > .panel .panel-head { border-bottom-style: solid; }
+main > .panel .panel-head h2 { letter-spacing: -.02em; font-weight: 800; }
+main > .panel .panel-head .tag { letter-spacing: 0; }
+main .card { border-radius: 16px; }
+main .card-head { align-items: baseline; }
+main .card-title { letter-spacing: -.01em; }
+main .kv { gap: 5px 12px; }
+main .tbl td { font-variant-numeric: tabular-nums; }
+main .tbl th { letter-spacing: .02em; }
+main .tbl tbody tr.clickable { transition: background-color .15s ease; }
+main .tbl tbody tr.clickable:hover { background: rgba(0, 0, 0, .045); }
+html[data-theme="dark"] main .tbl tbody tr.clickable:hover { background: rgba(255, 255, 255, .06); }
+main .card.clickable, main .idx-card.clickable { transition: transform .16s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease, border-color .22s ease; }
+main .card.clickable:hover, main .idx-card.clickable:hover { transform: translateY(-1px); }
+main .card.clickable:active, main .idx-card.clickable:active { transform: scale(.994); }
+main .btn, main .seg-btn, main .cal-filter, main .settings-action { transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .12s ease, opacity .16s ease; }
+main .btn:active { transform: scale(.97); }
+main .btn:focus-visible, main .card.clickable:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main .grid { align-items: stretch; }
+main .grid > .card { margin-bottom: 0; }
+@media (max-width:760px) {
+  body.mob .grid { gap: 10px; }
+  body.mob .panel-head { padding-bottom: 10px; margin-bottom: 12px; }
+  body.mob .card { border-radius: 20px !important; }
+  body.mob .card-title { letter-spacing: -.02em; }
+  body.mob .grid > .card { margin-bottom: 0; }
+}
+/* 数据源说明：同花顺优先，回落自动标注 */
+#srcStatus .src-ths, .src-ths { font-weight: 700; }
 </style>
 </head>
 
@@ -3926,8 +3957,8 @@ html[data-theme="dark"] #apUpdateX{color:#555;}
         <div class="card">
           <div class="card-head"><div class="card-title">数据源与口径</div><div class="card-sub">看到「已降级」时看这里</div></div>
           <div class="list">
-<div class="li"><span class="dot blue"></span><span><b>数据源</b>：腾讯财经（行情 / K线 / 分时 / 中文搜索）、新浪财经（全市场A股、场内ETF、板块及分时备用源）、东方财富（分时备用源 / 龙虎榜 / 涨停池 / 每分钟大单资金流 / 7×24 快讯）、东财 push2 或 CNBC（亚太指数行情 / 分时 / K线）。顶部状态依次为<b>正常 / 待连接 / 已降级 / 异常</b>。</span></div>
-<div class="li"><span class="dot orange"></span><span><b>已降级</b>：可能出现在两个地方。①「东财·涨停池」——该域名在当前网络被拦截时，④ 连板股与③早盘竞价会自动改用「全市场快照＋日线」本地推算；②全球市场在亚太接口不可达时会退回腾讯口径。两处都会明确标注当前口径。</span></div>
+<div class="li"><span class="dot blue"></span><span><b>数据源</b>：同花顺数据（实时行情 / 分时 / K线 / 涨停池 / 涨停统计 / 热榜 / 7×24 快讯，<b>优先</b>）、腾讯财经（全球指数与行情备用）、新浪财经（全市场A股、场内ETF、板块）、东方财富（分时备用 / 龙虎榜 / 每分钟大单资金流 / 人气榜备用）、东财 push2 或 CNBC（亚太指数行情 / 分时 / K线）。顶部状态依次为<b>正常 / 待连接 / 已降级 / 异常</b>。</span></div>
+<div class="li"><span class="dot orange"></span><span><b>已降级</b>：可能出现在两个地方。①「涨停池」——同花顺涨停池不可用时自动回落东方财富涨停池，再不可用才改用「全市场快照＋日线」本地推算；②全球市场在亚太接口不可达时会退回腾讯口径。两处都会明确标注当前口径。</span></div>
 <div class="li"><span class="dot gray"></span><span><b>美股也能看分时</b>：⑥ 顶部周期切到「分时」即可看美股个股与美股指数的当日分时；公开接口不提供美股个股的历史K线，所以日线技术分析仍只对A股 / ETF / 港股 / 美股指数开放。</span></div>
             <div class="li"><span class="dot gold"></span><span><b>ETF 的 T+0 / T+1</b>：名称后的标签是交易规则备注——T+0＝当天买当天能卖（债券、货币、黄金/商品、跨境类 ETF）；T+1＝次日才能卖（境内股票型 ETF）。按代码段＋名称关键词推定，个别产品以券商与基金公告为准。</span></div>
             <div class="li"><span class="dot gray"></span><span><b>非交易时段</b>：显示最近一个交易日的收盘数据；所有指标、评分、买卖建议都是按固定规则计算，不预测涨跌，也不构成投资建议。</span></div>
@@ -5120,7 +5151,7 @@ html[data-theme="dark"] #apUpdateX{color:#555;}
       <li>所有技术指标均存在<b>滞后性</b>，指标信号可能失真、出现骗线（假金叉/假死叉/假突破）。</li>
       <li>突发消息、政策变化、地缘冲突、外围市场大幅波动，均可能直接打破既有技术形态。</li>
       <li>方向概率推演仅为技术模型的推演结果，<b>不能保证准确</b>，历史规律不代表未来表现。</li>
-<li>本页行情数据来自腾讯财经（行情 / K线 / 分时 / 中文搜索）、新浪财经（全市场A股、场内ETF、板块及分时备用源）、东方财富（分时备用源 / 涨停池 / 连板 / 龙虎榜 / 7×24 快讯）以及东方财富 push2 或 CNBC（亚太指数）的<b>公开接口</b>。腾讯分钟接口被 WAF 拦截时，A股 / ETF / 指数分时会依次尝试新浪和东方财富备用源；免费接口仍可能随时调整或不可用，请以券商交易软件为准。</li>
+<li>本页行情数据<b>优先来自同花顺</b>（实时行情 / 分时 / K线 / 涨停池 / 涨停统计 / 热榜 / 7×24 快讯），并由腾讯财经（全球指数与备用行情）、新浪财经（全市场A股、场内ETF、板块）、东方财富（分时备用 / 龙虎榜 / 资金流 / 人气榜备用）以及东方财富 push2 或 CNBC（亚太指数）作为备用与补充<b>公开接口</b>。同花顺不可用时自动回落到备用源并在数据源状态中标注；免费接口仍可能随时调整或不可用，请以券商交易软件为准。</li>
       <li>「<b>大单金额</b>」为东方财富资金流口径（按单笔成交额分档的钱），每分钟净额由该分钟的<b>累计值做差</b>得到；休市或分钟接口受限时，自动切换为最近5个交易日的日级真实净额并明确标注。该口径只覆盖 A股 / ETF / 北交所 / 指数，与交易所逐笔成交及各券商软件的主力统计<b>会有差异</b>。</li>
       <li>「<b>分时顶底</b>」是按分时价格序列的局部极值规则标注的（前后若干分钟都不超过它），「顶 / 底背离」是用分时 MACD 的 DIF 与相邻两个极值点比较得出的，属于<b>规则化标注</b>，不是预测，也不代表后续一定反转。</li>
       <li>ETF / 场内基金与个股的规则不同（T+0 或 T+1、涨跌幅 ±10% 或 ±20%、有折溢价），本页已按品种自动套用相应口径，但<b>折溢价率、跟踪指数、成分股</b>仍需自行在基金页面核对。</li>
@@ -6774,9 +6805,9 @@ const DATA = {
 };
 
 const SRC_LABEL = {
-  quote: '腾讯·行情',
-  kline: '腾讯·K线',
-  minute: '分时·多源',
+  quote: '同花顺·实时行情',
+  kline: '同花顺·K线',
+  minute: '同花顺·分时',
   search: '腾讯·中文搜索',
   list: '新浪·全市场',
   etf: '新浪·场内基金',
@@ -6784,7 +6815,7 @@ const SRC_LABEL = {
   lhb: '东财·龙虎榜',
   bigorder: '东财·大单资金',
   board: '新浪·板块',
-asia: '亚太·指数',
+  asia: '亚太·指数',
   news: '东财·快讯'
 };
 
@@ -7079,6 +7110,225 @@ function effectiveLimitPct(code, name, chgPct) {
 
 /* ---------------- 行情快照（腾讯） ---------------- */
 
+/* ==================================================================
+   ★ 同花顺实时数据层（2026-12-28）
+   ----------------------------------------------------------------
+   数据源：d.10jqka.com.cn 公开行情脚本
+     realhead  实时快照（现价/涨跌/换手/振幅/量比/市盈/市净/市值/均价）
+     line      K线（01 前复权日线*年度*、11 周线、21 月线）
+     time      分时（时间,价格,成交额,均价,成交量）
+   覆盖 A 股 / 沪深指数 / ETF；港股、美股、商品、亚太指数仍走原通道。
+   · 接口校验 Referer：10jqka 域、localhost、capacitor://localhost 放行，
+     其它域（*.github.io 等）返回 403。这里做了「熔断」：被拒后 5 分钟
+     内直接跳过同花顺、回落腾讯，不会拖慢页面。
+   · 返回体是 GBK 字节流（脚本包裹 JSON），必须 TextDecoder('gbk')
+     解码，否则中文名乱码。
+   ================================================================== */
+const THS_API = {
+  base: 'https://d.10jqka.com.cn/v6/',
+  blockUntil: 0,
+  blockMs: 5 * 60 * 1000,
+  lastOk: 0, okCount: 0, failCount: 0
+};
+
+/** 本页代码 → 同花顺指数代码（同花顺指数段和深市个股撞码，只能查表） */
+const THS_INDEX_CODE = {
+  sh000001: '1A0001', sh000300: '1B0300', sh000905: '1B0905', sh000852: '1B0852',
+  sh000688: '1B0688', sh000016: '1B0016', sh000015: '1B0015',
+  sz399001: '399001', sz399006: '399006', sz399005: '399005', sz399102: '399102', sz399330: '399330'
+};
+
+function thsCodeOf(code) {
+  const c = String(code || '').toLowerCase();
+  if (THS_INDEX_CODE[c]) return 'hs_' + THS_INDEX_CODE[c];
+  if (/^(us|hk|hf_)/.test(c)) return '';
+  /* 上证指数段（sh000xxx）未列出的不猜：同花顺把 hs_000xxx 当深市个股 */
+  if (/^sh000\d{3}$/.test(c)) return '';
+  const m = /^(sh|sz)(\d{6})$/.exec(c);
+  if (m) return 'hs_' + m[2];
+  return '';
+}
+
+function thsAvailable() { return Date.now() >= THS_API.blockUntil; }
+
+function thsBlocked(err) {
+  THS_API.failCount++;
+  const st = err && err.thsStatus;
+  const msg = String((err && err.message) || err || '');
+  if (st === 403 || st === 401 || /Failed to fetch|NetworkError|Load failed|fetch/i.test(msg)) {
+    THS_API.blockUntil = Date.now() + THS_API.blockMs;
+  }
+}
+
+async function thsJson(path) {
+  if (!thsAvailable()) throw new Error('ths blocked');
+  const url = THS_API.base + path + (path.indexOf('?') < 0 ? '?' : '&') + '_=' + Date.now();
+  let r;
+  try {
+    r = await fetch(url, { cache: 'no-store' });
+  } catch (e) {
+    thsBlocked(e);
+    throw e;
+  }
+  if (!r.ok) {
+    const er = new Error('ths http ' + r.status);
+    er.thsStatus = r.status;
+    if (r.status === 403) thsBlocked(er);
+    throw er;
+  }
+  const buf = await r.arrayBuffer();
+  let txt = '';
+  try { txt = new TextDecoder('gbk').decode(buf); }
+  catch (e) { txt = new TextDecoder('utf-8').decode(buf); }
+  const i = txt.indexOf('('), j = txt.lastIndexOf(')');
+  if (i < 0 || j <= i) throw new Error('ths payload');
+  THS_API.okCount++; THS_API.lastOk = Date.now();
+  return JSON.parse(txt.slice(i + 1, j));
+}
+
+/** 同花顺 realhead → 与腾讯 parseQuote 同构的 quote 对象 */
+function thsQuoteFromItems(code, it) {
+  if (!it) return null;
+  const num = (k) => toNum(it[k]);
+  const price = num('10');
+  if (!(price > 0)) return null;
+  const prev = num('6');
+  const cap = (v) => (Number.isFinite(v) && v > 0) ? v / 1e8 : NaN;
+  let time = String(it.updateTime || '').replace(/[^0-9]/g, '');
+  if (time.length === 12) time += '00';
+  const pe = num('3153');
+  const pe2 = num('2942');
+  const pb = num('1149395');
+  const pb2 = num('592920');
+  return {
+    code: code, name: it.name || code, price: price, prevClose: prev,
+    open: num('7'), high: num('8'), low: num('9'),
+    chg: num('264648'), chgPct: num('199112'),
+    outer: NaN, inner: NaN, shareUnit: 1,
+    volume: num('13'), amount: num('19'), turnover: num('1968584'),
+    pe: pe > 0 ? pe : (pe2 > 0 ? pe2 : NaN),
+    amplitude: num('526792'),
+    floatCap: cap(num('3541450')), totalCap: cap(num('3475914')),
+    pb: pb > 0 ? pb : (pb2 > 0 ? pb2 : NaN),
+    volRatio: num('1771976'), avg: num('1378761'),
+    src: 'ths', time: time
+  };
+}
+
+async function thsQuoteFetch(code) {
+  const tc = thsCodeOf(code);
+  if (!tc) return null;
+  const j = await thsJson('realhead/' + tc + '/last.js');
+  const q = thsQuoteFromItems(code, j && j.items);
+  if (!q) throw new Error('同花顺行情为空');
+  return q;
+}
+
+/** 同花顺批量行情（单只一个请求，并发控制） */
+function thsQuotesBatch(codes, concurrency) {
+  const out = {};
+  let idx = 0;
+  const n = codes.length;
+  const worker = async function () {
+    while (idx < n) {
+      const c = codes[idx++];
+      try {
+        const q = await thsQuoteFetch(c);
+        if (q) out[c] = q;
+      } catch (e) { /* 单只失败不影响批量 */ }
+    }
+  };
+  const ws = [];
+  for (let i = 0; i < Math.min(concurrency || 6, n); i++) ws.push(worker());
+  return Promise.all(ws).then(() => out);
+}
+
+/** 同花顺 line 数据串 → 标准 K 线数组 */
+function thsLineRows(data) {
+  const out = [];
+  if (!data) return out;
+  const arr = String(data).split(';');
+  for (let i = 0; i < arr.length; i++) {
+    const a = arr[i].split(',');
+    if (a.length < 6) continue;
+    const d = parseYmd(a[0]);
+    const o = toNum(a[1]), h = toNum(a[2]), l = toNum(a[3]), c = toNum(a[4]);
+    const v = toNum(a[5]);
+    if (!d || !(o > 0) || !(c > 0) || !(h > 0) || !(l > 0)) continue;
+    out.push({ date: d, open: o, close: c, high: h, low: l, volume: Number.isFinite(v) ? v : 0 });
+  }
+  return out;
+}
+
+async function thsKlineFetch(code, period, count) {
+  const tc = thsCodeOf(code);
+  if (!tc) throw new Error('同花顺不支持该代码');
+  const cnt = Math.max(5, Number(count) || 320);
+  let rows = [];
+  if (period === 'week' || period === 'month') {
+    const j = await thsJson('line/' + tc + '/' + (period === 'week' ? '11' : '21') + '/last.js');
+    rows = thsLineRows(j && j.data);
+  } else if (cnt <= 130) {
+    const j = await thsJson('line/' + tc + '/01/last.js');
+    rows = thsLineRows(j && j.data);
+  } else {
+    let y = new Date().getFullYear();
+    for (let k = 0; k < 8 && rows.length < cnt + 5; k++) {
+      let j = null;
+      try { j = await thsJson('line/' + tc + '/01/' + y + '.js'); }
+      catch (e) {
+        if (e && e.thsStatus === 403) throw e;
+        if (k === 0) { y--; continue; }
+        break;
+      }
+      const rr = thsLineRows(j && j.data);
+      if (!rr.length) { if (k === 0) { y--; continue; } break; }
+      rows = rr.concat(rows);
+      y--;
+    }
+    if (!rows.length) {
+      const j = await thsJson('line/' + tc + '/01/last.js');
+      rows = thsLineRows(j && j.data);
+    }
+  }
+  rows.sort((a, b) => a.date - b.date);
+  const uniq = [];
+  for (let i = 0; i < rows.length; i++) {
+    if (!uniq.length || uniq[uniq.length - 1].date.getTime() !== rows[i].date.getTime()) uniq.push(rows[i]);
+  }
+  if (uniq.length < 5) throw new Error('同花顺K线不足');
+  return uniq.slice(-cnt);
+}
+
+async function thsMinuteFetch(code) {
+  const tc = thsCodeOf(code);
+  if (!tc) throw new Error('同花顺不支持该代码');
+  const j = await thsJson('time/' + tc + '/last.js');
+  const node = j && j[tc];
+  if (!node || !node.data) throw new Error('同花顺无分时数据');
+  const rows = String(node.data).split(';');
+  const points = [];
+  const cn = /^(sh|sz)/.test(String(code));
+  for (let i = 0; i < rows.length; i++) {
+    const a = rows[i].split(',');
+    if (a.length < 5) continue;
+    const t = a[0];
+    if (cn && Number(t) > 1500) continue;   /* 丢弃 15:00 之后的盘后点，分时尾巴不失真 */
+    const price = toNum(a[1]);
+    if (!(price > 0)) continue;
+    const avg = toNum(a[3]);
+    points.push({
+      time: t, price: price, amount: toNum(a[2]) || 0, volume: toNum(a[4]) || 0,
+      avg: Number.isFinite(avg) && avg > 0 ? avg : price
+    });
+  }
+  if (points.length < 2) throw new Error('同花顺分时点太少');
+  return {
+    code: code, points: points, prevClose: toNum(node.pre),
+    date: String(node.date || '').replace(/[^0-9]/g, '').slice(0, 8), src: 'ths'
+  };
+}
+
 function parseQuote(code, raw) {
   if (code.indexOf('hf_') === 0) {
     const p = raw.split(',');
@@ -7130,7 +7380,7 @@ function fetchQuotes(codes, onProgress) {
   return next;
 }
 
-async function fetchQuotesInner(codes, onProgress) {
+async function fetchQuotesTencent(codes, onProgress) {
   const list = [];
   codes.forEach((c) => { if (c && list.indexOf(c) < 0) list.push(c); });
   if (!list.length) return {};
@@ -7151,7 +7401,39 @@ async function fetchQuotesInner(codes, onProgress) {
     if (typeof onProgress === 'function') onProgress(ci + 1, chunks.length);
   }
   const n = Object.keys(out).length;
-  srcMark('quote', n > 0, n > 0 ? ('实时返回 ' + n + '/' + list.length + ' 条') : '接口无响应');
+  if (!n) throw new Error('行情接口无响应');
+  return out;
+}
+
+/* 同花顺优先的批量行情：同花顺覆盖到的代码走 d.10jqka.com.cn，
+   没覆盖的（港股/美股/商品/北交所/亚太）或取不到的代码回落腾讯 */
+async function fetchQuotesInner(codes, onProgress) {
+  const list = [];
+  codes.forEach((c) => { if (c && list.indexOf(c) < 0) list.push(c); });
+  if (!list.length) return {};
+  const out = {};
+  let thsN = 0;
+  if (thsAvailable()) {
+    const pool = list.filter((c) => thsCodeOf(c));
+    if (pool.length) {
+      const got = await thsQuotesBatch(pool, CONCURRENCY);
+      thsN = Object.keys(got).length;
+      Object.keys(got).forEach((k) => { out[k] = got[k]; });
+    }
+  }
+  const rest = list.filter((c) => !out[c]);
+  if (rest.length) {
+    try {
+      const tc = await fetchQuotesTencent(rest, onProgress);
+      Object.keys(tc).forEach((k) => { out[k] = tc[k]; });
+    } catch (e) { if (!thsN) throw e; }
+  }
+  const n = Object.keys(out).length;
+  if (thsN) {
+    srcMark('quote', true, '同花顺实时 ' + thsN + ' 条' + (n > thsN ? ' · 腾讯补 ' + (n - thsN) + ' 条' : '') + ' / ' + list.length);
+  } else {
+    srcMark('quote', n > 0, n > 0 ? ('实时返回 ' + n + '/' + list.length + ' 条（腾讯）') : '接口无响应');
+  }
   if (!n) throw new Error('行情接口无响应');
   return out;
 }
@@ -7185,6 +7467,14 @@ function normalizeKline(code, rows) {
 async function fetchKline(code, period, count) {
   /* 亚太指数：CNBC 图表接口（日线），周 / 月线由日线聚合 */
   if (asiaDefOf(code)) return await fetchAsiaDaily(code, period, count);
+  /* 同花顺优先（A 股 / 沪深指数 / ETF） */
+  if (thsAvailable() && thsCodeOf(code)) {
+    try {
+      const k = await thsKlineFetch(code, period, count);
+      srcMark('kline', true, '同花顺 ' + k.length + ' 根K线');
+      return k;
+    } catch (e) { /* 回落腾讯 */ }
+  }
   const p = period === 'week' || period === 'month' ? period : 'day';
   const name = uniqName('kl');
   /* param 格式为 code,周期,起始日期,结束日期,数量,复权方式 —— 中间的日期留空，逗号不能少 */
@@ -7352,6 +7642,14 @@ async function fetchMinute(code) {
         throw new Error('亚太分时暂不可用（CNBC / 东方财富均失败）');
       }
     }
+  }
+  /* 同花顺优先（A 股 / 沪深指数 / ETF） */
+  if (thsAvailable() && thsCodeOf(code)) {
+    try {
+      const m = await thsMinuteFetch(code);
+      srcMark('minute', true, '同花顺分时 ' + m.points.length + ' 点');
+      return m;
+    } catch (e) { /* 回落腾讯 → 新浪 → 东财 */ }
   }
   /* 美股（个股与指数）的分时在 usMinute 接口上；A股 / 港股 / 北交所走 minute 接口 */
   const ep = /^us/.test(code) ? API.usMinute : API.minute;
@@ -10634,7 +10932,7 @@ async function loadFundFlow(force) {
     if (!pool.length) throw new Error('候选样本为空');
     const codes = pool.map((x) => x.symbol || normalizeCode(x.code));
     if (note) note.innerHTML = '<span class="dot-live load"></span> 正在抓取样本个股的主动买卖盘（' + codes.length + ' 只）…';
-    const quotes = await fetchQuotes(codes, (d, t) => {
+    const quotes = await fetchQuotesTencent(codes, (d, t) => {
       if (prog) prog.style.width = (d / t * 100).toFixed(1) + '%';
       if (note) note.innerHTML = '<span class="dot-live load"></span> 正在抓取样本个股的主动买卖盘… ' + d + '/' + t + ' 批';
     });
@@ -15614,6 +15912,19 @@ return list;
 /** 先试 7×24 快讯；公共站点被 ORB / 广告拦截时自动退到财经早餐 JSONP */
 async function swFetchNews() {
 try {
+const td = (typeof THS !== 'undefined' && THS.data) ? THS.data : (typeof loadThs === 'function' ? await loadThs(false) : null);
+const nitems = (td && td.news && Array.isArray(td.news.items)) ? td.news.items : [];
+const tlist = nitems.map((x) => ({
+  id: String((x && x.id) || ''),
+  title: String((x && x.title) || '').trim(),
+  digest: String((x && x.summary) || '').replace(/^【[^】]*】/, '').trim(),
+  time: (typeof thsDateTime === 'function' && Number.isFinite(Number(x && x.time))) ? thsDateTime(Number(x.time)) : String((x && x.time) || '').trim(),
+  url: String((x && x.url) || '').trim(),
+  source: '同花顺快讯'
+})).filter((x) => x.title);
+if (tlist.length) return tlist;
+} catch (eThs) { /* 同花顺快讯不可用 → 回退东财 7×24 快讯 */ }
+try {
 return await swFetchNews724();
 } catch (e724) {
 try {
@@ -16320,6 +16631,55 @@ async function ztPool(apiKey, size, sort, date) {
 }
 
 /** 抓取涨停池 / 炸板池 / 跌停池 / 昨日涨停池；接口按交易日给数，逐日回溯找到最近有数据的一天 */
+/** 同花顺金融数据快照（ths-data.json）→ 本页连板池同口径（封板时间 / 封单 / 炸板次数 / 连板高度） */
+async function ztFromThsSnap() {
+  const td = (typeof THS !== 'undefined' && THS.data) ? THS.data : await loadThs(false);
+  const up = (td && td.limitUp && Array.isArray(td.limitUp.items)) ? td.limitUp.items : [];
+  if (!up.length) throw new Error('同花顺涨停池为空');
+  const hhmmss = (s) => {
+    const t = String(s == null ? '' : s).replace(/[^0-9]/g, '');
+    if (!t) return NaN;
+    return t.length <= 4 ? Number(t + '00') : Number(t);
+  };
+  const rawCode = (x) => x.code || String(x.thscode || '').replace(/\.(SH|SZ|BJ)$/i, '');
+  const toPool = (x, kind) => {
+    const it = {
+      code: normalizeCode(rawCode(x)), n: x.name || '', p: Math.round(Number(x.price) * 1000), zdp: Number(x.pct),
+      amount: Number(x.amount) || NaN, hs: Number.isFinite(Number(x.turnover)) ? Number(x.turnover) : NaN,
+      lbc: Math.max(1, Number(x.board) || 1), hybk: x.reason || '', ltsz: 0,
+      fbt: hhmmss(x.time || x.firstSeal || x.firstTime), fund: Number(x.seal || x.maxSeal) || 0,
+      zbc: Number(x.openTimes) || 0, zf: Number(x.pct) || 0, lbt: hhmmss(x.lastTime || x.lastSeal),
+      ths: true, ylbc: 1
+    };
+    if (kind !== 'zt') it.lbc = 1;
+    return it;
+  };
+  const zt = up.map((x) => toPool(x, 'zt'));
+  const zb = ((td.limitBreak && Array.isArray(td.limitBreak.items)) ? td.limitBreak.items : []).map((x) => toPool(x, 'zb'));
+  const dt = ((td.limitDown && Array.isArray(td.limitDown.items)) ? td.limitDown.items : []).map((x) => toPool(x, 'dt'));
+  /* 涨停池接口不带成交额 / 换手 / 流通市值 → 用同花顺实时行情补 */
+  try {
+    const qs = await fetchQuotes(zt.concat(zb, dt).map((x) => x.code).filter(Boolean));
+    zt.concat(zb, dt).forEach((x) => {
+      const q = qs && qs[x.code];
+      if (!q) return;
+      if (Number.isFinite(q.amount)) x.amount = q.amount;
+      if (Number.isFinite(q.turnover)) x.hs = q.turnover;
+      if (Number.isFinite(q.floatCap)) x.ltsz = Math.round(q.floatCap * 1e8);
+      if (Number.isFinite(q.price) && q.price > 0) x.p = Math.round(q.price * 1000);
+      if (Number.isFinite(q.chgPct)) x.zdp = q.chgPct;
+    });
+  } catch (e) { /* 行情补字段失败不阻断 */ }
+  const st = (td.statistics && typeof td.statistics === 'object') ? td.statistics : null;
+  return {
+    day: String(td.tradeDate || (td.limitUp && td.limitUp.date) || '').replace(/-/g, ''),
+    zt: zt, zb: zb, dt: dt, yzt: [], local: false, ths: true, at: Date.now(),
+    marketLimitUpCount: zt.length, ztCountSource: '同花顺涨停池',
+    sealRate: st && Number.isFinite(Number(st.sealRate)) ? Number(st.sealRate) : NaN,
+    touchedCount: st ? Number(st.touchedCount) : NaN
+  };
+}
+
 async function loadZtData(force) {
   if (!force && ZT.data && Date.now() - ZT.at < 120000) { renderZt(); return ZT.data; }
   if (ZT.loading) return ZT.data;
@@ -16327,6 +16687,14 @@ async function loadZtData(force) {
   const hint = $('ztHint');
   if (hint) hint.textContent = '正在抓取涨停板数据…';
   try {
+    try {
+      const t = await ztFromThsSnap();
+      ZT.data = t;
+      ZT.at = Date.now();
+      srcMark('zt', true, '同花顺涨停池 ' + t.zt.length + ' 只 · ' + t.day);
+      renderZt();
+      return ZT.data;
+    } catch (eThs) { /* 同花顺快照不可用 → 继续东方财富涨停池 / 本地推算 */ }
     let zt = null, day = '';
     for (let k = 0; k < 5 && !zt; k++) {
       const ds = ymdCompact(k);
@@ -16377,6 +16745,7 @@ function renderZt() {
   const d = ZT.data;
   if (!d) return;
   const isLocal = !!d.local;
+  const isThs = !isLocal && !!d.ths;
   const zt = d.zt || [], zb = d.zb || [], dt = d.dt || [], yzt = d.yzt || [];
   const dayText = d.day && d.day.length === 8 ? (d.day.slice(0, 4) + '-' + d.day.slice(4, 6) + '-' + d.day.slice(6)) : '';
   const byLbc = {};
@@ -16394,7 +16763,7 @@ function renderZt() {
 
   const hint = $('ztHint');
   if (hint) hint.textContent = '交易日 ' + (dayText || '--') + ' · 涨停 ' + zt.length + ' 家 · 连板 ' + lianbanCnt + ' 家 · 更新 ' + nowHms() +
-    (isLocal ? '（本地推算口径：全市场快照 + 日线，无封板资金 / 首封时间）' : '（东方财富涨停板行情）');
+    (isLocal ? '（本地推算口径：全市场快照 + 日线，无封板资金 / 首封时间）' : (isThs ? '（同花顺涨停池）' : '（东方财富涨停板行情）'));
 
   const cards = $('ztCards');
   if (cards) {
@@ -16404,7 +16773,9 @@ function renderZt() {
       ['炸板率', Number.isFinite(zbRate) ? fmt(zbRate, 1) + '%' : '--', zbRate > 40 ? 'orange' : 'blue', '炸板 ' + zb.length + ' 家（封不住=接力差）'],
       isLocal
         ? ['跌停家数', dt.length + ' 家', 'down', '本地推算口径：无封板资金 / 首封时间']
-        : ['昨日涨停晋级率', Number.isFinite(yztRate) ? fmt(yztRate, 1) + '%' : '--', yztRate > 30 ? 'up' : 'orange', '昨日涨停今日均涨 ' + (Number.isFinite(yztAvg) ? sign(yztAvg) + '%' : '--')]
+        : isThs && Number.isFinite(d.sealRate)
+          ? ['封板率', fmt(d.sealRate * 100, 1) + '%', d.sealRate >= 0.7 ? 'up' : 'orange', '触板 ' + (Number.isFinite(d.touchedCount) ? d.touchedCount : '--') + ' 家 · 炸板 ' + zb.length + ' 家']
+          : ['昨日涨停晋级率', Number.isFinite(yztRate) ? fmt(yztRate, 1) + '%' : '--', yztRate > 30 ? 'up' : 'orange', '昨日涨停今日均涨 ' + (Number.isFinite(yztAvg) ? sign(yztAvg) + '%' : '--')]
     ].map((r) => '<div class="card"><div class="card-head"><div class="card-title ' + r[2] + '">' + r[0] + '</div><div class="card-sub">' + r[3] + '</div></div>' +
       '<div class="price ' + r[2] + '">' + r[1] + '</div></div>').join('');
   }
@@ -16438,8 +16809,9 @@ function renderZt() {
   const ySub = $('ztYSub');
   if (ySub) {
     ySub.textContent = isLocal
-      ? '本地推算口径不提供（需要东财「昨日涨停池」名单）'
-      : '样本 ' + yzt.length + ' 家 · 连板股晋级率 ' + (Number.isFinite(yztLbRate) ? fmt(yztLbRate, 1) + '%（' + yztLbLimit + '/' + yztLb.length + '）' : '--');
+      ? '本地推算口径不提供（需要「昨日涨停池」名单）'
+      : isThs ? '同花顺涨停池快照未包含昨日涨停名单，晋级率以同花顺数据中心为准'
+        : '样本 ' + yzt.length + ' 家 · 连板股晋级率 ' + (Number.isFinite(yztLbRate) ? fmt(yztLbRate, 1) + '%（' + yztLbLimit + '/' + yztLb.length + '）' : '--');
   }
   if ($('ztYesterday')) {
     $('ztYesterday').innerHTML = '<thead><tr><th>名称</th><th>昨日高度</th><th>今日涨幅</th><th>今日状态</th><th>行业</th></tr></thead><tbody>' +
@@ -17454,7 +17826,7 @@ function auctionRenderPopularity() {
   }
   const items = d.items.slice(0, 100);
   if (cnt) cnt.textContent = items.length + ' 只';
-  if (sub) sub.textContent = '东方财富个股人气榜 TOP' + items.length + ' · 更新 ' + auctionRefClock(d.at) + ' · 点击查看 K 线';
+  if (sub) sub.textContent = (d.src === 'ths' ? '同花顺个股人气榜 TOP' : '东方财富个股人气榜 TOP') + items.length + ' · 更新 ' + auctionRefClock(d.at) + ' · 点击查看 K 线';
   host.innerHTML = items.map((x) => {
     const cls = x.rank === 1 ? ' top1' : x.rank === 2 ? ' top2' : x.rank === 3 ? ' top3' : '';
     return '<div class="auction-pop-row' + cls + '" data-code="' + esc(x.code) + '" data-name="' + esc(x.name) + '">' +
@@ -17475,6 +17847,31 @@ function auctionLoadPopularity(force) {
   }
   AUCTION_REF.popLoading = (async () => {
     try {
+      let thsOk = false;
+      try {
+        const td = (typeof THS !== 'undefined' && THS.data) ? THS.data : (typeof loadThs === 'function' ? await loadThs(false) : null);
+        const hots = (td && Array.isArray(td.hot)) ? td.hot : [];
+        const tItems = hots.map((x, i) => {
+          const c = normalizeCode(String((x && x.code) || '').replace(/\.(SH|SZ|BJ)$/i, ''));
+          return { code: c, name: (x && x.name) || c, pct: NaN, rank: Number(x && x.rank) || (i + 1) };
+        }).filter((x) => x.code);
+        /* 同花顺热榜只给排名/热度，涨跌幅用同花顺实时行情补（热榜里的 change 只是 -1/0/1 方向，不是百分比） */
+        try {
+          const qs = await fetchQuotes(tItems.map((x) => x.code));
+          tItems.forEach((x) => {
+            const q = qs && qs[x.code];
+            if (q) { if (Number.isFinite(q.chgPct)) x.pct = q.chgPct; if (q.name) x.name = q.name; }
+          });
+        } catch (e) {}
+        if (tItems.length) {
+          AUCTION_REF.pop = { items: tItems, at: Date.now(), src: 'ths' };
+          AUCTION_REF.popAt = AUCTION_REF.pop.at;
+          AUCTION_REF.popError = '';
+          try { sessionStorage.setItem(AUCTION_POP_CACHE, JSON.stringify(AUCTION_REF.pop)); } catch (e) {}
+          thsOk = true;
+        }
+      } catch (eThs) { /* 同花顺热榜不可用 → 回退东方财富人气榜 */ }
+      if (!thsOk) {
       const resp = await fetch('https://emappdata.eastmoney.com/stockrank/getAllCurrentList', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -17492,10 +17889,11 @@ function auctionLoadPopularity(force) {
         return { code: c, name: q.name || (x && x.name) || c, pct: Number(q.chgPct), rank: Number(x && (x.rk || x.rank)) || (i + 1) };
       }).filter((x) => x.code);
       if (!items.length) throw new Error('人气榜行情为空');
-      AUCTION_REF.pop = { items: items, at: Date.now() };
+      AUCTION_REF.pop = { items: items, at: Date.now(), src: 'eastmoney' };
       AUCTION_REF.popAt = AUCTION_REF.pop.at;
       AUCTION_REF.popError = '';
       try { sessionStorage.setItem(AUCTION_POP_CACHE, JSON.stringify(AUCTION_REF.pop)); } catch (e) {}
+      }
     } catch (e) {
       AUCTION_REF.popError = (e && e.message) ? e.message : '加载失败';
     }
