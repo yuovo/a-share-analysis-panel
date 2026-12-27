@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-27-mono3" />
+<meta name="apanel-build" content="2026-12-27-fix-update" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261227-mono3" />
+<meta name="app-version" content="20261227-fix-update" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -3711,6 +3711,27 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
 .review-done-btn.done{border-color:transparent;background:var(--green-bg);color:var(--green);}
 .review-step.done{border-color:rgba(48,209,88,.5);}
 .skel{display:block;background:linear-gradient(90deg,var(--panel2) 25%,rgba(127,127,127,.16) 37%,var(--panel2) 63%);background-size:400% 100%;animation:skelShine 1.4s ease infinite;border-radius:6px}@keyframes skelShine{0%{background-position:100% 0}100%{background-position:0 0}}
+
+/* ==== 2026-12-27 · 应用内更新条 / 启动兜底提示 / 设置页更新区 ==== */
+#apUpdateBar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#0c0c0b;color:#fff;border-radius:999px;padding:6px 8px 6px 12px;font-size:12px;z-index:2147483500;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);}
+#apUpdateBar .ap-ub-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw;font-weight:600;font-size:12px;}
+#apUpdateBar button{border:0;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;flex:none;line-height:1.3;}
+#apUpdateGo{background:#f4f4f2;color:#0c0c0b;}
+#apUpdateX{background:transparent;color:#c9c9c6;font-weight:500;}
+html[data-theme="dark"] #apUpdateBar{background:#f2f2ef;color:#0c0c0b;}
+html[data-theme="dark"] #apUpdateGo{background:#0c0c0b;color:#f2f2ef;}
+html[data-theme="dark"] #apUpdateX{color:#555;}
+#apErrBanner{position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:2147483600;background:#1d1412;color:#ffd9d4;border:1px solid rgba(255,120,100,.4);border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+#apErrBanner b{font-weight:700;}
+#apErrBanner button{margin-top:6px;display:inline-block;padding:5px 12px;border:0;border-radius:999px;background:#ffd9d4;color:#3b1210;font-size:12px;font-weight:600;}
+.settings-pill{border:1px solid var(--line,#d4e2e9);background:transparent;color:var(--text,#17191a);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.settings-pill:active{opacity:.6;}
+.settings-ipa-actions{display:flex;gap:8px;padding:4px 0 10px;}
+.settings-ipa-actions[hidden]{display:none;}
+.settings-ipa-actions .settings-action{border-top:0;padding:10px 8px;border-radius:12px;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;border:1px solid var(--line,#d4e2e9);background:transparent;color:var(--text,#17191a);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+.settings-ipa-actions .settings-action[hidden]{display:none;}
+#apIpaDownload[hidden]{display:none;}
+.settings-ipa-hint{margin:0;padding:0 2px 10px;font-size:11px;line-height:1.6;color:var(--muted,#6a7880);}
 </style>
 </head>
 
@@ -5099,14 +5120,36 @@ html[data-theme] body.mob .settings-done,html[data-theme] body.mob .settings-act
       </div>
     </div>
     <div class="settings-group">
-      <span class="settings-label">其他</span>
+      <span class="settings-label">版本与更新</span>
       <div class="settings-card">
         <div class="settings-row">
           <div class="settings-row-main">
-            <strong>版本</strong>
-            <span class="settings-desc" id="setVersion">--</span>
+            <strong>网页版</strong>
+            <span class="settings-desc" id="apWebBuild">当前版本 --</span>
           </div>
+          <button class="settings-pill" id="btnCheckWeb" type="button">检查更新</button>
         </div>
+        <div class="settings-row">
+          <div class="settings-row-main">
+            <strong>iOS 安装包（IPA）</strong>
+            <span class="settings-desc" id="apIpaInfo">点右侧按钮查询 GitHub 最新发布</span>
+          </div>
+          <button class="settings-pill" id="btnCheckIpa" type="button">检测更新</button>
+        </div>
+        <div class="settings-ipa-actions" id="apIpaActions" hidden>
+          <a class="settings-action" id="apIpaDownload" href="https://github.com/yuovo/a-share-analysis-panel/releases/latest" target="_blank" rel="noopener">下载最新 IPA</a>
+          <button class="settings-action" id="apIpaCopy" type="button">复制下载链接</button>
+        </div>
+        <p class="settings-note settings-ipa-hint" id="apIpaHint">网页数据每 30 分钟刷新，IPA 外壳只在需要时重新安装。Safari 下载完成后点地址栏左侧的下载项，再点分享按钮 →「存储到“文件”」即可保存安装包。</p>
+      </div>
+    </div>
+    <div class="settings-group">
+      <span class="settings-label">其他</span>
+      <div class="settings-card">
+        <ul class="settings-list-note" style="margin:0;padding:10px 0;font-size:12px;line-height:1.6;color:var(--muted,#6a7880);list-style:none;">
+          <li>· 清理本地缓存并更新：重新拉取网页文件（不会删除自选与设置）</li>
+          <li>· 恢复默认设置：主题、刷新频率与默认模块恢复初始值</li>
+        </ul>
         <button class="settings-action" id="setClearCache" type="button">清理本地缓存并更新</button>
         <button class="settings-action" id="setReset" type="button">恢复默认设置</button>
       </div>
@@ -20370,55 +20413,78 @@ document.addEventListener('click', (ev) => {
 
 /* ---------------- 初始化 ---------------- */
 
+function apBootNote(where, err) {
+  try {
+    var fn = window.__apNoteError;
+    if (typeof fn === 'function') fn(where, err);
+    else if (window.console && console.warn) console.warn('[涨见] ' + where + ':', err);
+  } catch (e) {}
+}
+
 async function init() {
-  AUCTION.activeDay = ymdCompact(0);
-  buildQuickChips();
-  buildEtfChips();
-  loadWatch();
-loadSearchHistory();
-renderCalendar();
-  importWatchFromUrl();
-  loadMarketIndex();
-  initMobileTabs();
-  setupSidebar();
-  bindIntradayPage();
+  /* 先把首屏点亮：任何后续模块出错都不会停在黑屏 */
+  try { syncMobMode(); } catch (e) { apBootNote('syncMobMode', e); }
+  try {
+    if (!document.querySelector('main > .panel.page-on')) {
+      var bootSec = 'sec-market';
+      try { if (typeof ACTIVE_SECTION !== 'undefined' && ACTIVE_SECTION) bootSec = ACTIVE_SECTION; } catch (e2) {}
+      if (!document.getElementById(bootSec)) bootSec = 'sec-market';
+      activateSection(bootSec, true);
+    }
+  } catch (e) { apBootNote('activateSection', e); }
+  var step = function (name, fn) {
+    try { fn(); } catch (e) { apBootNote(name, e); }
+  };
+  step('activeDay', function () { AUCTION.activeDay = ymdCompact(0); });
+  step('buildQuickChips', function () { buildQuickChips(); });
+  step('buildEtfChips', function () { buildEtfChips(); });
+  step('loadWatch', function () { loadWatch(); });
+  step('loadSearchHistory', function () { loadSearchHistory(); });
+  step('renderCalendar', function () { renderCalendar(); });
+  step('importWatchFromUrl', function () { importWatchFromUrl(); });
+  step('loadMarketIndex', function () { loadMarketIndex(); });
+  step('initMobileTabs', function () { initMobileTabs(); });
+  step('setupSidebar', function () { setupSidebar(); });
+  step('bindIntradayPage', function () { bindIntradayPage(); });
   try { SW.cat = JSON.parse(localStorage.getItem('apanel_sw_cat') || '{}') || {}; } catch (e) { SW.cat = {}; }
-  bindEvents();
-  bindHover();
-  bindAsiaMinuteHover();
-  bindMarketMinuteHover();
-  bindScrollSpy();
-  syncSegs();
-  tickClock();
-  renderSourceStatus();
-  syncOnlineState();
-  renderWatch();
-  renderKlineHead();
-  renderSentiment();
-  renderHot();
-  renderAnomalyLive();
-  renderAnomalyBoards();
-  renderFlow();
-  renderLHB();
-/* ③ 早盘竞价 / ⑧ 连板股 / ⑪ ETF 专区：进入页面时再触发加载，先保留首屏性能 */
-  lazySection('sec-auction', () => { try { auctionLoadRefData(false); } catch (e) {} return auctionEnsure(false); });
-  lazySection('sec-zt', () => loadZtData(false).then(() => loadZtTop5(false)));
-  lazySection('sec-etf', () => loadEtfData(false));
-  lazySection('sec-watch', () => loadWatchPanel(false));
-  lazySection('sec-ths', () => loadThs(false));
-  syncMobMode();
+  step('bindEvents', function () { bindEvents(); });
+  step('bindHover', function () { bindHover(); });
+  step('bindAsiaMinuteHover', function () { bindAsiaMinuteHover(); });
+  step('bindMarketMinuteHover', function () { bindMarketMinuteHover(); });
+  step('bindScrollSpy', function () { bindScrollSpy(); });
+  step('syncSegs', function () { syncSegs(); });
+  step('tickClock', function () { tickClock(); });
+  step('renderSourceStatus', function () { renderSourceStatus(); });
+  step('syncOnlineState', function () { syncOnlineState(); });
+  step('renderWatch', function () { renderWatch(); });
+  step('renderKlineHead', function () { renderKlineHead(); });
+  step('renderSentiment', function () { renderSentiment(); });
+  step('renderHot', function () { renderHot(); });
+  step('renderAnomalyLive', function () { renderAnomalyLive(); });
+  step('renderAnomalyBoards', function () { renderAnomalyBoards(); });
+  step('renderFlow', function () { renderFlow(); });
+  step('renderLHB', function () { renderLHB(); });
+  /* ③ 早盘竞价 / ⑧ 连板股 / ⑪ ETF 专区：进入页面时再触发加载，先保留首屏性能 */
+  step('lazySection', function () {
+    lazySection('sec-auction', () => { try { auctionLoadRefData(false); } catch (e) {} return auctionEnsure(false); });
+    lazySection('sec-zt', () => loadZtData(false).then(() => loadZtTop5(false)));
+    lazySection('sec-etf', () => loadEtfData(false));
+    lazySection('sec-watch', () => loadWatchPanel(false));
+    lazySection('sec-ths', () => loadThs(false));
+  });
+  step('syncMobMode', function () { syncMobMode(); });
   AUCTION.armed = true;
   /* 自动定稿/扫描不能等首屏全部行情加载完再启动。 */
-  const autoBootTimer = setInterval(() => { maybeAutoAuctionRefresh(); }, 1500);
-  await refreshAll(true);
+  const autoBootTimer = setInterval(() => { try { maybeAutoAuctionRefresh(); } catch (e) { apBootNote('autoBootTimer', e); } }, 1500);
+  try { await refreshAll(true); } catch (e) { apBootNote('refreshAll', e); }
   clearInterval(autoBootTimer);
-  startLoops();
+  try { startLoops(); } catch (e) { apBootNote('startLoops', e); }
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener('DOMContentLoaded', function () { init().catch(function (e) { apBootNote('init', e); }); });
 } else {
-  init();
+  init().catch(function (e) { apBootNote('init', e); });
 }
 
 </script>
@@ -20812,8 +20878,248 @@ if (document.readyState === 'loading') {
 <script>
 (function(){
   if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  var hadController = !!navigator.serviceWorker.controller;
+  function bootSW(){
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      try { reg.update(); } catch (e) {}
+      setInterval(function () { try { reg.update(); } catch (e) {} }, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') { try { reg.update(); } catch (e) {} }
+      });
+      window.__zjSW = reg;
+    }).catch(function(){});
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      /* 已有页面被新 SW 接管时自动刷新一次，拿到新版本 */
+      if (hadController && !window.__zjReloading) {
+        window.__zjReloading = true;
+        try { location.reload(); } catch (e) {}
+      }
+    });
+  }
+  if (document.readyState === 'complete') bootSW();
+  else window.addEventListener('load', bootSW);
+})();
+</script>
+
+<script>
+/* ===== 2026-12-27 启动兜底：脚本异常或初始化中断时也能点亮首屏，并给出可复制的错误摘要 ===== */
+(function () {
+  window.__apErrLog = window.__apErrLog || [];
+  function note(where, err) {
+    try {
+      var msg = (err && (err.stack || err.message)) ? (err.stack || err.message) : String(err);
+      window.__apErrLog.push(where + ' → ' + String(msg).slice(0, 400));
+      if (window.__apErrLog.length > 12) window.__apErrLog.shift();
+      if (window.console && console.warn) console.warn('[涨见启动] ' + where + ': ' + err);
+    } catch (e) {}
+  }
+  window.__apNoteError = note;
+  window.addEventListener('error', function (ev) { note('error', ev.error || ev.message); });
+  window.addEventListener('unhandledrejection', function (ev) { note('promise', ev.reason); });
+
+  function showErr() {
+    if (document.getElementById('apErrBanner')) return;
+    var b = document.createElement('div');
+    b.id = 'apErrBanner';
+    var txt = window.__apErrLog.slice(-2).join(' ｜ ').slice(0, 300).replace(/</g, '&lt;');
+    b.innerHTML = '<b>启动脚本异常，已切到兼容显示</b><br>' + txt;
+    var x = document.createElement('button');
+    x.type = 'button'; x.textContent = '知道了';
+    x.addEventListener('click', function () { try { if (b.parentNode) b.parentNode.removeChild(b); } catch (e) {} });
+    b.appendChild(x);
+    document.body.appendChild(b);
+  }
+
+  function fix() {
+    try {
+      if (document.querySelector('main > .panel.page-on')) return;
+      var narrow = window.matchMedia && window.matchMedia('(max-width:760px)').matches;
+      if (narrow) document.body.classList.add('mob');
+      var target = document.getElementById('sec-market') || document.querySelector('main > .panel');
+      if (!target) return;
+      Array.prototype.forEach.call(document.querySelectorAll('main > .panel'), function (p) { p.classList.toggle('page-on', p === target); });
+      document.body.classList.add('page-mode');
+      try { if (typeof syncCurrentSection === 'function') syncCurrentSection(target.id); } catch (e) {}
+      try { if (typeof refreshMobSection === 'function') refreshMobSection(target.id); } catch (e) {}
+      var L = document.getElementById('zjLaunch');
+      if (L) { L.style.display = 'none'; }
+      if (window.__apErrLog.length) showErr();
+    } catch (e) {}
+  }
+  window.__apBootFix = fix;
+  window.addEventListener('load', function () { setTimeout(fix, 3800); });
+  setTimeout(fix, 8000);
+})();
+</script>
+<script>
+/* ===== 2026-12-27 应用内更新通道：网页版本检查 + iOS IPA 下载 ===== */
+(function () {
+  var REPO = 'yuovo/a-share-analysis-panel';
+  var RELEASE_API = 'https://api.github.com/repos/' + REPO + '/releases/latest';
+  var RELEASES_PAGE = 'https://github.com/' + REPO + '/releases/latest';
+  var IPA_CHECK_KEY = 'apanel_ipa_check_at';
+  var IPA_INFO_KEY = 'apanel_ipa_info_v1';
+  var SKIP_KEY = 'apanel_skip_build_v1';
+
+  function metaBuild() {
+    var m = document.querySelector('meta[name="apanel-build"]');
+    return m ? (m.getAttribute('content') || '') : '';
+  }
+  function toast(msg) { try { if (typeof showPanelToast === 'function') showPanelToast(msg); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  var CUR_BUILD = metaBuild();
+
+  function parseBuild(html) {
+    var m = /name="apanel-build"\s+content="([^"]+)"/.exec(html || '');
+    return m ? m[1] : '';
+  }
+  function fetchLatestBuild() {
+    return fetch('./index.html?uc=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(parseBuild);
+  }
+  function reloadLatest() {
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update(); }).catch(function () {});
+      }
+    } catch (e) {}
+    try { sessionStorage.removeItem(SKIP_KEY); } catch (e) {}
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('v', String(Date.now()));
+      location.replace(u.toString());
+    } catch (e) { try { location.reload(); } catch (e2) {} }
+  }
+
+  var bar = null;
+  function hideBar() { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; }
+  function showBar(latest) {
+    if (bar) return;
+    bar = document.createElement('div');
+    bar.id = 'apUpdateBar';
+    bar.innerHTML = '<span class="ap-ub-t">发现新版本 ' + esc(latest) + '</span>' +
+      '<button type="button" id="apUpdateGo">立即更新</button>' +
+      '<button type="button" id="apUpdateX">稍后</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('#apUpdateGo').addEventListener('click', function () { reloadLatest(); });
+    bar.querySelector('#apUpdateX').addEventListener('click', function () {
+      try { sessionStorage.setItem(SKIP_KEY, latest); } catch (e) {}
+      hideBar();
+    });
+  }
+
+  var webBusy = false, lastWebCheck = 0;
+  function checkWebUpdate(opts) {
+    opts = opts || {};
+    if (webBusy) return;
+    if (!opts.force && Date.now() - lastWebCheck < 30000) return;
+    webBusy = true; lastWebCheck = Date.now();
+    if (opts.force) toast('正在检查网页版本…');
+    fetchLatestBuild().then(function (latest) {
+      webBusy = false;
+      if (!latest) throw new Error('未读到版本号');
+      if (latest === CUR_BUILD) { if (opts.force) toast('已是最新版本 ' + CUR_BUILD); return; }
+      var skipped = ''; try { skipped = sessionStorage.getItem(SKIP_KEY) || ''; } catch (e) {}
+      if (!opts.force && skipped === latest) return;
+      showBar(latest);
+    }).catch(function (e) {
+      webBusy = false;
+      if (opts.force) toast('检查更新失败：' + ((e && e.message) || e));
+    });
+  }
+
+  /* ---------- GitHub 最新 IPA ---------- */
+  var ipaUrl = '', ipaName = '', ipaLoaded = false, ipaBusy = false;
+  var infoEl = document.getElementById('apIpaInfo');
+  var actsEl = document.getElementById('apIpaActions');
+  var dlEl = document.getElementById('apIpaDownload');
+  var copyEl = document.getElementById('apIpaCopy');
+  var checkIpaBtn = document.getElementById('btnCheckIpa');
+
+  function fmtSize(n) {
+    n = Number(n);
+    if (!isFinite(n) || n <= 0) return '--';
+    if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB';
+    return Math.round(n / 1024) + ' KB';
+  }
+  function fmtDay(s) {
+    try { var d = new Date(s); if (isNaN(d.getTime())) return String(s || ''); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } catch (e) { return String(s || ''); }
+  }
+  function applyIpaData(d) {
+    if (!d) return;
+    ipaUrl = d.url || ''; ipaName = d.name || 'ZhangJian-unsigned.ipa'; ipaLoaded = true;
+    if (infoEl) infoEl.textContent = (d.tag || '最新发布') + ' · ' + fmtSize(d.size) + (d.date ? ' · ' + d.date : '') + (d.assets > 1 ? ' · 共 ' + d.assets + ' 个文件' : '');
+    if (actsEl) actsEl.hidden = false;
+    if (dlEl) { dlEl.href = ipaUrl || RELEASES_PAGE; }
+  }
+  function loadIpaInfo(force) {
+    if (ipaBusy) return;
+    if (!force) {
+      try {
+        var saved = JSON.parse(localStorage.getItem(IPA_INFO_KEY) || 'null');
+        if (saved && saved.at && Date.now() - saved.at < 6 * 3600 * 1000 && saved.data) { applyIpaData(saved.data); return; }
+      } catch (e) {}
+    }
+    ipaBusy = true;
+    if (infoEl) infoEl.textContent = '正在查询 GitHub 最新发布…';
+    fetch(RELEASE_API, { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (rel) {
+        ipaBusy = false;
+        var list = (rel && rel.assets) || [], pick = null;
+        for (var i = 0; i < list.length; i++) { if (/\.ipa$/i.test(list[i].name || '')) { pick = list[i]; break; } }
+        if (!pick) throw new Error('该发布中没有 IPA 文件');
+        var data = { tag: rel.tag_name || '', name: pick.name || '', size: pick.size || 0, url: pick.browser_download_url || '', date: fmtDay(rel.published_at || rel.updated_at || ''), assets: list.length };
+        try { localStorage.setItem(IPA_INFO_KEY, JSON.stringify({ at: Date.now(), data: data })); localStorage.setItem(IPA_CHECK_KEY, String(Date.now())); } catch (e) {}
+        applyIpaData(data);
+        if (force) toast('已找到安装包：' + data.name + ' · ' + fmtSize(data.size));
+      })
+      .catch(function (e) {
+        ipaBusy = false;
+        if (infoEl) infoEl.textContent = '查询失败（' + ((e && e.message) || e) + '）· 可点下方按钮直接打开 GitHub 发布页';
+        if (actsEl) actsEl.hidden = false;
+        if (dlEl) { dlEl.href = RELEASES_PAGE; ipaUrl = ''; }
+        if (force) toast('检查安装包更新失败：' + ((e && e.message) || e));
+      });
+  }
+
+  if (checkIpaBtn) checkIpaBtn.addEventListener('click', function () { loadIpaInfo(true); });
+  var webBtn = document.getElementById('btnCheckWeb');
+  if (webBtn) webBtn.addEventListener('click', function () { checkWebUpdate({ force: true }); });
+  if (copyEl) copyEl.addEventListener('click', function () {
+    var url = ipaUrl || RELEASES_PAGE;
+    function done(ok) { toast(ok ? '下载链接已复制，可在 Safari 打开下载' : '复制失败：' + url); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+      } catch (e) { done(false); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { done(true); }, function () { fallback(); });
+      else fallback();
+    } catch (e) { fallback(); }
+  });
+
+  var btnSettings = document.getElementById('btnSettings');
+  if (btnSettings) btnSettings.addEventListener('click', function () {
+    var wb = document.getElementById('apWebBuild');
+    if (wb && CUR_BUILD) wb.textContent = '当前版本 ' + CUR_BUILD;
+    loadIpaInfo(false);
+  });
+
+  window.__apCheckWebUpdate = checkWebUpdate;
+
+  window.addEventListener('load', function () {
+    setTimeout(function () { checkWebUpdate({ force: false }); }, 2500);
+    try { loadIpaInfo(false); } catch (e) {}
+  });
+  setInterval(function () { checkWebUpdate({ force: false }); }, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') { lastWebCheck = 0; checkWebUpdate({ force: false }); }
   });
 })();
 </script>
