@@ -5,9 +5,21 @@ on:
   push:
     paths:
       - '.github/workflows/build-ios.yml'
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.json'
+      - 'icon-192.png'
+      - 'icon-512.png'
+      - 'icon-1024.png'
+      - 'apple-touch-icon.png'
+      - 'favicon-64.png'
 
 permissions:
   contents: write
+
+concurrency:
+  group: ios-ipa-build
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -16,6 +28,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -28,19 +42,41 @@ jobs:
           xcodebuild -version
           pod --version || true
 
-      - name: Create Capacitor wrapper project
+      - name: Read app version
+        id: ver
+        run: |
+          set -e
+          INFO=$(node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=/name=\"apanel-build\"\s+content=\"([^\"]+)\"/.exec(s);const v=/name=\"app-version\"\s+content=\"([^\"]+)\"/.exec(s);process.stdout.write((m?m[1]:'build')+'|'+(v?v[1]:''));")
+          LABEL=$(echo "$INFO" | cut -d'|' -f1)
+          APPVER=$(echo "$INFO" | cut -d'|' -f2)
+          DATE=$(echo "$LABEL" | grep -oE '^[0-9]{4}-[0-9]{2}-[0-9]{2}' || true)
+          if [ -z "$DATE" ]; then DATE=$(date -u +%Y-%m-%d); fi
+          SHORT=$(echo "$DATE" | tr '-' '.')
+          CFB="$(echo "$DATE" | tr -d '-')${GITHUB_RUN_NUMBER}"
+          echo "label=$LABEL" >> "$GITHUB_OUTPUT"
+          echo "appver=$APPVER" >> "$GITHUB_OUTPUT"
+          echo "short=$SHORT" >> "$GITHUB_OUTPUT"
+          echo "cfb=$CFB" >> "$GITHUB_OUTPUT"
+          echo "version: $LABEL / $APPVER / $SHORT / $CFB"
+
+      - name: Create Capacitor wrapper project (bundled, no remote URL)
         run: |
           set -e
           APP_DIR="$RUNNER_TEMP/apanel-ios"
+          rm -rf "$APP_DIR"
           mkdir -p "$APP_DIR/www"
           cd "$APP_DIR"
-          node -e 'const fs=require("fs");fs.writeFileSync("package.json",JSON.stringify({name:"zhangjian-ios",version:"1.0.0",private:true,dependencies:{"@capacitor/core":"^7.0.0","@capacitor/ios":"^7.0.0"},devDependencies:{"@capacitor/cli":"^7.0.0"}},null,2));fs.writeFileSync("capacitor.config.json",JSON.stringify({appId:"com.yuovo.zhangjian",appName:"涨见",webDir:"www",server:{url:"https://yuovo.github.io/a-share-analysis-panel/",cleartext:false},ios:{contentInset:"never"}},null,2));'
+          node -e 'const fs=require("fs");fs.writeFileSync("package.json",JSON.stringify({name:"zhangjian-ios",version:"1.0.0",private:true,dependencies:{"@capacitor/core":"^7.0.0","@capacitor/ios":"^7.0.0"},devDependencies:{"@capacitor/cli":"^7.0.0"}},null,2));fs.writeFileSync("capacitor.config.json",JSON.stringify({appId:"com.yuovo.zhangjian",appName:"涨见",webDir:"www",ios:{contentInset:"never"}},null,2));'
           npm install --no-audit --no-fund
-          printf '<!doctype html><html><head><meta charset="utf-8"><title>涨见</title></head><body>Loading...</body></html>' > www/index.html
-          npx cap add ios
+          SRC="$GITHUB_WORKSPACE"
+          for f in index.html manifest.json sw.js icon-192.png icon-512.png icon-1024.png apple-touch-icon.png favicon-64.png ths-data.json auction-daily.js auction-daily.json auction-candidates.json trading-holidays.json event_blacklist.csv; do
+            if [ -f "$SRC/$f" ]; then cp "$SRC/$f" www/; fi
+          done
+          node -e 'const fs=require("fs");fs.writeFileSync("www/version.json",JSON.stringify({build:process.argv[1],version:process.argv[2],shortVersion:process.argv[3],buildNumber:process.argv[4],tag:"ios-v3",builtAt:new Date().toISOString()},null,2))' "${{ steps.ver.outputs.label }}" "${{ steps.ver.outputs.appver }}" "${{ steps.ver.outputs.short }}" "${{ steps.ver.outputs.cfb }}"
+          ls -la www
           echo "$APP_DIR" > "$RUNNER_TEMP/appdir.txt"
 
-      - name: Configure app icon and display name
+      - name: Configure app icon, display name, version
         run: |
           set -e
           APP_DIR="$(cat "$RUNNER_TEMP/appdir.txt")"
@@ -53,10 +89,20 @@ jobs:
           PLIST="ios/App/App/Info.plist"
           /usr/libexec/PlistBuddy -c "Delete :CFBundleDisplayName" "$PLIST" 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 涨见" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${{ steps.ver.outputs.short }}" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleShortVersionString string ${{ steps.ver.outputs.short }}" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ steps.ver.outputs.cfb }}" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string ${{ steps.ver.outputs.cfb }}" "$PLIST"
           /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" "$PLIST" 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$PLIST"
           ls -la "$ICON_DIR"
+
+      - name: Sync bundled web assets into iOS project
+        run: |
+          set -e
+          APP_DIR="$(cat "$RUNNER_TEMP/appdir.txt")"
+          cd "$APP_DIR"
+          if [ ! -d ios ]; then npx cap add ios; fi
+          npx cap copy ios
 
       - name: Build unsigned iOS app
         run: |
@@ -85,6 +131,16 @@ jobs:
           zip -r -y "$GITHUB_WORKSPACE/ZhangJian-unsigned.ipa" Payload
           ls -la "$GITHUB_WORKSPACE/ZhangJian-unsigned.ipa"
 
+      - name: Compute IPA metadata
+        id: ipa
+        run: |
+          set -e
+          SIZE=$(stat -f%z ZhangJian-unsigned.ipa)
+          SHA=$(shasum -a 256 ZhangJian-unsigned.ipa | awk '{print $1}')
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "size=$SIZE bytes sha=$SHA"
+
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
@@ -96,5 +152,24 @@ jobs:
         with:
           tag_name: ios-v3
           name: 涨见 iOS IPA (unsigned)
-          body: 涨见（主打早盘 1进2）未签名 IPA，由 GitHub Actions 构建：Capacitor WKWebView 外壳加载 https://yuovo.github.io/a-share-analysis-panel/ ，页面更新自动生效。安装前请用你自己的证书签名。
+          body: |
+            涨见 App（本地内置版）未签名 IPA：
+            - 应用版本：${{ steps.ver.outputs.label }}（短版本 ${{ steps.ver.outputs.short }} / build ${{ steps.ver.outputs.cfb }}）
+            - 页面与快照数据全部内置在 IPA 内，不依赖网页版
+            - App 内「设置 → 应用版本与更新」会自动对比发布版本并给出新 IPA 下载
+            - 安装前请用你自己的证书签名（如 AltStore / SideStore / TrollStore 等工具）
           files: ${{ github.workspace }}/ZhangJian-unsigned.ipa
+
+      - name: Publish version manifest to main
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node -e 'const fs=require("fs");const o={schema:1,build:process.argv[1],version:process.argv[2],shortVersion:process.argv[3],buildNumber:process.argv[4],tag:"ios-v3",name:"ZhangJian-unsigned.ipa",size:Number(process.argv[5]),sha256:process.argv[6],url:"https://github.com/"+process.env.GITHUB_REPOSITORY+"/releases/download/ios-v3/ZhangJian-unsigned.ipa",builtAt:new Date().toISOString()};fs.writeFileSync("ios-version.json",JSON.stringify(o,null,2));' "${{ steps.ver.outputs.label }}" "${{ steps.ver.outputs.appver }}" "${{ steps.ver.outputs.short }}" "${{ steps.ver.outputs.cfb }}" "${{ steps.ipa.outputs.size }}" "${{ steps.ipa.outputs.sha }}"
+          git add ios-version.json
+          git commit -m "chore(ios): publish version manifest ${{ steps.ver.outputs.label }}" || true
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then echo pushed; break; fi
+            git fetch origin main && (git rebase origin/main || git rebase --abort || true)
+            sleep 3
+          done
