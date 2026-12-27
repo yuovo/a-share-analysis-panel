@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-28-anomaly" />
+<meta name="apanel-build" content="2026-12-28-auto" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261228-anomaly" />
+<meta name="app-version" content="20261228-auto" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -3477,12 +3477,7 @@ html[data-theme] body.mob #sec-ths .cal-filter{border-radius:999px;padding:7px 1
 .zj-phone{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;width:100%;max-width:460px;margin:0 auto;
   padding:0 22px calc(env(safe-area-inset-bottom,0px) + 4px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 .zj-phone::-webkit-scrollbar{display:none}
-.zj-status{display:flex;align-items:center;justify-content:space-between;flex:none;
-  padding:calc(env(safe-area-inset-top,14px) + 10px) 4px 0;height:calc(env(safe-area-inset-top,14px) + 42px);
-  font-size:15px;font-weight:700;letter-spacing:.02em;color:#0c1208}
-.zj-status-icons{display:flex;align-items:center;gap:5px;opacity:.9}
-.zj-status-icons svg{display:block}
-.zj-top{display:flex;align-items:center;justify-content:space-between;flex:none;margin-top:2px}
+.zj-top{display:flex;align-items:center;justify-content:space-between;flex:none;margin-top:2px;padding-top:calc(env(safe-area-inset-top, 0px) + 8px)}
 .zj-brand{display:flex;align-items:center;gap:8px}
 .zj-brand img{width:30px;height:30px;border-radius:9px;display:block;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
 .zj-brand b{font-size:17px;font-weight:800;letter-spacing:.02em}
@@ -4101,7 +4096,7 @@ main .grid > .card { margin-bottom: 0; }
         <span class="tag blue" id="auctionPhase">等待定稿</span>
     <div class="spacer"></div>
       <span class="hint" id="auctionStatus">早盘竞价选股：昨日首板 + 早盘封板 + 板块联动；09:25 后自动生成并锁定，创/科板入选则降级，由后续主板按分数递补</span>
-    <button class="btn primary" id="btnAuctionScan">一键选股</button>
+    <span class="tag green" id="auctionAutoTag">09:25 自动选股</span>
   </div>
 
   <div class="card auction-recommend-card auction-recommend-top">
@@ -4288,7 +4283,7 @@ main .grid > .card { margin-bottom: 0; }
     <div class="card-head"><div class="card-title">放弃 / 降级信号</div><div class="card-sub">出现这些情况不找理由下单</div></div>
     <div class="list" id="auctionRisks"></div>
   </div>
-  <div class="hint" id="auctionSourceNote" style="margin-top:8px;">“一键选股”读取当天 09:25 固定名单：手机和电脑只共享优选股票，不共享各自的本地自选与持仓。</div>
+  <div class="hint" id="auctionSourceNote" style="margin-top:8px;">系统在 09:25 集合竞价结束后自动读取当天固定名单并锁定优选：手机和电脑只共享优选股票，不共享各自的本地自选与持仓。</div>
 </section>
 
 <!-- ===================== ⑥ K线技术面板 ===================== -->
@@ -7204,7 +7199,8 @@ function thsQuoteFromItems(code, it) {
   return {
     code: code, name: it.name || code, price: price, prevClose: prev,
     open: num('7'), high: num('8'), low: num('9'),
-    chg: num('264648'), chgPct: num('199112'),
+    chg: normQuoteChg(price, prev, num('264648'), num('199112')).chg,
+    chgPct: normQuoteChg(price, prev, num('264648'), num('199112')).chgPct,
     outer: NaN, inner: NaN, shareUnit: 1,
     volume: num('13'), amount: num('19'), turnover: num('1968584'),
     pe: pe > 0 ? pe : (pe2 > 0 ? pe2 : NaN),
@@ -7330,6 +7326,32 @@ async function thsMinuteFetch(code) {
   };
 }
 
+function normQuoteChg(price, prev, chg, chgPct) {
+  /* 用现价与昨收复核涨跌/涨跌幅：源字段缺失或与现价明显不一致时以现价为准 */
+  const ok = Number.isFinite(price) && price > 0 && Number.isFinite(prev) && prev > 0;
+  const cChg = ok ? price - prev : NaN;
+  const cPct = ok ? (price - prev) / prev * 100 : NaN;
+  let outChg = chg;
+  let outPct = chgPct;
+  if (Number.isFinite(cChg)) {
+    if (!Number.isFinite(chg) || Math.abs(chg - cChg) > 0.03) outChg = cChg;
+    outChg = Math.round(outChg * 1000) / 1000;
+  }
+  if (Number.isFinite(cPct)) {
+    if (!Number.isFinite(chgPct) || Math.abs(chgPct - cPct) > 0.1) outPct = cPct;
+    if (Number.isFinite(outPct)) outPct = Math.round(outPct * 100) / 100;
+  }
+  return { chg: outChg, chgPct: outPct };
+}
+
+function fmtQuoteTime(v) {
+  const t = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+  if (t.length >= 14) return t.slice(4, 6) + '-' + t.slice(6, 8) + ' ' + t.slice(8, 10) + ':' + t.slice(10, 12) + ':' + t.slice(12, 14);
+  if (t.length === 12) return t.slice(4, 6) + '-' + t.slice(6, 8) + ' ' + t.slice(8, 10) + ':' + t.slice(10, 12);
+  if (t.length === 6) return t.slice(0, 2) + ':' + t.slice(2, 4) + ':' + t.slice(4, 6);
+  return String(v == null ? '' : v);
+}
+
 function parseQuote(code, raw) {
   if (code.indexOf('hf_') === 0) {
     const p = raw.split(',');
@@ -7350,7 +7372,11 @@ function parseQuote(code, raw) {
   const prev = toNum(p[4]);
   const combo = String(p[35] || '').split('/');
   const volume = Number.isFinite(toNum(combo[1])) ? toNum(combo[1]) : toNum(p[6]);
-  const amount = Number.isFinite(toNum(combo[2])) ? toNum(combo[2]) : toNum(p[37]);
+  /* combo[2] 已是「元」；旧字段 p[37] 对 A 股是「万元」，缺失 combo 时按万元补齐，避免成交额小 1 万倍 */
+  let amount = Number.isFinite(toNum(combo[2])) ? toNum(combo[2]) : NaN;
+  if (!Number.isFinite(amount) && Number.isFinite(toNum(p[37]))) {
+    amount = toNum(p[37]) * (/^(sh|sz|bj)\d{6}$/i.test(code) ? 1e4 : 1);
+  }
   /* 成交量单位自适应：主板/创业板上报的是「手」，科创板（688）上报的是「股」。
      用「成交额 ÷ 现价」反推的真实股数与该数值的比例判断是 1 还是 100（≈1 判为股，≈100 判为手）。 */
   let shareUnit = 100;
@@ -7358,8 +7384,9 @@ function parseQuote(code, raw) {
     const implied = amount / price;
     shareUnit = (implied / volume) < 10 ? 1 : 100;
   }
-  const chg = Number.isFinite(toNum(p[31])) ? toNum(p[31]) : (Number.isFinite(prev) ? price - prev : NaN);
-  const chgPct = Number.isFinite(toNum(p[32])) ? toNum(p[32]) : (prev ? (price - prev) / prev * 100 : NaN);
+  const chgFix = normQuoteChg(price, prev, toNum(p[31]), toNum(p[32]));
+  const chg = chgFix.chg;
+  const chgPct = chgFix.chgPct;
   return {
     code: code, name: p[1] || code, price: price, prevClose: prev, open: toNum(p[5]),
     high: toNum(p[33]), low: toNum(p[34]), chg: chg, chgPct: chgPct,
@@ -8217,20 +8244,36 @@ function renderSourceStatus() {
 function updateLastUpdate() {
   const el = $('lastUpdate');
   if (!el) return;
-  if (!DATA.quoteAt) { el.textContent = '最后更新 --'; return; }
+  if (!DATA.quoteAt) {
+    if (el.textContent !== '最后更新 --') el.textContent = '最后更新 --';
+    if (el.classList.contains('stale')) el.classList.remove('stale');
+    return;
+  }
   const s = Math.round((Date.now() - DATA.quoteAt) / 1000);
-  el.textContent = '最后更新 ' + (s <= 2 ? '刚刚' : s + ' 秒前');
-  el.classList.toggle('stale', s > 120);
+  /* 只在显示的文本真正变化时写 DOM（5 秒一档），减少每秒重排 */
+  const step = s <= 5 ? 0 : Math.floor(s / 5) * 5;
+  const txt = '最后更新 ' + (step ? step + ' 秒前' : '刚刚');
+  if (el.textContent !== txt) el.textContent = txt;
+  const stale = s > 120;
+  if (el.classList.contains('stale') !== stale) el.classList.toggle('stale', stale);
 }
 
 function tickClock() {
   const ses = cnSession();
   const el = $('clock');
-    if (el) el.textContent = bjClockText() + (window.innerWidth <= 760 ? '' : '（北京时间）');
+  const clockTxt = bjClockText() + (window.innerWidth <= 760 ? '' : '（北京时间）');
+  if (el && el.textContent !== clockTxt) el.textContent = clockTxt;
   const tag = $('sessionTag');
-  if (tag) { tag.className = 'tag ' + ses.cls; tag.textContent = ses.label; }
+  if (tag) {
+    const cls = 'tag ' + ses.cls;
+    if (tag.className !== cls) tag.className = cls;
+    if (tag.textContent !== ses.label) tag.textContent = ses.label;
+  }
   const eyebrow = $('pageEyebrow');
-  if (eyebrow) eyebrow.textContent = auctionDateText(ymdCompact(0)) + ' · 实时行情版';
+  if (eyebrow) {
+    const etxt = auctionDateText(ymdCompact(0)) + ' · 实时行情版';
+    if (eyebrow.textContent !== etxt) eyebrow.textContent = etxt;
+  }
   updateLastUpdate();
   maybeAutoAuctionRefresh();
 }
@@ -12543,7 +12586,7 @@ function renderChartNameLine(code, q) {
     const apIdx = !!asiaDefOf(UI.kline.code);
     const tail = apIdx ? '' : '（前复权）';
     const pl = UI.kline.period === 'min' ? '分时' : UI.kline.period === 'day' ? '日线' + tail : UI.kline.period === 'week' ? '周线' + tail : '月线' + tail;
-    metaEl.textContent = '当前显示：' + pl + ' · ' + (q ? '实时行情 ' + (q.time || '') : '行情快照未返回，仅显示K线');
+    metaEl.textContent = '当前显示：' + pl + ' · ' + (q ? '实时行情 ' + fmtQuoteTime(q.time || '') : '行情快照未返回，仅显示K线');
   }
 }
 
@@ -15038,7 +15081,7 @@ function activateSection(id, noScroll) {
   setTimeout(() => {
     runLazy(id);
     refreshMobSection(id);
-    /* 09:25 后首次进入竞价页时主动补取并展示定稿，不依赖“一键选股”。 */
+    /* 09:25 后首次进入竞价页时主动补取并展示定稿（无需手动操作）。 */
     if (id === 'sec-auction') { auctionEnsure(false).catch(() => {}); try { auctionLoadRefData(false); auctionRenderLadderPool(); } catch (e) {} }
   }, 40);
 }
@@ -17991,6 +18034,21 @@ function auctionRenderMetrics(model) {
   }
 }
 
+function auctionPickReason(c, d) {
+  const bits = [];
+  if (Number.isFinite(c.gap)) bits.push('竞价 ' + sign(c.gap) + '%' + (c.gap >= 2 ? '（高开强势）' : c.gap >= 0 ? '（小幅高开）' : '（低开）'));
+  if (Number.isFinite(c.volRatio)) bits.push('竞价量比 ' + fmt(c.volRatio, 2) + '（' + (c.volumeRatioMode || '5日同期') + '）');
+  if (Number.isFinite(c.auctionAmountRatio)) bits.push('竞价额占昨成交额 ' + fmt(c.auctionAmountRatio, 1) + '%');
+  if (Number.isFinite(c.firstTime) && c.firstTime) bits.push('昨日首封 ' + ztTime(c.firstTime));
+  if (Number.isFinite(c.breaks)) bits.push('开板 ' + c.breaks + ' 次');
+  if (c.sector) bits.push('板块「' + c.sector + '」同板涨停 ' + (c.sectorCount || 0) + ' 只' + (c.sectorRank ? '（辨识度第 ' + c.sectorRank + '）' : ''));
+  if (c.height > 1) bits.push('连板 ' + c.height + '（' + (c.ladderStage || auctionLadderStage(c.height).name) + '）');
+  bits.push('综合 ' + fmt(c.finalScore, 1) + ' 分：基础 ' + fmt(c.baseScore || 48, 0) + ' + A' + fmt(c.scoreA, 1) + ' B' + fmt(c.scoreB, 1) +
+    ' C' + fmt(c.scoreC, 1) + ' D' + fmt(c.scoreD, 1) + ' E' + fmt(c.scoreE, 1) + ' F' + fmt(c.scoreF, 1) +
+    (d && d.decision ? ' × 环境系数 ' + fmt(d.decision.multiplier, 2) : ''));
+  return bits.join(' · ');
+}
+
 function renderAuction() {
   const d = AUCTION.data;
   const livePhase = auctionClockState();
@@ -18103,7 +18161,7 @@ function renderAuction() {
       '<div class="auction-plan"><b>定稿日</b> ' + auctionDateText(d.day) + ' · <b>竞价参考价</b> ' + fmtP(c.price) + ' · <b>现价</b> ' + fmtP(c.lastPrice) +
       ' · <b>竞价</b> <span class="' + pctCls(c.gap) + '">' + sign(c.gap) + '%</span> · <b>连板</b> ' + c.height +
       ' · <b>阶段</b> ' + esc(c.ladderStage || auctionLadderStage(c.height).name) +
-      ' · <b>板块</b> ' + esc(c.sector || '--') + '<br><b>打板纪律</b> ' + esc(c.ladderGuide || '') +
+      ' · <b>板块</b> ' + esc(c.sector || '--') + '<br><b>选股逻辑</b> ' + esc(auctionPickReason(c, d)) + '<br><b>打板纪律</b> ' + esc(c.ladderGuide || '') +
       '<br><b>分项</b> 基础48 + A' + fmt(c.scoreA, 1) + ' + B' + fmt(c.scoreB, 1) +
       ' + C' + fmt(c.scoreC, 1) + ' + D' + fmt(c.scoreD, 1) + ' + E' + fmt(c.scoreE, 1) + ' + F' + fmt(c.scoreF, 1) +
       ' × G' + d.decision.multiplier + ' = <b>' + fmt(c.finalScore, 1) + '</b>' +
@@ -18151,7 +18209,7 @@ function renderAuction() {
     risks.innerHTML = items.map((x) => '<div class="li"><span class="dot red"></span><span>' + x + '</span></div>').join('');
   }
   const source = $('auctionSourceNote');
-  if (source) source.innerHTML = '“定稿”是每天09:25后第一次字段完整竞价结果锁定的榜单；后台自动完成，不依赖“一键选股”。本页早盘竞价选股：只对昨日首板、10:00 前封板、板块联动的候选评分并优选；2 板及以上不参与优选。创业板、科创板股票若进入优选前排会降级，不占优选名额，由后续主板股票按分数递补。之后只更新展示行情，不改股票、分数和最终排名。' +
+  if (source) source.innerHTML = '“定稿”是每天09:25后第一次字段完整竞价结果锁定的榜单；后台自动完成，无需手动操作。本页早盘竞价选股：只对昨日首板、10:00 前封板、板块联动的候选评分并优选；2 板及以上不参与优选。创业板、科创板股票若进入优选前排会降级，不占优选名额，由后续主板股票按分数递补。之后只更新展示行情，不改股票、分数和最终排名。' +
     (d.actionable === false ? '<span class="orange">当前记录属于历史回填，仅复盘。</span>' : '当前为实时定稿。') +
     ' 定稿日 ' + auctionDateText(d.day) + '；' +
     (d.candidatePoolDate ? '候选池 ' + auctionDateText(d.candidatePoolDate) + ' · ' : '') +
@@ -18299,7 +18357,7 @@ function renderAuctionPending(message) {
   if (ladderMode) { ladderMode.className = 'tag gray'; ladderMode.textContent = '等待情绪判断'; }
   if (ladderHint) ladderHint.textContent = nonTrading ? '休市期间不生成今日名单；上一交易日情绪仅作复盘。' : '09:25 定稿后结合最高标竞价、市场高度和高开广度判定连板情绪周期。';
   const plans = $('auctionPlans');
-  if (plans) plans.innerHTML = '<div class="muted">' + esc(blocked ? '今日不生成优选：' + message : nonTrading ? '非交易日不生成今日优选；右侧保留上一交易日优选用于复盘。' : '09:25 后系统会自动筛选并锁定；也可点击“一键选股”提前补取。') + '</div>';
+  if (plans) plans.innerHTML = '<div class="muted">' + esc(blocked ? '今日不生成优选：' + message : nonTrading ? '非交易日不生成今日优选；右侧保留上一交易日优选用于复盘。' : '09:25 集合竞价结束后系统会自动筛选并锁定，无需手动操作。') + '</div>';
   const trackingCard = $('auctionTrackingCard');
   if (trackingCard) trackingCard.style.display = '';
   renderAuctionTracking(auctionPendingTracking(previous));
@@ -18331,7 +18389,9 @@ function maybeAutoAuctionRefresh() {
   if (state !== 'open' && state !== 'late' && state !== 'post') return;
   if (AUCTION.fromArchive) return;
   if (Date.now() < Number(AUCTION.nextAutoAt || 0)) return;
-  AUCTION.nextAutoAt = Date.now() + (state === 'open' ? 2500 : state === 'late' ? 15000 : 60000);
+  /* 已定稿后只做低频行情刷新（60 秒），不再每 2.5 秒重拉几十只报价 */
+  const lockedNow = !!(AUCTION.data && auctionLoadLock());
+  AUCTION.nextAutoAt = Date.now() + (lockedNow ? 60000 : (state === 'open' ? 2500 : state === 'late' ? 15000 : 60000));
   auctionEnsure(false).catch(() => {});
 }
 
@@ -18372,9 +18432,9 @@ async function auctionEnsure(force) {
   if (AUCTION.loading) return AUCTION.data;
   AUCTION.armed = true;
   AUCTION.loading = true;
-  const btn = $('btnAuctionScan');
+  const btn = $('auctionAutoTag');
   const status = $('auctionStatus');
-  if (btn) { btn.disabled = true; btn.textContent = '同步中…'; }
+  if (btn) btn.textContent = '读取竞价中…';
   if (status) status.textContent = '正在读取竞价快照…';
   try {
     /* 共享的是原始快照；最终过滤、评分和排名仍在本页独立执行。 */
@@ -18390,6 +18450,7 @@ async function auctionEnsure(force) {
       AUCTION.fromSnapshot = !!snapshot;
       renderAuction();
       auctionRefreshLockedDisplay(locked.data);
+      robotAuctionPush(locked.data);
       return AUCTION.data;
     }
 
@@ -18436,7 +18497,7 @@ async function auctionEnsure(force) {
       const retryable = state === 'open' || state === 'late';
       renderAuctionPending('09:25撮合价格覆盖 ' + fmt(quoteStats.coverage * 100, 1) +
         '%，达到90%后立即出榜；当前量能字段覆盖 ' + fmt(quoteStats.volumeCoverage * 100, 1) +
-        '%，量能缺失会按B项0分处理' + (retryable ? '；系统将继续自动重试' : '；可点击“一键选股”继续补取'));
+        '%，量能缺失会按B项0分处理' + (retryable ? '；系统将继续自动重试' : '；系统将继续自动补取'));
       AUCTION.nextAutoAt = retryable ? Date.now() + (state === 'open' ? 2500 : 15000) : 0;
       return null;
     }
@@ -18690,6 +18751,7 @@ async function auctionEnsure(force) {
     };
     auctionSavePicks(picks, base.day);
     auctionSaveLock(result);
+    robotAuctionPush(result);
     AUCTION.data = result;
     AUCTION.at = Date.now();
     AUCTION.fromArchive = false;
@@ -18711,8 +18773,7 @@ async function auctionEnsure(force) {
     if (btn) {
       const locked = !!(AUCTION.data && (AUCTION.fromArchive || auctionLoadLock()));
       const closed = auctionLockWindow().state === 'closed';
-      btn.disabled = locked || closed;
-      btn.textContent = closed ? '休市' : locked ? '已选定' : '一键选股';
+      btn.textContent = closed ? '休市' : locked ? '已完成自动选股' : '09:25 自动选股';
     }
   }
 }
@@ -19713,6 +19774,39 @@ function robotPushAlert(code, name, type, label, text, price) {
     }
   } catch (e) {}
 }
+var AUPUSH_KEY = 'apanel_auction_push_v1';
+function robotAuctionPush(data) {
+  /* 09:25 自动定稿完成后，通过机器人推送每只优选股的选股逻辑；同一天同一只只推一次 */
+  try {
+    if (!data || data.actionable === false) return 0;
+    const picks = Array.isArray(data.picks) ? data.picks : [];
+    if (!picks.length && !(data.decision && data.decision.verdict)) return 0;
+    const dayKey = ymdCompact(0);
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(AUPUSH_KEY) || '{}') || {}; } catch (e) { state = {}; }
+    if (state.day !== dayKey) state = { day: dayKey, codes: {} };
+    if (!state.codes) state.codes = {};
+    let pushed = 0;
+    if (picks.length) {
+      picks.forEach(function (c) {
+        if (!c || !c.code || state.codes[c.code]) return;
+        state.codes[c.code] = 1;
+        const label = '早盘竞价优选 ' + fmt(c.finalScore, 1) + ' 分';
+        robotPushAlert(c.code, c.name || codeName(c.code), 'auction', label, auctionPickReason(c, data), c.price);
+        pushed++;
+      });
+    } else if (!state.codes.__empty) {
+      state.codes.__empty = 1;
+      const dec = data.decision || {};
+      const sum = '今日无达标候选通过硬过滤与动态阈值（阈值 ' + (Number.isFinite(dec.threshold) ? dec.threshold + ' 分' : '--') +
+        '），保持空仓，不降低标准补票。' + (dec.reasons && dec.reasons.length ? ' ' + dec.reasons[0] : '');
+      robotPushAlert('auction', '全市场', 'auction', '早盘竞价 · 空仓', sum, 0);
+      pushed++;
+    }
+    try { localStorage.setItem(AUPUSH_KEY, JSON.stringify(state)); } catch (e) {}
+    return pushed;
+  } catch (e) { return 0; }
+}
 function robotCodes() {
   const seen = {};
   const out = [];
@@ -20244,9 +20338,6 @@ if ($('btnClearHistory')) $('btnClearHistory').addEventListener('click', clearSe
   if ($('btnZtNextScan')) $('btnZtNextScan').addEventListener('click', () => loadZtTop5(true).catch(() => {}));
   refreshBtn('btnEtf', () => loadEtfData(true), '刷新 ETF 行情');
   refreshBtn('btnWatchPanel', () => loadWatchPanel(true), '刷新分时与点评');
-  if ($('btnAuctionScan')) $('btnAuctionScan').addEventListener('click', () => {
-    auctionEnsure(true).catch(() => {});
-  });
   /* ---- 亚太市场：看K线分析（把分时图上当前这个指数载入 ⑤） ---- */
   if ($('asiaMinKline')) {
     $('asiaMinKline').addEventListener('click', () => {
@@ -22151,14 +22242,6 @@ if (document.readyState === 'loading') {
     <span class="zj-stk zj-stk2">+5.12%</span>
   </div>
   <div class="zj-phone">
-    <div class="zj-status">
-      <span id="zjTime">9:41</span>
-      <span class="zj-status-icons" aria-hidden="true">
-        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.7" y="5" width="3" height="6" rx="1"/><rect x="9.4" y="2.5" width="3" height="8.5" rx="1"/><rect x="14" y="0" width="3" height="11" rx="1"/></svg>
-        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.4 4.2a9.4 9.4 0 0 1 13.2 0"/><path d="M3.7 6.7a6 6 0 0 1 8.6 0"/><path d="M6 9.2a2.8 2.8 0 0 1 4 0"/><circle cx="8" cy="10.6" r="1" fill="currentColor" stroke="none"/></svg>
-        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.6" y="0.6" width="21" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".55"/><rect x="2.2" y="2.2" width="17.8" height="7.6" rx="1.8" fill="currentColor"/><path d="M23.2 4v4" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </span>
-    </div>
     <div class="zj-top">
       <div class="zj-brand"><img src="icon-192.png" alt="" /><b>涨见</b><small>ZHANGJIAN</small></div>
       <span class="zj-date" id="zjDate">A股 · 研究工作台</span>
@@ -22225,9 +22308,7 @@ if (document.readyState === 'loading') {
   try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   var timers=[], autoT=null, clockTimer=null, finished=false;
   function setT(fn,ms){ var t=setTimeout(fn,ms); timers.push(t); return t; }
-  function fmtClock(){ var d=new Date(); var h=d.getHours(), m=d.getMinutes(); return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; }
-  function syncClock(){ var el=document.getElementById('zjTime'); if(el) el.textContent=fmtClock(); }
-  syncClock(); clockTimer=setInterval(syncClock,15000);
+  /* 已删除页面内自绘状态栏：时间/信号/网络/电池交给系统状态栏，避免重复。 */
   var dt=document.getElementById('zjDate');
   if(dt){ try{ var d=new Date(); var wd=['日','一','二','三','四','五','六'][d.getDay()]; dt.textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 · 周'+wd; }catch(e){} }
   var prevOverflow=document.documentElement.style.overflow;
