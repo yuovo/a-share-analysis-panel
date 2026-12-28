@@ -2,6 +2,18 @@ name: Build iOS IPA
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-ios.yml'
+      - 'index.html'
+      - 'sw.js'
+      - 'anomaly.html'
+      - 'manifest.json'
+      - 'icon-192.png'
+      - 'icon-512.png'
+      - 'icon-1024.png'
+      - 'apple-touch-icon.png'
+      - 'favicon-64.png'
 
 permissions:
   contents: write
