@@ -2,17 +2,6 @@ name: Build iOS IPA
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/build-ios.yml'
-      - 'index.html'
-      - 'sw.js'
-      - 'manifest.json'
-      - 'icon-192.png'
-      - 'icon-512.png'
-      - 'icon-1024.png'
-      - 'apple-touch-icon.png'
-      - 'favicon-64.png'
 
 permissions:
   contents: write
@@ -69,7 +58,7 @@ jobs:
           node -e 'const fs=require("fs");fs.writeFileSync("package.json",JSON.stringify({name:"zhangjian-ios",version:"1.0.0",private:true,dependencies:{"@capacitor/core":"^7.0.0","@capacitor/ios":"^7.0.0"},devDependencies:{"@capacitor/cli":"^7.0.0"}},null,2));fs.writeFileSync("capacitor.config.json",JSON.stringify({appId:"com.yuovo.zhangjian",appName:"涨见",webDir:"www",ios:{contentInset:"never"}},null,2));'
           npm install --no-audit --no-fund
           SRC="$GITHUB_WORKSPACE"
-          for f in index.html manifest.json sw.js icon-192.png icon-512.png icon-1024.png apple-touch-icon.png favicon-64.png ths-data.json auction-daily.js auction-daily.json auction-candidates.json trading-holidays.json event_blacklist.csv; do
+          for f in index.html manifest.json sw.js anomaly.html icon-192.png icon-512.png icon-1024.png apple-touch-icon.png favicon-64.png ths-data.json auction-daily.js auction-daily.json auction-candidates.json auction-candidates.js trading-holidays.json event_blacklist.csv; do
             if [ -f "$SRC/$f" ]; then cp "$SRC/$f" www/; fi
           done
           node -e 'const fs=require("fs");fs.writeFileSync("www/version.json",JSON.stringify({build:process.argv[1],version:process.argv[2],shortVersion:process.argv[3],buildNumber:process.argv[4],tag:"ios-v3",builtAt:new Date().toISOString()},null,2))' "${{ steps.ver.outputs.label }}" "${{ steps.ver.outputs.appver }}" "${{ steps.ver.outputs.short }}" "${{ steps.ver.outputs.cfb }}"
