@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-28-auto" />
+<meta name="apanel-build" content="2026-12-28-ipa2" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261228-auto" />
+<meta name="app-version" content="20261228-ipa2" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -15056,7 +15056,11 @@ function setupSidebar() {
 }
 
 function isMobile() {
-  return typeof window.matchMedia === 'function' && window.matchMedia('(max-width:760px)').matches;
+  try { if (typeof window.matchMedia === 'function' && window.matchMedia('(max-width:760px)').matches) return true; } catch (e) {}
+  var w = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 0;
+  if (w && w <= 760) return true;
+  if (!w) { try { if (/iPhone|iPad|iPod/.test(navigator.userAgent || '')) return true; } catch (e) {} }
+  return false;
 }
 
 /** 切到某个分类页；侧栏点击、表格跳转和手机端共用同一套切页逻辑 */
@@ -21470,9 +21474,9 @@ async function init() {
   AUCTION.armed = true;
   /* 自动定稿/扫描不能等首屏全部行情加载完再启动。 */
   const autoBootTimer = setInterval(() => { try { maybeAutoAuctionRefresh(); } catch (e) { apBootNote('autoBootTimer', e); } }, 1500);
-  try { await refreshAll(true); } catch (e) { apBootNote('refreshAll', e); }
-  clearInterval(autoBootTimer);
   try { startLoops(); } catch (e) { apBootNote('startLoops', e); }
+  clearInterval(autoBootTimer);
+  (function () { try { refreshAll(true).catch(function (e) { apBootNote('refreshAll', e); }); } catch (e) { apBootNote('refreshAll', e); } })();
 }
 
 if (document.readyState === 'loading') {
@@ -21913,6 +21917,7 @@ if (document.readyState === 'loading') {
 
   function showErr() {
     if (document.getElementById('apErrBanner')) return;
+    if (!document.body) return;
     var b = document.createElement('div');
     b.id = 'apErrBanner';
     var txt = window.__apErrLog.slice(-2).join(' ｜ ').slice(0, 300).replace(/</g, '&lt;');
@@ -21924,27 +21929,59 @@ if (document.readyState === 'loading') {
     document.body.appendChild(b);
   }
 
-  function fix() {
+  /* 只负责把首屏「点亮」：补 mob、补 page-on。可在任意时刻重复调用。 */
+  function ensure() {
     try {
-      if (document.querySelector('main > .panel.page-on')) return;
-      var narrow = window.matchMedia && window.matchMedia('(max-width:760px)').matches;
+      if (!document.body) return;
+      var narrow = false;
+      try {
+        if (typeof isMobile === 'function') narrow = !!isMobile();
+        else narrow = !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
+      } catch (e) { narrow = (window.innerWidth || 9999) <= 760; }
       if (narrow) document.body.classList.add('mob');
-      var target = document.getElementById('sec-market') || document.querySelector('main > .panel');
+      if (document.querySelector('main > .panel.page-on')) return;
+      var target = null;
+      try { if (typeof ACTIVE_SECTION === 'string' && document.getElementById(ACTIVE_SECTION)) target = document.getElementById(ACTIVE_SECTION); } catch (e) {}
+      if (!target) target = document.getElementById('sec-market') || document.querySelector('main > .panel');
       if (!target) return;
       Array.prototype.forEach.call(document.querySelectorAll('main > .panel'), function (p) { p.classList.toggle('page-on', p === target); });
       document.body.classList.add('page-mode');
       try { if (typeof syncCurrentSection === 'function') syncCurrentSection(target.id); } catch (e) {}
       try { if (typeof refreshMobSection === 'function') refreshMobSection(target.id); } catch (e) {}
-      var L = document.getElementById('zjLaunch');
-      if (L) { L.style.display = 'none'; }
-      if (window.__apErrLog.length) showErr();
     } catch (e) {}
   }
+
+  function hideLaunch() {
+    try {
+      var L = document.getElementById('zjLaunch');
+      if (!L) return;
+      L.classList.remove('zj-show', 'zj-in', 'zj-out');
+      L.style.display = 'none';
+      try { document.documentElement.style.overflow = ''; } catch (e) {}
+    } catch (e) {}
+  }
+
+  /* 完整兜底：点亮 + 收起启动页 + 有错误就展示 */
+  function fix() {
+    ensure();
+    hideLaunch();
+    try { if (window.__apErrLog.length) showErr(); } catch (e) {}
+  }
   window.__apBootFix = fix;
-  window.addEventListener('load', function () { setTimeout(fix, 3800); });
-  setTimeout(fix, 8000);
-})();
-</script>
+  window.__apEnsurePanel = ensure;
+
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(ensure, 400); setTimeout(ensure, 2000); });
+  if (document.readyState !== 'loading') { setTimeout(ensure, 400); setTimeout(ensure, 2000); }
+  window.addEventListener('load', function () { setTimeout(ensure, 1200); setTimeout(ensure, 5000); setTimeout(fix, 9000); });
+  setTimeout(ensure, 1500);
+  setTimeout(function () {
+    try {
+      var L = document.getElementById('zjLaunch');
+      if (L && getComputedStyle(L).display !== 'none' && !document.querySelector('main > .panel.page-on')) fix();
+    } catch (e) {}
+  }, 7500);
+  setTimeout(fix, 12000);
+})();</script>
 <script>
 /* ===== 2026-12-27 · 涨见 App 内：IPA 版本自动对比更新 + 机器人微信提醒 ===== */
 (function () {
@@ -21967,25 +22004,8 @@ if (document.readyState === 'loading') {
 
   /* ---------- App（IPA）内：动态数据优先拉仓库最新数据，失败回落内置快照 ---------- */
   (function patchDataFetch() {
-    if (typeof window.fetch !== 'function') return;
-    var orig = window.fetch;
-    var pat = /(?:^|\/)(ths-data|auction-daily|auction-candidates|trading-holidays)\.json(?:\?.*)?$/;
-    window.fetch = function (input, init) {
-      try {
-        if (inIpaApp()) {
-          var url = typeof input === 'string' ? input : ((input && input.url) || '');
-          var m = pat.exec(url);
-          if (m && !/^https?:/i.test(url)) {
-            var remote = RAW_BASE + m[1] + '.json?t=' + Date.now();
-            return orig.call(window, remote, init).then(function (r) {
-              if (r && r.ok) return r;
-              return orig.call(window, input, init);
-            }).catch(function () { return orig.call(window, input, init); });
-          }
-        }
-      } catch (e) {}
-      return orig.call(window, input, init);
-    };
+    /* 一体化 IPA：页面与数据全部内置，不再把数据请求改写到 github 原始地址（外网不可达时会长时间挂起）。 */
+    void 0;
   })();
 
   /* ---------- 当前版本（IPA 内置 version.json）与发布版本（仓库 ios-version.json）对比 ---------- */
