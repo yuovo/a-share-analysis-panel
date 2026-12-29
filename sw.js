@@ -5,7 +5,7 @@
  * - 只清理本应用前缀的旧缓存，不碰同一域名下的其它缓存
  */
 const PREFIX = 'apanel-shell-';
-const CACHE = 'apanel-shell-2026-12-28-ipa2';
+const CACHE = 'apanel-shell-2026-12-30-date1';
 const NET_TIMEOUT = 4000;
 const PRECACHE = [
   './',
