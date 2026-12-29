@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-30-date1" />
+<meta name="apanel-build" content="2026-12-30-date3" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261230-date1" />
+<meta name="app-version" content="20261230-date3" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -3820,6 +3820,50 @@ main .grid > .card { margin-bottom: 0; }
 }
 /* 数据源说明：同花顺优先，回落自动标注 */
 #srcStatus .src-ths, .src-ths { font-weight: 700; }
+
+/* ==== 2026-12-30 · K线图改版（图表侧栏周期切换 + 缩放/根数 + 均线信号/个股概况） ==== */
+.kl-chart-row{display:flex;align-items:stretch;gap:6px;}
+.kl-chart-main{position:relative;flex:1 1 auto;min-width:0;}
+.kl-chart-main #chartPrice{width:100%;}
+.kl-side{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;width:42px;padding-top:2px;}
+.kl-periods,.kl-bars{display:flex;flex-direction:column;gap:4px;}
+.kl-periods button,.kl-bars button{appearance:none;-webkit-appearance:none;border:1px solid var(--line,#dfe5ee);background:var(--panel,#fff);color:var(--muted,#7c889c);font-size:11px;line-height:1;padding:6px 0;border-radius:8px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap;}
+.kl-periods button.on{background:var(--text,#111);color:var(--panel,#fff);border-color:var(--text,#111);font-weight:700;}
+.kl-bars button{font-size:10px;padding:4px 0;border-radius:6px;}
+.kl-bars button.on{background:var(--blue,#3b82f6);color:#fff;border-color:var(--blue,#3b82f6);font-weight:700;}
+.kl-zoom-box{position:absolute;right:62px;bottom:30px;display:flex;align-items:center;gap:4px;z-index:5;}
+.kl-zoom-box button{appearance:none;-webkit-appearance:none;border:1px solid var(--line,#dfe5ee);background:var(--panel,#fff);color:var(--text,#334);font-size:12px;line-height:1;min-width:26px;height:26px;padding:0 6px;border-radius:8px;cursor:pointer;opacity:.92;}
+.kl-zoom-box button:active{transform:scale(.94);}
+.kl-zoom-num{font-size:10.5px;color:var(--muted,#7c889c);padding:0 2px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.kl-extra-cards{margin-top:12px;}
+.kl-extra-cards .card{min-width:0;}
+.ma-summary{font-size:12px;line-height:1.9;color:var(--text);}
+.ma-summary b{font-variant-numeric:tabular-nums;}
+.ma-order{font-size:12px;margin:2px 0 8px;}
+.ma-order.up{color:var(--red,#e5484d);}
+.ma-order.down{color:var(--green,#16a36a);}
+.ma-order.flat{color:var(--muted);}
+.ma-rows{display:flex;flex-direction:column;gap:6px;}
+.ma-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:6px 8px;border-radius:8px;background:rgba(125,145,170,.08);font-size:12px;line-height:1.55;}
+.ma-pair{flex:0 0 auto;min-width:96px;}
+.ma-state{flex:0 0 auto;font-weight:700;}
+.ma-state.up{color:var(--red,#e5484d);}
+.ma-state.down{color:var(--green,#16a36a);}
+.ma-state.flat{color:var(--muted);}
+.ma-when{flex:0 0 auto;color:var(--muted);font-size:11px;}
+.ma-note{flex:1 1 100%;color:var(--muted);font-size:11.5px;}
+.ma-gloss{margin-top:8px;font-size:12px;}
+.ma-gloss summary{cursor:pointer;font-weight:700;color:var(--text);padding:2px 0;}
+.ma-gloss-list{margin:4px 0 0;padding-left:18px;line-height:1.7;color:var(--muted);}
+.ma-gloss-list b{color:var(--text);}
+.kl-prof-kv{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;}
+.kl-prof-kv span{font-size:12px;}
+.kl-prof-kv b{font-variant-numeric:tabular-nums;}
+@media (max-width:760px){
+  .kl-side{width:38px;}
+  .kl-periods button,.kl-bars button{font-size:10.5px;padding:5px 0;}
+  .kl-zoom-box{right:62px;bottom:30px;}
+}
 </style>
 </head>
 
@@ -4292,20 +4336,8 @@ main .grid > .card { margin-bottom: 0; }
 <h2><span class="num">⑥</span>K线技术面板</h2>
       <span class="tag gold" id="klStockTag">--</span>
       <span class="tag blue" id="klTypeTag" style="display:none;">--</span>
-      <span class="tag blue">分时 / 日线 / 周线 / 月线</span>
+      <span class="tag blue">分时 / 五日 / 日线 / 周线 / 月线</span>
       <div class="spacer"></div>
-      <span class="hint" id="barSegLabel">K线根数</span>
-      <div class="segs" id="barSegs">
-        <button data-bars="60">60</button>
-        <button data-bars="120">120</button>
-        <button data-bars="250" class="on">250</button>
-      </div>
-      <div class="segs" id="periodSegs">
-        <button data-period="min" class="on">分时</button>
-        <button data-period="day">日线</button>
-        <button data-period="week">周线</button>
-        <button data-period="month">月线</button>
-      </div>
     </div>
 
     <div class="kl-search-row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
@@ -4316,18 +4348,12 @@ main .grid > .card { margin-bottom: 0; }
         <div class="suggest" id="suggestBox"></div>
       </div>
       <button class="btn primary" id="btnLoad">加载分析</button>
-      <span class="hint kl-quick-label">快捷：</span>
-      <span id="quickChips" style="display:flex;gap:8px;flex-wrap:wrap;"></span>
     </div>
 <div class="search-history" id="searchHistoryBar" style="display:none;">
 <span class="hint" style="flex:none;">最近搜索</span>
 <div class="search-history-list" id="searchHistoryChips"></div>
 <button class="btn sm" id="btnClearHistory" title="清空搜索历史">清空</button>
 </div>
-    <div class="kl-etf-row" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-      <span class="hint kl-etf-label">ETF 快捷：</span>
-      <span id="etfChips" style="display:flex;gap:8px;flex-wrap:wrap;"></span>
-    </div>
     <div class="hint kl-coverage-hint" style="margin:0 0 8px;">
       覆盖 A股 · ETF/LOF · 北交所 · 港股 · 美股 · 指数：中文名 / 拼音首字母 / 代码都能搜，下拉显示「代码 + 中文名 + 品种标签（含 T+0、T+1）」。
     </div>
@@ -4350,8 +4376,32 @@ main .grid > .card { margin-bottom: 0; }
     <div class="chart-legend" id="klLegend"></div>
     <div class="boll-kline-note" id="bollKlineNote"></div>
     <div class="chart-wrap">
-      <canvas id="chartPrice" height="340"></canvas>
-      <div class="tip" id="chartTip"></div>
+      <div class="kl-chart-row">
+        <div class="kl-chart-main" id="klChartMain">
+          <canvas id="chartPrice" height="340"></canvas>
+          <div class="tip" id="chartTip"></div>
+          <div class="kl-zoom-box" id="klZoomBox">
+            <button type="button" id="klZoomOut" title="缩小（显示更多K线）">－</button>
+            <button type="button" id="klZoomIn" title="放大（显示更少K线）">＋</button>
+            <button type="button" id="klZoomReset" title="回到最新">最新</button>
+            <span class="kl-zoom-num" id="klZoomNum">--</span>
+          </div>
+        </div>
+        <div class="kl-side">
+          <div class="kl-periods" id="periodSegs">
+            <button type="button" data-period="min" class="on">分时</button>
+            <button type="button" data-period="five">五日</button>
+            <button type="button" data-period="day">日线</button>
+            <button type="button" data-period="week">周线</button>
+            <button type="button" data-period="month">月线</button>
+          </div>
+          <div class="kl-bars" id="barSegs">
+            <button type="button" data-bars="60">60</button>
+            <button type="button" data-bars="120">120</button>
+            <button type="button" data-bars="250" class="on">250</button>
+          </div>
+        </div>
+      </div>
       <div id="indWrapVol">
         <div class="ind-title"><b>成交量（含量能MA5）</b><span id="volTag">--</span></div>
         <canvas id="chartVol" height="92"></canvas>
@@ -4381,6 +4431,16 @@ main .grid > .card { margin-bottom: 0; }
     <div class="hint" style="margin-top:8px;" id="klHint">--</div>
     <div class="hint kl-help-hint" style="margin-top:4px;">在主图上移动鼠标（手机按住拖动）可看逐根的日期、开高低收、涨跌幅、量额、MA、BOLL、MACD、KDJ、RSI、量比与当日综合评分。</div>
     <div class="hint kl-help-hint" style="margin-top:4px;">「分时」模式下：主图会标注 <b>顶 / 底</b> 极值点和 <b>买 / 卖</b> 信号（结合 MACDFS、KDJ、RSI、分钟均线与均价线），下方两块面板分别是 <b>MACDFS</b>（分时 MACD）与 <b>大单金额</b>（每分钟大单+超大单净额，蓝线为主力累计）。</div>
+    <div class="grid g2 kl-extra-cards" id="klExtraCards">
+      <div class="card" id="klMaCard">
+        <div class="card-head"><div class="card-title">均线信号 · MA5 / 10 / 20 / 30 / 60</div><div class="card-sub">金叉（上穿）、死叉（下穿）与含义说明</div></div>
+        <div id="klMaBody" class="kl-ma-body"><div class="hint">加载中…</div></div>
+      </div>
+      <div class="card" id="klProfileCard">
+        <div class="card-head"><div class="card-title">个股概况 · 所属行业</div><div class="card-sub" id="klProfileSub">--</div></div>
+        <div id="klProfileBody" class="kl-profile-body">--</div>
+      </div>
+    </div>
     <div class="analysis-divider"><span>技术面买卖分析</span><i></i></div>
   <div id="sec-analyze" class="analysis-block">
     <div class="panel-head analysis-head">
@@ -5471,7 +5531,7 @@ function calcAll(candles) {
   return {
     closes: closes, vols: vols,
     ma5: calcMA(closes, 5), ma10: calcMA(closes, 10),
-    ma20: calcMA(closes, 20), ma60: calcMA(closes, 60),
+    ma20: calcMA(closes, 20), ma30: calcMA(closes, 30), ma60: calcMA(closes, 60),
     volMa5: calcMA(vols, 5),
     dif: m.dif, dea: m.dea, hist: m.hist,
     k: kdj.k, d: kdj.d, j: kdj.j,
@@ -6233,51 +6293,58 @@ function drawKline(cv, candles, ind, opt) {
   const o = Object.assign({ height: 340, showVol: true, active: null }, opt || {});
   const box = setupCanvas(cv, o.height);
   const ctx = box.ctx, W = box.w, H = box.h;
-  const padL = 6, padR = 56, padT = 14;
-  const volH = o.showVol ? Math.round(H * 0.20) : 0;
-  const gap = o.showVol ? 18 : 0;
-  const plotH = H - padT - 26 - volH - gap;
+  const padL = 6, padR = 58, padT = 12;
+  const volH = o.showVol ? Math.round(H * 0.16) : 0;
+  const gap = o.showVol ? 14 : 0;
+  const plotH = H - padT - 22 - volH - gap;
   const plotW = W - padL - padR;
   const n = candles.length;
+  if (!n) return;
   const stepX = plotW / n;
-  const cw = Math.max(1.5, stepX * 0.62);
+  const cw = Math.max(1.4, Math.min(stepX * 0.66, 16));
+  const UP = '#e5484d', DN = '#16a36a';
+  const GRID = 'rgba(125,145,170,.16)', AXIS = 'rgba(135,148,166,.92)';
+  const maCols = { ma5: '#e6a23c', ma10: '#3b82f6', ma20: '#a855f7', ma30: '#14b8a6', ma60: '#94a3b8' };
 
-  // ---- 价格区间（把 BOLL 与均线都纳入，避免指标跑出画布） ----
   let hi = -Infinity, lo = Infinity;
   for (let i = 0; i < n; i++) { hi = Math.max(hi, candles[i].high); lo = Math.min(lo, candles[i].low); }
-  [ind.ma5, ind.ma10, ind.ma20, ind.ma60, ind.bollUpper, ind.bollLower].forEach((arr) => {
+  ['ma5', 'ma10', 'ma20', 'ma30', 'ma60', 'bollUpper', 'bollLower'].forEach((k) => {
+    const arr = ind[k];
     if (!arr) return;
-    arr.forEach((v) => { if (v != null) { hi = Math.max(hi, v); lo = Math.min(lo, v); } });
+    for (let i = 0; i < arr.length; i++) {
+      const v = arr[i];
+      if (v != null && Number.isFinite(v)) { if (v > hi) hi = v; if (v < lo) lo = v; }
+    }
   });
-  const padRange = (hi - lo) * 0.06 || 1;
+  const padRange = (hi - lo) * 0.07 || Math.max(hi * 0.01, 1);
   hi += padRange; lo -= padRange;
   const yOf = (p) => padT + plotH - ((p - lo) / (hi - lo)) * plotH;
   const xOf = (i) => padL + stepX * i + stepX / 2;
 
-  // ---- 背景网格与右侧价格刻度 ----
-  ctx.font = '11px Consolas, Menlo, monospace';
+  /* 网格 + 右侧价格刻度 */
+  ctx.font = '10.5px Consolas, Menlo, monospace';
   ctx.textAlign = 'left';
   for (let i = 0; i <= 4; i++) {
     const y = padT + (plotH / 4) * i;
-    ctx.strokeStyle = CLR.grid;
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = GRID; ctx.lineWidth = 1;
+    ctx.setLineDash(i === 4 ? [] : [2, 3]);
     ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
-    const price = hi - ((hi - lo) / 4) * i;
-    ctx.fillStyle = CLR.text;
-    ctx.fillText(fmtP(price), padL + plotW + 6, y + 3.5);
+    ctx.setLineDash([]);
+    ctx.fillStyle = AXIS;
+    ctx.fillText(fmtP(hi - ((hi - lo) / 4) * i), padL + plotW + 6, y + 3.5);
   }
 
-  // ---- BOLL 布林带：浅色带 + 上下轨虚线 + 中轨实线 ----
+  /* BOLL 布林带（淡带 + 虚线上下轨 + 实线中轨） */
   if (o.showBoll !== false && ind.bollUpper && ind.bollLower && ind.bollMid) {
     const first = ind.bollUpper.findIndex((v) => v != null);
     if (first >= 0) {
       ctx.save();
       ctx.beginPath();
+      let st = false;
       for (let i = first; i < n; i++) {
         const v = ind.bollUpper[i];
         if (v == null) continue;
-        if (i === first) ctx.moveTo(xOf(i), yOf(v));
-        else ctx.lineTo(xOf(i), yOf(v));
+        if (!st) { ctx.moveTo(xOf(i), yOf(v)); st = true; } else ctx.lineTo(xOf(i), yOf(v));
       }
       for (let i = n - 1; i >= first; i--) {
         const v = ind.bollLower[i];
@@ -6285,148 +6352,143 @@ function drawKline(cv, candles, ind, opt) {
         ctx.lineTo(xOf(i), yOf(v));
       }
       ctx.closePath();
-      ctx.fillStyle = 'rgba(32,211,194,.055)';
+      ctx.fillStyle = 'rgba(59,130,246,.05)';
       ctx.fill();
-      const drawBandLine = (arr, color, dash) => {
+      const line = (arr, color, dash) => {
         ctx.beginPath();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.25;
-        ctx.setLineDash(dash || []);
-        let started = false;
+        ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.setLineDash(dash || []);
+        let s0 = false;
         for (let i = first; i < n; i++) {
           const v = arr[i];
           if (v == null) continue;
-          if (!started) { ctx.moveTo(xOf(i), yOf(v)); started = true; }
-          else ctx.lineTo(xOf(i), yOf(v));
+          if (!s0) { ctx.moveTo(xOf(i), yOf(v)); s0 = true; } else ctx.lineTo(xOf(i), yOf(v));
         }
         ctx.stroke();
       };
-      drawBandLine(ind.bollUpper, 'rgba(32,211,194,.78)', [5, 4]);
-      drawBandLine(ind.bollLower, 'rgba(32,211,194,.78)', [5, 4]);
-      drawBandLine(ind.bollMid, '#20d3c2', []);
+      line(ind.bollUpper, 'rgba(59,130,246,.55)', [5, 4]);
+      line(ind.bollLower, 'rgba(59,130,246,.55)', [5, 4]);
+      line(ind.bollMid, 'rgba(168,85,247,.75)', []);
       ctx.restore();
     }
   }
 
-  // ---- K线（红涨绿跌，与A股习惯一致） ----
+  /* K线：阳线空心红（红边、淡红填充），阴线实心绿 */
   for (let i = 0; i < n; i++) {
     const c = candles[i];
-    const isUp = c.close >= c.open;
-    const col = isUp ? CLR.red : CLR.green;
+    const up = c.close >= c.open;
+    const col = up ? UP : DN;
     const x = xOf(i);
-    ctx.strokeStyle = col;
-    ctx.fillStyle = col;
-    ctx.lineWidth = 1;
-    // 影线
-    ctx.beginPath();
-    ctx.moveTo(x, yOf(c.high));
-    ctx.lineTo(x, yOf(c.low));
-    ctx.stroke();
-    // 实体
+    ctx.strokeStyle = col; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, yOf(c.high)); ctx.lineTo(x, yOf(c.low)); ctx.stroke();
     const yo = yOf(c.open), yc = yOf(c.close);
-    const top = Math.min(yo, yc);
-    const bh = Math.max(1, Math.abs(yc - yo));
-    ctx.fillRect(x - cw / 2, top, cw, bh);
+    const top = Math.min(yo, yc), bh = Math.max(1, Math.abs(yc - yo));
+    if (up) {
+      ctx.fillStyle = 'rgba(229,72,77,.10)';
+      ctx.fillRect(x - cw / 2, top, cw, bh);
+      if (bh >= 1.6 && cw >= 2.4) {
+        ctx.strokeStyle = col; ctx.lineWidth = 1;
+        ctx.strokeRect(x - cw / 2 + 0.5, top + 0.5, Math.max(1, cw - 1), Math.max(1, bh - 1));
+      } else { ctx.fillStyle = col; ctx.fillRect(x - cw / 2, top, cw, Math.max(1.2, bh)); }
+    } else {
+      ctx.fillStyle = col;
+      ctx.fillRect(x - cw / 2, top, cw, bh);
+    }
   }
 
-  // ---- 均线 ----
-  const mas = [
-    { arr: ind.ma5, color: CLR.gold, name: 'MA5' },
-    { arr: ind.ma10, color: CLR.blue, name: 'MA10' },
-    { arr: ind.ma60, color: CLR.white, name: 'MA60' }
-  ];
-  mas.forEach((m) => {
-    ctx.strokeStyle = m.color;
-    ctx.lineWidth = 1.3;
+  /* 均线：MA5 / MA10 / MA20 / MA30 / MA60 */
+  ['ma5', 'ma10', 'ma20', 'ma30', 'ma60'].forEach((k) => {
+    const arr = ind[k];
+    if (!arr) return;
+    ctx.strokeStyle = maCols[k]; ctx.lineWidth = (k === 'ma60' || k === 'ma30') ? 1.1 : 1.25; ctx.lineJoin = 'round';
     ctx.beginPath();
     let started = false;
     for (let i = 0; i < n; i++) {
-      const v = m.arr[i];
-      if (v == null) continue;
-      if (!started) { ctx.moveTo(xOf(i), yOf(v)); started = true; }
-      else ctx.lineTo(xOf(i), yOf(v));
+      const v = arr[i];
+      if (v == null || !Number.isFinite(v)) continue;
+      if (!started) { ctx.moveTo(xOf(i), yOf(v)); started = true; } else ctx.lineTo(xOf(i), yOf(v));
     }
     ctx.stroke();
   });
 
-  // ---- 买卖点：历史信号复用现有指标，最新信号复用 sigOf/buyVerdict ----
+  /* MA5 × MA10 金叉 / 死叉点（金点=金叉，绿点=死叉） */
+  if (ind.ma5 && ind.ma10) {
+    for (let i = 1; i < n; i++) {
+      const f0 = ind.ma5[i - 1], s0 = ind.ma10[i - 1], f1 = ind.ma5[i], s1 = ind.ma10[i];
+      if (![f0, s0, f1, s1].every(Number.isFinite)) continue;
+      if (f0 <= s0 && f1 > s1) { ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(xOf(i), yOf(f1), 2.4, 0, 6.3); ctx.fill(); }
+      else if (f0 >= s0 && f1 < s1) { ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(xOf(i), yOf(f1), 2.4, 0, 6.3); ctx.fill(); }
+    }
+  }
+
+  /* 买卖点 */
   drawKlineTradeMarks(ctx, candles, ind, o, xOf, yOf, { left: padL, top: padT, width: plotW, height: plotH });
 
-  // ---- 最新价虚线 + 价格标签 ----
-  const lastPrice = candles[n - 1].close;
-  const lastUp = candles[n - 1].close >= candles[n - 1].open;
-  const ly = yOf(lastPrice);
-  ctx.save();
-  ctx.setLineDash([4, 4]);
-  ctx.strokeStyle = lastUp ? 'rgba(255,77,94,.65)' : 'rgba(18,196,106,.65)';
-  ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(padL, ly); ctx.lineTo(padL + plotW, ly); ctx.stroke();
-  ctx.restore();
-  const tagTxt = fmtP(lastPrice);
-  ctx.font = 'bold 11px Consolas, Menlo, monospace';
+  /* 最新价虚线 + 右侧标签 */
+  const last = candles[n - 1];
+  const upLast = last.close >= last.open;
+  const ly = yOf(last.close);
+  ctx.save(); ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+  ctx.strokeStyle = upLast ? 'rgba(229,72,77,.6)' : 'rgba(22,163,106,.6)';
+  ctx.beginPath(); ctx.moveTo(padL, ly); ctx.lineTo(padL + plotW, ly); ctx.stroke(); ctx.restore();
+  const tagTxt = fmtP(last.close);
+  ctx.font = 'bold 10.5px Consolas, Menlo, monospace';
   const tw = ctx.measureText(tagTxt).width + 8;
-  ctx.fillStyle = lastUp ? CLR.red : CLR.green;
-  ctx.fillRect(padL + plotW + 3, ly - 9, tw, 18);
-  ctx.fillStyle = '#0a0e15';
+  ctx.fillStyle = upLast ? UP : DN;
+  ctx.fillRect(padL + plotW + 3, ly - 8, tw, 16);
+  ctx.fillStyle = '#fff';
   ctx.fillText(tagTxt, padL + plotW + 7, ly + 4);
 
-  // ---- 底部日期刻度 ----
-  ctx.font = '11px Consolas, Menlo, monospace';
-  ctx.fillStyle = CLR.text;
-  ctx.textAlign = 'center';
-  for (let i = 0; i <= 4; i++) {
-    const idx = Math.min(n - 1, Math.round((n - 1) / 4 * i));
-    ctx.fillText(fmtDate(candles[idx].date, o.step || 'day'), clamp(xOf(idx), padL + 18, padL + plotW - 18), padT + plotH + 16);
+  /* 底部日期刻度 */
+  ctx.font = '10.5px Consolas, Menlo, monospace';
+  ctx.fillStyle = AXIS; ctx.textAlign = 'center';
+  const ticks = Math.min(4, n - 1);
+  for (let i = 0; i <= ticks; i++) {
+    const idx = ticks ? Math.round((n - 1) / ticks * i) : 0;
+    ctx.fillText(fmtDate(candles[idx].date, o.step || 'day'), clamp(xOf(idx), padL + 20, padL + plotW - 20), padT + plotH + 14);
   }
   ctx.textAlign = 'left';
 
-  // ---- 成交量副图 ----
+  /* 成交量副图（仅当 showVol 时） */
   if (o.showVol) {
-    const volTop = padT + plotH + 26;
-    const vmax = Math.max.apply(null, candles.map((c) => c.volume));
-    ctx.strokeStyle = CLR.grid;
+    const volTop = padT + plotH + 22;
+    const vmax = Math.max.apply(null, candles.map((c) => c.volume || 0)) || 1;
+    ctx.strokeStyle = GRID;
     ctx.beginPath(); ctx.moveTo(padL, volTop + volH); ctx.lineTo(padL + plotW, volTop + volH); ctx.stroke();
     for (let i = 0; i < n; i++) {
       const c = candles[i];
-      const hgt = (c.volume / vmax) * (volH - 4);
-      ctx.fillStyle = (c.close >= c.open ? 'rgba(255,77,94,.72)' : 'rgba(18,196,106,.72)');
+      const hgt = ((c.volume || 0) / vmax) * (volH - 3);
+      ctx.fillStyle = c.close >= c.open ? 'rgba(229,72,77,.68)' : 'rgba(22,163,106,.68)';
       ctx.fillRect(xOf(i) - cw / 2, volTop + volH - hgt, cw, hgt);
     }
-    // 量能均线
-    ctx.strokeStyle = CLR.gold;
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    let started = false;
-    for (let i = 0; i < n; i++) {
-      const v = ind.volMa5[i];
-      if (v == null) continue;
-      const y = volTop + volH - (v / vmax) * (volH - 4);
-      if (!started) { ctx.moveTo(xOf(i), y); started = true; } else ctx.lineTo(xOf(i), y);
+    if (ind.volMa5) {
+      ctx.strokeStyle = '#e6a23c'; ctx.lineWidth = 1.1;
+      ctx.beginPath(); let s0 = false;
+      for (let i = 0; i < n; i++) {
+        const v = ind.volMa5[i];
+        if (v == null) continue;
+        const y = volTop + volH - (v / vmax) * (volH - 3);
+        if (!s0) { ctx.moveTo(xOf(i), y); s0 = true; } else ctx.lineTo(xOf(i), y);
+      }
+      ctx.stroke();
     }
-    ctx.stroke();
-    ctx.fillStyle = CLR.text;
-    ctx.font = '10.5px Consolas, Menlo, monospace';
-    ctx.fillText('量 ' + fmtVol(candles[n - 1].volume), padL + plotW + 6, volTop + 12);
+    ctx.fillStyle = AXIS;
+    ctx.font = '10px Consolas, Menlo, monospace';
+    ctx.fillText('量 ' + fmtVol(last.volume || 0), padL + plotW + 6, volTop + 11);
   }
 
-  // ---- 十字光标：由鼠标位置驱动（active 为下标） ----
+  /* 十字光标 */
   if (o.active != null && candles[o.active]) {
     const c = candles[o.active];
     const x = xOf(o.active), y = yOf(c.close);
-    ctx.save();
-    ctx.setLineDash([3, 3]);
-    ctx.strokeStyle = CLR.cross;
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH + (o.showVol ? 26 + volH : 0)); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
-    ctx.restore();
-    // 悬停价右侧标签（详细数据由浮层显示）
+    ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(125,140,160,.85)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH + (o.showVol ? 22 + volH : 0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke(); ctx.restore();
     const htag = fmtP(c.close);
-    ctx.font = 'bold 11px Consolas, Menlo, monospace';
+    ctx.font = 'bold 10.5px Consolas, Menlo, monospace';
     const htw = ctx.measureText(htag).width + 8;
-    ctx.fillStyle = CLR.blue;
-    ctx.fillRect(padL + plotW + 3, y - 9, htw, 18);
-    ctx.fillStyle = '#0a0e15';
+    ctx.fillStyle = '#3b82f6';
+    ctx.fillRect(padL + plotW + 3, y - 8, htw, 16);
+    ctx.fillStyle = '#fff';
     ctx.fillText(htag, padL + plotW + 7, y + 4);
   }
 }
@@ -8224,7 +8286,7 @@ const QUICK_CODES = [
 ];
 
 const UI = {
-  kline: { code: 'sh000001', period: 'min', active: null, bars: 250, count: 0 },
+  kline: { code: 'sh000001', period: 'min', active: null, bars: 250, off: 0, winKey: '', win: null, count: 0 },
   analyzeCode: 'sh000001',
   watch: [],
 searchHistory: [],
@@ -12504,10 +12566,12 @@ function syncSegs() {
       b.classList.toggle('on', Number(b.getAttribute('data-bars')) === UI.kline.bars);
     });
   }
-  const showBars = UI.kline.period !== 'min';
+  const showBars = UI.kline.period === 'day' || UI.kline.period === 'week' || UI.kline.period === 'month';
   if (bs) bs.style.display = showBars ? '' : 'none';
   const lbl = $('barSegLabel');
   if (lbl) lbl.style.display = showBars ? '' : 'none';
+  const zb = $('klZoomBox');
+  if (zb) zb.style.display = showBars ? '' : 'none';
 }
 
 /** 标的没有K线时，把图表区变成一条清晰说明 */
@@ -12543,6 +12607,430 @@ function setAnalyzeUnavailable(msg) {
   $('midList').innerHTML = '';
   renderBollRules(null);
   clearPlain();
+}
+
+/** 把完整历史指标按 [start, end) 窗口裁剪（供K线平移/缩放使用） */
+function sliceIndRange(ind, start, end) {
+  const o = {};
+  Object.keys(ind).forEach((k) => {
+    const v = ind[k];
+    o[k] = Array.isArray(v) ? v.slice(start, end) : v;
+  });
+  return o;
+}
+
+/** 当前K线显示窗口（根数 bars + 向左平移 off 根） */
+function klineWindow(fullLen) {
+  const full = Math.max(1, fullLen | 0);
+  const n = Math.min(full, Math.max(20, Math.min(UI.kline.bars || 250, full)));
+  const off = Math.max(0, Math.min(UI.kline.off || 0, Math.max(0, full - n)));
+  const end = full - off;
+  const start = Math.max(0, end - n);
+  return { start: start, end: end, n: end - start };
+}
+
+/** 五日分时：腾讯 5 日分时（备用 东方财富 trends2；同花顺只提供当日分时） */
+function fiveCapable(code) {
+  if (asiaDefOf(code)) return false;
+  if (/^us/.test(String(code || ''))) return false;
+  return !!emSecid(code);
+}
+
+async function fetchFiveDayMinute(code) {
+  const ncode = normalizeCode(code) || code;
+  /* 1) 腾讯 5 日分时（跨域可直取）：每日 "HHMM 价 累计量(手) 累计额(元)" */
+  let arr = null, warn = '';
+  try {
+    const r = await fetch('https://web.ifzq.gtimg.cn/appstock/app/day/query?code=' + ncode + '&_=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    const node = j && j.data && j.data[ncode];
+    if (node && Array.isArray(node.data)) arr = node.data;
+  } catch (e) { arr = null; warn = (e && e.message) || String(e); }
+  let points = [], days = [], src = 'tencent';
+  if (arr && arr.length) {
+    const list = arr.map(function (s) {
+      return { date: String((s && s.date) || ''), rows: Array.isArray(s && s.data) ? s.data : [] };
+    }).filter(function (s) { return /^\d{8}$/.test(s.date) && s.rows.length; });
+    list.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    list.forEach(function (s) {
+      const ds = s.date.slice(0, 4) + '-' + s.date.slice(4, 6) + '-' + s.date.slice(6, 8);
+      const start = points.length;
+      let pcv = 0, pca = 0;
+      s.rows.forEach(function (raw) {
+        const p = String(raw || '').trim().split(/\s+/);
+        if (p.length < 4) return;
+        const hm = String(p[0]).slice(0, 4), hi = Number(hm);
+        if (!((hi >= 930 && hi <= 1130) || (hi >= 1300 && hi <= 1500))) return;
+        const price = toNum(p[1]);
+        if (!Number.isFinite(price) || price <= 0) return;
+        const cv = toNum(p[2]) || 0, ca = toNum(p[3]) || 0;
+        const dv = Math.max(0, cv - pcv), da = Math.max(0, ca - pca);
+        pcv = cv; pca = ca;
+        points.push({
+          date: ds, time: hm.slice(0, 2) + ':' + hm.slice(2), price: price,
+          volume: dv, amount: da,
+          avg: (cv > 0 && ca > 0) ? ca / (cv * 100) : price
+        });
+      });
+      if (points.length > start) days.push({ date: ds, start: start, end: points.length });
+    });
+    if (points.length < 10) { points = []; days = []; }
+  }
+  /* 2) 备用：东方财富 trends2 ndays=5（JSONP 通常只回当日） */
+  if (points.length < 10) {
+    const secid = emSecid(code);
+    if (!secid) throw new Error('该标的暂无五日分时数据（' + code + '）');
+    const url = API.emMinute + '?secid=' + secid +
+      '&fields1=f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13' +
+      '&fields2=f51,f52,f53,f54,f55,f56,f57,f58&iscr=0&ndays=5&ut=' + EM_FLOW_UT;
+    let json = null;
+    try { json = await fetchJsonpCb(url, 9000, 'cb'); } catch (e) { json = null; }
+    const data = json && json.data;
+    const rows = data && data.trends;
+    if (Array.isArray(rows) && rows.length >= 10) {
+      points = []; days = []; src = 'eastmoney';
+      let curDay = '';
+      rows.forEach(function (raw) {
+        const p = String(raw || '').split(',');
+        if (p.length < 7) return;
+        const stamp = String(p[0] || '');
+        const price = toNum(p[2]);
+        if (!Number.isFinite(price) || price <= 0) return;
+        const d = stamp.slice(0, 10), hm = (stamp.split(' ')[1] || '').slice(0, 5);
+        if (d && d !== curDay) { curDay = d; days.push({ date: d, start: points.length }); }
+        points.push({
+          date: d, time: hm, price: price, volume: toNum(p[5]) || 0, amount: toNum(p[6]) || 0,
+          avg: Number.isFinite(toNum(p[7])) && toNum(p[7]) > 0 ? toNum(p[7]) : price
+        });
+      });
+    }
+  }
+  if (points.length < 10) throw new Error('五日分时数据不足（' + code + '）' + (warn ? '（' + warn + '）' : ''));
+  /* 每日昨收：首日取日K线上一交易日收盘；其余取前一日最后一点 */
+  let prev0 = NaN;
+  try {
+    const kk = DATA.klineCache || {};
+    let kc = null;
+    Object.keys(kk).forEach(function (k) {
+      if (kc) return;
+      if (k.indexOf(ncode + '|') === 0 && kk[k] && kk[k].candles && kk[k].candles.length) kc = kk[k].candles;
+    });
+    if (kc) {
+      const first = days[0].date;
+      for (let i = kc.length - 1; i >= 0; i--) {
+        const dd = kc[i].date instanceof Date ? kc[i].date : null;
+        if (!dd) continue;
+        const ds = dd.getFullYear() + '-' + String(dd.getMonth() + 1).padStart(2, '0') + '-' + String(dd.getDate()).padStart(2, '0');
+        if (ds < first) { prev0 = toNum(kc[i].close); break; }
+      }
+    }
+  } catch (e) { prev0 = NaN; }
+  days.forEach(function (dd, i) {
+    dd.end = i + 1 < days.length ? days[i + 1].start : points.length;
+    dd.prevClose = i === 0
+      ? (Number.isFinite(prev0) && prev0 > 0 ? prev0 : points[0].price)
+      : points[dd.start - 1].price;
+  });
+  return { code: code, points: points, days: days, prevClose: days[0] ? days[0].prevClose : NaN, src: src };
+}
+
+async function getFiveDay(code, maxAgeMs) {
+  DATA.fiveCache = DATA.fiveCache || {};
+  DATA.fivePending = DATA.fivePending || {};
+  const hit = DATA.fiveCache[code];
+  const age = maxAgeMs == null ? 60000 : maxAgeMs;
+  if (hit && Date.now() - hit.t < age) return hit.data;
+  if (DATA.fivePending[code]) return DATA.fivePending[code];
+  DATA.fivePending[code] = fetchFiveDayMinute(code).then((d) => {
+    DATA.fiveCache[code] = { t: Date.now(), data: d };
+    return d;
+  }).finally(() => { delete DATA.fivePending[code]; });
+  return DATA.fivePending[code];
+}
+
+function drawFiveDay(cv, m, quote, opt) {
+  const o = Object.assign({ height: 340, active: null }, opt || {});
+  const box = setupCanvas(cv, o.height);
+  const ctx = box.ctx, W = box.w, H = box.h;
+  const padL = 6, padR = 58, padT = 12, padB = 20;
+  const plotH = H - padT - padB, plotW = W - padL - padR;
+  const pts = (m && m.points) || [];
+  if (!pts.length) return null;
+  const days = m.days || [];
+  const N = pts.length;
+  const xOf = (i) => padL + (i + 0.5) * (plotW / N);
+  let hi = -Infinity, lo = Infinity;
+  pts.forEach((p) => { if (Number.isFinite(p.price)) { hi = Math.max(hi, p.price); lo = Math.min(lo, p.price); } });
+  days.forEach((d) => { if (Number.isFinite(d.prevClose)) { hi = Math.max(hi, d.prevClose); lo = Math.min(lo, d.prevClose); } });
+  if (!Number.isFinite(hi) || !Number.isFinite(lo)) return null;
+  const pad = (hi - lo) * 0.08 || Math.max(hi * 0.01, 0.01);
+  hi += pad; lo -= pad;
+  const yOf = (v) => padT + plotH - ((v - lo) / (hi - lo)) * plotH;
+  ctx.font = '10.5px Consolas, Menlo, monospace';
+  ctx.textAlign = 'left';
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (plotH / 4) * i;
+    ctx.strokeStyle = 'rgba(125,145,170,.16)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+    ctx.fillStyle = 'rgba(135,148,166,.92)';
+    ctx.fillText(fmtP(hi - ((hi - lo) / 4) * i), padL + plotW + 6, y + 3.5);
+  }
+  days.forEach((d, di) => {
+    const x0 = padL + d.start * (plotW / N), x1 = padL + d.end * (plotW / N);
+    if (di > 0) {
+      ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(125,145,170,.34)';
+      ctx.beginPath(); ctx.moveTo(x0, padT); ctx.lineTo(x0, padT + plotH); ctx.stroke(); ctx.restore();
+    }
+    if (Number.isFinite(d.prevClose)) {
+      const y = yOf(d.prevClose);
+      ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(150,160,180,.55)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.restore();
+    }
+    const cx = (x0 + x1) / 2;
+    ctx.fillStyle = 'rgba(135,148,166,.95)'; ctx.textAlign = 'center';
+    ctx.fillText(String(d.date).slice(5).replace('-', '/'), clamp(cx, padL + 20, padL + plotW - 20), padT + plotH + 14);
+  });
+  ctx.textAlign = 'left';
+  const lastP = pts[N - 1].price;
+  const up = lastP >= (Number.isFinite(m.prevClose) ? m.prevClose : lastP);
+  const col = up ? '#e5484d' : '#16a36a';
+  ctx.beginPath();
+  pts.forEach((p, i) => { const x = xOf(i), y = yOf(p.price); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.strokeStyle = col; ctx.lineWidth = 1.3; ctx.lineJoin = 'round'; ctx.stroke();
+  const g = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+  g.addColorStop(0, up ? 'rgba(229,72,77,.22)' : 'rgba(22,163,106,.22)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.lineTo(xOf(N - 1), padT + plotH); ctx.lineTo(xOf(0), padT + plotH); ctx.closePath();
+  ctx.fillStyle = g; ctx.fill();
+  days.forEach((d) => {
+    ctx.beginPath(); let st = false;
+    for (let i = d.start; i < d.end; i++) {
+      const p = pts[i];
+      if (!Number.isFinite(p.avg)) continue;
+      const x = xOf(i), y = yOf(p.avg);
+      if (!st) { ctx.moveTo(x, y); st = true; } else ctx.lineTo(x, y);
+    }
+    if (st) { ctx.strokeStyle = '#e6a23c'; ctx.lineWidth = 1.1; ctx.stroke(); }
+  });
+  const ly = yOf(lastP);
+  ctx.font = 'bold 10.5px Consolas, Menlo, monospace';
+  const txt = fmtP(lastP), tw = ctx.measureText(txt).width + 8;
+  ctx.fillStyle = col;
+  ctx.fillRect(padL + plotW + 3, ly - 8, tw, 16);
+  ctx.fillStyle = '#fff';
+  ctx.fillText(txt, padL + plotW + 7, ly + 4);
+  if (o.active != null && pts[o.active]) {
+    const p = pts[o.active];
+    const x = xOf(o.active), y = yOf(p.price);
+    ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(125,140,160,.85)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke(); ctx.restore();
+  }
+  return { last: lastP, prevClose: m.prevClose };
+}
+
+/* ===== 均线信号说明卡 / 个股概况（所属行业） ===== */
+const MA_INFO = [
+  { n: 5, text: '最近 5 个交易日收盘价的平均值（约一周平均成本），反应最快，用来判断短线强弱。' },
+  { n: 10, text: '10 日均线（约两周平均成本），短线多空参考线。' },
+  { n: 20, text: '20 日均线（约一个月平均成本），也是 BOLL 布林中轨，常被当作波段生命线。' },
+  { n: 30, text: '30 日均线（中短期平均成本线），常作回调支撑 / 反弹压力。' },
+  { n: 60, text: '60 日均线（约一个季度的平均成本，季线 / 牛熊分界线），中期趋势分水岭。' }
+];
+const MA_PAIR_NOTES = {
+  '5-10': '短线动能信号：5 日线上穿 10 日线（金叉）说明最近 5 天买盘成本抬升、短线转强；下穿（死叉）则短线转弱。',
+  '5-20': '短线与月线交叉：上穿说明短线反弹开始挑战月线压力，能站稳月线才算转强；下穿说明短线失守月线支撑。',
+  '5-30': '短线与 30 日线交叉：上穿往往意味着一轮回调结束、短线重新走强；下穿则提示跌破中短期支撑。',
+  '10-20': '两周与一月成本线交叉：比 5×10 稳定、噪音少，上穿代表短线趋势确立，下穿代表短线趋势走坏。',
+  '10-30': '10 日与 30 日线交叉，偏中线转折信号，配合成交量更可靠。',
+  '20-30': '月线与 30 日线交叉，信号较少、偏中线；上穿说明中期在走好。',
+  '20-60': '月线上穿季线（金叉）常被看作中期多头确认，信号少但更可靠；下穿则是中期走弱信号。'
+};
+
+function maCrossFind(ind, a, b, lookback) {
+  const fa = ind['ma' + a], sa = ind['ma' + b];
+  if (!fa || !sa) return null;
+  const n = Math.min(fa.length, sa.length);
+  const lim = Math.max(1, n - (lookback || 90));
+  for (let i = n - 1; i >= lim; i--) {
+    const f1 = fa[i], s1 = sa[i], f0 = fa[i - 1], s0 = sa[i - 1];
+    if (![f1, s1, f0, s0].every(Number.isFinite)) continue;
+    if (f0 <= s0 && f1 > s1) return { kind: 'gold', i: i, ago: n - 1 - i, f: f1, s: s1 };
+    if (f0 >= s0 && f1 < s1) return { kind: 'dead', i: i, ago: n - 1 - i, f: f1, s: s1 };
+  }
+  return null;
+}
+
+function renderMaCard() {
+  const body = $('klMaBody');
+  if (!body) return;
+  const isK = UI.kline.period === 'day' || UI.kline.period === 'week' || UI.kline.period === 'month';
+  const f = UI.kline.full;
+  if (!isK || !f || !f.candles || f.candles.length < 30) {
+    body.innerHTML = '<div class="hint">' + (isK ? 'K线数据不足，均线信号暂不可用。' : '切到日线 / 周线 / 月线后，这里会显示 5 / 10 / 20 / 30 / 60 均线的金叉、死叉与含义说明。') + '</div>';
+    return;
+  }
+  const ind = f.ind, cs = f.candles, n = cs.length;
+  const val = (k) => (ind[k] && Number.isFinite(ind[k][n - 1]) ? fmtP(ind[k][n - 1]) : '--');
+  const order = [5, 10, 20, 30, 60].map((k) => [k, ind['ma' + k] && ind['ma' + k][n - 1]]).filter((x) => Number.isFinite(x[1]));
+  let arrTxt = '均线数据不足', arrCls = 'flat';
+  if (order.length >= 4) {
+    let bull = true, bear = true;
+    for (let i = 1; i < order.length; i++) {
+      if (!(order[i - 1][1] > order[i][1])) bull = false;
+      if (!(order[i - 1][1] < order[i][1])) bear = false;
+    }
+    if (bull) { arrTxt = '多头排列（短期均线在上、长期均线在下）'; arrCls = 'up'; }
+    else if (bear) { arrTxt = '空头排列（短期均线在下、长期均线在上）'; arrCls = 'down'; }
+    else { arrTxt = '均线交织（方向未明）'; }
+  }
+  const vals = [5, 10, 20, 30, 60].map((k) => '<span style="white-space:nowrap;">MA' + k + ' <b>' + val('ma' + k) + '</b></span>').join(' · ');
+  const rows = [[5, 10], [5, 20], [5, 30], [10, 20], [10, 30], [20, 30], [20, 60]].map((pair) => {
+    const a = pair[0], b = pair[1];
+    const fa = ind['ma' + a], sa = ind['ma' + b];
+    const fv = fa ? fa[n - 1] : NaN, sv = sa ? sa[n - 1] : NaN;
+    const cr = maCrossFind(ind, a, b, 120);
+    let state = '数据不足', cls = 'flat', when = '';
+    if (Number.isFinite(fv) && Number.isFinite(sv)) {
+      const above = fv > sv;
+      if (cr) {
+        const d = cs[cr.i].date;
+        const ds = (d.getMonth() + 1) + '/' + d.getDate();
+        when = ds + ' · ' + cr.ago + ' 根前 · ' + (cr.kind === 'gold' ? '金叉' : '死叉');
+        cls = cr.kind === 'gold' ? 'up' : 'down';
+        state = (cr.kind === 'gold' ? '金叉' : '死叉') + '（现短均线在' + (above ? '上' : '下') + '）';
+      } else {
+        state = above ? '短均线在上（无新交叉）' : '短均线在下（无新交叉）';
+        cls = above ? 'up' : 'down';
+        when = '近 120 根内无交叉';
+      }
+    }
+    return '<div class="ma-row"><span class="ma-pair"><b>MA' + a + ' × MA' + b + '</b></span>' +
+      '<span class="ma-state ' + cls + '">' + state + '</span>' +
+      '<span class="ma-when">' + when + '</span>' +
+      '<span class="ma-note">' + MA_PAIR_NOTES[a + '-' + b] + '</span></div>';
+  }).join('');
+  body.innerHTML =
+    '<div class="ma-summary"><span style="color:var(--muted);">当前均线</span> ' + vals + '</div>' +
+    '<div class="ma-order ' + arrCls + '">排列：' + arrTxt + '</div>' +
+    '<div class="ma-rows">' + rows + '</div>' +
+    '<details class="ma-gloss"><summary>均线含义 · 金叉 / 死叉怎么看</summary>' +
+      '<ul class="ma-gloss-list">' +
+        MA_INFO.map((x) => '<li><b>MA' + x.n + '</b>：' + esc(x.text) + '</li>').join('') +
+        '<li><b>金叉（上穿）</b>：短周期均线从下向上穿过长周期均线，代表短期买盘成本抬升、动能转强，偏多信号。</li>' +
+        '<li><b>死叉（下穿）</b>：短周期均线从上向下穿过长周期均线，代表短期走弱，偏空信号。</li>' +
+        '<li><b>注意</b>：均线有滞后性，单次交叉可能是假突破，要结合成交量、价格是否站稳均线、趋势方向综合判断。</li>' +
+      '</ul></details>';
+}
+
+function loadProfile(code) {
+  DATA.profile = DATA.profile || {};
+  DATA.profilePending = DATA.profilePending || {};
+  const hit = DATA.profile[code];
+  if (hit && Date.now() - hit.t < 600000) return Promise.resolve(hit.d);
+  if (DATA.profilePending[code]) return DATA.profilePending[code];
+  const secid = (typeof emSecid === 'function') ? emSecid(code) : '';
+  if (!secid) { DATA.profile[code] = { t: Date.now(), d: null }; return Promise.resolve(null); }
+  const job = (async () => {
+    try {
+      const url = 'https://push2.eastmoney.com/api/qt/stock/get?secid=' + secid +
+        '&fields=f57,f58,f127,f128,f116,f117,f162,f167,f173&ut=' + EM_FLOW_UT;
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const buf = await r.arrayBuffer();
+      let txt = '';
+      try { txt = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+      catch (e) { try { txt = new TextDecoder('gbk').decode(buf); } catch (e2) { txt = new TextDecoder().decode(buf); } }
+      const j = JSON.parse(txt);
+      return j && j.data ? j.data : null;
+    } catch (e) { return null; }
+  })();
+  DATA.profilePending[code] = job.then((d) => {
+    DATA.profile[code] = { t: Date.now(), d: d };
+    delete DATA.profilePending[code];
+    return d;
+  });
+  return DATA.profilePending[code];
+}
+
+function renderProfileCard() {
+  const body = $('klProfileBody');
+  if (!body) return;
+  const code = UI.kline.code;
+  const q = DATA.quotes[code] || {};
+  const nm = codeName(code);
+  const info = instInfo(code, nm);
+  const sub = $('klProfileSub');
+  if (sub) sub.textContent = nm + ' ' + dispCode(code) + ' · ' + info.type;
+  const rec = DATA.profile && DATA.profile[code];
+  const p = rec && rec.d ? rec.d : null;
+  if (!rec) loadProfile(code).then(() => { if (UI.kline.code === code) renderProfileCard(); });
+  const capTxt = (v) => (Number.isFinite(v) && v > 0 ? (v >= 100 ? fmt(v, 0) : fmt(v, 2)) + ' 亿' : '--');
+  const kv = [
+    ['所属行业', p && p.f127 ? String(p.f127) : '--'],
+    ['所属地域', p && p.f128 ? String(p.f128) : '--'],
+    ['总市值', capTxt(q.totalCap)],
+    ['流通市值', capTxt(q.floatCap)],
+    ['市盈率(TTM)', Number.isFinite(q.pe) && q.pe > 0 ? fmt(q.pe, 2) : (p && Number.isFinite(p.f162) ? fmt(p.f162 / 100, 2) : '--')],
+    ['市净率', Number.isFinite(q.pb) && q.pb > 0 ? fmt(q.pb, 2) : (p && Number.isFinite(p.f167) ? fmt(p.f167 / 100, 2) : '--')],
+    ['ROE', p && Number.isFinite(p.f173) ? fmt(p.f173, 2) + '%' : '--'],
+    ['换手率', Number.isFinite(q.turnover) ? fmt(q.turnover, 2) + '%' : '--'],
+    ['振幅', Number.isFinite(q.amplitude) ? fmt(q.amplitude, 2) + '%' : '--'],
+    ['量比', Number.isFinite(q.volRatio) ? fmt(q.volRatio, 2) : '--']
+  ];
+  body.innerHTML = '<div class="kl-prof-kv">' + kv.map((x) => '<span>' + esc(x[0]) + ' <b>' + esc(String(x[1])) + '</b></span>').join('') + '</div>' +
+    '<div class="hint" style="margin-top:6px;">行业 / 地域来自东方财富（同花顺 F10 无跨域接口）；市值、市盈率、市净率、换手率、振幅、量比来自同花顺实时行情（不可用时回退腾讯）。</div>';
+}
+
+function zoomKlineBy(factor) {
+  const f = UI.kline.full;
+  if (!f || !f.candles) return;
+  const total = f.candles.length;
+  const cur = klineWindow(total);
+  let bars = Math.round(cur.n * factor);
+  bars = Math.max(20, Math.min(bars, total));
+  if (bars === cur.n) return;
+  UI.kline.bars = bars;
+  UI.kline.off = Math.max(0, Math.min(UI.kline.off || 0, total - bars));
+  UI.kline.active = null;
+  showTip(null);
+  redrawKline();
+}
+
+function bindKlineZoom() {
+  const cv = $('chartPrice');
+  if (!cv) return;
+  const inn = $('klZoomIn'), out = $('klZoomOut'), rst = $('klZoomReset');
+  if (inn) inn.addEventListener('click', () => { zoomKlineBy(0.8); });
+  if (out) out.addEventListener('click', () => { zoomKlineBy(1.25); });
+  if (rst) rst.addEventListener('click', () => {
+    UI.kline.off = 0; UI.kline.active = null; showTip(null); redrawKline();
+  });
+  cv.addEventListener('wheel', (ev) => {
+    if (!(UI.kline.period === 'day' || UI.kline.period === 'week' || UI.kline.period === 'month')) return;
+    ev.preventDefault();
+    zoomKlineBy(ev.deltaY < 0 ? 0.85 : 1.18);
+  }, { passive: false });
+  cv.addEventListener('dblclick', () => {
+    if (!(UI.kline.period === 'day' || UI.kline.period === 'week' || UI.kline.period === 'month')) return;
+    UI.kline.off = 0; UI.kline.active = null; showTip(null); redrawKline();
+  });
+}
+
+function fiveTipHtml(m, idx, code) {
+  const p = m.points[idx];
+  if (!p) return null;
+  const day = (m.days || []).filter((d) => idx >= d.start && idx < d.end)[0] || (m.days || [])[0] || {};
+  const base = day && Number.isFinite(day.prevClose) ? day.prevClose : NaN;
+  const chg = Number.isFinite(base) && base > 0 ? (p.price / base - 1) * 100 : NaN;
+  const row = (k, v, cls) => '<div class="tip-row"><span class="tip-k">' + k + '</span><span class="' + (cls || '') + '">' + v + '</span></div>';
+  let h = '<div><b>' + esc(p.date || '') + ' ' + esc(p.time || '') + '</b></div>';
+  h += row('价格', fmtP(p.price), pctCls(p.price - base));
+  if (Number.isFinite(chg)) h += row('涨跌', sign(chg) + '%', pctCls(chg));
+  if (Number.isFinite(p.avg)) h += row('均价', fmtP(p.avg), p.price >= p.avg ? 'up' : 'down');
+  if ((p.volume || 0) > 0) h += row('成交量', fmtVol(p.volume * (marketOf(code) === 'cn' ? 100 : 1)));
+  return h;
 }
 
 function renderKlineHead() {
@@ -12587,7 +13075,7 @@ async function renderKlinePanel(keepActive) {
   if (!keepActive) { UI.kline.active = null; renderKlineHead(); showTip(null); }
   syncSegs();
   /* 有K线走K线；没有K线但有分时的（美股个股）在「分时」周期下照样能画 */
-  if (period === 'min' ? !minuteCapable(code) : !klineCapable(code)) {
+  if (period === 'min' ? !minuteCapable(code) : period === 'five' ? !fiveCapable(code) : !klineCapable(code)) {
     setKlineUnavailable(unavailableText(code));
     return;
   }
@@ -12624,6 +13112,30 @@ async function renderKlinePanel(keepActive) {
       $('klLegend').innerHTML = '';
       $('klHint').innerHTML = '<span class="orange">' + esc(e.message) + '；当前保持分时模式，请稍后刷新或切换到日线。</span>';
     }
+    renderMaCard();
+    renderProfileCard();
+    return;
+  }
+  if (period === 'five') {
+    setIndVisible(false);
+    setMinIndVisible(false);
+    try {
+      const m = await getFiveDay(code, 60000);
+      UI.fiveData = m;
+      drawFiveDay(cv, m, DATA.quotes[code], { height: 340, active: UI.kline.active });
+      $('klLegend').innerHTML = '<span><i style="background:#e5484d"></i>价格</span><span><i style="background:#e6a23c"></i>日均价</span><span><i style="background:rgba(150,160,180,.6)"></i>每日昨收</span>';
+      if ($('bollKlineNote')) $('bollKlineNote').innerHTML = '';
+      const dl = (m.days || []).map((d) => String(d.date).slice(5).replace('-', '/')).join(' · ');
+      $('klHint').textContent = '五日分时 · ' + dl + ' · 共 ' + m.points.length + ' 点 · 来源：' + (m.src === 'tencent' ? '腾讯财经' : '东方财富') + '（同花顺只提供当日分时，无五日分钟接口）· 更新 ' + mktHms();
+      renderMaCard();
+      renderProfileCard();
+    } catch (e) {
+      chartError(cv, '五日分时获取失败：' + e.message);
+      $('klLegend').innerHTML = '';
+      $('klHint').innerHTML = '<span class="orange">' + esc(e.message) + '；请切换到分时或日线。</span>';
+      renderMaCard();
+      renderProfileCard();
+    }
     return;
   }
   setIndVisible(true);
@@ -12635,10 +13147,14 @@ async function renderKlinePanel(keepActive) {
     const indFull = calcAll(full);
     /* 完整序列 + 完整指标留一份给悬停浮层用，避免鼠标每次移动都重算 */
     UI.kline.full = { code: code, period: period, candles: full, ind: indFull };
-    const n = Math.max(30, Math.min(UI.kline.bars, full.length));
-    const candles = full.slice(-n);
-    const ind = sliceInd(indFull, n);
+    const winKey = code + '|' + period;
+    if (UI.kline.winKey !== winKey) { UI.kline.winKey = winKey; UI.kline.off = 0; }
+    const win = klineWindow(full.length);
+    const candles = full.slice(win.start, win.end);
+    const ind = sliceIndRange(indFull, win.start, win.end);
+    UI.kline.win = { start: win.start, end: win.end };
     UI.kline.count = candles.length;
+    const zn = $('klZoomNum'); if (zn) zn.textContent = candles.length + ' 根';
     drawKline(cv, candles, ind, {
       height: 340, showVol: false, active: UI.kline.active, step: period, quote: DATA.quotes[code] || null
     });
@@ -12654,17 +13170,20 @@ async function renderKlinePanel(keepActive) {
     $('macdTag').innerHTML = 'DIF ' + fmt(ms.dif, 3) + ' / DEA ' + fmt(ms.dea, 3) + ' · ' + esc(ms.title);
     $('kdjTag').innerHTML = 'K ' + fmt(ks.k, 1) + ' / D ' + fmt(ks.d, 1) + ' / J ' + fmt(ks.j, 1) + ' · ' + esc(ks.zone);
     $('rsiTag').innerHTML = 'RSI ' + fmt(rs.rsi, 1) + ' · ' + esc(rs.zone);
-    $('klLegend').innerHTML = '<span><i style="background:#ff4d5e"></i>阳线</span><span><i style="background:#12c46a"></i>阴线</span>' +
-      '<span><i style="background:#f0b73f"></i>MA5</span><span><i style="background:#4a9eff"></i>MA10</span>' +
-      '<span><i style="background:#20d3c2"></i>BOLL中轨/MA20</span>' +
-      '<span><i style="background:rgba(32,211,194,.72)"></i>BOLL上/下轨</span>' +
-      '<span><i style="background:#cfd8e8"></i>MA60</span>' +
-      '<span><i style="background:#ff4d5e"></i>买</span><span><i style="background:#12c46a"></i>卖</span>';
+    $('klLegend').innerHTML = '<span><i style="background:#e5484d"></i>阳线(空心)</span><span><i style="background:#16a36a"></i>阴线</span>' +
+      '<span><i style="background:#e6a23c"></i>MA5</span><span><i style="background:#3b82f6"></i>MA10</span>' +
+      '<span><i style="background:#a855f7"></i>MA20</span><span><i style="background:#14b8a6"></i>MA30</span>' +
+      '<span><i style="background:#94a3b8"></i>MA60</span>' +
+      '<span><i style="background:rgba(59,130,246,.55)"></i>BOLL上/下轨</span>' +
+      '<span><i style="background:#e5484d"></i>买</span><span><i style="background:#16a36a"></i>卖</span>';
     $('bollKlineNote').innerHTML = bollSnapshotHtml(bs);
     const label = period === 'day' ? '日线' : period === 'week' ? '周线' : '月线';
-    $('klHint').textContent = label + (asiaDefOf(code) ? '数据（CNBC，指数不复权，日线由官方收盘价构成）' : '前复权数据（腾讯财经）') +
-      '· 显示最近 ' + candles.length + ' 根（可切换 60/120/250），指标按完整 ' +
-      full.length + ' 根历史计算 · 最新 ' + (last.date.getFullYear() + '-' + pad2(last.date.getMonth() + 1) + '-' + pad2(last.date.getDate())) + ' · 更新 ' + mktHms();
+    $('klHint').textContent = label + (asiaDefOf(code) ? '数据（CNBC，指数不复权，日线由官方收盘价构成）' : '前复权数据（同花顺优先，备用腾讯财经）') +
+      ' · 当前显示 ' + candles.length + ' 根（第 ' + (win.start + 1) + '–' + win.end + ' 根 / 共 ' + full.length + ' 根，' +
+      (win.end < full.length ? '已向左平移 ' + (full.length - win.end) + ' 根' : '最新在右侧') + '）· 滚轮 / 双指捏合 / ＋－ 缩放根数，按住拖动平移，双击或「最新」回到最新位置 · 最新 ' +
+      (last.date.getFullYear() + '-' + pad2(last.date.getMonth() + 1) + '-' + pad2(last.date.getDate())) + ' · 更新 ' + mktHms();
+    renderMaCard();
+    renderProfileCard();
   } catch (e) {
     chartError(cv, 'K线数据获取失败：' + e.message);
     ['chartVol', 'chartMacd', 'chartKdj', 'chartRsi'].forEach((id) => {
@@ -12752,7 +13271,7 @@ function renderChartNameLine(code, q) {
   if (metaEl) {
     const apIdx = !!asiaDefOf(UI.kline.code);
     const tail = apIdx ? '' : '（前复权）';
-    const pl = UI.kline.period === 'min' ? '分时' : UI.kline.period === 'day' ? '日线' + tail : UI.kline.period === 'week' ? '周线' + tail : '月线' + tail;
+    const pl = UI.kline.period === 'min' ? '分时' : UI.kline.period === 'five' ? '五日' : UI.kline.period === 'day' ? '日线' + tail : UI.kline.period === 'week' ? '周线' + tail : '月线' + tail;
     metaEl.textContent = '当前显示：' + pl + ' · ' + (q ? '实时行情 ' + fmtQuoteTime(q.time || '') : '行情快照未返回，仅显示K线');
   }
 }
@@ -20218,7 +20737,7 @@ function klineTipHtml(candles, ind, idx) {
   if (Number.isFinite(b.amount) && b.amount > 0) h += row('成交额', fmtAmt(b.amount));
   h += '<div class="tip-sep"></div>';
   h += row('MA5', maV(ind.ma5), 'gold') + row('MA10', maV(ind.ma10), 'blue') +
-    row('MA20', maV(ind.ma20), 'purple') + row('MA60', maV(ind.ma60), 'white');
+    row('MA20', maV(ind.ma20), 'purple') + row('MA30', maV(ind.ma30), 'white') + row('MA60', maV(ind.ma60), 'white');
   const ma20 = ind.ma20[idx];
   if (ma20 != null) h += row('相对MA20', fmt((b.close / ma20 - 1) * 100, 2) + '%', b.close >= ma20 ? 'up' : 'down');
   if (ind.bollMid && ind.bollUpper && ind.bollLower) {
@@ -20284,13 +20803,22 @@ function bindHover() {
       showTip(minuteTipHtml(m, best, UI.kline.code), clientX, clientY);
       return;
     }
+    if (UI.kline.period === 'five') {
+      const m = UI.fiveData;
+      if (!m || !m.points || !m.points.length) return;
+      const idx = clamp(Math.round((x - padL) / plotW * (m.points.length - 1)), 0, m.points.length - 1);
+      if (idx !== UI.kline.active) { UI.kline.active = idx; renderKlinePanel(true); }
+      showTip(fiveTipHtml(m, idx, UI.kline.code), clientX, clientY);
+      return;
+    }
     const f = UI.kline.full;
     if (!f || f.code !== UI.kline.code || f.period !== UI.kline.period) return;
-    const n = Math.min(UI.kline.bars, f.candles.length);
+    const win = (UI.kline.win && UI.kline.full === f) ? UI.kline.win : klineWindow(f.candles.length);
+    const n = Math.max(1, win.end - win.start);
     const step = plotW / n;
     const idx = clamp(Math.floor((x - padL) / step), 0, n - 1);
-    const candles = f.candles.slice(-n);
-    const ind = sliceInd(f.ind, n);
+    const candles = f.candles.slice(win.start, win.end);
+    const ind = sliceIndRange(f.ind, win.start, win.end);
     if (idx !== UI.kline.active) {
       UI.kline.active = idx;
       renderKlinePanel(true);
@@ -20315,8 +20843,56 @@ function bindHover() {
   document.addEventListener('touchstart', (ev) => {
     if (!cv.contains(ev.target)) { clearTimeout(tipTimer); showTip(null); }
   }, { passive: true });
-  cv.addEventListener('touchstart', (ev) => { if (ev.touches && ev.touches[0]) update(ev.touches[0].clientX, ev.touches[0].clientY); }, { passive: true });
-  cv.addEventListener('touchmove', (ev) => { if (ev.touches && ev.touches[0]) update(ev.touches[0].clientX, ev.touches[0].clientY); }, { passive: true });
+  const isKPeriod = () => UI.kline.period === 'day' || UI.kline.period === 'week' || UI.kline.period === 'month';
+  const tDist = (t) => { const dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.sqrt(dx * dx + dy * dy); };
+  let tG = null;
+  cv.addEventListener('touchstart', (ev) => {
+    if (!ev.touches || !ev.touches.length) return;
+    clearTimeout(tipTimer);
+    if (ev.touches.length >= 2) {
+      tG = { pinch: true, d0: Math.max(20, tDist(ev.touches)), bars0: UI.kline.bars || 250 };
+      return;
+    }
+    const t = ev.touches[0];
+    tG = { pinch: false, x: t.clientX, y: t.clientY, off0: UI.kline.off || 0, moved: false };
+    update(t.clientX, t.clientY);
+  }, { passive: true });
+  cv.addEventListener('touchmove', (ev) => {
+    if (!ev.touches || !ev.touches.length) return;
+    if (ev.touches.length >= 2) {
+      if (!isKPeriod() || !UI.kline.full || !UI.kline.full.candles) return;
+      const total = UI.kline.full.candles.length;
+      if (!tG || !tG.pinch) tG = { pinch: true, d0: Math.max(20, tDist(ev.touches)), bars0: UI.kline.bars || 250 };
+      const d = Math.max(20, tDist(ev.touches));
+      let bars = Math.round((tG.bars0 || 250) * (tG.d0 / d));
+      bars = Math.max(20, Math.min(bars, total));
+      if (bars !== UI.kline.bars) {
+        UI.kline.bars = bars;
+        UI.kline.off = Math.max(0, Math.min(UI.kline.off || 0, total - bars));
+        UI.kline.active = null; showTip(null);
+        redrawKline();
+      }
+      return;
+    }
+    if (tG && !tG.pinch && isKPeriod() && UI.kline.full && UI.kline.full.candles) {
+      const t0 = ev.touches[0];
+      const dx = t0.clientX - tG.x;
+      if (!tG.moved && Math.abs(dx) > 10) { tG.moved = true; showTip(null); }
+      if (tG.moved) {
+        const rect = cv.getBoundingClientRect();
+        const plotW = rect.width - 6 - 58;
+        const total = UI.kline.full.candles.length;
+        const cur = klineWindow(total);
+        const step = plotW / Math.max(1, cur.n);
+        const want = Math.round(tG.off0 + dx / step);
+        const off = Math.max(0, Math.min(want, total - cur.n));
+        if (off !== UI.kline.off) { UI.kline.off = off; UI.kline.active = null; redrawKline(); }
+        return;
+      }
+    }
+    if (ev.touches[0]) update(ev.touches[0].clientX, ev.touches[0].clientY);
+  }, { passive: true });
+  cv.addEventListener('touchend', () => { tG = null; }, { passive: true });
   cv.addEventListener('mouseleave', () => {
     showTip(null);
     if (UI.kline.active != null) {
@@ -20451,8 +21027,14 @@ function bindEvents() {
         '只有实时行情快照，公开接口不提供分时数据，请选择日线 / 周线 / 月线。</span>';
       return;
     }
+    if (p === 'five' && !fiveCapable(UI.kline.code)) {
+      $('klHint').innerHTML = '<span class="orange">' + esc(instInfo(UI.kline.code, codeName(UI.kline.code)).type) +
+        '暂无五日分时数据，请选择分时 / 日线 / 周线 / 月线。</span>';
+      return;
+    }
     UI.kline.period = p;
     UI.kline.active = null;
+    UI.kline.off = 0;
     showTip(null);
     renderKlinePanel();
   });
@@ -20461,9 +21043,11 @@ function bindEvents() {
     if (!btn) return;
     UI.kline.bars = Number(btn.getAttribute('data-bars')) || 250;
     UI.kline.active = null;
+    UI.kline.off = 0;
     showTip(null);
     renderKlinePanel();
   });
+  try { bindKlineZoom(); } catch (e) {}
   /* ---- 中文搜索框：输入即联想（本地索引 + 腾讯搜索接口），↑↓ 选择、回车载入 ---- */
   $('btnLoad').addEventListener('click', () => { loadByInput($('codeInput').value); });
   const cInp = $('codeInput');
