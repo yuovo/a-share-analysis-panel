@@ -7,6 +7,12 @@ on:
       - '.github/workflows/update-ths-data.yml'
   schedule:
     - cron: '5,35 * * * *'
+    # 盘中 09:00–15:00（UTC 01–06）每 15 分钟，缩短盘中快照滞后
+    - cron: '*/15 1-6 * * 1-5'
+    # 收盘后 15:00–18:00（UTC 07–09）每 5 分钟，收盘数据一出就写进快照
+    - cron: '*/5 7-9 * * 1-5'
+    # 傍晚 18:00–20:00（UTC 10–11）每 20 分钟（龙虎榜 18:00 后才出）
+    - cron: '*/20 10-11 * * 1-5'
   workflow_dispatch:
 
 permissions:
