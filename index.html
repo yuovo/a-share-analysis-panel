@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-28-ipa2" />
+<meta name="apanel-build" content="2026-12-30-date1" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261228-ipa2" />
+<meta name="app-version" content="20261230-date1" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -8005,30 +8005,197 @@ function bjClockText() {
     pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
 }
 
-/** A股交易时段（未包含法定节假日，节假日会显示为“已收盘/未开盘”） */
+/** 某天是否为 A 股交易日（优先用 trading-holidays.json 的 isTradingDay，未加载时退化为周末判断） */
+function isTradeDayKey_(ymd) {
+  const k = String(ymd || '');
+  try { if (typeof isTradingDay === 'function') return !!isTradingDay(k); } catch (e) {}
+  const y = +k.slice(0, 4), mo = +k.slice(4, 6) - 1, dd = +k.slice(6, 8);
+  const dt = new Date(y, mo, dd);
+  const w = dt.getDay();
+  return w !== 0 && w !== 6;
+}
+
+/** A股交易时段（含法定节假日：节假日一律显示休市） */
 function cnSession() {
   const d = bjNow();
-  const day = d.getDay();
   const m = d.getHours() * 60 + d.getMinutes();
-  if (day === 0 || day === 6) return { open: false, label: '周末休市', cls: 'gray' };
-  if (m >= 555 && m < 570) return { open: false, label: '集合竞价', cls: 'gold' };
-  if (m >= 570 && m <= 690) return { open: true, label: '上午盘 交易中', cls: 'red' };
-  if (m > 690 && m < 780) return { open: false, label: '午间休市', cls: 'gray' };
-  if (m >= 780 && m <= 900) return { open: true, label: '下午盘 交易中', cls: 'red' };
-  if (m > 900) return { open: false, label: '已收盘', cls: 'blue' };
-  return { open: false, label: '未开盘', cls: 'gray' };
+  const key = '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  const w = d.getDay();
+  if (w === 0 || w === 6) return { open: false, label: '周末休市', cls: 'gray' };
+  if (!isTradeDayKey_(key)) return { open: false, label: '节假日休市', cls: 'gray' };
+  if (m < 555) return { open: false, label: '未开盘', cls: 'gray' };
+  if (m < 570) return { open: false, label: '集合竞价', cls: 'gold' };
+  if (m <= 690) return { open: true, label: '上午盘 交易中', cls: 'red' };
+  if (m < 780) return { open: false, label: '午间休市', cls: 'gray' };
+  if (m <= 900) return { open: true, label: '下午盘 交易中', cls: 'red' };
+  return { open: false, label: '已收盘', cls: 'blue' };
+}
+
+/** 最近一个已收盘（或正在盘中）的交易日 YYYYMMDD：15:00 前算上一交易日，节假日自动跳过 */
+function lastTradeDayKey_() {
+  const d = bjNow();
+  const m = d.getHours() * 60 + d.getMinutes();
+  let y = d.getFullYear(), mo = d.getMonth(), dd = d.getDate();
+  const keyOf = (dt) => '' + dt.getFullYear() + pad2(dt.getMonth() + 1) + pad2(dt.getDate());
+  const t = new Date(y, mo, dd);
+  const todayKey = keyOf(t);
+  if (!(isTradeDayKey_(todayKey) && m >= 570)) t.setDate(t.getDate() - 1);
+  for (let i = 0; i < 30; i++) {
+    const k = keyOf(t);
+    if (isTradeDayKey_(k)) return k;
+    t.setDate(t.getDate() - 1);
+  }
+  return keyOf(t);
 }
 
 /** 最近一个交易日的日期文本（用于说明非交易时段的数据口径） */
 function lastTradeDateText() {
+  const k = lastTradeDayKey_();
+  return k.slice(0, 4) + '-' + k.slice(4, 6) + '-' + k.slice(6, 8);
+}
+
+/* ---------- 统一「数据时间」口径 ----------
+   页面上的「更新 / 行情时间」一律指行情数据的实际时间（北京时间），
+   不再用「抓取/渲染时刻」冒充数据时间；节假日与收盘边界统一走 isTradingDay。 */
+
+/** 解析行情时间字段（14/12 位数字 或 'YYYY-MM-DD HH:MM[:SS]'）→ 北京时间对应的 UTC 毫秒 */
+function quoteTimeMs(v) {
+  if (v == null || v === '') return NaN;
+  const s = String(v).trim();
+  let m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(s);
+  if (!m) {
+    const t = s.replace(/[^0-9]/g, '');
+    if (t.length >= 14) m = [t, t.slice(0, 4), t.slice(4, 6), t.slice(6, 8), t.slice(8, 10), t.slice(10, 12), t.slice(12, 14)];
+    else if (t.length === 12) m = [t, t.slice(0, 4), t.slice(4, 6), t.slice(6, 8), t.slice(8, 10), t.slice(10, 12), '0'];
+    else return NaN;
+  }
+  const ms = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) - 8 * 3600000;
+  return Number.isFinite(ms) ? ms : NaN;
+}
+
+/** 毫秒时间戳 → 北京时间文本（默认 MM-DD HH:MM；sec 带秒；hms 只要 HH:MM[:SS]；full 带年份） */
+function bjTimeText(ms, opts) {
+  if (!Number.isFinite(ms)) return '--';
+  const d = new Date(ms + 8 * 3600000);
+  const o = opts || {};
+  const hms = pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + (o.sec ? ':' + pad2(d.getUTCSeconds()) : '');
+  if (o.hms) return hms;
+  if (o.full) return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + hms;
+  return pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + hms;
+}
+
+/** 全市场 A 股行情（DATA.quotes）中最新的报价时间（北京时间毫秒） */
+function latestQuoteTimeMs() {
+  let mx = 0;
+  try {
+    const qs = DATA.quotes || {};
+    for (const k in qs) {
+      if (!/^(sh|sz|bj)\d{6}$/.test(k)) continue;
+      const q = qs[k];
+      if (!q || !q.time) continue;
+      const t = quoteTimeMs(q.time);
+      if (Number.isFinite(t) && t > mx) mx = t;
+    }
+  } catch (e) {}
+  return mx;
+}
+
+/** 最近一个「已经收盘」的交易日 YYYYMMDD：交易日 15:00 前算上一交易日，节假日自动跳过 */
+function expectedSnapshotDay() {
   const d = bjNow();
   const m = d.getHours() * 60 + d.getMinutes();
-  let back = 0;
-  if (d.getDay() === 0) back = 2;
-  else if (d.getDay() === 6) back = 1;
-  else if (m < 570) back = d.getDay() === 1 ? 3 : 1;
-  const t = new Date(d.getTime() - back * 86400000);
-  return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
+  const t = new Date(d.getTime());
+  const ymdOf = (x) => '' + x.getFullYear() + pad2(x.getMonth() + 1) + pad2(x.getDate());
+  const todayKey = ymdOf(t);
+  if (!(isTradeDayKey_(todayKey) && m >= 900)) t.setDate(t.getDate() - 1);
+  for (let i = 0; i < 30; i++) {
+    const k = ymdOf(t);
+    if (isTradeDayKey_(k)) return k;
+    t.setDate(t.getDate() - 1);
+  }
+  return ymdOf(t);
+}
+
+/** 当前数据交易日 YYYYMMDD：最新报价日期 → 同花顺快照交易日 → 最近已收盘交易日 */
+function dataTradeDay() {
+  const ms = latestQuoteTimeMs();
+  if (ms) {
+    const d = new Date(ms + 8 * 3600000);
+    return '' + d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate());
+  }
+  try {
+    const td = (typeof THS !== 'undefined' && THS.data && THS.data.tradeDate) ? String(THS.data.tradeDate).replace(/-/g, '') : '';
+    if (/^\d{8}$/.test(td)) return td;
+  } catch (e) {}
+  return expectedSnapshotDay();
+}
+
+/** 统一的行情数据时间文本：「MM-DD HH:MM:SS」（无行情时回退到最近交易日 15:00:00） */
+function mktHms() {
+  const ms = latestQuoteTimeMs();
+  if (ms) return bjTimeText(ms, { sec: true });
+  const day = dataTradeDay();
+  return day.slice(4, 6) + '-' + day.slice(6, 8) + ' 15:00:00';
+}
+
+/** 同花顺快照是否已覆盖最近一个已收盘交易日（防止拿隔日旧快照冒充当天） */
+function thsFreshOk(d) {
+  if (!d) return false;
+  const td = String(d.tradeDate || (d.limitUp && d.limitUp.date) || '').replace(/-/g, '');
+  if (!/^\d{8}$/.test(td)) return false;
+  return td >= expectedSnapshotDay();
+}
+
+/** YYYYMMDD → YYYY-MM-DD */
+function fmtYmdDash(v) {
+  const t = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+  if (t.length === 8) return t.slice(0, 4) + '-' + t.slice(4, 6) + '-' + t.slice(6, 8);
+  return String(v == null ? '' : v);
+}
+
+/** YYYYMMDD 平移 delta 天 */
+function ymdShift(ymd, delta) {
+  const k = String(ymd || '');
+  const y = +k.slice(0, 4), mo = +k.slice(4, 6) - 1, dd = +k.slice(6, 8);
+  const d = new Date(y, mo, dd + delta);
+  return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+}
+
+/** 盘中（交易日 09:30–15:00）涨停池用实时口径（东财涨停池 + 全市场快照），不用收盘快照 */
+function ztLiveMode() {
+  const d = bjNow();
+  const day = d.getDay();
+  if (day === 0 || day === 6) return false;
+  const key = '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  if (!isTradeDayKey_(key)) return false;
+  const m = d.getHours() * 60 + d.getMinutes();
+  return m >= 570 && m < 900;
+}
+
+/** 涨停池 / 连板梯队期望的数据交易日 */
+function expectedZtDay() {
+  return ztLiveMode() ? ymdCompact(0) : expectedSnapshotDay();
+}
+
+/** 连板池 / 涨停池的展示时间：同花顺快照用快照生成时间，其它用本次刷新时刻 */
+function ztStampText() {
+  try {
+    if (typeof ZT !== 'undefined' && ZT.data && ZT.data.ths && typeof THS !== 'undefined' && THS.data && THS.data.generatedAt) {
+      return '更新 ' + String(THS.data.generatedAt);
+    }
+  } catch (e) {}
+  return '刷新 ' + nowHms();
+}
+
+/** 行情时间距今的简短文字（仅近期才有意义，避免把昨天的数据说成「刚刚」） */
+function quoteAgoText(ms) {
+  if (!Number.isFinite(ms)) return '';
+  const diff = Date.now() - ms;
+  if (diff < 0) return '';
+  if (diff <= 90 * 1000) return '刚刚';
+  const min = Math.floor(diff / 60000);
+  if (min < 60) return min + ' 分钟前';
+  return '';
 }
 
 
@@ -8244,17 +8411,15 @@ function renderSourceStatus() {
 function updateLastUpdate() {
   const el = $('lastUpdate');
   if (!el) return;
-  if (!DATA.quoteAt) {
-    if (el.textContent !== '最后更新 --') el.textContent = '最后更新 --';
-    if (el.classList.contains('stale')) el.classList.remove('stale');
-    return;
+  /* 「行情时间」显示的是行情数据本身的时间（北京时间），不是页面抓取/渲染时刻 */
+  const ms = latestQuoteTimeMs();
+  let txt = '行情时间 --';
+  if (ms) {
+    const ago = quoteAgoText(ms);
+    txt = '行情 ' + bjTimeText(ms) + (ago ? ' · ' + ago : '');
   }
-  const s = Math.round((Date.now() - DATA.quoteAt) / 1000);
-  /* 只在显示的文本真正变化时写 DOM（5 秒一档），减少每秒重排 */
-  const step = s <= 5 ? 0 : Math.floor(s / 5) * 5;
-  const txt = '最后更新 ' + (step ? step + ' 秒前' : '刚刚');
   if (el.textContent !== txt) el.textContent = txt;
-  const stale = s > 120;
+  const stale = ms ? (Date.now() - ms > 36 * 3600000) : true;
   if (el.classList.contains('stale') !== stale) el.classList.toggle('stale', stale);
 }
 
@@ -8276,6 +8441,8 @@ function tickClock() {
   }
   updateLastUpdate();
   maybeAutoAuctionRefresh();
+  try { if (typeof maybeSyncThsSnapshot === 'function') maybeSyncThsSnapshot(); } catch (e) {}
+  try { if (typeof window.ipaSyncTick === 'function') window.ipaSyncTick(); } catch (e) {}
 }
 
 /* ---------------- 指数卡片 ---------------- */
@@ -8756,7 +8923,7 @@ function renderAsiaCard() {
         '均为真实行情，但缺少日经 / 韩国 / 澳洲 / 台湾等现货指数的涨跌与分时K线。';
   }
   const hint = $('asiaHint');
-  if (hint) hint.textContent = '更新 ' + (a && a.at ? a.at : nowHms()) + ' · 点表格行载入K线，点「分时」看左侧分时图';
+  if (hint) hint.textContent = '更新 ' + mktHms() + ' · 点表格行载入K线，点「分时」看左侧分时图';
   renderAsiaMinChips();
 }
 
@@ -8834,10 +9001,10 @@ async function selectAsiaMinute(code) {
     }
     if (hint) {
       const minuteSource = asiaDefOf(code) ? (m.src === 'eastmoney' ? '东方财富备用源' : 'CNBC')
-        : (m.src === 'eastmoney' ? '东方财富备用源' : (m.src === 'sina' ? '新浪备用源' : '腾讯'));
-      hint.textContent = (m.date ? '交易日 ' + m.date + ' · ' : '') + '共 ' + m.points.length + ' 个分钟点 · ' +
+        : (m.src === 'ths' ? '同花顺' : (m.src === 'eastmoney' ? '东方财富备用源' : (m.src === 'sina' ? '新浪备用源' : '腾讯')));
+      hint.textContent = (m.date ? '交易日 ' + fmtYmdDash(m.date) + ' · ' : '') + '共 ' + m.points.length + ' 个分钟点 · ' +
         sessionRangeText(code) + ' · 数据源 ' + minuteSource + (asiaDefOf(code) ? '（延迟 ≥15 分钟）' : '') +
-        ' · 图上移动鼠标（手机按住拖动）看每分钟价格 / 涨跌 / 均价 · 更新 ' + nowHms();
+        ' · 图上移动鼠标（手机按住拖动）看每分钟价格 / 涨跌 / 均价 · 更新 ' + mktHms();
     }
   } catch (e) {
     if (seq !== ASIA_MINUTE_SEQ) return;
@@ -8944,7 +9111,7 @@ function globalModel() {
 function renderGlobalSummary() {
   const m = globalModel();
   const q = $('globalUpdate');
-  if (q) q.textContent = '实时更新：' + (DATA.quoteAt ? nowHms() : '--');
+  if (q) q.textContent = '实时更新：' + (DATA.quoteAt ? mktHms() : '--');
   const dot = $('globalDot');
   if (dot) {
     const age = DATA.quoteAt ? (Date.now() - DATA.quoteAt) / 1000 : 1e9;
@@ -9064,7 +9231,7 @@ function renderMarket() {
       barRow('上涨', stats.up, 'linear-gradient(90deg,#ff4d5e,#ff8a94)') +
       barRow('平盘', stats.flat, 'linear-gradient(90deg,#8c9cb6,#b9c3d4)') +
       barRow('下跌', stats.down, 'linear-gradient(90deg,#12c46a,#5be39a)');
-    $('marketHint').innerHTML = '全市场 ' + stats.total + ' 只（有效 ' + stats.valid + '，停牌 ' + stats.suspended + '）· 统计时间 ' + nowHms();
+    $('marketHint').innerHTML = '全市场 ' + stats.total + ' 只（有效 ' + stats.valid + '，停牌 ' + stats.suspended + '）· 统计时间 ' + mktHms();
   } else {
     $('limitUp').textContent = '--';
     $('limitDown').textContent = '--';
@@ -9166,7 +9333,7 @@ async function renderIndexMinute(keepActive) {
       }
     }
     const sub = $('minuteSub');
-    if (sub) sub.textContent = (m.date || lastTradeDateText()) + ' · 共 ' + m.points.length + ' 个分钟点 · 更新 ' + nowHms();
+    if (sub) sub.textContent = (m.date ? fmtYmdDash(m.date) : lastTradeDateText()) + ' · 共 ' + m.points.length + ' 个分钟点 · 更新 ' + mktHms();
     const lg = $('indexMinuteLegend');
     if (lg) {
       const base = q && Number.isFinite(q.prevClose) ? q.prevClose : (m.points[0] ? m.points[0].price : NaN);
@@ -9176,7 +9343,7 @@ async function renderIndexMinute(keepActive) {
     }
     const hint = $('indexMinuteHint');
     if (hint) hint.innerHTML = '点上面任意指数卡片即可切换这张分时图 · ' + minuteExtremeText(res, m) +
-      ' · 图上移动鼠标（手机按住拖动）看每分钟价格 / 涨跌 / 均价 / 量能 · 更新 ' + nowHms();
+      ' · 图上移动鼠标（手机按住拖动）看每分钟价格 / 涨跌 / 均价 / 量能 · 更新 ' + mktHms();
   } catch (e) {
     chartError(cv, nm + ' 分时数据获取失败：' + e.message);
   }
@@ -9407,7 +9574,7 @@ function renderRank() {
     ['rankUp', 'rankDown', 'rankAmount', 'rankTurnover'].forEach((id) => { $(id).innerHTML = '<tbody><tr><td class="orange">全市场数据加载中…</td></tr></tbody>'; });
     return;
   }
-  if (hint) hint.textContent = '全市场 ' + snap.list.length + ' 只 · 更新 ' + nowHms();
+  if (hint) hint.textContent = '全市场 ' + snap.list.length + ' 只 · 更新 ' + mktHms();
   const valid = snap.list.filter((x) => Number.isFinite(x.price) && x.price > 0 && Number.isFinite(x.chgPct));
   const stockTable = (arr, mode) => {
     const extraHead = mode === 'amount' ? '成交额' : mode === 'turnover' ? '换手率' : '';
@@ -9668,7 +9835,7 @@ function renderReview() {
     const dayText = ztData && ztData.day && ztData.day.length === 8
       ? ztData.day.slice(0, 4) + '-' + ztData.day.slice(4, 6) + '-' + ztData.day.slice(6)
       : ymdText(bjNow());
-    updated.textContent = '交易日 ' + dayText + ' · 更新 ' + nowHms();
+    updated.textContent = '交易日 ' + dayText + ' · ' + ztStampText();
   }
 
   const overview = $('reviewOverview');
@@ -11071,7 +11238,7 @@ function renderFlow() {
       '（流入 ' + fmtAmt(sumIn) + ' / 流出 ' + fmtAmt(sumOut) +
       '）· 行业映射 ' + (FLOW.map ? '<b class="up">已就绪</b>' : '<b class="orange">未建立</b>，板块资金流需要它') +
       (FLOW.asOf ? ' · 交易日 ' + FLOW.asOf.slice(0, 4) + '-' + FLOW.asOf.slice(4, 6) + '-' + FLOW.asOf.slice(6) : '') +
-      ' · 更新 ' + (FLOW.sampleAt ? new Date(FLOW.sampleAt).toLocaleTimeString('zh-CN', { hour12: false }) : '--');
+      ' · 更新 ' + mktHms();
   }
 }
 
@@ -11561,7 +11728,7 @@ function renderHot() {
   const h = $('hotHint');
   if (h) h.innerHTML = boardsReady()
     ? '行业 ' + (DATA.boards.industry || []).length + ' 个 · 概念 ' +
-      (DATA.boards.concept || []).length + ' 个 · 按涨跌幅排序 · 更新 ' + nowHms()
+      (DATA.boards.concept || []).length + ' 个 · 按涨跌幅排序 · 更新 ' + mktHms()
     : (BOARDS_STATE.error ? boardsErrorHtml() : '板块数据加载中…');
   renderHotCoverage();
   if (ACTIVE_SECTION === 'sec-dragon') ensureHotBoardLimit().catch(() => {});
@@ -11651,7 +11818,7 @@ function renderAnomalyBoards() {
   amp.innerHTML = row(withAmp, (o) => fmt(o.amp, 1) + '%', '振幅');
   turn.innerHTML = row(withTurn, (o, x) => fmt(x.turnover, 1) + '%', '换手率');
   const h = $('anomalyHint');
-  if (h) h.innerHTML = '统计时间 ' + nowHms() + ' · 振幅 =（最高−最低）/昨收；换手率来自新浪全市场快照 · 点击任意行载入K线';
+  if (h) h.innerHTML = '统计时间 ' + mktHms() + ' · 振幅 =（最高−最低）/昨收；换手率来自新浪全市场快照 · 点击任意行载入K线';
 }
 
 /* ---------------- 统一刷新 ---------------- */
@@ -12308,8 +12475,8 @@ async function renderMinuteExtra(code, m, res, ml, mind) {
       }
       if (hint) {
         hint.textContent = daily
-          ? '口径：东方财富日级资金流（实际净额）；分钟接口休市或被限制时自动切换为最近5个交易日。红柱 = 大单+超大单净流入，绿柱 = 净流出，蓝线 = 主力每日净额 · 更新 ' + nowHms()
-          : '口径：东财资金流（按单笔成交额分档）· 每分钟净额 = 该分钟累计值之差；红柱 = 大单+超大单净流入，绿柱 = 净流出，蓝线 = 主力当日累计净额 · 更新 ' + nowHms();
+          ? '口径：东方财富日级资金流（实际净额）；分钟接口休市或被限制时自动切换为最近5个交易日。红柱 = 大单+超大单净流入，绿柱 = 净流出，蓝线 = 主力每日净额 · 更新 ' + mktHms()
+          : '口径：东财资金流（按单笔成交额分档）· 每分钟净额 = 该分钟累计值之差；红柱 = 大单+超大单净流入，绿柱 = 净流出，蓝线 = 主力当日累计净额 · 更新 ' + mktHms();
       }
       return;
     } catch (e) { /* 落到下面的兜底 */ }
@@ -12319,7 +12486,7 @@ async function renderMinuteExtra(code, m, res, ml, mind) {
   if (tag) tag.innerHTML = '<span class="dim">该市场没有大单口径，这里显示每分钟成交额</span>';
   if (hint) {
     hint.textContent = (bigOrderCapable(code) ? '大单资金流接口未返回数据（可能被网络拦截），已退化为分钟成交额。' : '美股 / 亚太指数没有大单资金流口径，改看每分钟成交额。') +
-      ' 每分钟成交额 = 该分钟成交金额（A股 / 港股为当日累计值之差）· 更新 ' + nowHms();
+      ' 每分钟成交额 = 该分钟成交金额（A股 / 港股为当日累计值之差）· 更新 ' + mktHms();
   }
 }
 
@@ -12449,9 +12616,9 @@ async function renderKlinePanel(keepActive) {
         (Number.isFinite(base) ? '<span><i style="background:#8c9cb6"></i>昨收 ' + fmtP(base) + '</span>' : '') +
         '<span><i style="background:#ff4d5e"></i>买</span><span><i style="background:#12c46a"></i>卖</span>';
       $('klHint').innerHTML = '分时数据为每个分钟的成交价与累计成交量（' +
-        (asiaDefOf(code) ? 'CNBC，延迟 ≥15 分钟' : (m.src === 'eastmoney' ? '东方财富备用源' : (m.src === 'sina' ? '新浪备用源' : '腾讯财经'))) + '）' +
-        (m.date ? ' · 交易日 ' + m.date : '') + ' · 共 ' + m.points.length + ' 点 · ' + esc(sessionRangeText(code)) + ' · ' +
-        minuteExtremeText(res, m) + ' · 买卖：MACDFS/KDJ/RSI/分钟均线 · 更新 ' + nowHms();
+        (asiaDefOf(code) ? 'CNBC，延迟 ≥15 分钟' : (m.src === 'ths' ? '同花顺' : (m.src === 'eastmoney' ? '东方财富备用源' : (m.src === 'sina' ? '新浪备用源' : '腾讯财经')))) + '）' +
+        (m.date ? ' · 交易日 ' + fmtYmdDash(m.date) : '') + ' · 共 ' + m.points.length + ' 点 · ' + esc(sessionRangeText(code)) + ' · ' +
+        minuteExtremeText(res, m) + ' · 买卖：MACDFS/KDJ/RSI/分钟均线 · 更新 ' + mktHms();
     } catch (e) {
       chartError(cv, '分时数据获取失败：' + e.message);
       $('klLegend').innerHTML = '';
@@ -12497,7 +12664,7 @@ async function renderKlinePanel(keepActive) {
     const label = period === 'day' ? '日线' : period === 'week' ? '周线' : '月线';
     $('klHint').textContent = label + (asiaDefOf(code) ? '数据（CNBC，指数不复权，日线由官方收盘价构成）' : '前复权数据（腾讯财经）') +
       '· 显示最近 ' + candles.length + ' 根（可切换 60/120/250），指标按完整 ' +
-      full.length + ' 根历史计算 · 最新 ' + (last.date.getFullYear() + '-' + pad2(last.date.getMonth() + 1) + '-' + pad2(last.date.getDate())) + ' · 更新 ' + nowHms();
+      full.length + ' 根历史计算 · 最新 ' + (last.date.getFullYear() + '-' + pad2(last.date.getMonth() + 1) + '-' + pad2(last.date.getDate())) + ' · 更新 ' + mktHms();
   } catch (e) {
     chartError(cv, 'K线数据获取失败：' + e.message);
     ['chartVol', 'chartMacd', 'chartKdj', 'chartRsi'].forEach((id) => {
@@ -12772,7 +12939,7 @@ if (status) status.textContent = '正在抓取全市场云图… ' + done + '/' 
 CLOUD.data = rows;
 CLOUD.at = Date.now();
 srcMark('cloud', true, '权重股 ' + rows.length + ' 只');
-if (status) status.textContent = '东财市值权重股 ' + rows.length + ' 只 · ' + nowHms();
+if (status) status.textContent = '东财市值权重股 ' + rows.length + ' 只 · ' + mktHms();
 } catch (e) {
 try {
 const rows = await cloudFromSnapshot();
@@ -13377,7 +13544,7 @@ if (range) range.textContent = startMD + ' → ' + endMD;
 const nearest = all[0];
 if (headline) headline.textContent = '未来30天 · ' + all.length + ' 个重要财经事件';
 if (sub) sub.textContent = '范围 ' + startMD + ' → ' + endMD + (nearest ? ' · 最近：' + calMD(nearest.date) + ' ' + calWeekday(nearest.date) + ' ' + nearest.title : '') +
-  (staticLatest ? ' · 内置事件覆盖至 ' + staticLatest + (calStale ? '（此后未收录，可能过期）' : '') : '') + ' · 更新 ' + nowHms();
+  (staticLatest ? ' · 内置事件覆盖至 ' + staticLatest + (calStale ? '（此后未收录，可能过期）' : '') : '') + ' · 刷新 ' + nowHms();
 if (listSub) listSub.textContent = '显示 ' + filtered.length + ' 个事件 · 按日期升序 · 点击个股标签载入日线';
 
 const weekCount = all.filter((e) => e.days <= 7).length;
@@ -13952,7 +14119,7 @@ function renderEtf() {
   });
   const valid = all.length;
   const avg = valid ? all.reduce((s, x) => s + x.chgPct, 0) / valid : NaN;
-  if (hint) hint.textContent = '可交易 ETF ' + valid + ' 只（已剔除货币 / 债券类，全量 ' + DATA.etf.list.length + ' 只）· 更新 ' + nowHms() + '（新浪财经）';
+  if (hint) hint.textContent = '可交易 ETF ' + valid + ' 只（已剔除货币 / 债券类，全量 ' + DATA.etf.list.length + ' 只）· 更新 ' + mktHms() + '（新浪财经）';
   if (tag) tag.className = 'tag ' + (avg > 0 ? 'red' : avg < 0 ? 'green' : 'blue');
   if (tag) tag.textContent = 'ETF ' + valid + ' 只 · 均涨 ' + sign(avg) + '%';
   const cards = $('etfCards');
@@ -16064,7 +16231,18 @@ const more = $('btnSwNewsMore');
 if (!el) return;
 const items = ((matches || SW.newsMatches || {}).items || []).slice()
 .sort((a, b) => (b.score - a.score) || (Date.parse(b.time) - Date.parse(a.time)));
-if (meta) meta.textContent = SW.newsAt ? ('快讯 ' + items.length + ' 条 · ' + swHm(SW.newsAt) + ' 更新') : '未抓取';
+if (meta) {
+  let latest = 0;
+  (items || []).forEach((x) => {
+    const raw = (x && x.time != null) ? String(x.time) : '';
+    let v = NaN;
+    if (/^\d{12,}$/.test(raw)) v = Number(raw);
+    else if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(raw)) v = Date.parse(raw.replace(' ', 'T') + (raw.length <= 16 ? ':00+08:00' : '+08:00'));
+    if (Number.isFinite(v) && v > latest) latest = v;
+  });
+  meta.textContent = latest ? ('快讯 ' + items.length + ' 条 · 最新 ' + bjTimeText(latest))
+    : (SW.newsAt ? ('快讯 ' + items.length + ' 条 · 抓取 ' + swHm(SW.newsAt)) : '未抓取');
+}
 if (!items.length) {
 el.innerHTML = '<div class="li"><span class="dot gray"></span><span>还没有新闻数据。点右上角「刷新新闻并填催化」。</span></div>';
 if (more) more.style.display = 'none';
@@ -16231,7 +16409,7 @@ function swRenderPlan() {
       (Number.isFinite(s.zhaBanRate) ? fmt(s.zhaBanRate, 1) + '%' : '--') + '（前日 ' +
       (Number.isFinite(s.prevZha) ? fmt(s.prevZha, 1) + '%' : '--') + '）· 红盘率 ' +
       (Number.isFinite(s.redRatio) ? fmt(s.redRatio, 1) + '%' : '--') + ' · 交叉 ' + s.crossCount +
-      '/4 · 阈值 ' + (s.threshold || '--') + ' 分 · 跌停 ' + s.dtCount + ' 家 · 更新 ' + nowHms() +
+      '/4 · 阈值 ' + (s.threshold || '--') + ' 分 · 跌停 ' + s.dtCount + ' 家 · 更新 ' + mktHms() +
       ' · ' + phase.note;
   }
   if (rs) rs.innerHTML = (P.reasons.length ? P.reasons : ['规则全部通过']).map((t, i) => '<div class="li"><span class="dot ' + (P.tradable ? 'gold' : 'orange') + '"></span><span>' + esc(t) + '</span></div>').join('');
@@ -16681,7 +16859,8 @@ async function ztPool(apiKey, size, sort, date) {
 /** 抓取涨停池 / 炸板池 / 跌停池 / 昨日涨停池；接口按交易日给数，逐日回溯找到最近有数据的一天 */
 /** 同花顺金融数据快照（ths-data.json）→ 本页连板池同口径（封板时间 / 封单 / 炸板次数 / 连板高度） */
 async function ztFromThsSnap() {
-  const td = (typeof THS !== 'undefined' && THS.data) ? THS.data : await loadThs(false);
+  const td = (typeof THS !== 'undefined' && THS.data && thsFreshOk(THS.data)) ? THS.data : await loadThs(false);
+  if (!td || !thsFreshOk(td)) throw new Error('同花顺快照尚未更新到最近交易日（' + expectedSnapshotDay() + '）');
   const up = (td && td.limitUp && Array.isArray(td.limitUp.items)) ? td.limitUp.items : [];
   if (!up.length) throw new Error('同花顺涨停池为空');
   const hhmmss = (s) => {
@@ -16729,13 +16908,14 @@ async function ztFromThsSnap() {
 }
 
 async function loadZtData(force) {
-  if (!force && ZT.data && Date.now() - ZT.at < 120000) { renderZt(); return ZT.data; }
+  if (!force && ZT.data && Date.now() - ZT.at < 120000 && String(ZT.data.day || '') === expectedZtDay()) { renderZt(); return ZT.data; }
   if (ZT.loading) return ZT.data;
   ZT.loading = true;
   const hint = $('ztHint');
   if (hint) hint.textContent = '正在抓取涨停板数据…';
   try {
     try {
+      if (ztLiveMode()) throw new Error('盘中：涨停池使用实时口径（东财涨停池 + 全市场快照）');
       const t = await ztFromThsSnap();
       ZT.data = t;
       ZT.at = Date.now();
@@ -16744,8 +16924,9 @@ async function loadZtData(force) {
       return ZT.data;
     } catch (eThs) { /* 同花顺快照不可用 → 继续东方财富涨停池 / 本地推算 */ }
     let zt = null, day = '';
+    const ztBaseDay = expectedZtDay();
     for (let k = 0; k < 5 && !zt; k++) {
-      const ds = ymdCompact(k);
+      const ds = k === 0 ? ztBaseDay : ymdShift(ztBaseDay, -k);
       /* 传输层报错（域名被拦、超时）→ 直接抛出走本地兜底；只有「接口通了但当天没有涨停数据」才继续往前找交易日 */
       const r = await ztPool('ztPool', 300, 'fbt:asc', ds);
       if (r && r.pool && r.pool.length) { zt = r; day = String(r.qdate || ds); }
@@ -16810,7 +16991,7 @@ function renderZt() {
   const yztLbRate = yztLb.length ? yztLbLimit / yztLb.length * 100 : NaN;
 
   const hint = $('ztHint');
-  if (hint) hint.textContent = '交易日 ' + (dayText || '--') + ' · 涨停 ' + zt.length + ' 家 · 连板 ' + lianbanCnt + ' 家 · 更新 ' + nowHms() +
+  if (hint) hint.textContent = '交易日 ' + (dayText || '--') + ' · 涨停 ' + zt.length + ' 家 · 连板 ' + lianbanCnt + ' 家 · ' + ztStampText() +
     (isLocal ? '（本地推算口径：全市场快照 + 日线，无封板资金 / 首封时间）' : (isThs ? '（同花顺涨停池）' : '（东方财富涨停板行情）'));
 
   const cards = $('ztCards');
@@ -16977,7 +17158,7 @@ function renderZtTop5() {
     return;
   }
   if (hint) hint.innerHTML = '市场阶段 <b>' + esc(ZT_NEXT.market.stage) + '</b> · 最高 <b>' + ZT_NEXT.market.maxHeight +
-    '</b> 板 · 更新 ' + nowHms() + ' · 下列仅代表相对稳健度，不保证盈利。';
+    '</b> 板 · ' + ztStampText() + ' · 下列仅代表相对稳健度，不保证盈利。';
   host.innerHTML = ZT_NEXT.items.map((it, i) => {
     const watched = UI.watch.indexOf(it.code) >= 0;
     return '<div class="pick-card zt-pick">' +
@@ -17874,7 +18055,7 @@ function auctionRenderPopularity() {
   }
   const items = d.items.slice(0, 100);
   if (cnt) cnt.textContent = items.length + ' 只';
-  if (sub) sub.textContent = (d.src === 'ths' ? '同花顺个股人气榜 TOP' : '东方财富个股人气榜 TOP') + items.length + ' · 更新 ' + auctionRefClock(d.at) + ' · 点击查看 K 线';
+  if (sub) sub.textContent = (d.src === 'ths' ? '同花顺个股人气榜 TOP' : '东方财富个股人气榜 TOP') + items.length + ' · 更新 ' + mktHms() + ' · 点击查看 K 线';
   host.innerHTML = items.map((x) => {
     const cls = x.rank === 1 ? ' top1' : x.rank === 2 ? ' top2' : x.rank === 3 ? ' top3' : '';
     return '<div class="auction-pop-row' + cls + '" data-code="' + esc(x.code) + '" data-name="' + esc(x.name) + '">' +
@@ -18107,7 +18288,7 @@ function renderAuction() {
       ? '共享原始快照 · ' + (rebuilt ? '本页回填重建' : '本页独立评分') + ' · ' + (d.lockedAt ? '锁定 ' + d.lockedAt : '已生成')
       : d.archiveSource === 'shared'
       ? '生成 ' + auctionArchiveTime(d.generatedAt) + (d.quoteClock ? ' · 竞价 ' + d.quoteClock : '')
-      : d.lockedAt ? '锁定 ' + d.lockedAt + ' · 快照 ' + (d.quoteClock || '--') : '更新 ' + nowHms());
+      : d.lockedAt ? '锁定 ' + d.lockedAt + ' · 快照 ' + (d.quoteClock || '--') : '更新 ' + mktHms());
   auctionRenderMetrics(d);
   const ladder = model.ladderCycle || d.ladderCycle || { label: '等待判断', cls: 'gray', note: '等待 09:25 竞价与连板梯队数据。' };
   const ladderMode = $('auctionLadderMode');
@@ -19334,7 +19515,7 @@ function drawWatchMinute(cv, m, quote, activeIndex) {
   ctx.fillText('高 ' + fmtP(rawHi) + '  低 ' + fmtP(rawLo), padL + 2, 11);
   ctx.textAlign = 'right';
   ctx.fillStyle = col;
-  ctx.fillText((m && m.date ? String(m.date).slice(4) + ' ' : '') + String(last.time || ''), padL + plotW, 11);
+  ctx.fillText((m && m.date ? String(m.date).replace(/[^0-9]/g,'').slice(4,6) + '-' + String(m.date).replace(/[^0-9]/g,'').slice(6,8) + ' ' : '') + String(last.time || ''), padL + plotW, 11);
   ctx.textAlign = 'left';
   const ai = Number.isInteger(activeIndex) ? clamp(activeIndex, 0, pts.length - 1) : -1;
   if (ai >= 0) {
@@ -19565,10 +19746,10 @@ function renderWatchPanel(items) {
     if (cv) drawWatchMinute(cv, it.minute, it.quote, WATCHP.active[it.code]);
     bindWatchMinuteHover(it);
   });
-  if (tag) tag.textContent = items.length + ' 只 · ' + nowHms();
+  if (tag) tag.textContent = items.length + ' 只 · ' + mktHms();
   const srcs = Array.from(new Set(items.map((it) => it.minute && it.minute.src).filter(Boolean)));
-  const srcText = srcs.map((x) => x === 'eastmoney' ? '东方财富备用源' : x === 'sina' ? '新浪备用源' : '腾讯财经').join(' / ') || '分时源暂不可用';
-  if (hint) hint.textContent = '分时：' + srcText + '（每分钟一点）· 点评：按日线规则实时计算 · 更新 ' + nowHms();
+  const srcText = srcs.map((x) => x === 'ths' ? '同花顺' : x === 'eastmoney' ? '东方财富备用源' : x === 'sina' ? '新浪备用源' : '腾讯财经').join(' / ') || '分时源暂不可用';
+  if (hint) hint.textContent = '分时：' + srcText + '（每分钟一点）· 点评：按日线规则实时计算 · 更新 ' + mktHms();
   try { watchRenderTBoard(); robotScanLocal(); } catch (e) {}
 }
 
@@ -20869,27 +21050,31 @@ async function midTick() {
 async function slowTick() {
   if (document.hidden) return;
   if (navigator.onLine === false) return;
-  if (!['sec-market', 'sec-rank', 'sec-review', 'sec-dragon'].includes(ACTIVE_SECTION)) return;
-  const boardActive = ['sec-market', 'sec-review', 'sec-dragon'].includes(ACTIVE_SECTION);
-  await Promise.allSettled([refreshMarketData(false), boardActive ? refreshBoards().catch(() => {}) : null]);
-  if (ACTIVE_SECTION === 'sec-market') {
-    renderMarket();
-    renderForecast();
-    renderSentiment();
-  } else if (ACTIVE_SECTION === 'sec-rank') {
-    renderRank();
-  } else if (ACTIVE_SECTION === 'sec-review') {
-    renderReview();
-  } else if (ACTIVE_SECTION === 'sec-dragon') {
-    renderHot();
-    renderAnomalyBoards();
+  const heavyActive = ['sec-market', 'sec-rank', 'sec-review', 'sec-dragon'].includes(ACTIVE_SECTION);
+  if (heavyActive) {
+    const boardActive = ['sec-market', 'sec-review', 'sec-dragon'].includes(ACTIVE_SECTION);
+    await Promise.allSettled([refreshMarketData(false), boardActive ? refreshBoards().catch(() => {}) : null]);
+    if (ACTIVE_SECTION === 'sec-market') {
+      renderMarket();
+      renderForecast();
+      renderSentiment();
+    } else if (ACTIVE_SECTION === 'sec-rank') {
+      renderRank();
+    } else if (ACTIVE_SECTION === 'sec-review') {
+      renderReview();
+    } else if (ACTIVE_SECTION === 'sec-dragon') {
+      renderHot();
+      renderAnomalyBoards();
+    }
   }
   if (Date.now() - FLOW.lhbAt > 1800000) refreshLHBModule();
-  /* 连板股数据每 2 分钟、ETF 行情每 10 分钟滚动更新（已加载过才刷新） */
-  if (ZT.data && Date.now() - ZT.at > 120000) { loadZtData(true).catch(() => {}); }
+  /* 连板池 / 同花顺快照 / ETF / 自选 / 云图：任何页面的慢速节拍都滚动刷新（已加载过才刷新） */
+  const wantZt = expectedZtDay();
+  if (ZT.data && (Date.now() - ZT.at > 120000 || String(ZT.data.day || '') !== wantZt)) { loadZtData(true).catch(() => {}); }
+  if (typeof THS !== 'undefined' && THS.data && Date.now() - THS.at > 300000) { loadThs(true).catch(() => {}); }
   if (DATA.etf && Date.now() - DATA.etf.t > 600000) { loadEtfData(true).catch(() => {}); }
   if (WATCHP.at && Date.now() - WATCHP.at > 170000) { loadWatchPanel(false).catch(() => {}); }
-if (CLOUD.data && Date.now() - CLOUD.at > 300000) loadCloudData(true).catch(() => {});
+  if (CLOUD.data && Date.now() - CLOUD.at > 300000) loadCloudData(true).catch(() => {});
 }
 
 function scheduleFast() {
@@ -20967,24 +21152,104 @@ function thsRestoreCache() {
 function thsSaveCache(d) {
   try { localStorage.setItem(THS_CACHE_KEY, JSON.stringify({ at: Date.now(), data: d })); } catch (e) {}
 }
+function thsDataKey(d) {
+  return d ? (String(d.generatedAt || '') + '|' + String(d.tradeDate || '')) : '';
+}
+function thsDataMs(d) {
+  if (!d) return NaN;
+  const n = Number(d.generatedAtMs);
+  if (Number.isFinite(n) && n > 0) return n;
+  const g = String(d.generatedAt || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(g)) return Date.parse(g.replace(' ', 'T') + '+08:00');
+  return NaN;
+}
+/** 用外部（IPA 联网镜像）拿到的新快照替换内存数据；内容确实更新时触发联动刷新 */
+function thsApplyRemote(d) {
+  if (!d || !d.limitUp) return false;
+  const prev = thsDataKey(typeof THS !== 'undefined' ? THS.data : null);
+  const pms = thsDataMs(THS.data), nms = thsDataMs(d);
+  if (Number.isFinite(pms) && Number.isFinite(nms) && nms < pms) return false;
+  THS.data = d; THS.error = ''; THS.at = Date.now();
+  try { thsSaveCache(d); } catch (e) {}
+  try { renderThs(); } catch (e) {}
+  const changed = thsDataKey(d) !== prev;
+  if (changed) {
+    try { setTimeout(function () { if (typeof onThsSnapshotUpdated === 'function') onThsSnapshotUpdated(); }, 0); } catch (e) {}
+  }
+  return changed;
+}
+/** 快照换新后：连板池 / 竞价连板梯队跟着重算重绘 */
+function onThsSnapshotUpdated() {
+  try { renderThs(); } catch (e) {}
+  try {
+    if (typeof ZT !== 'undefined' && ZT.data && ZT.data.ths) {
+      Promise.resolve(loadZtData(true)).then(function () {
+        try { if (typeof auctionRenderLadderPool === 'function') auctionRenderLadderPool(); } catch (e) {}
+      }).catch(function () {});
+    }
+  } catch (e) {}
+}
 function loadThs(force) {
   if (THS.loading) return THS.loading;
-  if (!force && THS.data && Date.now() - THS.at < THS_TTL) return Promise.resolve(THS.data);
+  if (!force && THS.data && Date.now() - THS.at < THS_TTL) {
+    if (thsFreshOk(THS.data)) return Promise.resolve(THS.data);
+    force = true;   /* 内存里是上一交易日的旧快照 → 强制重新拉取 */
+  }
   if (!force && !THS.data) {
     const pre = window.__ZJ_PRELOAD;
-    if (pre && pre.ths && pre.thsAt) { THS.data = pre.ths; THS.at = pre.thsAt; THS.error = ''; renderThs(); }
+    if (pre && pre.ths && pre.thsAt && thsFreshOk(pre.ths)) { THS.data = pre.ths; THS.at = pre.thsAt; THS.error = ''; renderThs(); }
     else {
       const cached = thsRestoreCache();
-      if (cached) { THS.data = cached.data; THS.at = cached.at || 0; THS.error = ''; renderThs(); }
+      if (cached && thsFreshOk(cached.data)) { THS.data = cached.data; THS.at = cached.at || 0; THS.error = ''; renderThs(); }
     }
   }
-  THS.loading = fetch('./ths-data.json', { cache: 'default' })
+  const prevKey = thsDataKey(THS.data);
+  THS.loading = fetch('./ths-data.json?v=' + Date.now(), { cache: 'no-store' })
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then((d) => { THS.data = d; THS.error = ''; THS.at = Date.now(); thsSaveCache(d); })
-    .catch((e) => { THS.error = (e && e.message) ? e.message : '加载失败'; })
-    .then(() => { THS.loading = null; renderThs(); return THS.data; });
+    .then((d) => {
+      if (!d || !d.tradeDate) throw new Error('快照格式无效');
+      const pms = thsDataMs(THS.data), nms = thsDataMs(d);
+      if (THS.data && Number.isFinite(pms) && Number.isFinite(nms) && nms < pms) return THS.data;   /* 不拿旧快照覆盖新快照 */
+      const changed = thsDataKey(d) !== prevKey;
+      THS.data = d; THS.error = ''; THS.at = Date.now(); thsSaveCache(d);
+      if (changed) {
+        try { setTimeout(function () { if (typeof onThsSnapshotUpdated === 'function') onThsSnapshotUpdated(); }, 0); } catch (e) {}
+      }
+      return THS.data;
+    })
+    .catch((e) => { THS.error = (e && e.message) ? e.message : '加载失败'; return THS.data; })
+    .then((d) => { THS.loading = null; renderThs(); return d; });
   if (!THS.data) renderThs();
   return THS.loading;
+}
+
+const SNAP_SYNC = { at: 0, busy: false };
+/** 快照轮询间隔：15:00–16:00 收盘窗口每分钟一次；16:00–20:00 每 5 分钟；盘中 15 分钟；其余 30 分钟 */
+function snapshotSyncIntervalMs() {
+  const d = bjNow();
+  const day = d.getDay();
+  if (day === 0 || day === 6) return 30 * 60000;
+  const key = '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  if (!isTradeDayKey_(key)) return 30 * 60000;
+  const m = d.getHours() * 60 + d.getMinutes();
+  if (m >= 900 && m < 960) return 60000;
+  if (m >= 960 && m < 1200) return 5 * 60000;
+  if (m >= 555 && m < 900) return 15 * 60000;
+  return 30 * 60000;
+}
+/** 收盘后自动把 ths-data.json 换成最新（快照日期变了会联动刷新连板池 / 竞价梯队） */
+function maybeSyncThsSnapshot() {
+  if (document.hidden) return;
+  if (navigator.onLine === false) return;
+  if (SNAP_SYNC.busy) return;
+  if (Date.now() - SNAP_SYNC.at < snapshotSyncIntervalMs()) return;
+  if (typeof THS === 'undefined') return;
+  SNAP_SYNC.at = Date.now();
+  SNAP_SYNC.busy = true;
+  const fin = function () { SNAP_SYNC.busy = false; };
+  try {
+    Promise.resolve(loadThs(true)).then(fin, fin);
+  } catch (e) { fin(); }
 }
 
 function thsErrHtml(d) {
@@ -21006,10 +21271,27 @@ function renderThs() {
     return;
   }
   const cal = d.calendar || {};
-  if (hint) hint.textContent = '更新 ' + (d.generatedAt || '--');
-  if (tag) tag.textContent = (d.tradeDate || '--') + ' · ' + (cal.todayIsTrading ? '今日交易' : '今日休市');
-  if (sub) sub.textContent = '同花顺官方接口快照 · 交易日 ' + (d.tradeDate || '--') +
-    (cal.todayIsTrading ? ' · 今日交易中' : ' · 今日休市，展示最近交易日') + ' · 生成 ' + (d.generatedAt || '--');
+  const td8 = String(d.tradeDate || '').replace(/-/g, '');
+  const today8 = ymdCompact(0);
+  let todayTrade = isTradeDayKey_(today8);
+  const sameDay = td8 === today8;
+  const sesNow = (typeof cnSession === 'function') ? cnSession() : { open: false, label: '' };
+  const liveWord = sameDay
+    ? (todayTrade ? (sesNow.open ? '今日交易中' : (sesNow.label === '午间休市' ? '午间休市' : (sesNow.label === '集合竞价' ? '今日集合竞价' : (sesNow.label === '未开盘' ? '今日未开盘' : '今日已收盘')))) : '今日休市')
+    : '最近交易日';
+  let subTail;
+  if (sameDay) subTail = ' · ' + liveWord;
+  else if (!todayTrade) subTail = ' · 今日休市，展示最近交易日';
+  else {
+    const mmNow = bjNow().getHours() * 60 + bjNow().getMinutes();
+    if (mmNow < 570) subTail = ' · 今日盘前，开盘后自动更新';
+    else if (mmNow < 900) subTail = ' · 今日盘中，收盘后自动更新';
+    else subTail = ' · 今日已收盘，快照尚未更新到今日';
+  }
+  if (hint) hint.textContent = '同花顺快照 · 生成 ' + (d.generatedAt || '--');
+  if (tag) tag.textContent = (d.tradeDate || '--') + ' · ' + liveWord;
+  if (sub) sub.textContent = '同花顺官方接口快照 · 交易日 ' + (d.tradeDate || '--') + subTail +
+    ' · 生成 ' + (d.generatedAt || '--') + (sameDay ? '' : '（最近交易日快照）');
   document.querySelectorAll('#thsTabs [data-ths-tab]').forEach((b) => {
     b.classList.toggle('on', b.getAttribute('data-ths-tab') === THS.tab);
   });
@@ -22252,6 +22534,105 @@ if (document.readyState === 'loading') {
     }, 400);
   };
   window.ZJWxPush = { has: wxHas, alert: wxAlert, test: function () { return wxBroadcast('涨见 · 微信提醒测试', '测试消息 ' + new Date().toLocaleString()); } };
+})();
+</script>
+
+<script>
+/* ==== 2026-12-30 · App（IPA 内置版）联网时自动同步最新快照 ====
+   页面与数据仍全部内置（离线可开）；联网时后台向仓库 / 镜像站点拉取更新的
+   ths-data.json / auction-daily.json / auction-candidates.json，仅在内容确实更新时替换并重绘。 */
+(function () {
+  var nativeApp = false;
+  try { nativeApp = (typeof inIpaApp === 'function') && inIpaApp(); } catch (e) { nativeApp = false; }
+  if (!nativeApp) return;
+  var MIRRORS = [
+    'https://raw.githubusercontent.com/yuovo/a-share-analysis-panel/main/',
+    'https://cdn.jsdelivr.net/gh/yuovo/a-share-analysis-panel@main/',
+    'https://yuovo.github.io/a-share-analysis-panel/'
+  ];
+  var IPA_SYNC = { at: 0, busy: false, okAt: 0 };
+  window.__ZJ_IPA_SYNC = IPA_SYNC;
+
+  function fetchJsonT(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var ac = null;
+      try { ac = new AbortController(); } catch (e) {}
+      var timer = setTimeout(function () {
+        if (settled) return; settled = true;
+        try { if (ac) ac.abort(); } catch (e) {}
+        reject(new Error('timeout'));
+      }, ms);
+      try {
+        window.fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store', signal: ac ? ac.signal : undefined })
+          .then(function (r) { if (!r || !r.ok) throw new Error('HTTP ' + (r ? r.status : 0)); return r.json(); })
+          .then(function (j) { if (settled) return; settled = true; clearTimeout(timer); resolve(j); })
+          .catch(function (e) { if (settled) return; settled = true; clearTimeout(timer); reject(e); });
+      } catch (e) { if (!settled) { settled = true; clearTimeout(timer); reject(e); } }
+    });
+  }
+  function fetchMirror(name, ms) {
+    var idx = 0;
+    function next() {
+      if (idx >= MIRRORS.length) return Promise.reject(new Error('all mirrors failed'));
+      var base = MIRRORS[idx++];
+      return fetchJsonT(base + name, ms || 9000).catch(function () { return next(); });
+    }
+    return next();
+  }
+  function candKey(x) {
+    return x ? (String(x.day || x.generatedAt || x.updatedAt || '') + '|' + ((x.rows && x.rows.length) || 0)) : '';
+  }
+  function ipaSyncOnce(force) {
+    if (IPA_SYNC.busy) return Promise.resolve(false);
+    if (Date.now() - IPA_SYNC.at < (force ? 20000 : 300000)) return Promise.resolve(false);
+    if (navigator.onLine === false) return Promise.resolve(false);
+    IPA_SYNC.busy = true; IPA_SYNC.at = Date.now();
+    var changed = false;
+    var t1 = fetchMirror('ths-data.json').then(function (d) {
+      if (!d || !d.limitUp || typeof thsApplyRemote !== 'function') return;
+      if (typeof THS === 'undefined') return;
+      var pms = thsDataMs(THS.data), nms = thsDataMs(d);
+      if (Number.isFinite(pms) && Number.isFinite(nms) && nms < pms) return;
+      if (thsDataKey(d) === thsDataKey(THS.data)) return;
+      if (thsApplyRemote(d)) changed = true;
+    }).catch(function () {});
+    var t2 = fetchMirror('auction-daily.json').then(function (d) {
+      if (!d || !Array.isArray(d.records) || typeof auctionApplySharedArchive !== 'function') return;
+      var maxDay = '';
+      d.records.forEach(function (x) { const dd = String((x && x.day) || ''); if (/^\d{8}$/.test(dd) && dd > maxDay) maxDay = dd; });
+      if (!maxDay) return;
+      var cur = (typeof AUCTION_ARCHIVE !== 'undefined' && AUCTION_ARCHIVE.records && AUCTION_ARCHIVE.records.length)
+        ? String(AUCTION_ARCHIVE.records[AUCTION_ARCHIVE.records.length - 1].day || '') : '';
+      if (cur && cur >= maxDay) return;
+      if (auctionApplySharedArchive(d)) {
+        changed = true;
+        try { if (typeof renderAuction === 'function' && ACTIVE_SECTION === 'sec-auction') renderAuction(); } catch (e) {}
+      }
+    }).catch(function () {});
+    var t3 = fetchMirror('auction-candidates.json').then(function (d) {
+      if (!d || !Array.isArray(d.rows) || typeof AUCTION_REF === 'undefined') return;
+      if (candKey(d) === candKey(AUCTION_REF.cand)) return;
+      AUCTION_REF.cand = d; AUCTION_REF.candAt = Date.now(); AUCTION_REF.candError = '';
+      try { if (typeof AUCTION_CAND_CACHE === 'string') localStorage.setItem(AUCTION_CAND_CACHE, JSON.stringify({ at: AUCTION_REF.candAt, data: d })); } catch (e) {}
+      changed = true;
+      try { if (typeof auctionRenderNextCandidates === 'function') auctionRenderNextCandidates(); } catch (e) {}
+    }).catch(function () {});
+    var done = function () { IPA_SYNC.busy = false; if (changed) IPA_SYNC.okAt = Date.now(); return changed; };
+    return Promise.all([t1, t2, t3]).then(done, function () { IPA_SYNC.busy = false; return false; });
+  }
+  function ipaSyncTick() {
+    if (document.hidden) return;
+    if (navigator.onLine === false) return;
+    if (Date.now() - IPA_SYNC.at < 300000) return;
+    ipaSyncOnce(false).catch(function () {});
+  }
+  window.ipaSyncOnce = ipaSyncOnce;
+  window.ipaSyncTick = ipaSyncTick;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && Date.now() - IPA_SYNC.at > 60000) ipaSyncOnce(false).catch(function () {});
+  });
+  setTimeout(function () { ipaSyncOnce(false).catch(function () {}); }, 2500);
 })();
 </script>
 
