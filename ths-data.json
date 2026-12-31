@@ -2,8 +2,8 @@
  "source": "同花顺",
  "sourceUrl": "https://fuyao.aicubes.cn",
  "version": 2,
- "generatedAt": "2026-12-31 15:07:47",
- "generatedAtMs": 1798700867480,
+ "generatedAt": "2026-12-31 15:36:51",
+ "generatedAtMs": 1798702611834,
  "today": "2026-12-31",
  "tradeDate": "2026-12-31",
  "calendar": {
@@ -35,7 +35,7 @@
     "reason": "链式灵巧手+收购酷尔芯+液冷散热",
     "board": 1,
     "boardText": "首板",
-    "seal": 298880,
+    "seal": 28262840,
     "maxSeal": 248864300,
     "openTimes": 2,
     "st": false,
@@ -48,10 +48,10 @@
     "price": 79.88,
     "pct": 19.994,
     "time": "13:24",
-    "reason": "大模型可观测+昇腾生态+平台收入下降",
+    "reason": "大模型可观测+昇腾生态",
     "board": 1,
     "boardText": "首板",
-    "seal": 5695444,
+    "seal": 16704426,
     "maxSeal": 68528892.24,
     "openTimes": 3,
     "st": false,
@@ -67,7 +67,7 @@
     "reason": "铜价上涨+巨龙铜业+盐湖提锂",
     "board": 1,
     "boardText": "首板",
-    "seal": 863460,
+    "seal": 39105121,
     "maxSeal": 378651780,
     "openTimes": 2,
     "st": false,
@@ -83,7 +83,7 @@
     "reason": "机器人零部件+首次回购+薄膜铌酸锂",
     "board": 1,
     "boardText": "首板",
-    "seal": 626612,
+    "seal": 36554637,
     "maxSeal": 159649840,
     "openTimes": null,
     "st": false,
@@ -99,7 +99,7 @@
     "reason": "支付安全+GPU认知数据库+信创数据库",
     "board": 1,
     "boardText": "首板",
-    "seal": 6902651,
+    "seal": 70725402,
     "maxSeal": 349786405.44,
     "openTimes": 2,
     "st": false,
@@ -115,7 +115,7 @@
     "reason": "无人机壳体+复合材料+风电",
     "board": 1,
     "boardText": "首板",
-    "seal": 930672,
+    "seal": 75772212,
     "maxSeal": 185945680.4,
     "openTimes": null,
     "st": false,
@@ -131,9 +131,9 @@
     "reason": "资产重组+铜矿+民爆概念+西藏国资",
     "board": 1,
     "boardText": "首板",
-    "seal": 336666,
+    "seal": 11533361,
     "maxSeal": 176244651,
-    "openTimes": null,
+    "openTimes": 2,
     "st": false,
     "isNew": false
    },
@@ -147,7 +147,7 @@
     "reason": "铜矿资源+矿山服务+铜价上涨",
     "board": 1,
     "boardText": "首板",
-    "seal": 2290869,
+    "seal": 59584405,
     "maxSeal": 377584821.74,
     "openTimes": null,
     "st": false,
@@ -163,7 +163,7 @@
     "reason": "机器人丝杠+冷精密成形+滚柱丝杠",
     "board": 1,
     "boardText": "首板",
-    "seal": 490446,
+    "seal": 25614162,
     "maxSeal": 156306626.4,
     "openTimes": null,
     "st": false,
@@ -179,7 +179,7 @@
     "reason": "高端装备智能制造+光栅传感器+长春光机所",
     "board": 1,
     "boardText": "首板",
-    "seal": 2598820,
+    "seal": 127250244,
     "maxSeal": 419591701.5,
     "openTimes": 1,
     "st": false,
@@ -195,7 +195,7 @@
     "reason": "AI攻击风险雷达+AI安全+网络安全",
     "board": 1,
     "boardText": "首板",
-    "seal": 18581278,
+    "seal": 108361897,
     "maxSeal": 500452824.95,
     "openTimes": null,
     "st": false,
@@ -211,7 +211,7 @@
     "reason": "数据安全+防勒索+华为供应商",
     "board": 1,
     "boardText": "首板",
-    "seal": 24551450,
+    "seal": 118288954,
     "maxSeal": 505660224,
     "openTimes": null,
     "st": false,
@@ -227,7 +227,7 @@
     "reason": "网络安全+卫星互联网安全+抗量子密码",
     "board": 1,
     "boardText": "首板",
-    "seal": 831228.6,
+    "seal": 16048032,
     "maxSeal": 77705722.32,
     "openTimes": 2,
     "st": false,
@@ -243,7 +243,7 @@
     "reason": "抗量子密码+金融POS芯片+RAID卡",
     "board": 1,
     "boardText": "首板",
-    "seal": 13265803.3,
+    "seal": 135327440,
     "maxSeal": 331790654.84,
     "openTimes": 1,
     "st": false,
@@ -259,7 +259,7 @@
     "reason": "金融安全服务+低空安全+国企改革",
     "board": 1,
     "boardText": "首板",
-    "seal": 540432,
+    "seal": 10590966,
     "maxSeal": 82554741,
     "openTimes": 1,
     "st": false,
@@ -275,7 +275,7 @@
     "reason": "AI应用+协同办公+财税数字化+Agentic架构",
     "board": 1,
     "boardText": "首板",
-    "seal": 2294886,
+    "seal": 82468023,
     "maxSeal": 306729319.05,
     "openTimes": null,
     "st": false,
@@ -291,7 +291,7 @@
     "reason": "具身智能+AI收入增长",
     "board": 1,
     "boardText": "首板",
-    "seal": 1008015,
+    "seal": 3864627,
     "maxSeal": 223755411,
     "openTimes": null,
     "st": false,
@@ -307,7 +307,7 @@
     "reason": "边缘AI+具身智能机器人+工业物联网",
     "board": 1,
     "boardText": "首板",
-    "seal": 1371394.3,
+    "seal": 11543991.3,
     "maxSeal": 64018730.48,
     "openTimes": null,
     "st": false,
@@ -323,7 +323,7 @@
     "reason": "机器人结构件+承接订单+小批量试产",
     "board": 1,
     "boardText": "首板",
-    "seal": 3515941,
+    "seal": 76910469,
     "maxSeal": 464143680,
     "openTimes": 1,
     "st": false,
@@ -339,7 +339,7 @@
     "reason": "超跌修复+控股股东借款调整为无息+汽车胶管",
     "board": 3,
     "boardText": "3连板",
-    "seal": 6558,
+    "seal": 1006653,
     "maxSeal": 2734686,
     "openTimes": 6,
     "st": false,
@@ -355,7 +355,7 @@
     "reason": "光模块现货涨价+硅光芯片+送样验证",
     "board": 1,
     "boardText": "首板",
-    "seal": 2932072,
+    "seal": 72449171,
     "maxSeal": 233785552,
     "openTimes": null,
     "st": false,
@@ -371,7 +371,7 @@
     "reason": "抗量子密码研发+暂未形成相关收入+商用密码",
     "board": 3,
     "boardText": "3连板",
-    "seal": 10110956,
+    "seal": 74129206,
     "maxSeal": 293321410,
     "openTimes": 1,
     "st": false,
@@ -387,7 +387,7 @@
     "reason": "AI漫剧+余禾文化+AI动画",
     "board": 1,
     "boardText": "首板",
-    "seal": 1214440,
+    "seal": 11001950,
     "maxSeal": 390667820,
     "openTimes": 2,
     "st": false,
@@ -403,7 +403,7 @@
     "reason": "网络安全+AI安全+AI-WorkForce+深圳国资",
     "board": 3,
     "boardText": "3连板",
-    "seal": 19374832,
+    "seal": 281534800,
     "maxSeal": 562685284.8,
     "openTimes": null,
     "st": false,
@@ -419,7 +419,7 @@
     "reason": "海光天曦上线+AI智算+国产算力",
     "board": 1,
     "boardText": "首板",
-    "seal": 962533.11,
+    "seal": 57441469,
     "maxSeal": 482833878.12,
     "openTimes": null,
     "st": false,
@@ -435,7 +435,7 @@
     "reason": "精密减速器+尼得科合作+机器人",
     "board": 1,
     "boardText": "首板",
-    "seal": 3232398,
+    "seal": 176326170,
     "maxSeal": 703255884.92,
     "openTimes": null,
     "st": false,
@@ -451,7 +451,7 @@
     "reason": "网络安全+ASIC安全产品+海外业务放量",
     "board": 1,
     "boardText": "首板",
-    "seal": 4907581.1,
+    "seal": 37069854,
     "maxSeal": 144135001.14,
     "openTimes": null,
     "st": false,
@@ -467,7 +467,7 @@
     "reason": "燃机TCS+自主可控PLC+工业AI",
     "board": 1,
     "boardText": "首板",
-    "seal": 452960,
+    "seal": 6556596,
     "maxSeal": 114564908,
     "openTimes": 3,
     "st": false,
@@ -483,7 +483,7 @@
     "reason": "铜价上涨+茶亭采矿权+玉龙三期",
     "board": 1,
     "boardText": "首板",
-    "seal": 4249544,
+    "seal": 71917135,
     "maxSeal": 700797148,
     "openTimes": 4,
     "st": false,
@@ -499,7 +499,7 @@
     "reason": "抗量子密码+AI安全+网络安全",
     "board": 1,
     "boardText": "首板",
-    "seal": 10432236,
+    "seal": 65897972,
     "maxSeal": 372870461.38,
     "openTimes": 1,
     "st": false,
@@ -515,7 +515,7 @@
     "reason": "柔性触觉传感器+机器人灵巧手+分散染料",
     "board": 1,
     "boardText": "首板",
-    "seal": 497724,
+    "seal": 8599096,
     "maxSeal": 40546228,
     "openTimes": null,
     "st": false,
@@ -531,7 +531,7 @@
     "reason": "超节点+智算中心+Wi-Fi 7",
     "board": 1,
     "boardText": "首板",
-    "seal": 18539550,
+    "seal": 514444190,
     "maxSeal": 3480226972.2,
     "openTimes": null,
     "st": false,
@@ -563,7 +563,7 @@
     "reason": "网络安全+AI安全+算力交换机",
     "board": 1,
     "boardText": "首板",
-    "seal": 1726431,
+    "seal": 16613167,
     "maxSeal": 265639178,
     "openTimes": null,
     "st": false,
@@ -579,7 +579,7 @@
     "reason": "前期回调+机器人结构件+行星滚柱丝杠",
     "board": 1,
     "boardText": "首板",
-    "seal": 3741496,
+    "seal": 60777801,
     "maxSeal": 287094792,
     "openTimes": null,
     "st": false,
@@ -595,7 +595,7 @@
     "reason": "AI存储+企业级SSD+定增注册获批",
     "board": 1,
     "boardText": "首板",
-    "seal": 2478864,
+    "seal": 62124007,
     "maxSeal": 552169045.74,
     "openTimes": null,
     "st": false,
@@ -611,7 +611,7 @@
     "reason": "网络安全+超节点+AI应用",
     "board": 1,
     "boardText": "首板",
-    "seal": 2555712,
+    "seal": 36799199,
     "maxSeal": 185801554.35,
     "openTimes": 4,
     "st": false,
@@ -627,7 +627,7 @@
     "reason": "网络安全+边缘AI+MAGI-2开源",
     "board": 1,
     "boardText": "首板",
-    "seal": 9661307,
+    "seal": 395983940,
     "maxSeal": 1431412432.81,
     "openTimes": null,
     "st": false,
@@ -643,7 +643,7 @@
     "reason": "AI运维+行业标准参编+短剧营销",
     "board": 1,
     "boardText": "首板",
-    "seal": 710391,
+    "seal": 3528965,
     "maxSeal": 121083732,
     "openTimes": null,
     "st": false,
@@ -659,7 +659,7 @@
     "reason": "人形机器人+智元机器人+PEEK材料",
     "board": 1,
     "boardText": "首板",
-    "seal": 4885182,
+    "seal": 81985104,
     "maxSeal": 374177052,
     "openTimes": 1,
     "st": false,
@@ -672,10 +672,10 @@
     "price": 20.82,
     "pct": 9.9842,
     "time": "10:50",
-    "reason": "金属铜+钼精矿+小庙岭选厂扩产",
+    "reason": "钼精矿+小庙岭选厂扩产+伴生铜回收",
     "board": 2,
     "boardText": "2连板",
-    "seal": 4326396,
+    "seal": 43443574,
     "maxSeal": 323405388,
     "openTimes": 3,
     "st": false,
@@ -691,7 +691,7 @@
     "reason": "人形机器人+机器人外覆盖件+汽车外饰件",
     "board": 1,
     "boardText": "首板",
-    "seal": 4936910,
+    "seal": 108725980,
     "maxSeal": 381186940.75,
     "openTimes": 2,
     "st": false,
@@ -707,7 +707,7 @@
     "reason": "定增过会+定制家居+控股权巩固",
     "board": 1,
     "boardText": "首板",
-    "seal": 199980,
+    "seal": 10067680,
     "maxSeal": 65357100,
     "openTimes": 2,
     "st": false,
@@ -723,7 +723,7 @@
     "reason": "智能体安全+开源软件安全+数字新基建",
     "board": 2,
     "boardText": "2连板",
-    "seal": 13481712,
+    "seal": 159328930,
     "maxSeal": 383966200,
     "openTimes": null,
     "st": false,
@@ -739,7 +739,7 @@
     "reason": "中压UPS+数据中心电源+海外测试",
     "board": 1,
     "boardText": "首板",
-    "seal": 2098497,
+    "seal": 70642154,
     "maxSeal": 269219364.55,
     "openTimes": 1,
     "st": false,
@@ -755,7 +755,7 @@
     "reason": "谐波减速器+一体化压铸+汽车零部件",
     "board": 1,
     "boardText": "首板",
-    "seal": 1275310,
+    "seal": 33756425,
     "maxSeal": 108931319.92,
     "openTimes": 1,
     "st": false,
@@ -771,7 +771,7 @@
     "reason": "数据安全+数据库+定增募投",
     "board": 1,
     "boardText": "首板",
-    "seal": 10863840,
+    "seal": 131469839,
     "maxSeal": 543664925.24,
     "openTimes": null,
     "st": false,
@@ -787,7 +787,7 @@
     "reason": "金融AI风控+智能体安全+智能办公",
     "board": 1,
     "boardText": "首板",
-    "seal": 4518855,
+    "seal": 74784644,
     "maxSeal": 653464923.21,
     "openTimes": null,
     "st": false,
@@ -800,10 +800,10 @@
     "price": 16.1,
     "pct": 9.9727,
     "time": "09:53",
-    "reason": "新能源电力+算力合作+词元工厂",
+    "reason": "华为昇腾+算力合作+新能源电力",
     "board": 1,
     "boardText": "首板",
-    "seal": 9637460,
+    "seal": 165369480,
     "maxSeal": 1690242126.3,
     "openTimes": 1,
     "st": false,
@@ -819,7 +819,7 @@
     "reason": "算电协同+能源数字化+央企市值管理",
     "board": 1,
     "boardText": "首板",
-    "seal": 433770,
+    "seal": 5705871.5,
     "maxSeal": 142755563.84,
     "openTimes": 1,
     "st": false,
@@ -835,7 +835,7 @@
     "reason": "数据安全+数字人民币+量子加密",
     "board": 1,
     "boardText": "首板",
-    "seal": 4580864,
+    "seal": 118142985,
     "maxSeal": 531924864,
     "openTimes": null,
     "st": false,
@@ -851,7 +851,7 @@
     "reason": "车路协同+交通具身智能+智慧交通",
     "board": 1,
     "boardText": "首板",
-    "seal": 1193808,
+    "seal": 32985588,
     "maxSeal": 190382443.02,
     "openTimes": null,
     "st": false,
@@ -867,7 +867,7 @@
     "reason": "银企直联安全+银行系统改造+AI安全测试",
     "board": 1,
     "boardText": "首板",
-    "seal": 14223633,
+    "seal": 246334760,
     "maxSeal": 1190591249.8,
     "openTimes": null,
     "st": false,
@@ -883,7 +883,7 @@
     "reason": "铜价上涨+铜钴矿扩产+回购进展",
     "board": 1,
     "boardText": "首板",
-    "seal": 6617748,
+    "seal": 196738180,
     "maxSeal": 1646433458.64,
     "openTimes": 9,
     "st": false,
@@ -899,7 +899,7 @@
     "reason": "数据安全+AI安全计算+云电脑",
     "board": 1,
     "boardText": "首板",
-    "seal": 2148975.4,
+    "seal": 19118579,
     "maxSeal": 39551185.44,
     "openTimes": null,
     "st": false,
@@ -915,7 +915,7 @@
     "reason": "后量子密码机验证+智能体安全+金融AI",
     "board": 1,
     "boardText": "首板",
-    "seal": 6668706,
+    "seal": 101643409,
     "maxSeal": 912497114.25,
     "openTimes": null,
     "st": false,
@@ -931,7 +931,7 @@
     "reason": "债权转让+非经常性收益+百货零售",
     "board": 1,
     "boardText": "首板",
-    "seal": 1306008,
+    "seal": 25563240,
     "maxSeal": 117785520,
     "openTimes": null,
     "st": false,
@@ -947,7 +947,7 @@
     "reason": "项目中标+可转债收购获批+特种线缆",
     "board": 1,
     "boardText": "首板",
-    "seal": 2577630,
+    "seal": 76144838,
     "maxSeal": 315867959,
     "openTimes": 1,
     "st": false,
@@ -963,7 +963,7 @@
     "reason": "抗量子密评+银企直联防护+AI安全",
     "board": 1,
     "boardText": "首板",
-    "seal": 33513046,
+    "seal": 204548830,
     "maxSeal": 803539750.72,
     "openTimes": 1,
     "st": false,
@@ -979,7 +979,7 @@
     "reason": "金蝶战略合作+金融安全+AI安全",
     "board": 1,
     "boardText": "首板",
-    "seal": 70960704,
+    "seal": 423529730,
     "maxSeal": 3058541803.2,
     "openTimes": null,
     "st": false,
@@ -992,10 +992,10 @@
     "price": 10.76,
     "pct": 10.0204,
     "time": "10:17",
-    "reason": "网络安全+AI应用+ERP+国产替代",
+    "reason": "财务系统安全+ERP+企业AI",
     "board": 1,
     "boardText": "首板",
-    "seal": 5666216,
+    "seal": 84415267,
     "maxSeal": 449351028.48,
     "openTimes": 2,
     "st": false,
@@ -1011,7 +1011,7 @@
     "reason": "数据安全+容灾备份+通信与指控",
     "board": 1,
     "boardText": "首板",
-    "seal": 5525078,
+    "seal": 62485722,
     "maxSeal": 711760993.84,
     "openTimes": 1,
     "st": false,
@@ -1027,7 +1027,7 @@
     "reason": "精炼铜关税+沪铜触及涨停+铜精矿采购",
     "board": 1,
     "boardText": "首板",
-    "seal": 2285370,
+    "seal": 89162143,
     "maxSeal": 610874737.8,
     "openTimes": 1,
     "st": false,
@@ -1043,7 +1043,7 @@
     "reason": "喜羊羊大电影+羊年IP+潮玩",
     "board": 1,
     "boardText": "首板",
-    "seal": 3534597,
+    "seal": 79596594,
     "maxSeal": 369166248,
     "openTimes": 3,
     "st": false,
@@ -1059,7 +1059,7 @@
     "reason": "金融支付安全+加密键盘+开源鸿蒙",
     "board": 1,
     "boardText": "首板",
-    "seal": 9550656,
+    "seal": 121219027,
     "maxSeal": 1028886624,
     "openTimes": null,
     "st": false,
@@ -1075,7 +1075,7 @@
     "reason": "数据安全+光网络+算力网络",
     "board": 1,
     "boardText": "首板",
-    "seal": 2204152,
+    "seal": 40353323,
     "maxSeal": 210061912.5,
     "openTimes": 1,
     "st": false,
@@ -1091,7 +1091,7 @@
     "reason": "减速器+精密传动+收购金旺达+地天板",
     "board": 1,
     "boardText": "首板",
-    "seal": 2727616,
+    "seal": 25927898,
     "maxSeal": 230528908,
     "openTimes": 1,
     "st": false,
@@ -1107,7 +1107,7 @@
     "reason": "无人驾驶+北斗技术+工程咨询",
     "board": 2,
     "boardText": "2连板",
-    "seal": 975240,
+    "seal": 13312714.9,
     "maxSeal": 41230980,
     "openTimes": null,
     "st": false,
@@ -1120,10 +1120,10 @@
     "price": 7.52,
     "pct": 9.9415,
     "time": "14:52",
-    "reason": "TAC光学膜+锂电隔膜+国企改革",
+    "reason": "TAC光学膜+锂电池隔膜+航天科技集团",
     "board": 1,
     "boardText": "首板",
-    "seal": 306816,
+    "seal": 9789536,
     "maxSeal": 27232928,
     "openTimes": null,
     "st": false,
@@ -1139,7 +1139,7 @@
     "reason": "参股信息安全企业+航空空管+整改报告",
     "board": 1,
     "boardText": "首板",
-    "seal": 382645,
+    "seal": 6235999,
     "maxSeal": 80893382,
     "openTimes": 2,
     "st": false,
@@ -1155,7 +1155,7 @@
     "reason": "拟收购臻璟新材+PCB钻针+智慧水务",
     "board": 1,
     "boardText": "首板",
-    "seal": 792756,
+    "seal": 21562524,
     "maxSeal": 148962732,
     "openTimes": null,
     "st": false,
@@ -1171,7 +1171,7 @@
     "reason": "液冷+数据中心+精密空调",
     "board": 1,
     "boardText": "首板",
-    "seal": 1364620,
+    "seal": 46186280,
     "maxSeal": 174947880,
     "openTimes": null,
     "st": false,
@@ -1187,7 +1187,7 @@
     "reason": "AI影视+央视片单+委托理财",
     "board": 1,
     "boardText": "首板",
-    "seal": 2588592,
+    "seal": 50920792,
     "maxSeal": 484621603.6,
     "openTimes": null,
     "st": false,
@@ -1203,7 +1203,7 @@
     "reason": "深圳本地股+黄金珠宝+珠宝加工",
     "board": 1,
     "boardText": "首板",
-    "seal": 2770920,
+    "seal": 34530174,
     "maxSeal": 285429462,
     "openTimes": null,
     "st": false,
@@ -1219,7 +1219,7 @@
     "reason": "重整执行完毕+控制权或变更+芯片转型",
     "board": 3,
     "boardText": "3连板",
-    "seal": 673056,
+    "seal": 20440270,
     "maxSeal": 24778197.54,
     "openTimes": 5,
     "st": true,
@@ -1235,7 +1235,7 @@
     "reason": "央企稳市+股东增持计划+拟收购九冶股权",
     "board": 2,
     "boardText": "2连板",
-    "seal": 10364112,
+    "seal": 64304928,
     "maxSeal": 242988336,
     "openTimes": null,
     "st": false,
@@ -1251,7 +1251,7 @@
     "reason": "智慧医疗+合同能源托管+智慧城市",
     "board": 1,
     "boardText": "首板",
-    "seal": 673379,
+    "seal": 28278912,
     "maxSeal": 320257668.92,
     "openTimes": null,
     "st": false,
@@ -1267,7 +1267,7 @@
     "reason": "捐赠到账+净资产为负+或被实施退市风险警示",
     "board": 1,
     "boardText": "首板",
-    "seal": 2752128,
+    "seal": 57868397,
     "maxSeal": 130708992,
     "openTimes": null,
     "st": false,
@@ -1283,7 +1283,7 @@
     "reason": "债权回收+债务豁免+精密结构件",
     "board": 2,
     "boardText": "2连板",
-    "seal": 349140,
+    "seal": 3155460,
     "maxSeal": 17192505,
     "openTimes": 3,
     "st": true,
@@ -1299,7 +1299,7 @@
     "reason": "实控人增持拟延期+拟出售资产+面值退市风险",
     "board": 2,
     "boardText": "2连板",
-    "seal": 1083051,
+    "seal": 28201727,
     "maxSeal": 32133105,
     "openTimes": null,
     "st": true,
@@ -1309,17 +1309,47 @@
  },
  "limitDown": {
   "date": "2026-12-31",
-  "count": 24,
+  "count": 28,
   "items": [
    {
-    "thscode": "000590.SZ",
-    "code": "000590",
-    "name": "古汉医药",
-    "price": 7.26,
-    "pct": -10.0372,
-    "firstTime": "09:25",
-    "lastTime": "14:56",
-    "turnover": 9.0354
+    "thscode": "605300.SH",
+    "code": "605300",
+    "name": "佳禾食品",
+    "price": 8.34,
+    "pct": -10.0324,
+    "firstTime": "09:31",
+    "lastTime": "14:55",
+    "turnover": 2.6509
+   },
+   {
+    "thscode": "300020.SZ",
+    "code": "300020",
+    "name": "ST银江",
+    "price": 1.47,
+    "pct": -20.1087,
+    "firstTime": "14:37",
+    "lastTime": "14:52",
+    "turnover": 6.8241
+   },
+   {
+    "thscode": "003016.SZ",
+    "code": "003016",
+    "name": "欣贺股份",
+    "price": 5.61,
+    "pct": -9.9518,
+    "firstTime": "09:34",
+    "lastTime": "14:50",
+    "turnover": 7.8564
+   },
+   {
+    "thscode": "002663.SZ",
+    "code": "002663",
+    "name": "普邦股份",
+    "price": 0.95,
+    "pct": -10.3774,
+    "firstTime": "09:31",
+    "lastTime": "14:46",
+    "turnover": 5.7014
    },
    {
     "thscode": "603843.SH",
@@ -1330,6 +1360,16 @@
     "firstTime": "10:01",
     "lastTime": "14:40",
     "turnover": 5.888
+   },
+   {
+    "thscode": "600053.SH",
+    "code": "600053",
+    "name": "*ST九鼎",
+    "price": 4.49,
+    "pct": -10.02,
+    "firstTime": "13:53",
+    "lastTime": "14:37",
+    "turnover": 0.8637
    },
    {
     "thscode": "300044.SZ",
@@ -1555,19 +1595,19 @@
  },
  "limitBreak": {
   "date": "2026-12-31",
-  "count": 19,
+  "count": 18,
   "items": [
    {
-    "thscode": "688158.SH",
-    "code": "688158",
-    "name": "优刻得",
-    "price": 29.59,
-    "pct": 19.9919,
-    "openTimes": null,
-    "turnover": 11.0839,
-    "amount": 1282172550,
-    "firstSeal": "13:55",
-    "lastSeal": "13:55"
+    "thscode": "688607.SH",
+    "code": "688607",
+    "name": "康众科技",
+    "price": 42.23,
+    "pct": 20.0057,
+    "openTimes": 2,
+    "turnover": 6.3852,
+    "amount": 224308620,
+    "firstSeal": "14:17",
+    "lastSeal": "14:56"
    },
    {
     "thscode": "688023.SH",
@@ -1604,18 +1644,6 @@
     "amount": 429220760,
     "firstSeal": "10:24",
     "lastSeal": "10:27"
-   },
-   {
-    "thscode": "002827.SZ",
-    "code": "002827",
-    "name": "高争民爆",
-    "price": 51.01,
-    "pct": 10.0065,
-    "openTimes": 2,
-    "turnover": 3.1194,
-    "amount": 428928560,
-    "firstSeal": "10:58",
-    "lastSeal": "13:01"
    },
    {
     "thscode": "002870.SZ",
@@ -1789,9 +1817,9 @@
  },
  "statistics": {
   "date": "2026-12-31",
-  "sealRate": 0.7978723404255319,
-  "openCount": 19,
-  "limitUpCount": 75,
+  "sealRate": 0.8085106382978723,
+  "openCount": 18,
+  "limitUpCount": 76,
   "touchedCount": 94,
   "boards": [
    {
@@ -1847,7 +1875,7 @@
       "boardText": "3连板",
       "reason": "超跌修复+控股股东借款调整为无息+汽车胶管",
       "time": "14:19",
-      "seal": 6558,
+      "seal": 1006653,
       "st": false
      },
      {
@@ -1858,7 +1886,7 @@
       "boardText": "3连板",
       "reason": "抗量子密码研发+暂未形成相关收入+商用密码",
       "time": "09:32",
-      "seal": 10110956,
+      "seal": 74129206,
       "st": false
      },
      {
@@ -1869,7 +1897,7 @@
       "boardText": "3连板",
       "reason": "网络安全+AI安全+AI-WorkForce+深圳国资",
       "time": "09:25",
-      "seal": 19374832,
+      "seal": 281534800,
       "st": false
      },
      {
@@ -1880,7 +1908,7 @@
       "boardText": "3连板",
       "reason": "重整执行完毕+控制权或变更+芯片转型",
       "time": "09:25",
-      "seal": 673056,
+      "seal": 20440270,
       "st": true
      }
     ]
@@ -1896,9 +1924,9 @@
       "name": "盛龙股份",
       "board": 2,
       "boardText": "2连板",
-      "reason": "金属铜+钼精矿+小庙岭选厂扩产",
+      "reason": "钼精矿+小庙岭选厂扩产+伴生铜回收",
       "time": "10:50",
-      "seal": 4326396,
+      "seal": 43443574,
       "st": false
      },
      {
@@ -1909,7 +1937,7 @@
       "boardText": "2连板",
       "reason": "智能体安全+开源软件安全+数字新基建",
       "time": "09:30",
-      "seal": 13481712,
+      "seal": 159328930,
       "st": false
      },
      {
@@ -1920,7 +1948,7 @@
       "boardText": "2连板",
       "reason": "无人驾驶+北斗技术+工程咨询",
       "time": "11:24",
-      "seal": 975240,
+      "seal": 13312714.9,
       "st": false
      },
      {
@@ -1931,7 +1959,7 @@
       "boardText": "2连板",
       "reason": "央企稳市+股东增持计划+拟收购九冶股权",
       "time": "09:25",
-      "seal": 10364112,
+      "seal": 64304928,
       "st": false
      },
      {
@@ -1942,7 +1970,7 @@
       "boardText": "2连板",
       "reason": "债权回收+债务豁免+精密结构件",
       "time": "09:25",
-      "seal": 349140,
+      "seal": 3155460,
       "st": true
      },
      {
@@ -1953,7 +1981,7 @@
       "boardText": "2连板",
       "reason": "实控人增持拟延期+拟出售资产+面值退市风险",
       "time": "09:25",
-      "seal": 1083051,
+      "seal": 28201727,
       "st": true
      }
     ]
@@ -1971,7 +1999,7 @@
       "boardText": "首板",
       "reason": "链式灵巧手+收购酷尔芯+液冷散热",
       "time": "13:24",
-      "seal": 298880,
+      "seal": 28262840,
       "st": false
      },
      {
@@ -1980,9 +2008,9 @@
       "name": "博睿数据",
       "board": 1,
       "boardText": "首板",
-      "reason": "大模型可观测+昇腾生态+平台收入下降",
+      "reason": "大模型可观测+昇腾生态",
       "time": "13:24",
-      "seal": 5695444,
+      "seal": 16704426,
       "st": false
      },
      {
@@ -1993,7 +2021,7 @@
       "boardText": "首板",
       "reason": "铜价上涨+巨龙铜业+盐湖提锂",
       "time": "11:27",
-      "seal": 863460,
+      "seal": 39105121,
       "st": false
      },
      {
@@ -2004,7 +2032,7 @@
       "boardText": "首板",
       "reason": "机器人零部件+首次回购+薄膜铌酸锂",
       "time": "14:02",
-      "seal": 626612,
+      "seal": 36554637,
       "st": false
      },
      {
@@ -2015,7 +2043,7 @@
       "boardText": "首板",
       "reason": "支付安全+GPU认知数据库+信创数据库",
       "time": "09:40",
-      "seal": 6902651,
+      "seal": 70725402,
       "st": false
      },
      {
@@ -2026,7 +2054,7 @@
       "boardText": "首板",
       "reason": "无人机壳体+复合材料+风电",
       "time": "13:29",
-      "seal": 930672,
+      "seal": 75772212,
       "st": false
      },
      {
@@ -2037,7 +2065,7 @@
       "boardText": "首板",
       "reason": "资产重组+铜矿+民爆概念+西藏国资",
       "time": "10:58",
-      "seal": 336666,
+      "seal": 11533361,
       "st": false
      },
      {
@@ -2048,7 +2076,7 @@
       "boardText": "首板",
       "reason": "铜矿资源+矿山服务+铜价上涨",
       "time": "10:51",
-      "seal": 2290869,
+      "seal": 59584405,
       "st": false
      },
      {
@@ -2059,7 +2087,7 @@
       "boardText": "首板",
       "reason": "机器人丝杠+冷精密成形+滚柱丝杠",
       "time": "14:13",
-      "seal": 490446,
+      "seal": 25614162,
       "st": false
      },
      {
@@ -2070,7 +2098,7 @@
       "boardText": "首板",
       "reason": "高端装备智能制造+光栅传感器+长春光机所",
       "time": "10:08",
-      "seal": 2598820,
+      "seal": 127250244,
       "st": false
      },
      {
@@ -2081,7 +2109,7 @@
       "boardText": "首板",
       "reason": "AI攻击风险雷达+AI安全+网络安全",
       "time": "10:42",
-      "seal": 18581278,
+      "seal": 108361897,
       "st": false
      },
      {
@@ -2092,7 +2120,7 @@
       "boardText": "首板",
       "reason": "数据安全+防勒索+华为供应商",
       "time": "09:30",
-      "seal": 24551450,
+      "seal": 118288954,
       "st": false
      },
      {
@@ -2103,7 +2131,7 @@
       "boardText": "首板",
       "reason": "网络安全+卫星互联网安全+抗量子密码",
       "time": "13:09",
-      "seal": 831228.6,
+      "seal": 16048032,
       "st": false
      },
      {
@@ -2114,7 +2142,7 @@
       "boardText": "首板",
       "reason": "抗量子密码+金融POS芯片+RAID卡",
       "time": "09:53",
-      "seal": 13265803.3,
+      "seal": 135327440,
       "st": false
      },
      {
@@ -2125,7 +2153,7 @@
       "boardText": "首板",
       "reason": "金融安全服务+低空安全+国企改革",
       "time": "10:08",
-      "seal": 540432,
+      "seal": 10590966,
       "st": false
      },
      {
@@ -2136,7 +2164,7 @@
       "boardText": "首板",
       "reason": "AI应用+协同办公+财税数字化+Agentic架构",
       "time": "13:58",
-      "seal": 2294886,
+      "seal": 82468023,
       "st": false
      },
      {
@@ -2147,7 +2175,7 @@
       "boardText": "首板",
       "reason": "具身智能+AI收入增长",
       "time": "13:10",
-      "seal": 1008015,
+      "seal": 3864627,
       "st": false
      },
      {
@@ -2158,7 +2186,7 @@
       "boardText": "首板",
       "reason": "边缘AI+具身智能机器人+工业物联网",
       "time": "13:00",
-      "seal": 1371394.3,
+      "seal": 11543991.3,
       "st": false
      },
      {
@@ -2169,7 +2197,7 @@
       "boardText": "首板",
       "reason": "机器人结构件+承接订单+小批量试产",
       "time": "09:57",
-      "seal": 3515941,
+      "seal": 76910469,
       "st": false
      },
      {
@@ -2180,7 +2208,7 @@
       "boardText": "首板",
       "reason": "光模块现货涨价+硅光芯片+送样验证",
       "time": "09:37",
-      "seal": 2932072,
+      "seal": 72449171,
       "st": false
      },
      {
@@ -2191,7 +2219,7 @@
       "boardText": "首板",
       "reason": "AI漫剧+余禾文化+AI动画",
       "time": "09:42",
-      "seal": 1214440,
+      "seal": 11001950,
       "st": false
      },
      {
@@ -2202,7 +2230,7 @@
       "boardText": "首板",
       "reason": "海光天曦上线+AI智算+国产算力",
       "time": "13:55",
-      "seal": 962533.11,
+      "seal": 57441469,
       "st": false
      },
      {
@@ -2213,7 +2241,7 @@
       "boardText": "首板",
       "reason": "精密减速器+尼得科合作+机器人",
       "time": "13:23",
-      "seal": 3232398,
+      "seal": 176326170,
       "st": false
      },
      {
@@ -2224,7 +2252,7 @@
       "boardText": "首板",
       "reason": "网络安全+ASIC安全产品+海外业务放量",
       "time": "13:54",
-      "seal": 4907581.1,
+      "seal": 37069854,
       "st": false
      },
      {
@@ -2235,7 +2263,7 @@
       "boardText": "首板",
       "reason": "燃机TCS+自主可控PLC+工业AI",
       "time": "10:35",
-      "seal": 452960,
+      "seal": 6556596,
       "st": false
      },
      {
@@ -2246,7 +2274,7 @@
       "boardText": "首板",
       "reason": "铜价上涨+茶亭采矿权+玉龙三期",
       "time": "11:10",
-      "seal": 4249544,
+      "seal": 71917135,
       "st": false
      },
      {
@@ -2257,7 +2285,7 @@
       "boardText": "首板",
       "reason": "抗量子密码+AI安全+网络安全",
       "time": "10:53",
-      "seal": 10432236,
+      "seal": 65897972,
       "st": false
      },
      {
@@ -2268,7 +2296,7 @@
       "boardText": "首板",
       "reason": "柔性触觉传感器+机器人灵巧手+分散染料",
       "time": "14:15",
-      "seal": 497724,
+      "seal": 8599096,
       "st": false
      },
      {
@@ -2279,7 +2307,7 @@
       "boardText": "首板",
       "reason": "超节点+智算中心+Wi-Fi 7",
       "time": "09:42",
-      "seal": 18539550,
+      "seal": 514444190,
       "st": false
      },
      {
@@ -2301,7 +2329,7 @@
       "boardText": "首板",
       "reason": "网络安全+AI安全+算力交换机",
       "time": "13:58",
-      "seal": 1726431,
+      "seal": 16613167,
       "st": false
      },
      {
@@ -2312,7 +2340,7 @@
       "boardText": "首板",
       "reason": "前期回调+机器人结构件+行星滚柱丝杠",
       "time": "09:39",
-      "seal": 3741496,
+      "seal": 60777801,
       "st": false
      },
      {
@@ -2323,7 +2351,7 @@
       "boardText": "首板",
       "reason": "AI存储+企业级SSD+定增注册获批",
       "time": "10:42",
-      "seal": 2478864,
+      "seal": 62124007,
       "st": false
      },
      {
@@ -2334,7 +2362,7 @@
       "boardText": "首板",
       "reason": "网络安全+超节点+AI应用",
       "time": "13:01",
-      "seal": 2555712,
+      "seal": 36799199,
       "st": false
      },
      {
@@ -2345,7 +2373,7 @@
       "boardText": "首板",
       "reason": "网络安全+边缘AI+MAGI-2开源",
       "time": "14:07",
-      "seal": 9661307,
+      "seal": 395983940,
       "st": false
      },
      {
@@ -2356,7 +2384,7 @@
       "boardText": "首板",
       "reason": "AI运维+行业标准参编+短剧营销",
       "time": "13:18",
-      "seal": 710391,
+      "seal": 3528965,
       "st": false
      },
      {
@@ -2367,7 +2395,7 @@
       "boardText": "首板",
       "reason": "人形机器人+智元机器人+PEEK材料",
       "time": "10:00",
-      "seal": 4885182,
+      "seal": 81985104,
       "st": false
      },
      {
@@ -2378,7 +2406,7 @@
       "boardText": "首板",
       "reason": "人形机器人+机器人外覆盖件+汽车外饰件",
       "time": "13:56",
-      "seal": 4936910,
+      "seal": 108725980,
       "st": false
      },
      {
@@ -2389,7 +2417,7 @@
       "boardText": "首板",
       "reason": "定增过会+定制家居+控股权巩固",
       "time": "13:05",
-      "seal": 199980,
+      "seal": 10067680,
       "st": false
      },
      {
@@ -2400,7 +2428,7 @@
       "boardText": "首板",
       "reason": "中压UPS+数据中心电源+海外测试",
       "time": "09:45",
-      "seal": 2098497,
+      "seal": 70642154,
       "st": false
      },
      {
@@ -2411,7 +2439,7 @@
       "boardText": "首板",
       "reason": "谐波减速器+一体化压铸+汽车零部件",
       "time": "10:01",
-      "seal": 1275310,
+      "seal": 33756425,
       "st": false
      },
      {
@@ -2422,7 +2450,7 @@
       "boardText": "首板",
       "reason": "数据安全+数据库+定增募投",
       "time": "09:25",
-      "seal": 10863840,
+      "seal": 131469839,
       "st": false
      },
      {
@@ -2433,7 +2461,7 @@
       "boardText": "首板",
       "reason": "金融AI风控+智能体安全+智能办公",
       "time": "09:34",
-      "seal": 4518855,
+      "seal": 74784644,
       "st": false
      },
      {
@@ -2442,9 +2470,9 @@
       "name": "常山北明",
       "board": 1,
       "boardText": "首板",
-      "reason": "新能源电力+算力合作+词元工厂",
+      "reason": "华为昇腾+算力合作+新能源电力",
       "time": "09:53",
-      "seal": 9637460,
+      "seal": 165369480,
       "st": false
      },
      {
@@ -2455,7 +2483,7 @@
       "boardText": "首板",
       "reason": "算电协同+能源数字化+央企市值管理",
       "time": "14:17",
-      "seal": 433770,
+      "seal": 5705871.5,
       "st": false
      },
      {
@@ -2466,7 +2494,7 @@
       "boardText": "首板",
       "reason": "数据安全+数字人民币+量子加密",
       "time": "09:48",
-      "seal": 4580864,
+      "seal": 118142985,
       "st": false
      },
      {
@@ -2477,7 +2505,7 @@
       "boardText": "首板",
       "reason": "车路协同+交通具身智能+智慧交通",
       "time": "11:03",
-      "seal": 1193808,
+      "seal": 32985588,
       "st": false
      },
      {
@@ -2488,7 +2516,7 @@
       "boardText": "首板",
       "reason": "银企直联安全+银行系统改造+AI安全测试",
       "time": "09:25",
-      "seal": 14223633,
+      "seal": 246334760,
       "st": false
      },
      {
@@ -2499,7 +2527,7 @@
       "boardText": "首板",
       "reason": "铜价上涨+铜钴矿扩产+回购进展",
       "time": "11:27",
-      "seal": 6617748,
+      "seal": 196738180,
       "st": false
      },
      {
@@ -2510,7 +2538,7 @@
       "boardText": "首板",
       "reason": "数据安全+AI安全计算+云电脑",
       "time": "09:31",
-      "seal": 2148975.4,
+      "seal": 19118579,
       "st": false
      },
      {
@@ -2521,7 +2549,7 @@
       "boardText": "首板",
       "reason": "后量子密码机验证+智能体安全+金融AI",
       "time": "09:30",
-      "seal": 6668706,
+      "seal": 101643409,
       "st": false
      },
      {
@@ -2532,7 +2560,7 @@
       "boardText": "首板",
       "reason": "债权转让+非经常性收益+百货零售",
       "time": "09:45",
-      "seal": 1306008,
+      "seal": 25563240,
       "st": false
      },
      {
@@ -2543,7 +2571,7 @@
       "boardText": "首板",
       "reason": "项目中标+可转债收购获批+特种线缆",
       "time": "09:37",
-      "seal": 2577630,
+      "seal": 76144838,
       "st": false
      },
      {
@@ -2554,7 +2582,7 @@
       "boardText": "首板",
       "reason": "抗量子密评+银企直联防护+AI安全",
       "time": "09:55",
-      "seal": 33513046,
+      "seal": 204548830,
       "st": false
      },
      {
@@ -2565,7 +2593,7 @@
       "boardText": "首板",
       "reason": "金蝶战略合作+金融安全+AI安全",
       "time": "09:55",
-      "seal": 70960704,
+      "seal": 423529730,
       "st": false
      },
      {
@@ -2574,9 +2602,9 @@
       "name": "用友网络",
       "board": 1,
       "boardText": "首板",
-      "reason": "网络安全+AI应用+ERP+国产替代",
+      "reason": "财务系统安全+ERP+企业AI",
       "time": "10:17",
-      "seal": 5666216,
+      "seal": 84415267,
       "st": false
      },
      {
@@ -2587,7 +2615,7 @@
       "boardText": "首板",
       "reason": "数据安全+容灾备份+通信与指控",
       "time": "09:43",
-      "seal": 5525078,
+      "seal": 62485722,
       "st": false
      },
      {
@@ -2598,7 +2626,7 @@
       "boardText": "首板",
       "reason": "精炼铜关税+沪铜触及涨停+铜精矿采购",
       "time": "13:02",
-      "seal": 2285370,
+      "seal": 89162143,
       "st": false
      },
      {
@@ -2609,7 +2637,7 @@
       "boardText": "首板",
       "reason": "喜羊羊大电影+羊年IP+潮玩",
       "time": "10:37",
-      "seal": 3534597,
+      "seal": 79596594,
       "st": false
      },
      {
@@ -2620,7 +2648,7 @@
       "boardText": "首板",
       "reason": "金融支付安全+加密键盘+开源鸿蒙",
       "time": "09:30",
-      "seal": 9550656,
+      "seal": 121219027,
       "st": false
      },
      {
@@ -2631,7 +2659,7 @@
       "boardText": "首板",
       "reason": "数据安全+光网络+算力网络",
       "time": "10:50",
-      "seal": 2204152,
+      "seal": 40353323,
       "st": false
      },
      {
@@ -2642,7 +2670,7 @@
       "boardText": "首板",
       "reason": "减速器+精密传动+收购金旺达+地天板",
       "time": "13:55",
-      "seal": 2727616,
+      "seal": 25927898,
       "st": false
      },
      {
@@ -2651,9 +2679,9 @@
       "name": "乐凯胶片",
       "board": 1,
       "boardText": "首板",
-      "reason": "TAC光学膜+锂电隔膜+国企改革",
+      "reason": "TAC光学膜+锂电池隔膜+航天科技集团",
       "time": "14:52",
-      "seal": 306816,
+      "seal": 9789536,
       "st": false
      },
      {
@@ -2664,7 +2692,7 @@
       "boardText": "首板",
       "reason": "参股信息安全企业+航空空管+整改报告",
       "time": "13:03",
-      "seal": 382645,
+      "seal": 6235999,
       "st": false
      },
      {
@@ -2675,7 +2703,7 @@
       "boardText": "首板",
       "reason": "拟收购臻璟新材+PCB钻针+智慧水务",
       "time": "14:09",
-      "seal": 792756,
+      "seal": 21562524,
       "st": false
      },
      {
@@ -2686,7 +2714,7 @@
       "boardText": "首板",
       "reason": "液冷+数据中心+精密空调",
       "time": "10:19",
-      "seal": 1364620,
+      "seal": 46186280,
       "st": false
      },
      {
@@ -2697,7 +2725,7 @@
       "boardText": "首板",
       "reason": "AI影视+央视片单+委托理财",
       "time": "09:38",
-      "seal": 2588592,
+      "seal": 50920792,
       "st": false
      },
      {
@@ -2708,7 +2736,7 @@
       "boardText": "首板",
       "reason": "深圳本地股+黄金珠宝+珠宝加工",
       "time": "09:35",
-      "seal": 2770920,
+      "seal": 34530174,
       "st": false
      },
      {
@@ -2719,7 +2747,7 @@
       "boardText": "首板",
       "reason": "智慧医疗+合同能源托管+智慧城市",
       "time": "10:46",
-      "seal": 673379,
+      "seal": 28278912,
       "st": false
      },
      {
@@ -2730,7 +2758,7 @@
       "boardText": "首板",
       "reason": "捐赠到账+净资产为负+或被实施退市风险警示",
       "time": "09:30",
-      "seal": 2752128,
+      "seal": 57868397,
       "st": false
      }
     ]
@@ -7059,14 +7087,161 @@
   "tagId": 21103,
   "items": [
    {
+    "id": "5988369",
+    "title": "普源精电：累计回购公司股份33.5万股，支付1029.01万元",
+    "url": "https://news.10jqka.com.cn/20261231/87ff94642322606235e.shtml",
+    "time": 1798702357000,
+    "summary": "普源精电公告，公司此前审议通过以集中竞价交易方式回购公司股份方案，回购资金总额不低于人民币3000万元（含）且不超过人民币5000万元（含），回购股份价格不超过人民币63.75元/股，回购股份用于员工持股计划或股权激励。2026年12月，公司未通过上海证券交易所交易系统以集中竞价交易方式回购公司股份。截至2026年12月31日，公司通过上海证券交易所交易系统以集中竞价交易方式回购公司股份33.5万股，占公司总股本2.19亿股的0.15%，最高成交价为32.8元/股，最低成交价为28.44元/股，支付的资金总额为人民币1029.01万元（不含印花税、交易佣金等交易费用）。",
+    "tags": [
+     "公告",
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5988368",
+    "title": "恒力石化：累计回购公司股份1113.41万股，支付1.72亿元",
+    "url": "https://news.10jqka.com.cn/20261231/e521796099370775682.shtml",
+    "time": 1798702352000,
+    "summary": "恒力石化公告，公司此前审议通过第五期以集中竞价交易方式回购股份方案，回购资金总额不低于人民币2亿元（含），不超过人民币3亿元（含），回购价格不超过人民币25元/股（含），回购股份用于员工持股计划或股权激励。截至2026年12月31日，公司通过集中竞价交易方式累计回购股份数量1113.41万股，已回购股份占公司总股本的0.16%，成交的最低价格15.29元/股，成交的最高价格15.84元/股，已支付的总金额为1.72亿元（不含佣金、过户费等交易费用）。",
+    "tags": [
+     "公告",
+     "A股"
+    ]
+   },
+   {
+    "id": "5988366",
+    "title": "上海凤凰：子公司金开投资100%股权完成过户，收回款项合计2.05亿元",
+    "url": "https://news.10jqka.com.cn/20261231/2a01667250351958b6b.shtml",
+    "time": 1798702339000,
+    "summary": "上海凤凰公告，公司此前通过上海联合产权交易所公开挂牌转让所持全资子公司金开投资100%股权及相关债权，受让方为北芳储运，成交价格为1.38亿元。截至公告披露日，公司已全额收到股权转让价款1.38亿元，金开投资100%股权已完成产权交接及工商变更登记，公司已收回对和叶实业、和宇实业享有的6726.04万元债权，收回款项合计2.05亿元，本次交易已实施完毕，金开投资不再纳入公司合并报表范围。",
+    "tags": [
+     "公告",
+     "A股"
+    ]
+   },
+   {
+    "id": "5988365",
+    "title": "西安英孚瑞非制冷红外探测器封测产业化项目二期投产",
+    "url": "https://news.10jqka.com.cn/20261231/2668645775515487da3.shtml",
+    "time": 1798702338000,
+    "summary": "据富吉瑞消息，12月29日下午，全资子公司西安英孚瑞科技有限公司非制冷红外探测器封测产业化项目二期投产。二期项目的投产，进一步提升了英孚瑞在非制冷红外探测器封装测试环节的产业化能力，也为富吉瑞红外产业链的整体布局提供了有力支撑。（人民财讯）",
+    "tags": [
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5988352",
+    "title": "上海市新增14款已完成登记的生成式人工智能服务",
+    "url": "https://news.10jqka.com.cn/20261231/b484605666050831beb.shtml",
+    "time": 1798702098000,
+    "summary": "12月31日，据“网信上海”微信公众号消息，截至12月31日，上海市新增14款已完成登记的生成式人工智能服务，累计已完成302款生成式人工智能服务登记。",
+    "tags": [
+     "美股",
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5988344",
+    "title": "工信部发布关于防范攻击篡改银企直联支付指令实施资金盗转的风险提示",
+    "url": "https://news.10jqka.com.cn/20261231/47bc682248082624cce.shtml",
+    "time": 1798701956000,
+    "summary": "近日，工业和信息化部网络安全威胁和漏洞信息共享平台（NVDB）监测发现，有攻击者借助人工智能等攻击工具，利用暴露在公共互联网的办公系统、财务系统、银企直联系统及基础软件等高危漏洞，以及相关系统API接口无认证或弱鉴权等缺陷实施网络攻击，伪造付款指令并通过银企直联通道盗转企业和机构账户资金，危害严重。建议相关单位及时排查并采取防范措施。一是全面排查修复办公系统、财务系统、银企直联系统，以及Windows操作系统等基础软件安全漏洞，并关注相关厂商安全公告，及时更新产品版本。二是全面排查银企直联相关系统API接口鉴权和认证机制，确保使用强口令并定期轮换。同时，可采取增加API接口限流、非工作时段停用等安全策略。三是全面收敛互联网暴露面，非必要禁止将办公系统、财务系统、银企直联系统等直接接入公共互联网，或采取VPN接入、限制源IP地址访问等安全隔离措施。",
+    "tags": [
+     "A股"
+    ]
+   },
+   {
+    "id": "5988339",
+    "title": "外交部：人工智能发展得越快，越需要解决好如何发展、如何治理的问题",
+    "url": "https://news.10jqka.com.cn/20261231/3cd2952103642647dfd.shtml",
+    "time": 1798701845000,
+    "summary": "12月31日，外交部发言人毛宁主持例行记者会。有记者提问，临近年底许多国内外辞典期刊和机构评审的年度词汇都与AI有关，聚焦AI发展的机遇风险以及AI时代的人的主体性，认为AI逼近技术起点和失控拐点。同时，近期美国AI头部企业却曝出通过批量采购图书和破坏性扫描训练自身大模型，但限制外部用户使用大模型，这一做法在国际上遭致大量批评和抵制，发言人有何评论？毛宁表示，人工智能发展得越快，越需要解决好如何发展、如何治理的问题。中方一贯主张人工智能应当以人为本、向上向善，始终受控于人，造福于民。人工智能不是少数国家和企业的专属，人工智能的红利应由全人类共享，构筑排他性壁垒，谋求技术垄断，只会限制创新空间，加剧数字鸿沟。各方应当在联合国和世界人工智能合作组织的框架下，加强对话合作，共同探索公正合理的治理体系，确保人工智能普惠包容、安全有序地发展。（澎湃新闻）",
+    "tags": [
+     "美股",
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5988338",
+    "title": "外交部：愿同包括俄罗斯在内的各国开展航天合作",
+    "url": "https://news.10jqka.com.cn/20261231/6bb0758830114417c11.shtml",
+    "time": 1798701833000,
+    "summary": "12月31日，外交部发言人毛宁主持例行记者会。有记者问，俄罗斯和中国最近在航天领域开展了积极合作，请问从国家和民间外交的角度来看，中俄在这个领域的联合项目前景如何？两国的这些努力能否有助于维护和平与安全，推进在2027年及可预见的未来的国际多边合作？毛宁表示，中俄两国在航天领域保持着密切的合作，为国际航天事业作出积极贡献。探索浩瀚宇宙是人类共同的事业和梦想，中方愿在平等互利、和平利用、包容发展的基础上，同包括俄罗斯在内的各国开展航天合作。（央视新闻）",
+    "tags": [
+     "美股",
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5988298",
+    "title": "三部金融领域重要法律完成制定修改",
+    "url": "https://news.10jqka.com.cn/20261231/acd4178212840505d3a.shtml",
+    "time": 1798701482000,
+    "summary": "12月31日，十四届全国人大常委会第二十六次会议表决通过金融法、新修订的银行业监督管理法、关于修改中国人民银行法的决定，均自2027年4月1日起施行。金融法是我国金融领域管总的基础性、综合性、统领性法律，定位于金融法律体系中的“1”，发挥指导、统领、规范作用。新修订的银行业监督管理法强化穿透式监管，完善监管举措，加强金融消费者权益保护，加强数字化监管等。修改中国人民银行法，加快完善中央银行制度，进一步健全宏观审慎制度框架，明确宏观审慎管理目标，统筹发展和安全等。立修并重，我国金融法治建设迎来重要里程碑，以法治护航金融高质量发展，更好守护百姓“钱袋子”。（新华社）",
+    "tags": [
+     "A股",
+     "港股",
+     "美股"
+    ]
+   },
+   {
+    "id": "5988317",
+    "title": "国防部：辽宁舰编队此次砺剑深蓝是年度例行性安排",
+    "url": "https://news.10jqka.com.cn/20261231/984e6907687074941c0.shtml",
+    "time": 1798701440000,
+    "summary": "12月31日下午，国防部举行例行记者会，国防部新闻发言人张晓刚大校发布消息。记者：据报道，近日辽宁舰编队完成远海实战化训练，任务时间长达2个多月，创造长周期海上部署纪录。有分析认为，航母常态化部署本身就是战略威慑，中国航母已具备远离本土作战部署的能力。请问对此有何评论？张晓刚：航母的征途在远海大洋，我们的使命是捍卫和平。辽宁舰编队此次砺剑深蓝，是年度例行性安排，安全顺利完成各项训练任务，有效检验和提升航母编队体系作战能力。（央视新闻）",
+    "tags": [
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5988315",
+    "title": "特朗普签署法案禁止中国汽车进入美国市场，中方：强烈不满，坚决反对",
+    "url": "https://news.10jqka.com.cn/20261231/b1d9583394525149865.shtml",
+    "time": 1798701432000,
+    "summary": "12月31日，外交部发言人毛宁主持例行记者会。有记者提问，据彭博社援引知情人士报道，美国总统特朗普已于周三签署了《联网汽车安全法案》，该法案将禁止中国汽车进入美国市场。外交部对此有何评论？毛宁表示，美方违背市场经济规律，泛化国家安全概念，将经贸问题政治化、武器化，中方对此强烈不满，坚决反对。毛宁指出，这种保护主义措施，损害美国消费者的利益，无助于美国产业发展，破坏全球产供链稳定。中方将坚决维护自身的正当合法权益。（北京日报）",
+    "tags": [
+     "港股",
+     "A股"
+    ]
+   },
+   {
+    "id": "5988301",
+    "title": "十四届全国人大五次会议将于2027年3月5日在京召开",
+    "url": "https://news.10jqka.com.cn/20261231/2ad7607709569907fab.shtml",
+    "time": 1798701170000,
+    "summary": "全国人大常委会会议12月31日表决通过了关于召开十四届全国人大五次会议的决定。根据决定，十四届全国人大五次会议于2027年3月5日在北京召开。政协第十四届全国委员会日前召开主席会议，建议全国政协十四届五次会议于2027年3月4日在北京召开。（新华社）",
+    "tags": [
+     "A股",
+     "港股"
+    ]
+   },
+   {
+    "id": "5988287",
+    "title": "国内航线燃油附加费1月5日起大幅下降",
+    "url": "https://news.10jqka.com.cn/20261231/3f6a365009262939be6.shtml",
+    "time": 1798700881000,
+    "summary": "记者从飞常准APP获悉，其接航司通知，自2027年1月5日起，调整国内航线旅客运输燃油附加费征收标准。800公里（含）以下航段向每位成人旅客收取燃油费50元；800公里以上航段向每位成人旅客收取燃油费90元，较此前分别下调了30元和60元。（财联社）",
+    "tags": [
+     "港股",
+     "A股"
+    ]
+   },
+   {
     "id": "5988286",
     "title": "全国人大常委会会议表决通过金融法",
     "url": "https://news.10jqka.com.cn/20261231/be4e150260898238e51.shtml",
     "time": 1798700868000,
     "summary": "12月31日下午，十四届全国人大常委会第二十六次会议表决通过金融法，自2027年4月1日起施行。(新华社)",
     "tags": [
-     "港股",
-     "A股"
+     "A股",
+     "港股"
     ]
    },
    {
@@ -7116,7 +7291,7 @@
     "title": "A股收评：沪指低开高走收涨0.76%，重回3600点，网络安全、金属铜板块表现强势",
     "url": "https://news.10jqka.com.cn/20261231/b19b993459937144bd4.shtml",
     "time": 1798700458000,
-    "summary": "A股三大指数今日集体上涨，截至收盘，上证指数涨0.76%，深证成指涨1.68%，创业板指涨1.45%，北证50涨2.43%，科创50指数涨1.69%。全市场成交额4759亿元，较上日放量608亿元，全市场超4700只个股收涨。板块题材上，数据安全、软件开发、金属铜、网络安全、电子身份证板块涨幅居前；赛马概念、银行、厨卫电器、造纸、房地产板块跌幅居前。盘面上，数据安全板块高开高走延续强势表现，三未信安盘中创新高，吉大正元、中新赛克3连板，电科数字2连板，山石网科、迪普科技、航天发展、英方软件、京北方、证通电子、恒为科技、三六零、同有科技、盛邦安全、国芯科技、邦彦技术、楚天龙、奇安信、众诚科技、海量数据、格尔软件、南天信息、天融信、优刻得、紫光股份、信雅达、网宿科技、星环科技、博睿数据、瑞斯康达、常山北明涨停，安博通、国民技术、达梦数据、安恒信息、深信服涨超15%。受美国加征关税消息影响，金属铜板块大幅上涨，盛龙股份2连板，金诚信、藏格矿业、洛阳钼业、北方铜业、西部矿业涨停，紫金矿业、河钢资源、盛屯矿业、华新科技、铜陵有色跟涨。减速器板块震荡走高，斯菱智驱盘中创新高，宁波东力、宁波华翔、粤宏远A、多利科技涨停，长盈精密涨超15%，星源卓镁涨超10%，科达利、五洲新春、丰立智能、美湖股份跟涨。银行板块逆市下挫，沪农商行、交通银行、农业银行跌幅居前。",
+    "summary": "A股三大指数今日集体上涨，截至收盘，上证指数涨0.76%，深证成指涨1.68%，创业板指涨1.45%，北证50涨2.43%，科创50指数涨1.69%。全市场成交额13184亿元，较上日放量608亿元，全市场超4700只个股收涨。板块题材上，数据安全、软件开发、金属铜、网络安全、电子身份证板块涨幅居前；赛马概念、银行、厨卫电器、造纸、房地产板块跌幅居前。盘面上，数据安全板块高开高走延续强势表现，三未信安盘中创新高，吉大正元、中新赛克3连板，电科数字2连板，山石网科、迪普科技、航天发展、英方软件、京北方、证通电子、恒为科技、三六零、同有科技、盛邦安全、国芯科技、邦彦技术、楚天龙、奇安信、众诚科技、海量数据、格尔软件、南天信息、天融信、优刻得、紫光股份、信雅达、网宿科技、星环科技、博睿数据、瑞斯康达、常山北明涨停，安博通、国民技术、达梦数据、安恒信息、深信服涨超15%。受美国加征关税消息影响，金属铜板块大幅上涨，盛龙股份2连板，金诚信、藏格矿业、洛阳钼业、北方铜业、西部矿业涨停，紫金矿业、河钢资源、盛屯矿业、华新科技、铜陵有色跟涨。减速器板块震荡走高，斯菱智驱盘中创新高，宁波东力、宁波华翔、粤宏远A、多利科技涨停，长盈精密涨超15%，星源卓镁涨超10%，科达利、五洲新春、丰立智能、美湖股份跟涨。银行板块逆市下挫，沪农商行、交通银行、农业银行跌幅居前。",
     "tags": [
      "A股",
      "异动"
@@ -7350,152 +7525,6 @@
     "tags": [
      "A股"
     ]
-   },
-   {
-    "id": "5988085",
-    "title": "纽约举行抗议活动 反对美政府对古巴滥用武力",
-    "url": "https://news.10jqka.com.cn/20261231/c5e27605270848977db.shtml",
-    "time": 1798697066000,
-    "summary": "12月30日，美国纽约举行示威抗议活动，反对美国政府对古巴发动军事行动。多名抗议者在接受总台央视记者采访时谴责美国政府滥用武力，质疑美方动武理由。当天傍晚，数百名抗议者聚集在纽约曼哈顿公共图书馆门前。他们挥舞着古巴国旗，高呼反战口号，高举“不向古巴开战”“结束对古巴封锁”等标语，呼吁美国政府停止军事行动，尊重古巴主权。纽约抗议者威尔：我们来到这里是为了表达（对古巴的）支持。古巴经历了太多苦难。在抗议现场，多名美国民众认为，美国政府所谓的“安全威胁”不过是动武的借口，其背后有着经济利益的考量。纽约抗议者乔：实际上（美国政府）是觊觎古巴的钴资源，我确信这一切都是因为这个。那些无人机并没有给佛罗里达州沿海地区带来安全威胁，这完全是谎言。纽约抗议者菲齐伊斯姆：我们不希望有人被杀害。我们已经非常安全了，没有任何理由让人们丧命。（央视新闻）",
-    "tags": [
-     "美股",
-     "港股",
-     "A股"
-    ]
-   },
-   {
-    "id": "5988052",
-    "title": "粤宏远Ａ上演“地天板”",
-    "url": "https://news.10jqka.com.cn/20261231/6aa44748771049889a5.shtml",
-    "time": 1798696566000,
-    "summary": "粤宏远Ａ盘中涨停，上演“地天板”，现报7.82元，成交额11.56亿元。",
-    "tags": [
-     "异动",
-     "A股"
-    ]
-   },
-   {
-    "id": "5988051",
-    "title": "A股三大指数午后持续拉升，沪指重回3600点",
-    "url": "https://news.10jqka.com.cn/20261231/917f324553249690618.shtml",
-    "time": 1798696511000,
-    "summary": "A股三大指数午后持续拉升，沪指涨0.5%，重新站上3600点，深证成指涨1.21%，创业板指涨0.77%。网络安全板块大涨掀涨停潮，贵金属、工业金属板块表现活跃。",
-    "tags": [
-     "异动",
-     "A股"
-    ]
-   },
-   {
-    "id": "5988030",
-    "title": "到2030年我国智能化煤矿产能比例将达到75%以上",
-    "url": "https://news.10jqka.com.cn/20261231/8dd42751264709521af.shtml",
-    "time": 1798695780000,
-    "summary": "国家能源局、国家矿山安监局近日联合修订印发《煤矿智能化建设指南（2026年）》，提出到2030年，井工煤矿、露天煤矿、选煤厂核心生产环节实现少人无人常态化作业，智能化煤矿产能比例提升至75%以上。未来，煤矿发展更加注重系统集成融合应用。井工煤矿聚焦地质、掘进、采煤联动协同；露天煤矿把地质、穿爆、采运排串起来；选煤厂聚焦分级分选、煤泥水处理等环节联通，并以“人工智能+”为升级主线，推动人工智能融入生产调度优化、无人作业控制等关键环节，促进煤矿智能化由单点自动化向智能研判、自主决策升级。常态化运行也被摆在更重的位置，在关键场景增设常态化运行要求，明确设备在线率、系统稳定运行率、智能功能投用率等可采集、可核验的指标，着力破解“重建设、轻运维”。在安全上，构建多灾害耦合智能判识模型，推动灾害防控由被动处置向超前预判、智能联动升级；推进井下危险繁重岗位机器人替代，从源头减少人员暴露风险。到2035年，煤矿智能化核心技术装备体系及标准规范成熟完善，无人化作业实现规模化常态化应用。（央视新闻）",
-    "tags": [
-     "港股",
-     "A股"
-    ]
-   },
-   {
-    "id": "5988014",
-    "title": "消息人士：美中情局评估发现古巴自制无人机无法抵达美国本土",
-    "url": "https://news.10jqka.com.cn/20261231/8a972471745286869dc.shtml",
-    "time": 1798695127000,
-    "summary": "据美国方面12月30日消息，有多名消息人士称，美国中央情报局近期评估发现，古巴自制的无人机无法抵达美国本土，这一结论令特朗普政府对古巴动武的理由遭到质疑。据悉，美国2026年年初对委内瑞拉发动军事行动，强行控制马杜罗夫妇并把他们带至美国后，古巴开始着手提升其无人机制造能力。但这些无人机旨在用于防御美国入侵，而非对美国本土发动先发制人的打击。还有熟悉相关情报的人士称，一些古巴官员担心，积累或制造远程武器可能会给美国军事打击古巴提供借口。美军12月28日凌晨对古巴发动空袭。特朗普当天称，美军已摧毁位于哈瓦那港的军事设施和海军造船厂，并摧毁其进攻性无人机和导弹项目。据披露，当天下午，包括国务卿鲁比奥、国防部长赫格塞思、中央情报局局长拉特克利夫在内的多名美国官员向国会高层做了关于对古巴军事打击行动的电话简报。美政府方面在简报会上称，尽管对美国“没有迫在眉睫的威胁”，但古巴只要拥有任何无人机能力都对美构成威胁，足以证明对其使用军事力量是正当的，而且“古巴因其靠近美国而具有独特性”。（央视新闻）",
-    "tags": [
-     "美股",
-     "港股",
-     "A股"
-    ]
-   },
-   {
-    "id": "5988010",
-    "title": "多家支付机构密集收到风险提示 要求关注AI网络攻击风险",
-    "url": "https://news.10jqka.com.cn/20261231/66b845260557929576e.shtml",
-    "time": 1798694929000,
-    "summary": "记者从华北、华东、华南地区多家支付机构获悉，近期支付机构密集收到不同部门的网络安全风险提醒。其中，部分地区已通知辖内机构召开相关会议，有机构人士透露，在收到的通知中明确提示关注AI风险。\n\n从机构应对情况来看，已有支付机构向全体员工下发安全通知，同步向企业客户发布风险提示，明确提出严禁无人值守自动签名、不得无条件使用U盾等要求。另有机构要求员工限期修改财务系统密码。有跨境支付机构人士确认，近期确实遭遇了一些网络攻击，但目前尚未造成损失。 （财联社）",
-    "tags": [
-     "A股"
-    ]
-   },
-   {
-    "id": "5987999",
-    "title": "减速器板块走高，宁波东力涨停",
-    "url": "https://news.10jqka.com.cn/20261231/8087863467680513252.shtml",
-    "time": 1798694671000,
-    "summary": "减速器板块走高，宁波东力涨停，宁波华翔此前封板，长盈精密、星源卓镁、斯菱智驱涨超10%，秦川机床、五洲新春、襄阳轴承、光洋股份、金帝股份等跟涨。相关ETF方面，机器人ETF广发（159050）涨3.48%，成交额9631.6万元，机器人ETF易方达（159530）涨3.61%，成交额17.45亿元。",
-    "tags": [
-     "异动",
-     "A股"
-    ]
-   },
-   {
-    "id": "5987985",
-    "title": "贝莱德（BlackRock）对ASMPT的多头持仓比例增至7.44%",
-    "url": "https://news.10jqka.com.cn/20261231/74ca081056253501e5f.shtml",
-    "time": 1798694415000,
-    "summary": "据香港交易所披露，贝莱德（BlackRock）对ASMPT Ltd.的多头持仓比例于2026年12月28日从5.88%增至7.44%。",
-    "tags": [
-     "A股"
-    ]
-   },
-   {
-    "id": "5987984",
-    "title": "贝莱德（BlackRock）对洛阳钼业的多头持仓比例增至9.5%",
-    "url": "https://news.10jqka.com.cn/20261231/dc7603810658056896e.shtml",
-    "time": 1798694411000,
-    "summary": "据香港交易所披露，贝莱德（BlackRock）对洛阳栾川钼业集团股份有限公司 - H股的多头持仓比例于2026年12月28日从8.31%增至9.5%。",
-    "tags": [
-     "港股",
-     "A股"
-    ]
-   },
-   {
-    "id": "5987982",
-    "title": "贝莱德（BlackRock）对万洲国际的多头持仓比例增至7.13%",
-    "url": "https://news.10jqka.com.cn/20261231/5256995156907626ccb.shtml",
-    "time": 1798694406000,
-    "summary": "据香港交易所披露，贝莱德（BlackRock）对万洲国际有限公司的多头持仓比例于2026年12月28日从6.54%增至7.13%。",
-    "tags": [
-     "美股",
-     "港股",
-     "A股"
-    ]
-   },
-   {
-    "id": "5987981",
-    "title": "贝莱德（BlackRock）对长实集团的多头持仓比例增至5.09%",
-    "url": "https://news.10jqka.com.cn/20261231/0de7952207234684410.shtml",
-    "time": 1798694403000,
-    "summary": "据香港交易所披露，贝莱德（BlackRock）对长江实业集团有限公司的多头持仓比例于2026年12月28日从4.75%增至5.09%。",
-    "tags": [
-     "美股",
-     "港股",
-     "A股"
-    ]
-   },
-   {
-    "id": "5987962",
-    "title": "交易商协会细化承销定价自律规则 一二级倒挂设5BP上限",
-    "url": "https://news.10jqka.com.cn/20261231/7488786088959508e35.shtml",
-    "time": 1798694202000,
-    "summary": "近日，中国银行间市场交易商协会组织召开银行间市场乱象整治暨促进债券市场高质量发展座谈会。据了解会议主要内容，包括债务融资工具发行前确定相关参照估值，一二级倒挂不超过5个基点（BP），单只债券自营、理财投资各自不超过10%等。另外，关于债务融资工具承销发行定价自律承诺有关事项的问答文件对上述内容进行了细化解释。（中证金牛座）",
-    "tags": [
-     "A股",
-     "港股",
-     "美股"
-    ]
-   },
-   {
-    "id": "5987966",
-    "title": "医疗服务板块走高，南模生物涨超10%",
-    "url": "https://news.10jqka.com.cn/20261231/1f70172636015967894.shtml",
-    "time": 1798694118000,
-    "summary": "医疗服务板块走高，南模生物涨超10%，药康生物、益诺思、毕得医药、成都先导、美迪西等跟涨。相关ETF方面，医疗ETF易方达（159847）涨1.5%，成交额730.43万元，医疗器械ETF华夏（562600）涨1.07%，成交额353.62万元。",
-    "tags": [
-     "异动",
-     "A股"
-    ]
    }
   ]
  },
@@ -7563,7 +7592,7 @@
  ],
  "sectors": {
   "date": "2026-12-31",
-  "updatedAt": "2026-12-31 15:07:47",
+  "updatedAt": "2026-12-31 15:36:51",
   "industry": {
    "count": 320,
    "top1d": [
@@ -9332,97 +9361,97 @@
        "time": "09:53"
       },
       {
-       "thscode": "000938.SZ",
-       "code": "000938",
-       "name": "紫光股份",
-       "pct": 10.015773,
-       "price": 27.9,
-       "turnover": 4079877500,
-       "hotRank": 14,
-       "heat": "2186693",
+       "thscode": "601360.SH",
+       "code": "601360",
+       "name": "三六零",
+       "pct": 9.960159,
+       "price": 11.04,
+       "turnover": 4111385800,
+       "hotRank": 8,
+       "heat": "3607952",
        "board": 1,
        "boardText": "首板",
-       "time": "09:42"
+       "time": "09:55"
       }
      ],
      "related": [
       {
-       "thscode": "300017.SZ",
-       "code": "300017",
-       "name": "网宿科技",
-       "pct": 19.989749,
-       "price": 23.41,
-       "turnover": 5803130700,
-       "hotRank": 31,
-       "heat": "1639540",
-       "board": 1,
-       "boardText": "首板",
-       "time": "14:07"
-      },
-      {
-       "thscode": "300302.SZ",
-       "code": "300302",
-       "name": "同有科技",
-       "pct": 19.98002,
-       "price": 24.02,
-       "turnover": 1328913060,
+       "thscode": "300768.SZ",
+       "code": "300768",
+       "name": "迪普科技",
+       "pct": 20.009551,
+       "price": 25.13,
+       "turnover": 1608031900,
        "hotRank": null,
        "heat": null,
+       "board": 1,
+       "boardText": "首板",
+       "time": "13:58"
+      },
+      {
+       "thscode": "688561.SH",
+       "code": "688561",
+       "name": "奇安信-U",
+       "pct": 20.005058,
+       "price": 47.45,
+       "turnover": 3066023800,
+       "hotRank": 36,
+       "heat": "1479861",
        "board": 1,
        "boardText": "首板",
        "time": "10:42"
       },
       {
-       "thscode": "300077.SZ",
-       "code": "300077",
-       "name": "国民技术",
-       "pct": 15.780446,
-       "price": 20.25,
-       "turnover": 2241856800,
-       "hotRank": 65,
-       "heat": "1022509",
-       "board": null,
-       "boardText": "",
-       "time": ""
-      },
-      {
-       "thscode": "300454.SZ",
-       "code": "300454",
-       "name": "深信服",
-       "pct": 15.659742,
-       "price": 205.99,
-       "turnover": 5953255400,
-       "hotRank": 30,
-       "heat": "1647056",
-       "board": null,
-       "boardText": "",
-       "time": ""
-      },
-      {
-       "thscode": "300369.SZ",
-       "code": "300369",
-       "name": "绿盟科技",
-       "pct": 13.898501,
-       "price": 19.75,
-       "turnover": 2883558200,
-       "hotRank": 32,
-       "heat": "1540156",
-       "board": null,
-       "boardText": "",
-       "time": ""
-      },
-      {
-       "thscode": "300378.SZ",
-       "code": "300378",
-       "name": "鼎捷数智",
-       "pct": 13.670257,
-       "price": 41.16,
-       "turnover": 1335288230,
+       "thscode": "688031.SH",
+       "code": "688031",
+       "name": "星环科技-U",
+       "pct": 20,
+       "price": 66.72,
+       "turnover": 1023183860,
        "hotRank": null,
        "heat": null,
-       "board": null,
-       "boardText": "",
-       "time": ""
+       "board": 1,
+       "boardText": "首板",
+       "time": "09:40"
+      },
+      {
+       "thscode": "688435.SH",
+       "code": "688435",
+       "name": "英方软件",
+       "pct": 20,
+       "price": 45.6,
+       "turnover": 334436160,
+       "hotRank": null,
+       "heat": null,
+       "board": 1,
+       "boardText": "首板",
+       "time": "09:30"
+      },
+      {
+       "thscode": "688158.SH",
+       "code": "688158",
+       "name": "优刻得-W",
+       "pct": 19.99189,
+       "price": 29.59,
+       "turnover": 1282172550,
+       "hotRank": null,
+       "heat": null,
+       "board": 1,
+       "boardText": "首板",
+       "time": "13:55"
+      },
+      {
+       "thscode": "688030.SH",
+       "code": "688030",
+       "name": "山石网科",
+       "pct": 19.983065,
+       "price": 28.34,
+       "turnover": 769544910,
+       "hotRank": null,
+       "heat": null,
+       "board": 1,
+       "boardText": "首板",
+       "time": "13:54"
       }
      ]
     },
