@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="apanel-build" content="2026-12-30-date3" />
+<meta name="apanel-build" content="2027-01-01-sync1" />
 <!-- 手机（iOS）加到主屏幕后按“应用”方式全屏运行 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="涨见" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="app-version" content="20261230-date3" />
+<meta name="app-version" content="20270101-sync1" />
 <meta name="theme-color" content="#ffffff" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -19132,6 +19132,21 @@ async function auctionRefreshLockedDisplay(data) {
   } catch (e) { /* 行情更新失败不影响已锁定名单 */ }
 }
 
+/** App 内同步到更新的共享档案后，刷新竞价展示（休市/等待态也要刷新“上一交易日优选”与候选池日期） */
+function auctionRefreshAfterSync() {
+  try {
+    if (typeof ACTIVE_SECTION === 'undefined' || ACTIVE_SECTION !== 'sec-auction') return;
+    if (AUCTION.loading) return;
+    var st = auctionLockWindow();
+    var hasToday = !!(AUCTION.data || auctionLoadLock());
+    if (hasToday || (st && (st.state === 'open' || st.state === 'late' || st.state === 'post'))) {
+      auctionEnsure(false).catch(function () {});
+      return;
+    }
+    renderAuctionPending(st ? st.note : '');
+  } catch (e) {}
+}
+
 async function auctionEnsure(force) {
   if (AUCTION.loading) return AUCTION.data;
   AUCTION.armed = true;
@@ -23127,8 +23142,12 @@ if (document.readyState === 'loading') {
    ths-data.json / auction-daily.json / auction-candidates.json，仅在内容确实更新时替换并重绘。 */
 (function () {
   var nativeApp = false;
-  try { nativeApp = (typeof inIpaApp === 'function') && inIpaApp(); } catch (e) { nativeApp = false; }
+  try { var __cap = window.Capacitor; nativeApp = !!(__cap && (typeof __cap.isNativePlatform === 'function' ? __cap.isNativePlatform() : true)); } catch (e) { nativeApp = false; }
+  try { if (!nativeApp && typeof inIpaApp === 'function') nativeApp = !!inIpaApp(); } catch (e) {}
   if (!nativeApp) return;
+  window.__zjIsNativeApp = function () {
+    try { var C = window.Capacitor; return !!(C && (typeof C.isNativePlatform === 'function' ? C.isNativePlatform() : true)); } catch (e) { return false; }
+  };
   var MIRRORS = [
     'https://raw.githubusercontent.com/yuovo/a-share-analysis-panel/main/',
     'https://cdn.jsdelivr.net/gh/yuovo/a-share-analysis-panel@main/',
@@ -23191,7 +23210,7 @@ if (document.readyState === 'loading') {
       if (cur && cur >= maxDay) return;
       if (auctionApplySharedArchive(d)) {
         changed = true;
-        try { if (typeof renderAuction === 'function' && ACTIVE_SECTION === 'sec-auction') renderAuction(); } catch (e) {}
+        try { if (typeof auctionRefreshAfterSync === 'function') auctionRefreshAfterSync(); } catch (e) {}
       }
     }).catch(function () {});
     var t3 = fetchMirror('auction-candidates.json').then(function (d) {

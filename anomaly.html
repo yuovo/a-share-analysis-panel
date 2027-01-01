@@ -252,7 +252,7 @@ textarea.note:focus{border-color:#a9c4ff}
   function isST(it) { return !!it.st || /ST/i.test(String(it.name || '')); }
 
   /* ---------------- 数据 ---------------- */
-  function loadData(force) {
+  function loadLocalData(force) {
     return fetch('./ths-data.json' + (force ? ('?t=' + Date.now()) : ''), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
@@ -260,6 +260,75 @@ textarea.note:focus{border-color:#a9c4ff}
         DATA = d;
         onData();
       });
+  }
+
+  /* ---------------- App（IPA 内置版）联网时自动同步最新快照 ---------------- */
+  function isNativeApp() {
+    try { var C = window.Capacitor; return !!(C && (typeof C.isNativePlatform === 'function' ? C.isNativePlatform() : true)); } catch (e) { return false; }
+  }
+  function thsMs(d) {
+    if (!d) return 0;
+    var ms = Number(d.generatedAtMs);
+    if (isFinite(ms) && ms > 0) return ms;
+    var t = Date.parse(String(d.generatedAt || '').replace(' ', 'T') + '+08:00');
+    return isFinite(t) ? t : 0;
+  }
+  var IPA_SYNC = { at: 0, busy: false, okAt: 0 };
+  var THS_MIRRORS = [
+    'https://raw.githubusercontent.com/yuovo/a-share-analysis-panel/main/',
+    'https://cdn.jsdelivr.net/gh/yuovo/a-share-analysis-panel@main/',
+    'https://yuovo.github.io/a-share-analysis-panel/'
+  ];
+  function ipaFetchJson(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var settled = false, ac = null;
+      try { ac = new AbortController(); } catch (e) {}
+      var timer = setTimeout(function () { if (settled) return; settled = true; try { if (ac) ac.abort(); } catch (e) {} reject(new Error('timeout')); }, ms);
+      try {
+        window.fetch(url, { cache: 'no-store', signal: ac ? ac.signal : undefined })
+          .then(function (r) { if (!r || !r.ok) throw new Error('HTTP ' + (r ? r.status : 0)); return r.json(); })
+          .then(function (j) { if (settled) return; settled = true; clearTimeout(timer); resolve(j); })
+          .catch(function (e) { if (settled) return; settled = true; clearTimeout(timer); reject(e); });
+      } catch (e) { if (!settled) { settled = true; clearTimeout(timer); reject(e); } }
+    });
+  }
+  function ipaSyncAnomaly(force) {
+    if (!isNativeApp() || IPA_SYNC.busy) return Promise.resolve(false);
+    if (Date.now() - IPA_SYNC.at < (force ? 20000 : 300000)) return Promise.resolve(false);
+    if (navigator.onLine === false) return Promise.resolve(false);
+    IPA_SYNC.busy = true; IPA_SYNC.at = Date.now();
+    var i = 0;
+    function tryMirror() {
+      if (i >= THS_MIRRORS.length) return Promise.reject(new Error('all mirrors failed'));
+      var base = THS_MIRRORS[i++];
+      return ipaFetchJson(base + 'ths-data.json?t=' + Date.now(), 9000).catch(function () { return tryMirror(); });
+    }
+    return tryMirror().then(function (d) {
+      if (d && d.limitUp && Array.isArray(d.limitUp.items)) {
+        var cur = thsMs(DATA), nxt = thsMs(d);
+        var curDate = String((DATA && DATA.tradeDate) || ''), nxtDate = String(d.tradeDate || '');
+        var newer = nxt ? (!cur || nxt > cur) : (curDate && nxtDate > curDate);
+        if (newer && (!curDate || nxtDate >= curDate)) {
+          DATA = d;
+          IPA_SYNC.okAt = Date.now();
+          IPA_SYNC.busy = false;
+          onData();
+          return true;
+        }
+      }
+      IPA_SYNC.busy = false;
+      return false;
+    }, function () { IPA_SYNC.busy = false; return false; });
+  }
+
+  function loadData(force) {
+    if (!isNativeApp()) return loadLocalData(force);
+    /* App（IPA）：优先从仓库/镜像取最新快照；失败或无更新时回落内置数据 */
+    return ipaSyncAnomaly(force).then(function (applied) {
+      if (applied && DATA) return;
+      if (DATA) return;
+      return loadLocalData(force);
+    });
   }
 
   function dateParts() {
@@ -778,6 +847,14 @@ textarea.note:focus{border-color:#a9c4ff}
   function boot() {
     loadNotes();
     bind();
+    try {
+      if (isNativeApp()) {
+        setInterval(function () { if (!document.hidden) ipaSyncAnomaly(false); }, 300000);
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') ipaSyncAnomaly(false);
+        });
+      }
+    } catch (e) {}
     loadData(false).catch(function (e) {
       $('#list').innerHTML = '<div class="err">数据加载失败：' + esc(e.message) + '<br/>请检查网络后重试。<br/><button type="button" class="sheet-btn primary" id="retryLoad" style="max-width:200px;margin:14px auto 0">重新加载</button></div>';
       var b = $('#retryLoad');
