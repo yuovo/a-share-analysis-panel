@@ -5,7 +5,7 @@
  * - 只清理本应用前缀的旧缓存，不碰同一域名下的其它缓存
  */
 const PREFIX = 'apanel-shell-';
-const CACHE = 'apanel-shell-2026-12-30-date3';
+const CACHE = 'apanel-shell-2027-01-01-sync1';
 const NET_TIMEOUT = 4000;
 const PRECACHE = [
   './',
@@ -72,9 +72,10 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return;
 
   var isNav = req.mode === 'navigate';
+  var isData = /(?:ths-data|auction-daily|auction-candidates|trading-holidays)\.(?:json|js)$/.test(url.pathname);
 
   e.respondWith(
-    timedFetch(req, NET_TIMEOUT)
+    timedFetch(req, isData ? 12000 : NET_TIMEOUT)
       .then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
